@@ -252,38 +252,38 @@
             Queue<string> outputs = new Queue<string>();
             for (int i = 0; i < tokens.Length; i++)
             {
-                if (_adv_functionName.Any(x => x.Equals(tokens[i])))
+                if (_adv_functionName.Any(x => string.Equals(x, tokens[i], StringComparison.Ordinal)))
                 {
                     stacks.Push(tokens[i]);// if is function -> push to stack
                 }
-                else if ("(".Equals(tokens[i]))
+                else if (string.Equals("(", tokens[i], StringComparison.Ordinal))
                 {
                     stacks.Push(tokens[i]);      //if is ( -> push to stack
                 }
-                else if (_binaryOperators.Any(x => x.Equals(tokens[i])))
+                else if (_binaryOperators.Any(x => string.Equals(x, tokens[i], StringComparison.Ordinal)))
                 {
                     //Pop stack to output
                     //Push token to stack
-                    if (stacks.Count > 0 && !stacks.First().Equals("(") && !stacks.First().Equals(",")) outputs.Enqueue(stacks.Pop());
+                    if (stacks.Count > 0 && !string.Equals(stacks.First(), "(", StringComparison.Ordinal) && !string.Equals(stacks.First(), ",", StringComparison.Ordinal)) outputs.Enqueue(stacks.Pop());
                     stacks.Push(tokens[i]);
                 }
                 else if (                                         //if is number, const, variables
-                  double.TryParse(tokens[i], out double n) ||     //number
-                  _adv_variables.Any(x => x.Equals(tokens[i])) ||     //variables
-                  _consts.Any(x => x.Equals(tokens[i])))          //const
+                  double.TryParse(tokens[i], NumberStyles.Float, CultureInfo.InvariantCulture, out double n) ||     //number
+                  _adv_variables.Any(x => string.Equals(x, tokens[i], StringComparison.Ordinal)) ||     //variables
+                  _consts.Any(x => string.Equals(x, tokens[i], StringComparison.Ordinal)))          //const
                 {
                     outputs.Enqueue(tokens[i]);//-> push to queue
                 }
-                else if (",".Equals(tokens[i]))//comma, that mean is inside function
+                else if (string.Equals(",", tokens[i], StringComparison.Ordinal))//comma, that mean is inside function
                 {
-                    while (!",".Equals(stacks.First()) && !"(".Equals(stacks.First()))//not , and (
+                    while (!string.Equals(",", stacks.First(), StringComparison.Ordinal) && !string.Equals("(", stacks.First(), StringComparison.Ordinal))//not , and (
                     {
                         outputs.Enqueue(stacks.Pop());
                         if (stacks.Count == 0) throw new InvalidInputExpressionException($"Invalid comma (,) not inside function");//that mean not inside function, wrong input
                     }
                     stacks.Push(tokens[i]);
                 }
-                else if (")".Equals(tokens[i]))//pop stack to output & pop stack
+                else if (string.Equals(")", tokens[i], StringComparison.Ordinal))//pop stack to output & pop stack
                 {
                     //pop stack to output
                     //Repeated until "(" is at the top of the stack
@@ -293,15 +293,15 @@
                         if (stacks.Count == 0)
                             throw new InvalidInputExpressionException($"Surplus )");
                         string pop = stacks.Pop();
-                        if (pop.Equals("("))
+                        if (string.Equals(pop, "(", StringComparison.Ordinal))
                         {
-                            if (stacks.Count > 0 && _adv_functionName.Any(x => x.Equals(stacks.First())))
+                            if (stacks.Count > 0 && _adv_functionName.Any(x => string.Equals(x, stacks.First(), StringComparison.Ordinal)))
                             {
-                                outputs.Enqueue($"{stacks.Pop()}_{comma_count + 1}");
+                                outputs.Enqueue(FormattableString.Invariant($"{stacks.Pop()}_{comma_count + 1}"));
                             }
                             break;
                         }
-                        else if (pop.Equals(","))
+                        else if (string.Equals(pop, ",", StringComparison.Ordinal))
                         {
                             comma_count++;
                         }
@@ -316,7 +316,7 @@
               .Except(_consts)
               .Except(_binaryOperators)
               .Except(_adv_variables)
-              .Where(x => !double.TryParse(x, out double y))
+              .Where(x => !double.TryParse(x, NumberStyles.Float, CultureInfo.InvariantCulture, out double y))
               .ToList();
             if (invalid_tokens.Count > 0) throw new InvalidTokenExpressionException(string.Join(" ", invalid_tokens));
             shuntingYard = string.Join(" ", outputs);

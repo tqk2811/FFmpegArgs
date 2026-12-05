@@ -85,8 +85,8 @@ namespace FFmpegArgs.Cores.Utils
 
             Match match = regex_parse.Match(rationalString.Trim());
             if (match.Success &&
-                double.TryParse(match.Groups[1].Value, out double num) &&
-                double.TryParse(match.Groups[2].Value, out double den))
+                double.TryParse(match.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double num) &&
+                double.TryParse(match.Groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double den))
             {
                 return new Rational(num, den);
             }
@@ -110,13 +110,13 @@ namespace FFmpegArgs.Cores.Utils
         /// Num:Den
         /// </summary>
         /// <returns></returns>
-        public string ToStringColon() => $"{Numerator}:{Denominator}";
+        public string ToStringColon() => FormattableString.Invariant($"{Numerator}:{Denominator}");
 
         /// <summary>
         /// Num/Den
         /// </summary>
         /// <returns></returns>
-        public string ToStringSlash() => $"{Numerator}/{Denominator}";
+        public string ToStringSlash() => FormattableString.Invariant($"{Numerator}/{Denominator}");
 
         /// <summary>
         /// Num/Den

@@ -38,7 +38,7 @@ namespace FFmpegArgs
         /// <param name="input"></param>
         /// <returns></returns>
         public static T Input<T>(this T t, string input) where T : BaseInput
-            => t.SetOption("-i", input.Contains(" ") ? $"\"{input}\"" : input);
+            => t.SetOption("-i", input.IndexOf(" ", StringComparison.Ordinal) >= 0 ? $"\"{input}\"" : input);
 
         /// <summary>
         /// Set number of times input stream shall be looped. Loop 0 means no loop, loop -1 means infinite loop.

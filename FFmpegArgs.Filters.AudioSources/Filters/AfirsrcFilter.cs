@@ -82,14 +82,14 @@ namespace FFmpegArgs.Filters.AudioSources
         /// <param name="f"></param>
         /// <returns></returns>
         public AfirsrcFilter Frequency(params int[] f)
-          => this.SetOption("f", string.Join(" ", f));
+          => this.SetOption("f", string.Join(" ", f.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// set magnitude values (default "1 1")
         /// </summary>
         /// <param name="f"></param>
         /// <returns></returns>
         public AfirsrcFilter Magnitude(params int[] f)
-          => this.SetOption("m", string.Join(" ", f));
+          => this.SetOption("m", string.Join(" ", f.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// Set phase value for every frequency point set by frequency.<br>
         /// </br> Number of values must be same as number of frequency points.<br>
@@ -98,7 +98,7 @@ namespace FFmpegArgs.Filters.AudioSources
         /// <param name="p"></param>
         /// <returns></returns>
         public AfirsrcFilter Phase(params int[] p)
-         => this.SetOption("p", string.Join(" ", p));
+         => this.SetOption("p", string.Join(" ", p.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// Set sample rate, (from 1 to INT_MAX) (default 44100)
         /// </summary>

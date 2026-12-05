@@ -3,6 +3,17 @@
     internal static class FilterExtensions
     {
         /// <summary>
+        /// Ordinal replace. <see cref="string.Replace(string, string)"/> is already ordinal, but netstandard2.0
+        /// has no overload taking <see cref="StringComparison"/>, so the explicit form is used where available.
+        /// </summary>
+        internal static string ReplaceOrdinal(this string input, string oldValue, string newValue)
+#if NETSTANDARD2_0
+            => input.Replace(oldValue, newValue);
+#else
+            => input.Replace(oldValue, newValue, StringComparison.Ordinal);
+#endif
+
+        /// <summary>
         /// https://ffmpeg.org/ffmpeg-filters.html#Notes-on-filtergraph-escaping <br></br>
         /// https://ffmpeg.org/ffmpeg-utils.html#quoting_005fand_005fescaping <br></br>
         /// Text Level
@@ -12,9 +23,9 @@
         internal static string FiltergraphEscapingLv1(this string input)
         {
             return input
-                .Replace(@"\", @"\\\\\\\\")
-                .Replace(@"'", @"\'")
-                .Replace(@":", @"\:");
+                .ReplaceOrdinal(@"\", @"\\\\\\\\")
+                .ReplaceOrdinal(@"'", @"\'")
+                .ReplaceOrdinal(@":", @"\:");
         }
         /// <summary>
         /// Filter level
@@ -24,13 +35,13 @@
         internal static string FiltergraphEscapingLv2(this string input)
         {
             return input
-              .Replace(@"\'", @"\\\'")
-              .Replace(@"\:", @"\\:")
-              .Replace(@"[", @"\[")
-              .Replace(@"]", @"\]")
-              .Replace(@";", @"\;")
-              .Replace(@",", @"\,")
-              .Replace("\"", "\\\"");
+              .ReplaceOrdinal(@"\'", @"\\\'")
+              .ReplaceOrdinal(@"\:", @"\\:")
+              .ReplaceOrdinal(@"[", @"\[")
+              .ReplaceOrdinal(@"]", @"\]")
+              .ReplaceOrdinal(@";", @"\;")
+              .ReplaceOrdinal(@",", @"\,")
+              .ReplaceOrdinal("\"", "\\\"");
         }
         ///// <summary>
         ///// process arg level

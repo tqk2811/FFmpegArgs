@@ -93,7 +93,7 @@
         /// <param name="dateTime"></param>
         /// <returns></returns>
         public static string ToFFmpegDate(this DateTime dateTime)
-            => dateTime.ToString("yyyy-MM-dd HH:mm:ss");
+            => dateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
 
 
 

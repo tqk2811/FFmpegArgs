@@ -2,6 +2,7 @@
 global using FFmpegArgs.Cores;
 global using FFmpegArgs.Cores.Interfaces;
 global using System;
+global using System.Globalization;
 global using System.Linq;
 global using System.Diagnostics;
 global using System.IO;

@@ -47,7 +47,7 @@ namespace FFmpegArgs.Filters.AudioFilters
             if (delays.Any(x => x <= 0 || x > 90000))
                 throw new ArgumentException("Delay item must be in range (0 - 90000.0]");
 
-            return this.SetOption("delays", string.Join("|", delays));
+            return this.SetOption("delays", string.Join("|", delays.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         }
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace FFmpegArgs.Filters.AudioFilters
             if (decays.Any(x => x <= 0 || x > 1))
                 throw new ArgumentException("Decay item must be in range (0 - 1]");
 
-            return this.SetOption("decays", string.Join("|", decays));
+            return this.SetOption("decays", string.Join("|", decays.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         }
 
     }
