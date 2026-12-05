@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -23,7 +24,7 @@ namespace Autogens
         internal static StringBuilder WriteSummary(this StringBuilder stringBuilder, params string[] summarys)
         {
             stringBuilder.AppendLine("/// <summary>");
-            foreach (var summary in summarys) stringBuilder.AppendLine($"/// {summary.FixSummaryRule()}");
+            foreach (var summary in summarys) stringBuilder.Append("/// ").AppendLine(summary.FixSummaryRule());
             stringBuilder.AppendLine("/// </summary>");
             return stringBuilder;
         }
@@ -40,8 +41,8 @@ namespace Autogens
         internal static string UpperFirst(this string input)
         {
             if (string.IsNullOrWhiteSpace(input)) return input;
-            if (int.TryParse(input.First().ToString(), out int r)) return $"_{input}";
-            return input.First().ToString().ToUpper() + input.Substring(1);
+            if (int.TryParse(input.First().ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int r)) return $"_{input}";
+            return input.First().ToString().ToUpperInvariant() + input.Substring(1);
         }
 
 
@@ -55,17 +56,17 @@ namespace Autogens
         {
             if (string.IsNullOrWhiteSpace(input)) return input;
             input = input
-                .Replace("-", "_")
-                .Replace("(", "_")
-                .Replace(")", "_")
-                .Replace(".", "Dot")
-                .Replace("+", "Plus")
-                .Replace("<", "LessThan")
-                .Replace(">", "GreaterThan")
-                .Replace("&", "_And_")
-                .Replace(" ", "_")
+                .Replace("-", "_", StringComparison.Ordinal)
+                .Replace("(", "_", StringComparison.Ordinal)
+                .Replace(")", "_", StringComparison.Ordinal)
+                .Replace(".", "Dot", StringComparison.Ordinal)
+                .Replace("+", "Plus", StringComparison.Ordinal)
+                .Replace("<", "LessThan", StringComparison.Ordinal)
+                .Replace(">", "GreaterThan", StringComparison.Ordinal)
+                .Replace("&", "_And_", StringComparison.Ordinal)
+                .Replace(" ", "_", StringComparison.Ordinal)
                 ;
-            if (int.TryParse(input.First().ToString(), out int r)) return $"_{input}";
+            if (int.TryParse(input.First().ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int r)) return $"_{input}";
             if (_NameRule.Contains(input)) return $"_{input}";
             return input;
         }

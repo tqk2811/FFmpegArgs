@@ -10,6 +10,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -377,7 +378,7 @@ namespace Autogens.Filter
                         Comment($"/// {item.Value.Groups[0].Value.FixSummaryRule()}"),
                         Comment("/// </summary>")
                     ));
-                if (int.TryParse(item.Value.Groups[2].Value, out int val))
+                if (int.TryParse(item.Value.Groups[2].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int val))
                 {
                     member = member.WithEqualsValue(EqualsValueClause(LiteralExpression(SyntaxKind.NumericLiteralExpression, Literal(val))));
                 }
