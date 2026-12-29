@@ -96,7 +96,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="channels"></param>
         /// <returns></returns>
         public EqualizerFilter Channels(ChannelLayout channels)
-            => this.SetOption("c", (int)channels);
+            => this.SetOption("c", channels.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Normalize biquad coefficients, by default is disabled. Enabling it will normalize magnitude response at DC to 0dB.
         /// </summary>

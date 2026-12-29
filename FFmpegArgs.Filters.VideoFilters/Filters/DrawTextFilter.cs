@@ -232,12 +232,12 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// The x and y offsets for the text shadow position with respect to the position of the text. They can be either positive or negative values. The default value for both is "0". (from INT_MIN to INT_MAX) (default 0)
         /// </summary>
         public DrawTextFilter ShadowX(int x)
-           => this.SetOptionRange("x", x, INT_MIN, INT_MAX);
+           => this.SetOptionRange("shadowx", x, INT_MIN, INT_MAX);
         /// <summary>
         /// The x and y offsets for the text shadow position with respect to the position of the text. They can be either positive or negative values. The default value for both is "0". (from INT_MIN to INT_MAX) (default 0)
         /// </summary>
         public DrawTextFilter ShadowY(int y)
-          => this.SetOptionRange("y", y, INT_MIN, INT_MAX);
+          => this.SetOptionRange("shadowy", y, INT_MIN, INT_MAX);
         /// <summary>
         /// The starting frame number for the n/frame_num variable. (from 0 to INT_MAX) (default 0)
         /// </summary>
