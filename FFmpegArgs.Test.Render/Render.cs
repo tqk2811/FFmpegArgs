@@ -1,4 +1,4 @@
-﻿namespace FFmpegArgs.Test
+namespace FFmpegArgs.Test
 {
     internal static class Render
     {
@@ -11,6 +11,9 @@
 #if Play
             Process.Start("ffplay", outputFileName);
 #endif
+#else
+            // Khong dinh nghia 'Render' (vd Release): chi dung args, khong chay ffmpeg.
+            Assert.IsNotNull(render);
 #endif
         }
     }
