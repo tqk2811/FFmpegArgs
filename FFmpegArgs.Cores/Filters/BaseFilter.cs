@@ -84,7 +84,7 @@
         }
 
         /// <summary>
-        /// Sink filter (vd nullsink/buffersink) khong co map out. Override tra ve true
+        /// Sink filter (vd nullsink/anullsink) khong co map out. Override tra ve true
         /// de cho phep filter co 0 map out (khong nem loi "empty output").
         /// </summary>
         protected virtual bool AllowNoMapOut => false;

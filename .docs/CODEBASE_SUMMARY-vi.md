@@ -44,7 +44,7 @@ File giải pháp: [FFmpegArgs.sln](../FFmpegArgs.sln)
 | | `.Filters.AudioFilters` (97) | Filter audio viết tay. |
 | | `.Filters.VideoSources` (24) / `.AudioSources` (9) / `.MultimediaSources` (2) | Source filter (sinh khung hình/âm thanh: testsrc, color, sine...). |
 | | `.Filters.Multimedia` (7) | Filter đa phương tiện (concat, split, select...). |
-| | `.Filters.VideoSinks` (2) / `.AudioSinks` (2) | Sink filter — **đang để comment, chưa hoàn thiện**. |
+| | `.Filters.VideoSinks` (1) / `.AudioSinks` (1) | Sink filter: `nullsink`, `anullsink`. |
 | | `.Filters.OpenCLVideoFilters` (17) | Filter tăng tốc OpenCL. |
 | | `.Filters.VAAPIVideoFilters` (1) | Filter VAAPI. |
 | | `.Filters.Generated` (470) | Filter **auto-generate** từ `ffmpeg -filters`/`-h full`. |
@@ -183,7 +183,7 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 | # | Hạng mục | Trạng thái | Vị trí |
 |---|----------|-----------|--------|
 | 1 | `FFplayArg.GetFullCommandlineWithFilterScript` dùng `"filter_complex_script"` **thiếu dấu `-`** | Bug | [FFplayArg.cs:152](../FFplayArgs/FFplayArg.cs#L152) (so với [FFmpegArg.cs:226](../FFmpegArgs/FFmpegArg.cs#L226)) |
-| 2 | Video/Audio **Sinks** comment toàn bộ | Chưa hoàn thiện | [BuffersinkFilter.cs](../FFmpegArgs.Filters.VideoSinks/Filters/BuffersinkFilter.cs) |
+| 2 | Không có `buffersink`/`abuffersink`: chỉ dành cho API libavfilter, dùng trong ffmpeg CLI thì tiến trình treo | Chủ đích | [NullsinkFilter.cs](../FFmpegArgs.Filters.VideoSinks/Filters/NullsinkFilter.cs) |
 | 3 | `FilterStringInput` (lavfi) comment toàn bộ | Chưa hoàn thiện | [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) |
 | 4 | `FFplayArgs` không có lớp execute (chỉ sinh args) | Sơ khai | [FFplayArgs/](../FFplayArgs/) |
 | 5 | `Inputs.Demuxers` / `Outputs.Muxers` trống (chưa có option class đặc thù) | Khung rỗng | — |

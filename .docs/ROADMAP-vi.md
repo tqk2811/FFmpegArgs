@@ -27,7 +27,7 @@
 
 ## P1 — Hoàn thiện tính năng còn dở (2.3)
 
-- [ ] **Sink filters**: hiện thực [BuffersinkFilter](../FFmpegArgs.Filters.VideoSinks/Filters/BuffersinkFilter.cs) (`V->|`) và `abuffersink` (`A->|`) — cần khái niệm "filter không có map out" trong [BaseFilter](../FFmpegArgs.Cores/Filters/BaseFilter.cs)/[FilterChain](../FFmpegArgs.Cores/Filters/FilterChain.cs) để dùng được với `lavfi`/filter-script. Bỏ comment & bổ sung test.
+- [x] **Sink filters**: có [NullsinkFilter](../FFmpegArgs.Filters.VideoSinks/Filters/NullsinkFilter.cs) (`V->|`) và [AnullsinkFilter](../FFmpegArgs.Filters.AudioSinks/Filters/AnullsinkFilter.cs) (`A->|`). Không làm `buffersink`/`abuffersink`: chỉ dành cho API libavfilter, dùng trong ffmpeg CLI thì tiến trình treo.
 - [ ] **`FilterStringInput`** (lavfi): kích hoạt lại [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) cho phép dùng filtergraph làm input (`-f lavfi -i "..."`).
 - [ ] **Execute cho FFplay**: thêm `FFplayRender`/`FFplayRenderConfig` tương tự [FFmpegRender](../FFmpegArgs.Executes/FFmpegRender.cs) (hoặc tách phần chạy process dùng chung). Hiện [FFplayArgs/](../FFplayArgs/) chỉ sinh args, chưa chạy được.
 - [ ] **Hủy tiến trình**: kiểm tra `CancellationToken` trong [FFmpegRender](../FFmpegArgs.Executes/FFmpegRender.cs) có thực sự kill process ffmpeg (gửi `q`/Kill) khi hủy; thêm test timeout.
