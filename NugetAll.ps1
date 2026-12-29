@@ -1,49 +1,7 @@
-Import-Module .\FunctionModule.psm1 -Force
+# Local pack of every published package into .\artifacts.
+# Publishing is done by CI: push a tag vMAJOR.MINOR.PATCH, see "Release" in README.MD.
+param([string]$Version = '0.0.0-dev')
 
-# NuGet pack/push is only allowed on the 'master' branch.
-if (-not (Assert-MasterBranch)) { pause; return }
-
-$names= @(
-    "FFmpegArgs",
-    "FFmpegArgs.Codec",
-    "FFmpegArgs.Cores",
-    "FFmpegArgs.Executes",
-    "FFmpegArgs.Extensions",
-    "FFmpegArgs.Filters",
-    "FFmpegArgs.Filters.AudioFilters",
-    #"FFmpegArgs.Filters.AudioSinks",
-    "FFmpegArgs.Filters.AudioSources",
-    "FFmpegArgs.Filters.Generated",
-    "FFmpegArgs.Filters.Multimedia",
-    #"FFmpegArgs.Filters.MultimediaSources",
-    "FFmpegArgs.Filters.OpenCLVideoFilters",
-    #"FFmpegArgs.Filters.VAAPIVideoFilters",
-    "FFmpegArgs.Filters.VideoFilters",
-    #"FFmpegArgs.Filters.VideoSinks",
-    "FFmpegArgs.Filters.VideoSources",
-    "FFmpegArgs.Inputs",
-    "FFmpegArgs.Outputs"
-)
-
-$result = NugetPack @names
-if($result)
-{
-    if([string]::IsNullOrEmpty($env:nugetKey))
-    {
-        Write-Host "Build & pack success"
-    }
-    else
-    {
-        Write-Host "enter to push nuget"
-        pause
-        Write-Host "enter to confirm"
-        pause
-
-        NugetPush @names
-    }
-}
-else
-{
-    echo "Build & pack error"
-}
-pause
+$ErrorActionPreference = 'Stop'
+Import-Module $PSScriptRoot\FunctionModule.psm1 -Force
+Invoke-NugetPack -Id (Get-PackageIds) -Version $Version

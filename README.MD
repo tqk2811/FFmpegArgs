@@ -153,5 +153,15 @@ using FFmpegArgs.Outputs;
 ```
 ________________________________________
 
+# Release
+All packages share one version, taken from the tag. On a commit of `master`:
+```
+git tag v2.3.0
+git push origin v2.3.0
+```
+[release.yml](.github/workflows/release.yml) runs the tests, packs, creates the GitHub Release and publishes to nuget.org
+with Trusted Publishing (no API key). Builds without a tag have version `0.0.0-dev`.
+________________________________________
+
 # LICENCE  
 MIT

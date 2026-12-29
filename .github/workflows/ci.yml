@@ -12,6 +12,7 @@ on:
       - 'v*/master'
   pull_request:
   workflow_dispatch:
+  workflow_call:   # release.yml chay lai bo test nay truoc khi pack
 
 jobs:
   build-test:
@@ -26,18 +27,16 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      # EnableGitVersion=false: CI khong pack nen khong can GitVersion
-      # (tranh phai fetch full git history va restore GitVersion.MsBuild).
       - name: Restore
-        run: dotnet restore FFmpegArgs.Test/FFmpegArgs.Test.csproj -p:EnableGitVersion=false
+        run: dotnet restore FFmpegArgs.Test/FFmpegArgs.Test.csproj
 
       - name: Build
-        run: dotnet build FFmpegArgs.Test/FFmpegArgs.Test.csproj -c Release --no-restore -p:EnableGitVersion=false
+        run: dotnet build FFmpegArgs.Test/FFmpegArgs.Test.csproj -c Release --no-restore
 
       - name: Test
         run: >
           dotnet test FFmpegArgs.Test/FFmpegArgs.Test.csproj
-          -c Release --no-build -p:EnableGitVersion=false
+          -c Release --no-build
           --logger "trx;LogFileName=test-results.trx"
           --results-directory TestResults
 

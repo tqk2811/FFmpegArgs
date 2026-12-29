@@ -13,16 +13,16 @@
 		<repository type="git" url="https://github.com/tqk2811/FFmpegArgs.git"/>
 		<dependencies>
 			<group targetFramework="netstandard2.0">
-				<dependency id="FFmpegArgs.Cores" version="[2.2,2.3)"/>
-				<dependency id="FFmpegArgs.Extensions" version="[2.2,2.3)"/>
+				<dependency id="FFmpegArgs.Cores" version="$version$"/>
+				<dependency id="FFmpegArgs.Extensions" version="$version$"/>
 			</group>
 			<group targetFramework="net6.0">
-				<dependency id="FFmpegArgs.Cores" version="[2.2,2.3)"/>
-				<dependency id="FFmpegArgs.Extensions" version="[2.2,2.3)"/>
+				<dependency id="FFmpegArgs.Cores" version="$version$"/>
+				<dependency id="FFmpegArgs.Extensions" version="$version$"/>
 			</group>
 			<group targetFramework="net8.0">
-				<dependency id="FFmpegArgs.Cores" version="[2.2,2.3)"/>
-				<dependency id="FFmpegArgs.Extensions" version="[2.2,2.3)"/>
+				<dependency id="FFmpegArgs.Cores" version="$version$"/>
+				<dependency id="FFmpegArgs.Extensions" version="$version$"/>
 			</group>
 		</dependencies>
 	</metadata>

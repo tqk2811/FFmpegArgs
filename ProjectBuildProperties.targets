@@ -11,15 +11,21 @@
 		<NoWarn>$(NoWarn);CS1591</NoWarn>
 		<PathMap>$(MSBuildProjectDirectory)=$(MSBuildProjectName)</PathMap>
 
-		<!-- ===== Versioning bằng GitVersion =====
-		     Tag dạng vMAJOR.MINOR.0 (vd v2.2.0).
-		     AssemblyVersion     = Major.Minor.0.0   (cố định theo minor → không vỡ binding redirect)
-		     File/PackageVersion = Major.Minor.<số commit kể từ tag> -->
-		<EnableGitVersion Condition="'$(EnableGitVersion)' == ''">true</EnableGitVersion>
-		<!-- Fallback khi GitVersion không chạy (clean checkout / restore lỗi) -->
-		<Version Condition="'$(Version)' == ''">2.2.0</Version>
-		<AssemblyVersion>2.2.0.0</AssemblyVersion>
-		<FileVersion>2.2.0.0</FileVersion>
+		<!-- ===== Versioning =====
+		     A release is the tag vMAJOR.MINOR.PATCH: release.yml builds and packs with -p:Version=MAJOR.MINOR.PATCH.
+		     Local builds have no version of their own and stay at 0.0.0-dev.
+		     AssemblyVersion is Major.Minor.0.0 so that patch releases need no binding redirect. -->
+		<Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
+		<_VersionCore>$([System.Text.RegularExpressions.Regex]::Match('$(Version)', '^\d+\.\d+\.\d+').Value)</_VersionCore>
+		<_VersionMajor>$([System.Version]::Parse('$(_VersionCore)').Major)</_VersionMajor>
+		<_VersionMinor>$([System.Version]::Parse('$(_VersionCore)').Minor)</_VersionMinor>
+		<AssemblyVersion>$(_VersionMajor).$(_VersionMinor).0.0</AssemblyVersion>
+		<FileVersion>$(_VersionCore).0</FileVersion>
+		<InformationalVersion>$(Version)</InformationalVersion>
+		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+		<!-- $version$ in the nuspec is also the version of the FFmpegArgs.* dependencies: all packages are released together -->
+		<NuspecFile>$(MSBuildProjectName).nuspec</NuspecFile>
+		<NuspecProperties>id=$(MSBuildProjectName);version=$(Version)</NuspecProperties>
 	</PropertyGroup>
 	<!-- Culture-independent command building (CA1304/1305/1307/1309/1310/1311, severity in .editorconfig):
 	     library projects fail the build, tools/tests (IsPackable=false) only warn. Runs as a target because
@@ -28,25 +34,5 @@
 		<PropertyGroup>
 			<WarningsAsErrors>$(WarningsAsErrors);CA1304;CA1305;CA1307;CA1309;CA1310;CA1311</WarningsAsErrors>
 		</PropertyGroup>
-	</Target>
-
-	<ItemGroup Condition="'$(EnableGitVersion)' == 'true'">
-		<PackageReference Include="GitVersion.MsBuild" Version="6.3.0" PrivateAssets="all" />
-	</ItemGroup>
-
-	<!-- Chạy SAU khi GitVersion tính xong (target GetVersion) -->
-	<Target Name="SetVersionFromGitVersion" AfterTargets="GetVersion"
-	        Condition="'$(EnableGitVersion)' == 'true' and '$(DisableGitVersionTask)' != 'true' and '$(IsPackable)' != 'false'">
-		<PropertyGroup>
-			<Version>$(GitVersion_Major).$(GitVersion_Minor).$(GitVersion_CommitsSinceVersionSource)</Version>
-			<PackageVersion>$(Version)</PackageVersion>
-			<AssemblyVersion>$(GitVersion_Major).$(GitVersion_Minor).0.0</AssemblyVersion>
-			<FileVersion>$(GitVersion_Major).$(GitVersion_Minor).$(GitVersion_CommitsSinceVersionSource).0</FileVersion>
-			<InformationalVersion>$(Version)</InformationalVersion>
-			<!-- nuspec nhận token $id$ / $version$ qua NuspecProperties -->
-			<NuspecFile>$(MSBuildProjectName).nuspec</NuspecFile>
-			<NuspecProperties>id=$(MSBuildProjectName);version=$(Version)</NuspecProperties>
-		</PropertyGroup>
-		<Message Importance="high" Text="[GitVersion] $(MSBuildProjectName) -> $(Version)" />
 	</Target>
 </Project>

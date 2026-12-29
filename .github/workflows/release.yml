@@ -1,0 +1,95 @@
+name: Release
+
+# Push a tag vMAJOR.MINOR.PATCH on a commit of master:
+#   test -> pack every package with the version of the tag -> GitHub Release -> nuget.org
+# nuget.org uses Trusted Publishing (OIDC), so there is no API key. The policy on nuget.org is bound to
+# this repository and to the file name release.yml: do not rename this file.
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:   # run a release again: choose the TAG as the ref, not a branch
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Pack & publish
+    needs: test
+    if: github.ref_type == 'tag'
+    runs-on: windows-latest
+    permissions:
+      contents: write   # GitHub Release
+      id-token: write   # OIDC token for NuGet Trusted Publishing
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the tag
+        id: version
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Tag '$env:GITHUB_REF_NAME' is not vMAJOR.MINOR.PATCH." }
+          $version = $Matches[1]
+          git merge-base --is-ancestor $env:GITHUB_SHA origin/master
+          if ($LASTEXITCODE -ne 0) { throw "Commit $env:GITHUB_SHA is not on master." }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Pack
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module ./FunctionModule.psm1 -Force
+          $ids = Get-PackageIds
+          Invoke-NugetPack -Id $ids -Version $env:VERSION -OutputDirectory artifacts
+          $expected = $ids | ForEach-Object { "$_.$env:VERSION.nupkg" } | Sort-Object
+          $actual = Get-ChildItem artifacts -Filter *.nupkg | ForEach-Object Name | Sort-Object
+          if (Compare-Object $expected $actual) { throw "Unexpected packages: $($actual -join ', ')" }
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --title $tag --generate-notes --verify-tag
+            if ($LASTEXITCODE -ne 0) { throw 'Creating the release failed.' }
+          }
+          gh release upload $tag (Get-ChildItem artifacts -Filter *.nupkg).FullName --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Uploading the packages failed.' }
+
+      # The temporary key lives for one hour: log in right before pushing.
+      - name: NuGet login (Trusted Publishing)
+        id: nuget
+        uses: NuGet/login@v1
+        with:
+          user: tqk2811
+
+      - name: Push to nuget.org
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          $failed = @()
+          foreach ($package in Get-ChildItem artifacts -Filter *.nupkg) {
+            dotnet nuget push $package.FullName --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+            if ($LASTEXITCODE -ne 0) { $failed += $package.Name }
+          }
+          if ($failed) { throw "Push failed: $($failed -join ', ')" }
+          exit 0

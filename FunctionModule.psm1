@@ -1,73 +1,51 @@
-function RunCommand
+# Packages published to nuget.org by .github/workflows/release.yml.
+# The Trusted Publishing policy only covers the ids 'FFmpegArgs' and 'FFmpegArgs.*'.
+function Get-PackageIds
 {
-    $numOfArgs = $args.Length
-    for ($i=0; $i -lt $numOfArgs; $i++)
-    {
-        iex $args[$i]
-        if($LASTEXITCODE -eq 0) {
-            Write-Host "$($args[$i]) success"
-        }
-        else{
-            Write-Host "$($args[$i]) failed"
-            return 0
-        }
-    }
-    return 1
+    return @(
+        "FFmpegArgs",
+        "FFmpegArgs.Codec",
+        "FFmpegArgs.Cores",
+        "FFmpegArgs.Executes",
+        "FFmpegArgs.Extensions",
+        "FFmpegArgs.Filters",
+        "FFmpegArgs.Filters.AudioFilters",
+        "FFmpegArgs.Filters.AudioSinks",
+        "FFmpegArgs.Filters.AudioSources",
+        "FFmpegArgs.Filters.Generated",
+        "FFmpegArgs.Filters.Multimedia",
+        #"FFmpegArgs.Filters.MultimediaSources",
+        "FFmpegArgs.Filters.OpenCLVideoFilters",
+        #"FFmpegArgs.Filters.VAAPIVideoFilters",
+        "FFmpegArgs.Filters.VideoFilters",
+        "FFmpegArgs.Filters.VideoSinks",
+        "FFmpegArgs.Filters.VideoSources",
+        "FFmpegArgs.Inputs",
+        "FFmpegArgs.Outputs"
+    )
 }
 
-# NuGet build/pack is only allowed on the 'master' branch.
-function Assert-MasterBranch
+# Packs the given projects in Release. Without -Version the packages are 0.0.0-dev (local use only).
+# Throws on the first failure.
+function Invoke-NugetPack
 {
-    $branch = (git rev-parse --abbrev-ref HEAD)
-    if ($LASTEXITCODE -ne 0) { Write-Host "Not a git repository."; return $false }
-    $branch = "$branch".Trim()
-    if ($branch -ne 'master')
+    param(
+        [Parameter(Mandatory)][string[]]$Id,
+        [string]$Version = '0.0.0-dev',
+        [string]$OutputDirectory = (Join-Path $PSScriptRoot 'artifacts')
+    )
+
+    foreach ($name in $Id)
     {
-        Write-Host "Current branch '$branch' is not 'master'. NuGet build/pack is only allowed on master."
-        return $false
+        Write-Host "Pack $name $Version"
+        $project = Join-Path $PSScriptRoot "$name/$name.csproj"
+        $release = Join-Path $PSScriptRoot "$name/bin/Release"
+        # The nuspec packs bin\Release\**: stale outputs would end up in the package.
+        if (Test-Path $release) { Remove-Item -Recurse -Force $release }
+
+        dotnet pack $project -c Release -o $OutputDirectory "-p:Version=$Version" --nologo | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "Pack $name failed." }
     }
-    Write-Host "Branch 'master' OK."
-    return $true
 }
 
-function NugetPack
-{
-    for ($i=0; $i -lt $args.Length; $i++)
-    {
-        $id = $args[$i]
-
-        Write-Host "NugetPack $id"
-        $proj = "$PSScriptRoot\$id\$id.csproj"
-        $out  = "$PSScriptRoot\$id\bin\Release"
-        # Version is resolved by GitVersion (SetVersionFromGitVersion target in ProjectBuildProperties.targets).
-        $result = RunCommand "Remove-Item -Recurse -Force `"$out\**`" -ErrorAction SilentlyContinue; cmd /c exit 0" `
-            "dotnet pack `"$proj`" -c Release -o `"$out`""
-
-        if($result) {
-            Write-Host "$id success"
-        }
-        else{
-            Write-Host "$id failed"
-            return 0
-        }
-    }
-    return 1
-}
-
-function NugetPush
-{
-    $nugetKey=$env:nugetKey
-    if (-not $nugetKey) {
-        Write-Host "Nuget key not found. Please set the environment variable 'nugetKey'."
-        return
-    }
-    for ($i=0; $i -lt $args.Length; $i++)
-    {
-        $id = $args[$i]
-
-        Write-Host "NugetPush $id"
-
-        $files = [System.IO.Directory]::GetFiles("$PSScriptRoot\$id\bin\Release","*.nupkg")
-        iex "nuget push $($files[0]) -ApiKey $nugetKey -Source https://api.nuget.org/v3/index.json"
-    }
-}
+Export-ModuleMember -Function Get-PackageIds, Invoke-NugetPack

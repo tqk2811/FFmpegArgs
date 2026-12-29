@@ -166,13 +166,14 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 ## 8. Build / Đóng gói / Test
 
 - **Đóng gói NuGet** bằng PowerShell + `dotnet pack` + `.nuspec` per-project:
-  - [NugetAll.ps1](../NugetAll.ps1) → lặp ~17 project, gọi [FunctionModule.psm1](../FunctionModule.psm1) (`NugetPack`/`NugetPush`); [BuildSingle.psm1](../BuildSingle.psm1) build một project. Cả hai **chỉ chạy ở branch `master`** (`Assert-MasterBranch`).
-  - **Version sinh tự động bằng GitVersion** ([GitVersion.yml](../GitVersion.yml), `mode: ManualDeployment`, tag-prefix `v`, master `increment: None`): tag `vMAJOR.MINOR.0` → `PackageVersion = Major.Minor.<số commit kể từ tag>` (vd HEAD hiện tại = `2.2.6`). `AssemblyVersion = Major.Minor.0.0`. Cấu hình tại target `SetVersionFromGitVersion` trong [ProjectBuildProperties.targets](../ProjectBuildProperties.targets); nuspec dùng token `$version$`/`$id$`. Package phụ thuộc khóa khoảng `[2.2,2.3)`.
+  - **Phát hành bằng tag** `vMAJOR.MINOR.PATCH` trên `master`: [release.yml](../.github/workflows/release.yml) chạy test → pack đúng version của tag → GitHub Release → nuget.org qua Trusted Publishing (OIDC, không có API key).
+  - Danh sách gói phát hành: `Get-PackageIds` trong [FunctionModule.psm1](../FunctionModule.psm1). [NugetAll.ps1](../NugetAll.ps1) và [BuildSingle.psm1](../BuildSingle.psm1) chỉ pack ở máy vào `artifacts/`, không push.
+  - Version truyền qua `-p:Version=...`; không truyền thì là `0.0.0-dev`. [ProjectBuildProperties.targets](../ProjectBuildProperties.targets) suy ra `AssemblyVersion = Major.Minor.0.0` và token nuspec `$version$`, dùng cho cả version gói lẫn phụ thuộc giữa các gói `FFmpegArgs.*` (vd `version="2.3.0"`).
   - Đóng gói kèm `.dll/.pdb/.xml` + README; **chưa** có symbol package `.snupkg`.
 - **Test** (2 project, MSTest net8.0):
   - [FFmpegArgs.Test/](../FFmpegArgs.Test/) — **không phụ thuộc ffmpeg**, chỉ dựng & kiểm tra chuỗi argument (build-args [BuildTest/](../FFmpegArgs.Test/BuildTest/), feature [FeatureTest/](../FFmpegArgs.Test/FeatureTest/): Expression/Rational, codec, render-progress, escaping...). Chạy được trên CI, không cần `ffmpeg`/media.
   - [FFmpegArgs.Test.Render/](../FFmpegArgs.Test.Render/) — **integration cần ffmpeg + media** (`FFmpegArgTest`, `PipeTest`, `AVStreamOptionTest`, `DrawTextTest`, [TanersenerSlideShow/](../FFmpegArgs.Test.Render/TanersenerSlideShow/) + [Resources/](../FFmpegArgs.Test.Render/Resources/)). Define `Render` ở Debug để thực thi ffmpeg; không chạy trên CI.
-- **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)): build + chạy `FFmpegArgs.Test` trên `ubuntu-latest` (.NET 8), `-p:EnableGitVersion=false`.
+- **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)): build + chạy `FFmpegArgs.Test` trên `ubuntu-latest` (.NET 8); `release.yml` gọi lại workflow này trước khi pack.
 - **Quy ước code** [.editorconfig](../.editorconfig): C# 12, PascalCase, interface prefix `I`, namespace block-scoped, CRLF, indent 4.
 
 ---

@@ -7,8 +7,6 @@
 		<FileVersion>1.0.0.0</FileVersion>
 		<GenerateDocumentationFile>False</GenerateDocumentationFile>
 		<IsPackable>false</IsPackable>
-		<!-- Test project: khong pack, khong can GitVersion -->
-		<EnableGitVersion>false</EnableGitVersion>
 	</PropertyGroup>
 
 	<!-- Debug: dinh nghia 'Render' de TestRender thuc thi ffmpeg that.
