@@ -19,7 +19,7 @@ namespace FFmpegArgs
 
         /// <summary>
         /// Stable, machine-readable code for the kind of issue
-        /// (e.g. <c>"InputMapReusedWithoutSplit"</c>). Useful for filtering/asserting in tests.
+        /// (e.g. <c>"DanglingFilterOutput"</c>). Useful for filtering/asserting in tests.
         /// </summary>
         public string Code { get; }
 

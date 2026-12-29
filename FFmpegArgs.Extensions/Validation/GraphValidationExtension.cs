@@ -28,7 +28,7 @@ namespace FFmpegArgs
     ///     <b>Re-using a <em>filter-output</em> map twice without a split</b> is a construction-time
     ///     throw: <c>BaseFilter</c>/<c>BaseOutput</c> reject a non-input map that is already mapped
     ///     ("Map is only one to one, except input"). So by the time you hold a fully-built graph, that
-    ///     mistake cannot exist. (Re-using an <em>input</em> map IS constructible and IS checked below.)
+    ///     mistake cannot exist. (Re-using an <em>input</em> map is fine: ffmpeg accepts the same input stream in several filters.)
     ///     </description>
     ///   </item>
     /// </list>
@@ -54,7 +54,6 @@ namespace FFmpegArgs
             List<IFilter> filters = arg.FilterGraph.Filters.ToList();
 
             ValidateInputsOutputs(inputs, outputs, issues);
-            ValidateInputMapReuse(filters, issues);
             ValidateDanglingFilterOutputs(arg, filters, issues);
 
             return issues
@@ -86,37 +85,6 @@ namespace FFmpegArgs
                     GraphValidationSeverity.Error,
                     "NoOutput",
                     "No output was added. Building the command throws \"Output is empty\"."));
-            }
-        }
-
-        /// <summary>
-        /// An INPUT map (a labeled input stream such as <c>0:v:0</c>) fed to more than one consumer.
-        /// Unlike a filter-output map, the core API allows this at construction time, but ffmpeg does
-        /// not let a single filtergraph input label be consumed twice — a <c>split</c>/<c>asplit</c> is
-        /// required. This is the highest-value runtime mistake observable read-only post-build.
-        /// </summary>
-        static void ValidateInputMapReuse(
-            List<IFilter> filters,
-            List<GraphValidationIssue> issues)
-        {
-            // All consumptions of any map by a filter input.
-            List<BaseMap> allMapsIn = filters.SelectMany(x => x.MapsIn).ToList();
-
-            // Group input-maps by their stable MapName; >1 consumption == reuse.
-            IEnumerable<IGrouping<string, BaseMap>> reusedInputMaps = allMapsIn
-                .Where(x => x.IsInput && !string.IsNullOrWhiteSpace(x.MapName))
-                .GroupBy(x => x.MapName)
-                .Where(g => g.Count() > 1);
-
-            foreach (IGrouping<string, BaseMap> group in reusedInputMaps)
-            {
-                int count = group.Count();
-                issues.Add(new GraphValidationIssue(
-                    GraphValidationSeverity.Warning,
-                    "InputMapReusedWithoutSplit",
-                    $"Input map [{group.Key}] is consumed by {count} filter inputs. " +
-                    "ffmpeg does not allow re-using a filtergraph input label; insert a split/asplit filter.",
-                    group.Key));
             }
         }
 

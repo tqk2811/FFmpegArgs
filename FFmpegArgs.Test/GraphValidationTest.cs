@@ -27,10 +27,10 @@ namespace FFmpegArgs.Test
             Assert.AreEqual(0, issues.Count, string.Join("; ", issues.Select(x => x.ToString())));
         }
 
-        // ---- input map reused without split (constructible, runtime-invalid) ----
+        // ---- input map reused without split: valid for ffmpeg ----
 
         [TestMethod]
-        public void InputMapReusedWithoutSplit_IsReported()
+        public void InputMapReusedWithoutSplit_IsValid()
         {
             FFmpegArg ffmpegArg = new FFmpegArg();
             VideoFileInput input = new VideoFileInput("in.mp4");
@@ -38,25 +38,20 @@ namespace FFmpegArgs.Test
 
             ImageMap inputImage = videoMap.ImageMaps.First();
 
-            // Feed the SAME input map to two filters. The core API allows this for input maps
-            // (the "one to one, except input" exemption), but ffmpeg rejects re-using an input label.
+            // ffmpeg accepts [0:v:0] in several filters, only filter outputs need a split.
             ImageMap a = inputImage.ScaleFilter().MapOut;
             ImageMap b = inputImage.ScaleFilter().MapOut;
 
-            // Bind both branch outputs so the only flagged problem is the input reuse.
             VideoFileOutput output = new VideoFileOutput("out.mp4", new[] { a, b }, videoMap.AudioMaps.ToArray());
             ffmpegArg.AddOutput(output);
 
             IReadOnlyList<GraphValidationIssue> issues = ffmpegArg.Validate();
 
-            GraphValidationIssue? reuse = issues.FirstOrDefault(x => x.Code == "InputMapReusedWithoutSplit");
-            Assert.IsNotNull(reuse, "Expected InputMapReusedWithoutSplit issue.");
-            Assert.AreEqual(GraphValidationSeverity.Warning, reuse!.Severity);
-            Assert.AreEqual(inputImage.MapName, reuse.Context);
+            Assert.AreEqual("", string.Join("; ", issues));
         }
 
         [TestMethod]
-        public void InputMapUsedOnceViaSplit_HasNoReuseIssue()
+        public void InputMapUsedOnceViaSplit_IsValid()
         {
             FFmpegArg ffmpegArg = new FFmpegArg();
             VideoFileInput input = new VideoFileInput("in.mp4");
@@ -72,8 +67,7 @@ namespace FFmpegArgs.Test
 
             IReadOnlyList<GraphValidationIssue> issues = ffmpegArg.Validate();
 
-            Assert.IsFalse(issues.Any(x => x.Code == "InputMapReusedWithoutSplit"),
-                string.Join("; ", issues.Select(x => x.ToString())));
+            Assert.AreEqual("", string.Join("; ", issues));
         }
 
         // ---- dangling filter output ----
