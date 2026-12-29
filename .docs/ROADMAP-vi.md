@@ -13,7 +13,7 @@
 | P0 | Sửa bug FFplay (xong) + **chất lượng & hạ tầng gộp từ P3**: symbol package (ưu tiên 1), tài liệu, ép InvariantCulture | 2.3 | Vừa |
 | P1 | Hoàn thiện Sinks, FilterStringInput, execute cho FFplay (đã làm) | 2.3 | Vừa |
 | P2 | Mở rộng codec audio, demuxer/muxer options, subtitle, làm giàu filter generated (đã làm) | 2.3 | Lớn |
-| P4 | ffprobe wrapper, hwupload/hwdownload, source-generator hóa autogen, AOT/trim | 3.0 | Lớn |
+| P4 | hwdownload/hwmap, source-generator hóa autogen, AOT/trim | 3.0 | Lớn |
 
 ---
 
@@ -56,9 +56,9 @@
 
 ## P4 — Tính năng nâng cao (3.0)
 
-- [ ] **ffprobe wrapper**: project mới `FFprobeArgs` trả về metadata có cấu trúc (duration, streams, codec, resolution) — bổ trợ tự nhiên cho ffmpeg.
-- [ ] **Chuỗi tăng tốc phần cứng**: hỗ trợ `-hwaccel`, `hwupload`/`hwdownload`, `-init_hw_device`, format trung gian GPU để dùng trọn vẹn [OpenCLVideoFilters](../FFmpegArgs.Filters.OpenCLVideoFilters/) / [VAAPIVideoFilters](../FFmpegArgs.Filters.VAAPIVideoFilters/).
-- [ ] **Validate đồ thị mạnh hơn**: phát hiện sớm map dùng 2 lần, lệch kiểu audio/video, sink/source không khớp — báo lỗi rõ ràng tại thời điểm dựng thay vì khi chạy ffmpeg.
+- [x] ~~**ffprobe wrapper**~~: bỏ, dùng [FFMpegCore](https://github.com/rosenbjerg/FFMpegCore) (`FFProbe.Analyse`).
+- [ ] **Chuỗi tăng tốc phần cứng** (đã làm một phần, 2.3): có `-hwaccel`, `-hwaccel_device`, `-hwaccel_output_format`, `-init_hw_device`, `-filter_hw_device`, enum [HardwareAccel](../FFmpegArgs.Cores/Enums/HardwareAccel.cs). Còn lại: `hwdownload`/`hwmap`, format trung gian GPU cho [OpenCLVideoFilters](../FFmpegArgs.Filters.OpenCLVideoFilters/) / [VAAPIVideoFilters](../FFmpegArgs.Filters.VAAPIVideoFilters/).
+- [x] **Validate đồ thị** (đã làm, 2.3): [Validate()](../FFmpegArgs.Extensions/Validation/GraphValidationExtension.cs) chỉ đọc, gọi khi cần; báo đầu ra filter bị treo, thiếu input/output.
 - [ ] **Autogen bằng Roslyn Source Generator**: chuyển [Autogens](../Autogens/) (console app sinh file `.g.cs`) sang incremental source generator để filter generated luôn đồng bộ khi build (giảm rủi ro lệch nguồn).
 - [ ] **AOT / trimming friendly**: kiểm tra tương thích NativeAOT/trimming (tránh reflection runtime), gắn annotation phù hợp.
 - [ ] **API streaming nâng cao**: helper cho realtime/streaming output (RTMP/SRT/HLS), và pipe đồng thời nhiều stream.
