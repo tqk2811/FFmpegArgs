@@ -248,3 +248,115 @@ Ghi chú đã kiểm, không phải lỗi: định dạng số qua `SetOption(ob
 - Vị trí: `FFmpegArgs.Test/FFmpegArgs.Test.csproj:35`, `FFmpegArgs.Test.Render/FFmpegArgs.Test.Render.csproj:35`.
 - Vì sao: lỗi generator lọt ra package mà không ai biết. Nên thêm vài test snapshot chuỗi filter cho amix, drawtext flags, trim duration.
 - Ngày ghi: 2026-11-30
+
+## Đợt rà toàn bộ code 2026-12-29 (master sau khi merge dev2.3)
+
+Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.
+
+### [Cao] Stream đích của stdout ném lỗi thì render treo mãi
+- Vấn đề: Lỗi ghi vào `StdOut` bị nuốt (`Debug.WriteLine`), không ai đọc stdout nữa nên ffmpeg kẹt ghi và `WaitForExit` không trả về.
+- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:194-203`, `:254-264`.
+- Vì sao: Treo cả bản sync lẫn async. Sửa: kill tiến trình rồi ném lại lỗi.
+- Ngày ghi: 2026-12-29
+
+### [Cao] ffmpeg đóng stdin sớm thì Execute ném IOException
+- Vấn đề: `-frames:v 1` hoặc option sai khi đang pipe-in: ném "pipe has been ended", mất ExitCode và stderr.
+- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:189`, `:249`.
+- Vì sao: Người gọi không biết lỗi thật. Sửa: bỏ qua broken pipe khi chép stdin, vẫn chờ exit.
+- Ngày ghi: 2026-12-29
+
+### [Cao] DrawText ShadowX/ShadowY ghi vào option x/y
+- Vấn đề: `ShadowX` đặt `x`, `ShadowY` đặt `y`, nên chữ bị dời vị trí mà không có lỗi nào.
+- Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/DrawTextFilter.cs:235`, `:240`.
+- Vì sao: Kết quả sai âm thầm. Sửa: `shadowx`, `shadowy`.
+- Ngày ghi: 2026-12-29
+
+### [Cao] EqualizerFilter.Channels truyền số thay vì tên kênh
+- Vấn đề: `SetOption("c", (int)channels)`: FL ra `c=0` (không lọc gì), FR ra `c=1` (lọc nhầm FL).
+- Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/EqualizerFilter.cs:99`.
+- Vì sao: Kết quả sai âm thầm. Sửa: phát tên kênh như `BandpassFilter`.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Stream nguồn của stdin ném lỗi thì ffmpeg thành tiến trình mồ côi
+- Vấn đề: `using Process` không kill tiến trình.
+- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:187-191`.
+- Vì sao: Rò tiến trình. Sửa: kill trong `catch`/`finally`.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] File output đã có mà quên Y() thì có thể treo
+- Vấn đề: ffmpeg chờ trả lời [y/N] trên stdin kế thừa từ tiến trình cha.
+- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:50`.
+- Vì sao: Sửa: thêm `-nostdin` khi không pipe stdin.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] buffersink/abuffersink làm lệnh ffmpeg treo
+- Vấn đề: Hai filter này dành cho API libavfilter; dùng trong ffmpeg CLI thì tiến trình không thoát (`nullsink`/`anullsink` thì chạy đúng).
+- Vị trí: `FFmpegArgs.Filters.VideoSinks/Filters/BuffersinkFilter.cs:18-24`, `FFmpegArgs.Filters.AudioSinks/Filters/AbuffersinkFilter.cs:18-24`.
+- Vì sao: Sửa: bỏ hai extension public này trước khi phát hành 2.3.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] ShortestBufDuration luôn bị ffmpeg từ chối
+- Vấn đề: Sinh `00:00:01`, option này chỉ nhận số giây.
+- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:165`.
+- Vì sao: Sửa: truyền số giây.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Threads() trên FFmpegArg không tới encoder
+- Vấn đề: `-threads` đứng trước `-i` nên áp cho input đầu tiên.
+- Vị trí: `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:101`.
+- Vì sao: Không có tác dụng như tên gọi. Sửa: chuyển sang option output/stream.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Chuỗi nội suy vào ExpressionValue vẫn theo culture
+- Vấn đề: Trên vi-VN `$"if(gt(t,1),{0.5})"` thành `if(gt(t,1),0,5)` vì C# chọn toán tử nhận `string`, không chọn `FormattableString`.
+- Vị trí: `FFmpegArgs.Filters/Expressions/ExpressionValue.cs:73-74`; mẫu dùng ở `FFmpegArgs.Test.Render/TanersenerSlideShow/PushFilm.cs:112`.
+- Vì sao: Sai âm thầm. Sửa: interpolated string handler, hoặc bắt dùng `Invariant`.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Biểu thức có atan2 luôn bị từ chối
+- Vấn đề: Regex tách `atan2` thành `atan` + `2`. Ngược lại, token lạ bị bỏ qua nên tên gõ sai vẫn lọt.
+- Vị trí: `FFmpegArgs.Filters/Expressions/FFmpegExpression.cs:249`.
+- Vì sao: Sửa: `[A-Za-z_][A-Za-z0-9_]*`. Siết token lạ thì phải sửa trước danh sách biến ở `ASelectFilter.cs:22`, `DrawTextFilter.cs:70`, PadOpencl.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] IEnumerable lazy truyền vào VideoOutput bị duyệt 2 lần
+- Vấn đề: `maps.Select(m => m.AvgblurFilter().MapOut)` tạo filter 2 lần rồi ném "are not bind".
+- Vị trí: `FFmpegArgs.Cores/Outputs/VideoOutput.cs:71-74`; cùng mẫu ở `VideoMap.cs:28-38`.
+- Vì sao: Sửa: `ToArray()` một lần.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Filter viết tay thiếu input nên không dùng được
+- Vấn đề: `arnndn` khai tên rỗng (luôn ném lỗi). `axcorrelate`, `afir`, `convolve`, `deconvolve`, `xfade_opencl` nhận 1 input trong khi ffmpeg cần 2. `Bm3d.Ref(true)`, `Decimate.Ppsrc(true)`, `ProgramOpencl.Inputs(>1)` không có cách truyền input thứ hai.
+- Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/ArnndnFilter.cs:15`, `FFmpegArgs.Filters.AudioFilters/Filters/AxcorrelateFilter.cs:16`, `FFmpegArgs.Filters.AudioFilters/Filters/AfirFilter.cs:33`, `FFmpegArgs.Filters.VideoFilters/Filters/ConvolveFilter.cs:17`, `FFmpegArgs.Filters.VideoFilters/Filters/DeconvolveFilter.cs:17`, `FFmpegArgs.Filters.OpenCLVideoFilters/Filters/XfadeOpenclFilter.cs:27`, `ProgramOpenclFilter.cs:42`, `FFmpegArgs.Filters.VideoFilters/Filters/Bm3dFilter.cs:88`, `FFmpegArgs.Filters.VideoFilters/Filters/DecimateFilter.cs:54`.
+- Vì sao: Các filter này luôn lỗi.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Filter viết tay sai tên option hoặc giá trị
+- Vấn đề: Codecview `mf`→`mv`, `_if/_pf/_bf`→`if/pf/bf`; Chromashift `_warp`→`_wrap`; Acrossfade `nofad`→`nofade`; Apulsator Timing nhận sai enum (cần `bpm/ms/hz`); Adynamicequalizer mode `cut/boost`→`cutbelow/cutabove/boostbelow/boostabove`, `knee`/`slew` đã bị bỏ; Blackdetect `d` phải là số giây; Bm3d `block` 4..6→8..64; Buffer `sws_param` đã bị bỏ; `ForceStyle` không có ở `ass`; resampler `icl/ocl`→`ichl/ochl`, `ich/och/uch` đã bị bỏ, `cheby` là boolean.
+- Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/CodecviewFilter.cs:19`, `:40`, `FFmpegArgs.Filters.VideoFilters/Filters/ChromashiftFilter.cs:65`, `FFmpegArgs.Filters.AudioFilters/Filters/AcrossfadeFilter.cs:167`, `FFmpegArgs.Filters.AudioFilters/Filters/ApulsatorFilter.cs:98`, `FFmpegArgs.Filters.AudioFilters/Filters/AdynamicequalizerFilter.cs:94`, `:126`, `:134`, `FFmpegArgs.Filters.VideoFilters/Filters/BlackdetectFilter.cs:20`, `FFmpegArgs.Filters.VideoFilters/Filters/Bm3dFilter.cs:28`, `FFmpegArgs.Filters.VideoSources/Filters/BufferFilter.cs:75`, `FFmpegArgs.Filters.VideoFilters/Filters/Shares/BaseSubtitlesFilter.cs:80`, `:90`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:19-29`, `:59-64`, `:144`.
+- Vì sao: ffmpeg 8.0.1 từ chối lệnh. `dev2.4` đã sửa riêng Apulsator (`9830574`).
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Encoder phát giá trị không còn đúng với ffmpeg 8
+- Vấn đề: H264_nvenc `high444p` = 3, nay là 5 (3 là high10) nên encoder không mở được; `log_to_dbg` của 3 encoder AMF đã bị bỏ; Av1_amf `Level.auto` = 0, nay là -1 (0 là level 2.0).
+- Vị trí: `FFmpegArgs.Codec/Encoders/Images/H264_nvenc_CodecEncoder.cs:167`, `:574`; `FFmpegArgs.Codec/Encoders/Images/Av1_amf_CodecEncoder.cs:211`, `:109`, `:312`; `FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:346`; `FFmpegArgs.Codec/Encoders/Images/Hevc_amf_CodecEncoder.cs:242`.
+- Vì sao: Sửa: phát tên thay cho số để không phụ thuộc phiên bản.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Bộ sinh filter đọc `-h full` nên lấy nhầm và bỏ sót
+- Vấn đề: `ZmqFilterGen` lấy option của protocol zmq; 88 filter bị bỏ sót (mục AVOptions dùng tên chung như "erosion/dilation", hoặc filter không có option); filter đầu tiên bị bỏ vì `Skip(8)` trong khi header nay có 7 dòng; output lẫn audio/video (`ebur128`, `aphasemeter`, `aiir`, `anequalizer`, `avsynctest`) bị gán sai kiểu map.
+- Vị trí: `Autogens/Filter/FiltersGen.cs:53-57`, `:87-107`, `:180-212`, `Autogens/Program.cs:15`.
+- Vì sao: Sửa: đọc `-h filter=<name>` cho từng filter.
+- Ngày ghi: 2026-12-29
+
+### [Thấp] Range và enum cũ hơn ffmpeg 8.0.1
+- Vấn đề: Nhiều range rộng hoặc hẹp hơn, enum thiếu giá trị mới (Xfade, Afade, Transform, PixFmt, ChannelLayout, NVENC/AMF); class sinh tự động thiếu option framesync; H264_nvenc RateControl dùng hằng deprecated.
+- Vị trí: Chủ yếu ở `FFmpegArgs.Filters.VideoFilters/Filters/`, `FFmpegArgs.Filters.AudioFilters/Filters/`, `FFmpegArgs.Codec/Encoders/Images/`, `FFmpegArgs.Filters.Generated/Gen/`.
+- Vì sao: Giá trị hợp lệ bị chặn, hoặc giá trị sai chỉ bị ffmpeg báo. Nên đối chiếu bằng script với `ffmpeg -h` và đưa thành test.
+- Ngày ghi: 2026-12-29
+
+### [Thấp] Lỗi nhỏ ở phần lõi và phần chạy
+- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; mất progress khi speed từ 1000x; `IsForceUseScript` khi không có filter báo sai "argument too long"; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`; vài option ở `CodecOptionsExtension` không còn trong ffmpeg 8.
+- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:308-311`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
+- Vì sao: Sai trong trường hợp ít gặp.
+- Ngày ghi: 2026-12-29
