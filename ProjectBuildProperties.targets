@@ -11,6 +11,21 @@
 		<NoWarn>$(NoWarn);CS1591</NoWarn>
 		<PathMap>$(MSBuildProjectDirectory)=$(MSBuildProjectName)</PathMap>
 
+		<!-- ===== Symbol / source cho "debug từ NuGet" =====
+		     DebugType=embedded + EmbedAllSources: nhúng PDB (kèm toàn bộ .cs nén) thẳng vào DLL
+		     → KHÔNG ship .pdb rời, người dùng step-into source offline mà không phải recompile.
+		     Lib công khai (MIT) nên chấp nhận source nằm trong dll.
+		     Vì pack bằng custom nuspec + dotnet pack nên KHÔNG sinh .snupkg được (SDK bỏ qua symbol pkg
+		     khi có NuspecFile); embedded là cách tương đương, tự chứa, verify được offline. -->
+		<DebugType>embedded</DebugType>
+		<EmbedAllSources>true</EmbedAllSources>
+		<Deterministic>true</Deterministic>
+		<IncludeSymbols>false</IncludeSymbols>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+		<!-- CI build mới bật để path/SourceLink deterministic; local giữ false để step-into source local -->
+		<ContinuousIntegrationBuild Condition="'$(ContinuousIntegrationBuild)' == '' and ('$(CI)' == 'true' or '$(GITHUB_ACTIONS)' == 'true')">true</ContinuousIntegrationBuild>
+
 		<!-- ===== Versioning =====
 		     A release is the tag vMAJOR.MINOR.PATCH: release.yml builds and packs with -p:Version=MAJOR.MINOR.PATCH.
 		     Local builds have no version of their own and stay at 0.0.0-dev.
@@ -27,6 +42,11 @@
 		<NuspecFile>$(MSBuildProjectName).nuspec</NuspecFile>
 		<NuspecProperties>id=$(MSBuildProjectName);version=$(Version)</NuspecProperties>
 	</PropertyGroup>
+	<!-- SourceLink GitHub: ghi commit và URL repo vào PDB. Source để debug lấy từ bản nhúng, không dựa vào URL này (PathMap đã đổi đường dẫn).
+	     PrivateAssets=all → chỉ dùng lúc build, không thành dependency của package. -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="all" />
+	</ItemGroup>
 	<!-- Culture-independent command building (CA1304/1305/1307/1309/1310/1311, severity in .editorconfig):
 	     library projects fail the build, tools/tests (IsPackable=false) only warn. Runs as a target because
 	     test projects set IsPackable after importing this file. -->

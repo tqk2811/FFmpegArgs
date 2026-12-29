@@ -18,6 +18,17 @@ namespace FFmpegArgs.Cores.Filters
 
         readonly List<IFilter> _filters = new List<IFilter>();
 
+        /// <summary>
+        /// Mac dinh false. Khi true: <see cref="GetFiltersArgs"/> tu gan sink
+        /// (nullsink/anullsink theo kieu map) vao moi map out chua dung, thay vi nem loi "not bind".
+        /// Output that (da map ra stream) co IsMapped == true nen KHONG bao gio bi sink.
+        /// Viec dam bao command co >=1 output la o muc command (FFmpegArg.GetOutputsArgs nem
+        /// "Output is empty" neu khong co output nao).<br></br>
+        /// Sink duoc gan THAT vao graph ngay lan goi <see cref="GetFiltersArgs(bool, bool)"/> dau tien: map het output truoc khi goi.<br></br>
+        /// Khong dung cho FFplayArg: dau ra con mo cua graph chinh la thu ffplay phat.
+        /// </summary>
+        public bool AutoSinkUnusedMapOut { get; set; } = false;
+
         int AddFilter(IFilter filter)
         {
             if (filter == null)
@@ -48,6 +59,7 @@ namespace FFmpegArgs.Cores.Filters
         /// <exception cref="InvalidOperationException">Have map not bind</exception>
         public string GetFiltersArgs(bool withNewLine = false, bool useChain = true)
         {
+            if (AutoSinkUnusedMapOut) AddSinkToUnusedMapOut();
             var filter_not_bind = Filters.FirstOrDefault(x => x.MapsOut.Any(y => !y.IsMapped));
             if (filter_not_bind != null)
                 throw new InvalidOperationException($"Have Map in filter \"{filter_not_bind.FilterName}\" are not bind");
@@ -94,6 +106,24 @@ namespace FFmpegArgs.Cores.Filters
             var chains = FilterChain.BuildChains(Filters, false);
             if (chains.Count() != 1) throw new InvalidOperationException($"Filter input allow only one chain");
             return chains.First().GetChainValue(false, false);
+        }
+
+        /// <summary>
+        /// Gan sink vao moi map out chua dung (!IsMapped). Idempotent: sau khi gan, map out do
+        /// thanh "da dung" nen lan goi sau khong gan lai. Output that khong bi dung toi.
+        /// </summary>
+        void AddSinkToUnusedMapOut()
+        {
+            //snapshot truoc khi them (them sink se mutate _filters)
+            var unusedMapOuts = _filters.SelectMany(x => x.MapsOut).Where(x => !x.IsMapped).ToList();
+            foreach (var mapOut in unusedMapOuts)
+            {
+                string sinkName;
+                if (mapOut is ImageMap) sinkName = "nullsink";
+                else if (mapOut is AudioMap) sinkName = "anullsink";
+                else throw new InvalidOperationException($"Cannot auto-sink map out of type {mapOut.GetType().Name}");
+                _ = new AutoSinkFilter(sinkName, mapOut);//ctor tu dang ky vao FilterGraph
+            }
         }
 
     }

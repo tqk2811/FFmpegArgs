@@ -2,7 +2,7 @@
 
 > Đề xuất kế hoạch phát triển dựa trên hiện trạng codebase (xem [CODEBASE_SUMMARY-vi.md](CODEBASE_SUMMARY-vi.md)).
 > Phiên bản hiện tại: **2.2**. Đây là *đề xuất* — thứ tự ưu tiên có thể điều chỉnh theo nhu cầu thực tế.
-> Quy ước: **P0** = sửa gấp · **P1** = hoàn thiện tính năng dở · **P2** = mở rộng độ phủ · **P3** = chất lượng & hạ tầng · **P4** = nâng cao.
+> Quy ước: **P0** = sửa gấp + chất lượng & hạ tầng (đã gộp P3) · **P1** = hoàn thiện tính năng dở · **P2** = mở rộng độ phủ · **P4** = nâng cao.
 
 ---
 
@@ -10,51 +10,47 @@
 
 | Ưu tiên | Mục tiêu | Phiên bản đề xuất | Quy mô |
 |---------|----------|-------------------|--------|
-| P0 | ~~Sửa bug `filter_complex_script` của FFplay~~ (đã làm) | 2.2.x (patch) | Nhỏ |
-| P1 | Hoàn thiện Sinks, FilterStringInput (execute cho FFplay: đã làm) | 2.3 | Vừa |
-| P2 | Mở rộng codec audio, demuxer/muxer options, subtitle, làm giàu filter generated | 2.4 | Lớn |
-| P3 | Unit test không phụ thuộc ffmpeg, CI/CD, symbol package, tài liệu | 2.4–2.5 | Vừa |
+| P0 | Sửa bug FFplay (xong) + **chất lượng & hạ tầng gộp từ P3**: symbol package (ưu tiên 1), tài liệu, ép InvariantCulture | 2.3 | Vừa |
+| P1 | Hoàn thiện Sinks, FilterStringInput, execute cho FFplay (đã làm) | 2.3 | Vừa |
+| P2 | Mở rộng codec audio, demuxer/muxer options, subtitle, làm giàu filter generated (đã làm) | 2.3 | Lớn |
 | P4 | ffprobe wrapper, hwupload/hwdownload, source-generator hóa autogen, AOT/trim | 3.0 | Lớn |
 
 ---
 
-## P0 — Sửa lỗi gấp (patch 2.2.x)
+## P0 — Sửa gấp, chất lượng & hạ tầng (đã gộp P3, ưu tiên cao)
 
+> Gộp toàn bộ **P3 (chất lượng & hạ tầng)** vào đây.
+
+- [x] **Symbol package** (đã làm, ưu tiên 1): KHÔNG sinh được `.snupkg` thật vì pack qua custom `<NuspecFile>` + `dotnet pack` (SDK bỏ qua symbol package). Thay bằng cách tương đương, tự chứa: `DebugType=embedded` + `EmbedAllSources` + `Microsoft.SourceLink.GitHub` trong [ProjectBuildProperties.targets](../ProjectBuildProperties.targets) → PDB (kèm `.cs` nén) nhúng vào DLL; bỏ dòng pack `.pdb` rời khỏi 20 nuspec. Verify: nupkg `lib/<tfm>/` chỉ còn dll+xml, dll có marker `MPDB`. Muốn `.snupkg` thật phải migrate sang SDK-pack.
+- [x] **Tài liệu** (đã làm): thêm [EXAMPLES.md](EXAMPLES.md) — ví dụ copy-paste theo nhóm tính năng (filter graph, lavfi input, sink/auto-sink, audio/hardware encoder, muxer/demuxer options, subtitle, pipe, execute, progress & cancellation), link từ [README.MD](../README.MD). DocFX trang API: chưa.
+- [x] **Văn hóa Culture** (đã làm): format/parse số bằng `InvariantCulture` ở mọi thư viện; analyzer CA1304/1305/1307/1309/1310/1311 là lỗi build ([ProjectBuildProperties.targets](../ProjectBuildProperties.targets)); enum dùng `[Name(...)]` thay `ToString().ToLower()`. Test: [CultureIndependenceTest.cs](../FFmpegArgs.Test/CultureIndependenceTest.cs), [CultureInvariantOptionTest.cs](../FFmpegArgs.Test/CultureInvariantOptionTest.cs), [TurkishCultureFilterTest.cs](../FFmpegArgs.Test/TurkishCultureFilterTest.cs).
 - [x] **Sửa bug FFplay** (đã làm): ffplay không có `-filter_complex`/`-filter_complex_script`, nên [FFplayArg.cs](../FFplayArgs/FFplayArg.cs) tách `FilterGraph` thành `-vf`/`-af` (đọc từ file: `-/vf`/`-/af`, cần ffplay 7.0 trở lên); test trong [FFplayArgTest.cs](../FFmpegArgs.Test/FFplayArgTest.cs) (không cần ffplay, chạy trên CI).
 - [x] **Rà soát escaping** (đã làm): **giữ lại** stub `FiltergraphEscapingLv3` (mức process arg) cho tương lai — hiện chưa cần vì thực thi qua `ProcessStartInfo.ArgumentList` (`UseShellExecute=false`, [FFmpegRender.cs:54-61](../FFmpegArgs.Executes/FFmpegRender.cs#L54-L61)) nên không có "tầng shell" để escape; filtergraph chỉ cần Lv1 (token) + Lv2 (filter) như ffmpeg docs (dùng tại [BaseFilter.cs:83](../FFmpegArgs.Cores/Filters/BaseFilter.cs#L83)). Test assert chuỗi escaped Lv1/Lv2: `FilterValues_AreEscaped` trong [FFplayArgTest.cs](../FFmpegArgs.Test/FFplayArgTest.cs) (chưa có ca chứa `\`).
+- [x] **Tách unit test khỏi ffmpeg thật** (đã làm): tách thành 2 project — [FFmpegArgs.Test/](../FFmpegArgs.Test/) chỉ dựng & kiểm tra chuỗi argument (không chạy ffmpeg, chạy được trên CI) và [FFmpegArgs.Test.Render/](../FFmpegArgs.Test.Render/) gồm các test cần ffmpeg + media (`FFmpegArgTest`, `PipeTest`, `AVStreamOptionTest`, `DrawTextTest`, `TanersenerSlideShow`). Bỏ define `Render` ở project không-ffmpeg (đã xoá `Render.cs` bên đó).
+- [x] **CI/CD GitHub Actions** (đã làm — phần không-ffmpeg): [ci.yml](../.github/workflows/ci.yml) build + chạy `FFmpegArgs.Test` trên `ubuntu-latest` (.NET 8); đóng gói & publish NuGet khi push tag: [release.yml](../.github/workflows/release.yml). Còn lại: matrix đa target, job tùy chọn cài ffmpeg chạy `FFmpegArgs.Test.Render`.
+- [x] **Versioning theo tag** (đã làm): tag `vMAJOR.MINOR.PATCH` là version của mọi gói, đã bỏ GitVersion.
 
 ---
 
 ## P1 — Hoàn thiện tính năng còn dở (2.3)
 
 - [x] **Sink filters**: có [NullsinkFilter](../FFmpegArgs.Filters.VideoSinks/Filters/NullsinkFilter.cs) (`V->|`) và [AnullsinkFilter](../FFmpegArgs.Filters.AudioSinks/Filters/AnullsinkFilter.cs) (`A->|`). Không làm `buffersink`/`abuffersink`: chỉ dành cho API libavfilter, dùng trong ffmpeg CLI thì tiến trình treo.
-- [ ] **`FilterStringInput`** (lavfi): kích hoạt lại [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) cho phép dùng filtergraph làm input (`-f lavfi -i "..."`).
+- [x] **`FilterStringInput`** (lavfi, đã làm): kích hoạt lại [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) theo pattern `GetAllArgs()` token-list của sibling — truyền filter RAW, KHÔNG tự bọc `"` (để `ProcessStartInfo.ArgumentList` / renderer tự quote). Test [FilterStringInputTest.cs](../FFmpegArgs.Test/FilterStringInputTest.cs).
 - [x] **Execute cho FFplay** (đã làm): [FFplayRender](../FFplayArgs/FFplayRender.cs)/[FFplayRenderConfig](../FFplayArgs/FFplayRenderConfig.cs); test chạy ffplay thật với SDL dummy driver ở [FFplayRenderTest.cs](../FFmpegArgs.Test.Render/FFplayRenderTest.cs). Phần chạy process chưa dùng chung với [FFmpegRender](../FFmpegArgs.Executes/FFmpegRender.cs).
-- [ ] **Hủy tiến trình**: kiểm tra `CancellationToken` trong [FFmpegRender](../FFmpegArgs.Executes/FFmpegRender.cs) có thực sự kill process ffmpeg (gửi `q`/Kill) khi hủy; thêm test timeout.
+- [x] **Hủy tiến trình** (đã làm): xác nhận [FFmpegRender](../FFmpegArgs.Executes/FFmpegRender.cs) kill process khi huỷ ở cả Execute/ExecuteAsync ([ProcessPipeRunner.cs](../FFmpegArgs.Executes/ProcessPipeRunner.cs)) (kill đúng, không cần sửa logic — dùng Kill chứ không gửi `q` vì gửi `q` cần redirect stdin chỉ có khi pipe). Thêm render test timeout [CancellationRenderTest.cs](../FFmpegArgs.Test.Render/CancellationRenderTest.cs) (cancel render 23h sau 800ms → trả về <60s, exit≠0).
 
 ---
 
-## P2 — Mở rộng độ phủ (2.4)
+## P2 — Mở rộng độ phủ (2.3)
 
-- [ ] **Audio encoder wrappers**: bổ sung lớp encoder chuyên biệt (aac, libfdk_aac, libmp3lame, libopus, ac3, flac...) song song với độ phủ video hiện có trong [FFmpegArgs.Codec/](../FFmpegArgs.Codec/) (hiện audio chủ yếu qua extension thô).
-- [ ] **Demuxer/Muxer options**: lấp đầy `FFmpegArgs.Inputs.Demuxers` & `FFmpegArgs.Outputs.Muxers` (đang trống) bằng option đặc thù phổ biến (concat, image2, hls, dash, mp4 movflags, rawvideo...).
-- [ ] **Subtitle**: hoàn thiện stream/option subtitle (mux/burn-in, `-c:s`, charenc, `subtitles`/`ass` filter).
-- [ ] **Làm giàu filter generated**: nâng cấp [Autogens/Filter/FiltersGen.cs](../Autogens/Filter/FiltersGen.cs):
-  - Hỗ trợ thêm loại bị bỏ qua (`N->N`, `|->N`) — xem danh sách `.other/NotAutoGen_window.txt`.
-  - Tự gắn `ITimelineSupport`/`ICommandSupport`/`ISliceThreading` theo cờ `T/S/C` từ `ffmpeg -filters`.
-  - Nhận diện tham số kiểu expression để dùng `ExpressionValue` thay vì string.
-- [ ] **Đồng bộ ffmpeg version**: cập nhật bản dump trong [.other/](../.other/) lên ffmpeg mới, chạy lại [Autogens](../Autogens/Program.cs), ghi chú ffmpeg version tối thiểu được hỗ trợ.
-
----
-
-## P3 — Chất lượng & hạ tầng (2.4–2.5)
-
-- [x] **Tách unit test khỏi ffmpeg thật** (đã làm): tách thành 2 project — [FFmpegArgs.Test/](../FFmpegArgs.Test/) chỉ dựng & kiểm tra chuỗi argument (không chạy ffmpeg, chạy được trên CI) và [FFmpegArgs.Test.Render/](../FFmpegArgs.Test.Render/) gồm các test cần ffmpeg + media (`FFmpegArgTest`, `PipeTest`, `AVStreamOptionTest`, `DrawTextTest`, `TanersenerSlideShow`). Bỏ define `Render` ở project không-ffmpeg (đã xoá `Render.cs` bên đó).
-- [x] **CI/CD GitHub Actions** (đã làm — phần không-ffmpeg): [.github/workflows/ci.yml](../.github/workflows/ci.yml) build + chạy unit test của `FFmpegArgs.Test` trên `ubuntu-latest` (.NET 8). Còn lại: matrix đa target, job tùy chọn cài ffmpeg chạy `FFmpegArgs.Test.Render`. Đóng gói & publish NuGet khi push tag: đã làm, [release.yml](../.github/workflows/release.yml).
-- [ ] **Symbol package**: phát hành `.snupkg` (Source Link) thay vì nhúng `.pdb`, để debug từ NuGet.
-- [x] **Versioning theo tag** (đã làm): tag `vMAJOR.MINOR.PATCH` là version của mọi gói, đã bỏ GitVersion.
-- [ ] **Tài liệu**: trang ví dụ theo nhóm tính năng (filter graph, pipe, codec phần cứng, progress) dựa trên [README.MD](../README.MD); cân nhắc DocFX trang API.
-- [ ] **Văn hóa Culture**: README đã cảnh báo về dấu thập phân/Turkish-i; cân nhắc ép `InvariantCulture` nội bộ khi format số/enum để người dùng không phải tự `CultureScope`.
+- [x] **Audio encoder wrappers** (đã làm): 8 lớp encoder trong [FFmpegArgs.Codec/Encoders/Audios/](../FFmpegArgs.Codec/Encoders/Audios/) — aac, libmp3lame, ac3, eac3, flac, alac, libopus, libvorbis (option lấy từ `ffmpeg -h encoder=<name>` thật, dump kèm comment). `libfdk_aac` không có trong build chuẩn (non-free) nên bỏ. 14 test arg-build trong [AudioEncoderTest.cs](../FFmpegArgs.Test/AudioEncoderTest.cs).
+- [x] **Demuxer/Muxer options** (đã làm — **đã hợp nhất về typed API**): sau merge `features/mux-demux`, 2 hướng (extension generic + typed) đã được gom về một kiểu typed dùng closure `input.XxxDemux(d => …)` / `output.XxxMux(m => …)`. Chi tiết ở mục **[Hợp nhất Demuxer/Muxer](#hợp-nhất-demuxermuxer-typed--extension)** bên dưới. concat/hls/dash sâu hơn: chưa.
+- [x] **Subtitle** (đã làm, một phần): burn-in (`subtitles`/`ass` video filter) đã có sẵn; thêm `-c:s` (`Scodec`/`CopySubtitle`) + `-sub_charenc` trong [SubtitleAVStreamOptionsExtension.cs](../FFmpegArgs.Extensions/StreamSpecifiers/SubtitleAVStreamOptionsExtension.cs). Kiến trúc subtitle stream/map đầy đủ (mux subtitle stream như image/audio map): **HOÃN** (thay đổi kiến trúc lớn).
+- [x] **Làm giàu filter generated** (đã làm — phạm vi thực tế khác đề xuất ban đầu vì phần lớn đã có sẵn):
+  - **Loại `N->N`/`|->N`**: các filter quan trọng đã VIẾT TAY từ trước (`concat` N→N; `movie`/`amovie` |→N). Bổ sung **`streamselect`/`astreamselect`** (N→N) viết tay theo mẫu [SplitFilter](../FFmpegArgs.Filters.Multimedia/Filters/SplitFilter.cs)/[ConcatFilter](../FFmpegArgs.Filters.Multimedia/Filters/ConcatFilter.cs): [StreamSelectFilter.cs](../FFmpegArgs.Filters.Multimedia/Filters/StreamSelectFilter.cs) (video, `ImageToImageFilter, ICommandSupport`) + [AStreamSelectFilter.cs](../FFmpegArgs.Filters.Multimedia/Filters/AStreamSelectFilter.cs) (audio) — set `inputs`/`map` (chuỗi index cách nhau dấu cách), output count = số index trong `map`. **KHÔNG auto-gen** vì `-filters` xuất `N->N` không mã hóa A/V và `-h full` dùng chung header `(a)streamselect AVOptions:`. Test [StreamSelectFilterTest.cs](../FFmpegArgs.Test/StreamSelectFilterTest.cs).
+  - **Interface T/S/C**: `ITimelineSupport`/`ISliceThreading` đã tự gắn theo cờ `T`/`S` ([FiltersGen.cs:349-354](../Autogens/Filter/FiltersGen.cs#L349-L354), vd [AcrusherFilterGen.g.cs](../FFmpegArgs.Filters.Generated/Gen/AcrusherFilterGen.g.cs)). **`ICommandSupport` KHÔNG auto-detect được**: ffmpeg n8.0.1 `-filters` chỉ còn 2 cờ (T, S), đã bỏ cột Command — `.other/NotAutoGen_window.txt` với cờ 3 ký tự (`TSC/..C`) là bản ffmpeg CŨ, đã lỗi thời.
+  - **Expression**: nới heuristic `<string>` trong [FilterFunctionGen.cs:321-340](../Autogens/Filter/FilterFunctionGen.cs#L321-L340) — `EndsWith("expr")`→`Contains("expr")`, mô tả `Contains("expr")` (⊇ "expression") + thêm tín hiệu `"in radians"` (góc xoay là biểu thức). Re-run generator (live ffmpeg n8.0.1) cho **diff đúng 1 dòng**: `rotate.angle` `String`→`ExpressionValue` ([RotateFilterGen.g.cs:16](../FFmpegArgs.Filters.Generated/Gen/RotateFilterGen.g.cs#L16)). Non-breaking nhờ `ExpressionValue` implicit-convert từ string. Generator xác nhận ổn định (re-run không sinh drift formatting). **57/57 test pass**.
+- [x] **Đồng bộ ffmpeg version** (đã làm — lên **n8.0.1**): cập nhật 4 dump trong [.other/](../.other/) sang `ffmpeg n8.0.1-48-g0592be14ff` (build 20260202) + chạy lại [Autogens](../Autogens/Program.cs) (LIVE từ ffmpeg trên PATH, CWD = gốc repo). Diff thực tế **rất nhỏ** vì code generated vốn đã ở 8.0.x: **0 enum đổi** (codec/format giống), chỉ **2 filter `.g.cs`** sửa mojibake µ/° → `&#181;`/`&#176;`. **Version sinh/test: ffmpeg n8.0.1** (khuyến nghị dùng ffmpeg ≥ 8.0). 53/53 test pass. *(Lưu ý: delete-loop ở [FiltersGen.cs:39-42](../Autogens/Filter/FiltersGen.cs#L39-L42) vẫn comment → filter bị gỡ ở bản mới sẽ để lại `.g.cs` cũ; lần này không có filter nào bị gỡ.)*
 
 ---
 
@@ -66,6 +62,31 @@
 - [ ] **Autogen bằng Roslyn Source Generator**: chuyển [Autogens](../Autogens/) (console app sinh file `.g.cs`) sang incremental source generator để filter generated luôn đồng bộ khi build (giảm rủi ro lệch nguồn).
 - [ ] **AOT / trimming friendly**: kiểm tra tương thích NativeAOT/trimming (tránh reflection runtime), gắn annotation phù hợp.
 - [ ] **API streaming nâng cao**: helper cho realtime/streaming output (RTMP/SRT/HLS), và pipe đồng thời nhiều stream.
+
+---
+
+## Hợp nhất Demuxer/Muxer (typed ↔ extension)
+
+> Sau khi merge `features/mux-demux`, option demuxer/muxer từng tồn tại **2 hướng song song**. **Đã hợp nhất** về một kiểu API typed dùng coding style closure:
+> ```csharp
+> imageFileInput.Image2Demux(d => d.StartNumber(5).PatternType(Image2PatternType.glob)); // + -f image2
+> videoFileOutput.MovMux(m => m.MovFlags(MovFlag.faststart, MovFlag.empty_moov));         // + -f mov
+> videoFileOutput.Mp4Mux(m => m.MovFlags(MovFlag.faststart));                             // + -f mp4
+> ```
+
+### Đã thực hiện (✅)
+
+1. **Đặt tên**: extension method dùng hậu tố động từ `Demux`/`Mux`; **class** giữ danh từ `*Demuxer`/`*Muxer`. Đổi 4 extension cũ `Apng/Asf/Dash/RawvideoDemuxer` → `*Demux` (commit `caa296b`).
+2. **`Image2Demuxer`** (`-f image2`): `StartNumber`/`PatternType` + enum `Image2PatternType` chuyển vào typed class — [Image2Demuxer.cs](../FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs) (commit `38444b1`).
+3. **`MovMuxer` (`-f mov`) + `Mp4Muxer` (`-f mp4`)** — **PA1**: 2 muxer typed riêng, share `-movflags` (enum `MovFlag`) qua [BaseMp4Muxer.cs](../FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs); đây là muxer cụ thể **đầu tiên** (commit `98b823e`).
+4. **`-re` giữ generic**: dời `Re()` sang [InputOutputOptionsExtension.cs](../FFmpegArgs.Extensions/InputOutputOptionsExtension.cs) (option đọc input tốc độ gốc, áp cho mọi input).
+5. **Đã xóa** `MuxerDemuxerOptionsExtension.cs` + **sửa bug** namespace [BaseMuxer.cs](../FFmpegArgs.Outputs.Muxers/BaseMuxer.cs) → `FFmpegArgs.Outputs.Muxers` (commit `2a43305`, `b5a884b`).
+6. **Test**: [MuxerDemuxerOptionsTest.cs](../FFmpegArgs.Test/MuxerDemuxerOptionsTest.cs) viết lại theo API mới (Image2Demux/MovMux/Mp4Mux + `-re`) — **53/53 test pass**.
+
+> **Quyết định `-f` (PA1)**: mỗi muxer typed ép `-f` đúng họ container (`MovMux`→`-f mov`, `Mp4Mux`→`-f mp4`), nhất quán với ctor `BaseMuxer`/`BaseDemuxer` luôn set `-f`. Cả 2 hướng đều **chưa release** nên đổi/di chuyển API an toàn, không phá bản đã phát hành.
+
+### Còn lại
+- Thêm demuxer/muxer khác theo cùng mẫu (audio demuxer/muxer, concat/hls/dash muxer…).
 
 ---
 

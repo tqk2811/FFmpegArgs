@@ -320,8 +320,15 @@ namespace Autogens.Filter
                     method = method.GenMethodSetOption_EnumNameAttribute<AVSampleFormat>(paramName, filterData);
                     break;
                 case "<string>":
-                    if (filterData.Description.Contains("expression", StringComparison.OrdinalIgnoreCase) ||
-                       paramName.EndsWith("expr", StringComparison.OrdinalIgnoreCase)
+                    // Nhan dien tham so kieu expression de dung ExpressionValue thay vi string.
+                    // ExpressionValue co implicit-convert tu string (ExpressionValue.cs) nen mo rong
+                    // heuristic la NON-BREAKING: caller cu truyen string van bien dich + render giong het.
+                    //  - Description chua "expr"  -> bao gom "expression"/"expr" (sieu tap cua check cu)
+                    //  - Description chua "in radians" -> goc xoay la bieu thuc (vd rotate.angle)
+                    //  - paramName chua "expr"    -> sieu tap cua EndsWith("expr") cu
+                    if (filterData.Description.Contains("expr", StringComparison.OrdinalIgnoreCase) ||
+                       filterData.Description.Contains("in radians", StringComparison.OrdinalIgnoreCase) ||
+                       paramName.Contains("expr", StringComparison.OrdinalIgnoreCase)
                        )
                     {
                         method = method.GenMethodSetOption_ExpressionValue(paramName, filterData);

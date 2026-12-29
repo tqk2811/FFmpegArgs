@@ -21,7 +21,9 @@ function Get-PackageIds
         "FFmpegArgs.Filters.VideoSinks",
         "FFmpegArgs.Filters.VideoSources",
         "FFmpegArgs.Inputs",
-        "FFmpegArgs.Outputs"
+        "FFmpegArgs.Inputs.Demuxers",
+        "FFmpegArgs.Outputs",
+        "FFmpegArgs.Outputs.Muxers"
     )
 }
 

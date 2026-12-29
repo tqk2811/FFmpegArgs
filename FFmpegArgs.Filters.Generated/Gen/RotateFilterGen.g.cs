@@ -13,7 +13,7 @@
         /// <summary>
         ///  set angle (in radians) (default &quot;0&quot;)
         /// </summary>
-        public RotateFilterGen angle(String angle) => this.SetOption("angle", angle.ToString());
+        public RotateFilterGen angle(ExpressionValue angle) => this.SetOption("angle", (string)angle);
         /// <summary>
         ///  set output width expression (default &quot;iw&quot;)
         /// </summary>

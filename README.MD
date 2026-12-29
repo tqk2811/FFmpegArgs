@@ -3,9 +3,12 @@
 The standout feature that many cli-wrapper libraries don't have is the **FFmpeg FilterGraph** system.
 
 Get it on [NuGet Package](https://www.nuget.org/packages?q=FFmpegArgs)  
+📖 Examples grouped by feature: [.docs/EXAMPLES.md](.docs/EXAMPLES.md)  
+📝 Commit message rules (English, Conventional Commits): [.docs/COMMIT_CONVENTION.md](.docs/COMMIT_CONVENTION.md)  
 ________________________________________  
 - Support file/url/pipe in/output.
 - Works on most systems - if ffmpeg can execution.
+- Generated & tested against **ffmpeg n8.0.1** (recommend ffmpeg ≥ 8.0)
 - 130+ filters, add more in future 
 - 380+ filters auto-generate
 
@@ -98,15 +101,13 @@ We can extend for `FFmpegArg`, `Filter`, `Input`, `Output`, `AVStream` by extens
 
 We can write new Filter class, so much example in `FFmpegArgs.Filters`  
 
-Pull request or request missing feature are welcome.
+Pull request or request missing feature are welcome.  
+Please write commit messages in **English** following the [commit convention](.docs/COMMIT_CONVENTION.md).
 
 ----------------------------------------
-For non-English locales. Please swap to English before using FFmpegArgs  
-Reason:   
-+ float/double/....ToString or Parse has decimal separators different from English.  
-+ In `Turkish`, `FadeType.In.ToString().ToLower()` result `ın` not `in`  
-
-There are two ways to do this  
+Numbers and enums are always written culture-independently, so FFmpegArgs works on non-English locales.  
+One exception: a string you interpolate yourself, ex `$"if(gt(t,1),{0.5})"`, is formatted by C# with the current culture (`0,5` on `vi-VN`).
+Use `FormattableString.Invariant($"...")`, or swap the culture in one of two ways  
 ```csharp
 public class CultureScope : IDisposable
 {

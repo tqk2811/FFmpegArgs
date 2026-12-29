@@ -16,7 +16,7 @@ namespace FFmpegArgs
         /// <param name="t"></param>
         /// <param name="format"></param>
         /// <returns></returns>
-        public static T F<T>(this T t, DemuxingFileFormat format) where T : BaseInput
+        public static T F<T>(this T t, DemuxingFileFormat format) where T : BaseOption, IDemux
            => t.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// -f<br>
@@ -26,7 +26,7 @@ namespace FFmpegArgs
         /// <param name="t"></param>
         /// <param name="format"></param>
         /// <returns></returns>
-        public static T Format<T>(this T t, DemuxingFileFormat format) where T : BaseInput
+        public static T Format<T>(this T t, DemuxingFileFormat format) where T : BaseOption, IDemux
             => t.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>
@@ -72,6 +72,17 @@ namespace FFmpegArgs
         /// <returns></returns>
         public static T ItsOffset<T>(this T t, TimeSpan offset) where T : BaseInput
            => t.SetOptionRange("-itsoffset", offset, TimeSpan.Zero, TimeSpan.MaxValue);
+
+        /// <summary>
+        /// -re<br></br>
+        /// Read input at the native frame rate. Mainly used to simulate a live/realtime input
+        /// (e.g. streaming, or testing time-bounded behavior). Often paired with -stream_loop.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="t"></param>
+        /// <returns></returns>
+        public static T Re<T>(this T t) where T : BaseInput
+            => t.SetFlag("-re");
         #endregion
 
 
@@ -84,7 +95,7 @@ namespace FFmpegArgs
         /// <param name="t"></param>
         /// <param name="format"></param>
         /// <returns></returns>
-        public static T F<T>(this T t, MuxingFileFormat format) where T : BaseOutput
+        public static T F<T>(this T t, MuxingFileFormat format) where T : BaseOption, IMux
             => t.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>
@@ -95,7 +106,7 @@ namespace FFmpegArgs
         /// <param name="t"></param>
         /// <param name="format"></param>
         /// <returns></returns>
-        public static T Format<T>(this T t, MuxingFileFormat format) where T : BaseOutput
+        public static T Format<T>(this T t, MuxingFileFormat format) where T : BaseOption, IMux
             => t.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>
