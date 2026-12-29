@@ -186,6 +186,6 @@
         /// <summary>
         /// Apply Finite Impulse Response filter with supplied coefficients in additional stream(s).
         /// </summary>
-        public static AfirFilterGen AfirFilterGen(this AudioMap input) => new AfirFilterGen(input);
+        public static AfirFilterGen AfirFilterGen(this AudioMap input, params AudioMap[] inputs) => new AfirFilterGen([input, ..inputs]);
     }
 }

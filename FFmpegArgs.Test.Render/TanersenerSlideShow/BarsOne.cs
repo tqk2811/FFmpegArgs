@@ -18,7 +18,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(BarsOneVerticalTest)}-{screenMode}.mp4";
             string filterFileName = $"{nameof(BarsOneVerticalTest)}-{screenMode}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             int BAR_COUNT = 16;
             TimeSpan TOTAL_DURATION = (config.ImageDuration + config.TransitionDuration) * images_inputmap.Count - config.TransitionDuration;
@@ -32,7 +32,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
-                .ImageStreams.First()
+                .ImageStreams.First().FpsMode(FrameRateMode.vfr)
                 //.Fps(config.Fps)
                 .G(0)
                 .H264_libx264_Codec()
@@ -51,7 +51,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(BarsOneHorizontalTest)}-{screenMode}.mp4";
             string filterFileName = $"{nameof(BarsOneHorizontalTest)}-{screenMode}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             int BAR_COUNT = 16;
             TimeSpan TOTAL_DURATION = (config.ImageDuration + config.TransitionDuration) * images_inputmap.Count - config.TransitionDuration;
@@ -65,7 +65,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
-                .ImageStreams.First()
+                .ImageStreams.First().FpsMode(FrameRateMode.vfr)
                 .G(0)
                 .H264_libx264_Codec()
                     .RCLookahead(0)

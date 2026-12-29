@@ -49,6 +49,6 @@
         /// <summary>
         /// Decimate frames (post field matching filter).
         /// </summary>
-        public static DecimateFilterGen DecimateFilterGen(this ImageMap input) => new DecimateFilterGen(input);
+        public static DecimateFilterGen DecimateFilterGen(this ImageMap input, params ImageMap[] inputs) => new DecimateFilterGen([input, ..inputs]);
     }
 }

@@ -47,6 +47,6 @@
         /// <summary>
         /// Temporally interleave audio inputs.
         /// </summary>
-        public static AinterleaveFilterGen AinterleaveFilterGen(this AudioMap input) => new AinterleaveFilterGen(input);
+        public static AinterleaveFilterGen AinterleaveFilterGen(this AudioMap input, params AudioMap[] inputs) => new AinterleaveFilterGen([input, ..inputs]);
     }
 }

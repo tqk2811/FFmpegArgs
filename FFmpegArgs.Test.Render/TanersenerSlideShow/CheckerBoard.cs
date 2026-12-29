@@ -11,7 +11,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(CheckerBoardTest)}.mp4";
             string filterFileName = $"{nameof(CheckerBoardTest)}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             TimeSpan TOTAL_DURATION = (config.ImageDuration + config.TransitionDuration) * images_inputmap.Count - config.TransitionDuration;
@@ -38,7 +38,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             var out_map = overlaids.ConcatOverlaidsAndBlendeds(blendeds);
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
-            imageFileOutput.ImageStreams.First()
+            imageFileOutput.ImageStreams.First().FpsMode(FrameRateMode.vfr)
                 //.Fps(config.Fps)
                 .G(0)
                 .H264_libx264_Codec()

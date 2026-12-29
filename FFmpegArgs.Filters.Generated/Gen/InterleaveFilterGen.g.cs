@@ -47,6 +47,6 @@
         /// <summary>
         /// Temporally interleave video inputs.
         /// </summary>
-        public static InterleaveFilterGen InterleaveFilterGen(this ImageMap input) => new InterleaveFilterGen(input);
+        public static InterleaveFilterGen InterleaveFilterGen(this ImageMap input, params ImageMap[] inputs) => new InterleaveFilterGen([input, ..inputs]);
     }
 }

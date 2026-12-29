@@ -92,6 +92,6 @@
         /// <summary>
         /// Calculate the MPEG-7 video signature
         /// </summary>
-        public static SignatureFilterGen SignatureFilterGen(this ImageMap input) => new SignatureFilterGen(input);
+        public static SignatureFilterGen SignatureFilterGen(this ImageMap input, params ImageMap[] inputs) => new SignatureFilterGen([input, ..inputs]);
     }
 }

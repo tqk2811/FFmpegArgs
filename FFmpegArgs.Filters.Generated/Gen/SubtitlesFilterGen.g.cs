@@ -46,6 +46,32 @@
         ///  break lines according to the Unicode Line Breaking Algorithm (default auto)
         /// </summary>
         public SubtitlesFilterGen wrap_unicode(bool wrap_unicode) => this.SetOption("wrap_unicode", wrap_unicode.ToFFmpegFlag());
+        /// <summary>
+        ///  set shaping engine (from -1 to 1) (default auto)
+        /// </summary>
+        public SubtitlesFilterGen shaping(SubtitlesFilterGenShaping shaping) => this.SetOption("shaping", shaping.GetEnumAttribute<NameAttribute>().Name);
+    }
+
+    /// <summary>
+    ///  set shaping engine (from -1 to 1) (default auto)
+    /// </summary>
+    public enum SubtitlesFilterGenShaping
+    {
+        /// <summary>
+        /// auto            -1           ..FV.......
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("auto")]
+        auto = -1,
+        /// <summary>
+        /// simple          0            ..FV....... simple shaping
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("simple")]
+        simple = 0,
+        /// <summary>
+        /// complex         1            ..FV....... complex shaping
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("complex")]
+        complex = 1
     }
 
     public static partial class FilterGeneratedExtensions

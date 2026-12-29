@@ -21,7 +21,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             ScreenMode screenMode = ScreenMode.Blur;
             string outputFileName = $"{nameof(PushBoxVerticalTest)}-{screenMode}-{verticalDirection}.mp4";
             string filterFileName = $"{nameof(PushBoxVerticalTest)}-{screenMode}-{verticalDirection}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             config.TransitionDuration = TimeSpan.FromSeconds(1);
@@ -133,7 +133,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
                 .Duration(TOTAL_DURATION)
-                    .ImageStreams.First()
+                    .ImageStreams.First().FpsMode(FrameRateMode.vfr)
                     .G(0)
                     .H264_libx264_Codec(x => x.RCLookahead(0));
             ffmpegArg.AddOutput(imageFileOutput);
@@ -155,7 +155,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             ScreenMode screenMode = ScreenMode.Blur;
             string outputFileName = $"{nameof(PushBoxHorizontalTest)}-{screenMode}-{horizontalDirection}.mp4";
             string filterFileName = $"{nameof(PushBoxHorizontalTest)}-{screenMode}-{horizontalDirection}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             config.TransitionDuration = TimeSpan.FromSeconds(1);
@@ -268,7 +268,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             imageFileOutput
                 .Duration(TOTAL_DURATION)
 
-                .ImageStreams.First()
+                .ImageStreams.First().FpsMode(FrameRateMode.vfr)
                     .G(0)
                     .H264_libx264_Codec(x => x.RCLookahead(0));
             ffmpegArg.AddOutput(imageFileOutput);

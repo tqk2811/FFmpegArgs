@@ -160,6 +160,7 @@ Formats:
  DE  hevc            raw HEVC video
  DE  hls             Apple HTTP Live Streaming
  D   hnm             Cryo HNM v4
+ D   hxvs            HXVF/HXVS IP camera format
  DE  iamf            Raw Immersive Audio Model and Formats
  DE  ico             Microsoft Windows ICO
  D   idcin           id Cinematic
@@ -186,6 +187,7 @@ Formats:
  D   jpegls_pipe     piped jpegls sequence
  D   jpegxl_anim     Animated JPEG XL
  D   jpegxl_pipe     piped jpegxl sequence
+ D   jpegxs_pipe     piped jpegxs sequence
  D   jv              Bitmap Brothers JV
  D   kux             KUX (YouKu)
  DE  kvag            Simon & Schuster Interactive VAG
@@ -267,7 +269,7 @@ Formats:
  D   pam_pipe        piped pam sequence
  D   pbm_pipe        piped pbm sequence
  D   pcx_pipe        piped pcx sequence
- D   pdv             PlayDate Video
+ DE  pdv             PlayDate Video
  D   pfm_pipe        piped pfm sequence
  D   pgm_pipe        piped pgm sequence
  D   pgmyuv_pipe     piped pgmyuv sequence
@@ -402,6 +404,7 @@ Formats:
   E  webm_chunk      WebM Chunk Muxer
  DE  webm_dash_manifest WebM DASH Manifest
   E  webp            WebP
+ D   webp_anim       Animated WebP
  D   webp_pipe       piped webp sequence
  DE  webvtt          WebVTT subtitle
   E  whip            WHIP(WebRTC-HTTP ingestion protocol) muxer

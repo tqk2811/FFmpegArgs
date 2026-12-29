@@ -13,7 +13,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             CollapseExpandMode collapseMode = CollapseExpandMode.Circular;
             string outputFileName = $"{nameof(CollapseTest)}-{screenMode}-{collapseMode}.mp4";
             string filterFileName = $"{nameof(CollapseTest)}-{screenMode}-{collapseMode}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             TimeSpan TOTAL_DURATION = (config.ImageDuration + config.TransitionDuration) * images_inputmap.Count - config.TransitionDuration;
@@ -74,7 +74,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
               .Duration(TOTAL_DURATION)
-              .ImageStreams.First()
+              .ImageStreams.First().FpsMode(FrameRateMode.vfr)
                   .Codec("libx264")
                   //.Fps(config.Fps)
                   .SetOption("-g", "0")

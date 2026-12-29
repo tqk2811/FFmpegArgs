@@ -13,7 +13,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(PhotoCollectionCustomTest)}.mp4";
             string filterFileName = $"{nameof(PhotoCollectionCustomTest)}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             int MAX_IMAGE_ANGLE = 25;
@@ -66,7 +66,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
-                .ImageStreams.First()
+                .ImageStreams.First().FpsMode(FrameRateMode.vfr)
                     .Codec("libx264")
                     //.Fps(config.Fps)
                     .SetOption("-g", "0")
@@ -79,7 +79,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(PhotoCollectionTest)}.mp4";
             string filterFileName = $"{nameof(PhotoCollectionTest)}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             int MAX_IMAGE_ANGLE = 25;
@@ -129,7 +129,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
-                .ImageStreams.First()
+                .ImageStreams.First().FpsMode(FrameRateMode.vfr)
                 .Codec("libx264")
                 //.Fps(config.Fps)
                 .SetOption("-g", "0")

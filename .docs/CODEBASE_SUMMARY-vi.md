@@ -126,7 +126,7 @@ public static class ScaleFilterExtension {
 → Người dùng gọi `map.ScaleFilter().W("iw/3").H("ih/3").MapOut` (lấy map đầu ra), hoặc `.SplitFilter(2).MapsOut` (nhiều đầu ra).
 
 ### 4.2 Filter auto-generate
-- Project [Autogens](../Autogens/Program.cs) chạy **LIVE** `ffmpeg -filters` / `-h full` / `-formats` / `-codecs` từ `ffmpeg.exe` trên PATH (KHÔNG đọc `.other/` — đó chỉ là snapshot backup, hiện là **ffmpeg n8.0.1-48-g0592be14ff**), dùng **Roslyn** (`Microsoft.CodeAnalysis.CSharp`) sinh 470 file `.g.cs` vào [FFmpegArgs.Filters.Generated/Gen/](../FFmpegArgs.Filters.Generated/Gen/) + 3 enum `Codecs`/`DemuxingFileFormat`/`MuxingFileFormat` vào [FFmpegArgs.Cores/Enums/](../FFmpegArgs.Cores/Enums/). Regen phải chạy với **CWD = gốc repo** (generator dùng đường dẫn tương đối).
+- Project [Autogens](../Autogens/Program.cs) chạy **LIVE** `ffmpeg -filters` / `-h full` / `-formats` / `-codecs` từ `ffmpeg.exe` của gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` (KHÔNG đọc `.other/` — đó chỉ là snapshot backup, hiện là **ffmpeg n9.0-2-g03d9533176**; đổi version ffmpeg thì đổi version gói trong [Autogens.csproj](../Autogens/Autogens.csproj)), dùng **Roslyn** (`Microsoft.CodeAnalysis.CSharp`) sinh các file `.g.cs` vào [FFmpegArgs.Filters.Generated/Gen/](../FFmpegArgs.Filters.Generated/Gen/) + 3 enum `Codecs`/`DemuxingFileFormat`/`MuxingFileFormat` vào [FFmpegArgs.Cores/Enums/](../FFmpegArgs.Cores/Enums/). Regen phải chạy với **CWD = gốc repo** (generator dùng đường dẫn tương đối).
 - Generated khác filter viết tay: **chỉ có option cơ bản**, không có validate expression, ít interface, doc lấy từ help text. Ví dụ [HflipFilterGen.g.cs](../FFmpegArgs.Filters.Generated/Gen/HflipFilterGen.g.cs).
 - Logic sinh: [FiltersGen.cs](../Autogens/Filter/FiltersGen.cs); danh sách filter **bị bỏ qua** (loại `N->N`, `|->N`, thiếu doc) ghi tại `.other/NotAutoGen_window.txt`.
 
@@ -176,7 +176,7 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
   - Đóng gói `.dll/.xml` + README; PDB và source nhúng trong DLL (`DebugType=embedded`, `EmbedAllSources`), không có `.snupkg`.
 - **Test** (2 project, MSTest net8.0):
   - [FFmpegArgs.Test/](../FFmpegArgs.Test/) — **không phụ thuộc ffmpeg**, chỉ dựng & kiểm tra chuỗi argument (build-args [BuildTest/](../FFmpegArgs.Test/BuildTest/), feature [FeatureTest/](../FFmpegArgs.Test/FeatureTest/): Expression/Rational, codec, render-progress, escaping...). Chạy được trên CI, không cần `ffmpeg`/media.
-  - [FFmpegArgs.Test.Render/](../FFmpegArgs.Test.Render/) — **integration cần ffmpeg + media** (`FFmpegArgTest`, `PipeTest`, `AVStreamOptionTest`, `DrawTextTest`, [TanersenerSlideShow/](../FFmpegArgs.Test.Render/TanersenerSlideShow/) + [Resources/](../FFmpegArgs.Test.Render/Resources/)). Define `Render` ở Debug để thực thi ffmpeg; không chạy trên CI.
+  - [FFmpegArgs.Test.Render/](../FFmpegArgs.Test.Render/) — **integration chạy ffmpeg thật + media**, ffmpeg lấy từ gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` nên chỉ chạy trên Windows x64 (`FFmpegArgTest`, `PipeTest`, `AVStreamOptionTest`, `DrawTextTest`, [TanersenerSlideShow/](../FFmpegArgs.Test.Render/TanersenerSlideShow/) + [Resources/](../FFmpegArgs.Test.Render/Resources/)). Define `Render` ở Debug để thực thi ffmpeg; không chạy trên CI.
 - **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)): build + chạy `FFmpegArgs.Test` trên `ubuntu-latest` (.NET 8); `release.yml` gọi lại workflow này trước khi pack.
 - **Quy ước code** [.editorconfig](../.editorconfig): C# 12, PascalCase, interface prefix `I`, namespace block-scoped, CRLF, indent 4.
 
@@ -191,7 +191,7 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 | 3 | ~~`FilterStringInput` (lavfi) comment toàn bộ~~ | **Đã làm**: kích hoạt lại (token RAW) + test | [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) |
 | 4 | ~~`FFplayArgs` không có lớp execute~~ | **Đã xử lý**: `FFplayRender`, `FFplayRenderConfig`, `FFplayRenderResult` | [FFplayRender.cs](../FFplayArgs/FFplayRender.cs) |
 | 5 | ~~`Inputs.Demuxers` / `Outputs.Muxers` trùng giữa typed & extension generic + bug namespace `BaseMuxer`~~ | **Đã hợp nhất** về typed API (`input.XxxDemux`/`output.XxxMux`): thêm `Image2Demuxer`, `MovMuxer`/`Mp4Muxer`; dời `-re` sang generic; xóa `MuxerDemuxerOptionsExtension`; sửa namespace `BaseMuxer` | [Image2Demuxer.cs](../FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs), [BaseMp4Muxer.cs](../FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs) |
-| 6 | Filter generated thiếu expression/timeline/validate; loại `N->N`, `|->N` bị bỏ qua | Hạn chế độ phủ (đã sinh lại theo ffmpeg n8.0.1, nhận diện thêm expression) | `.other/NotAutoGen_window.txt` |
+| 6 | Filter generated thiếu expression/timeline/validate; loại `N->N`, `|->N` bị bỏ qua | Hạn chế độ phủ (đã sinh lại theo ffmpeg n9.0, nhận diện thêm expression) | `.other/NotAutoGen_window.txt` |
 | 7 | Escaping Lv3 (mức process arg/shell) | **Giữ stub** (không cần do thực thi qua `ArgumentList`, không qua shell) | [FilterExtensions.cs](../FFmpegArgs.Cores/Extensions/FilterExtensions.cs) |
 | 8 | ~~Test phụ thuộc nhiều vào ffmpeg thật + media cục bộ~~ | **Đã xử lý**: tách [FFmpegArgs.Test/](../FFmpegArgs.Test/) (no-ffmpeg, CI) và [FFmpegArgs.Test.Render/](../FFmpegArgs.Test.Render/) (cần ffmpeg) | [ci.yml](../.github/workflows/ci.yml) |
 
@@ -213,5 +213,5 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 - **Subtitle**: `-c:s` (`Scodec`/`CopySubtitle`) + `-sub_charenc` ([SubtitleAVStreamOptionsExtension.cs](../FFmpegArgs.Extensions/StreamSpecifiers/SubtitleAVStreamOptionsExtension.cs)); burn-in (`subtitles`/`ass`) đã có sẵn.
 - **Culture**: mọi thư viện format/parse số bằng `InvariantCulture`, analyzer culture là lỗi build; enum của filter dùng `[Name(...)]` + `GetEnumAttribute` (vd `FadeType.In`→`in` chứ không `ın`).
 - **Tài liệu**: [EXAMPLES.md](EXAMPLES.md) ví dụ theo nhóm tính năng.
-- **Đồng bộ ffmpeg version**: đã regen lên **ffmpeg n8.0.1** (0 enum đổi; 2 filter `.g.cs` sửa mojibake µ/°); dump `.other/` cập nhật theo.
+- **Đồng bộ ffmpeg version**: filter đã regen lên **ffmpeg n9.0**, dump `.other/` cập nhật theo; 3 enum codec/format còn theo n8.0.1 (xem [Backlog](../docs/Backlog-vi.md)).
 - **HOÃN** (rủi ro khi không giám sát): subtitle stream/map đầy đủ; `.snupkg` thật (cần migrate SDK-pack).

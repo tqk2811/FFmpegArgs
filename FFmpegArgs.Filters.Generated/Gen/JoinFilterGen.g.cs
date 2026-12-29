@@ -29,6 +29,6 @@
         /// <summary>
         /// Join multiple audio streams into multi-channel output.
         /// </summary>
-        public static JoinFilterGen JoinFilterGen(this AudioMap input) => new JoinFilterGen(input);
+        public static JoinFilterGen JoinFilterGen(this AudioMap input, params AudioMap[] inputs) => new JoinFilterGen([input, ..inputs]);
     }
 }

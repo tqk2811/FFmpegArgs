@@ -37,6 +37,6 @@
         /// <summary>
         /// Stack video inputs into custom layout.
         /// </summary>
-        public static XstackFilterGen XstackFilterGen(this ImageMap input) => new XstackFilterGen(input);
+        public static XstackFilterGen XstackFilterGen(this ImageMap input, params ImageMap[] inputs) => new XstackFilterGen([input, ..inputs]);
     }
 }

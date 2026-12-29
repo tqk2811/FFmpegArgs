@@ -12,6 +12,7 @@ Per-stream options can be followed by :<stream_spec> to apply that option to spe
 
 Print help / information / capabilities:
 -L                  show license
+-license            show license
 -h <topic>          show help
 -version            show version
 -muxers             show available muxers
@@ -78,7 +79,6 @@ Advanced global options:
 -filter_complex <graph_description>  create a complex filtergraph
 -filter_complex_threads  number of threads for -filter_complex
 -lavfi <graph_description>  create a complex filtergraph
--filter_complex_script <filename>  deprecated, use -/filter_complex instead
 -auto_conversion_filters  enable automatic conversion filters globally
 -stats_period <time>  set the period at which ffmpeg updates stats and -progress output
 -debug_ts           print timestamp debugging info
@@ -91,9 +91,6 @@ Advanced global options:
 -qsv_device <device>  set QSV hardware device (DirectX adapter index, DRM path or X11 display name)
 -init_hw_device <args>  initialise hardware device
 -filter_hw_device <device>  set hardware device used when filtering
--adrift_threshold <threshold>  deprecated, does nothing
--qphist             deprecated, does nothing
--vsync <>           set video sync method globally; deprecated, use -fps_mode
 
 Per-file options (input and output):
 -f <fmt>            force container format (auto-detected otherwise)
@@ -155,7 +152,6 @@ Advanced per-stream options:
 -frames[:<stream_spec>] <number>  set the number of frames to output
 -tag[:<stream_spec>] <fourcc/tag>  force codec tag/fourcc
 -q[:<stream_spec>] <q>  use fixed quality scale (VBR)
--filter_script[:<stream_spec>] <filename>  deprecated, use -/filter
 -reinit_filter[:<stream_spec>] <>  reinit filtergraph on input parameter changes
 -drop_changed[:<stream_spec>] <>  drop frame instead of reiniting filtergraph on input parameter changes
 -discard[:<stream_spec>] <>  discard
@@ -188,6 +184,8 @@ Advanced Video options:
 -display_rotation[:<stream_spec>] <angle>  set pure counter-clockwise rotation in degrees for stream(s)
 -display_hflip[:<stream_spec>]  set display horizontal flip for stream(s) (overrides any display rotation if it is not set)
 -display_vflip[:<stream_spec>]  set display vertical flip for stream(s) (overrides any display rotation if it is not set)
+-mastering_display[:<stream_spec>]  set SMPTE2084 mastering display color volume info
+-content_light[:<stream_spec>]  set SMPTE2084 Max CLL and Max FALL values
 -rc_override[:<stream_spec>] <override>  rate control override for specific intervals
 -timecode <hh:mm:ss[:;.]ff>  set initial TimeCode value.
 -pass[:<stream_spec>] <n>  select the pass number (1 to 3)
@@ -199,7 +197,7 @@ Advanced Video options:
 -inter_matrix[:<stream_spec>] <matrix>  specify inter matrix coeffs
 -chroma_intra_matrix[:<stream_spec>] <matrix>  specify intra matrix coeffs
 -vtag <fourcc/tag>  force video tag/fourcc
--fps_mode[:<stream_spec>]  set framerate mode for matching video streams; overrides vsync
+-fps_mode[:<stream_spec>]  set framerate mode for matching video streams
 -force_fps[:<stream_spec>]  force the selected framerate, disable the best supported framerate selection
 -streamid <streamIndex:value>  set the value of an outfile streamid
 -force_key_frames[:<stream_spec>] <timestamps>  force key frames at specified timestamps
@@ -211,8 +209,6 @@ Advanced Video options:
 -apply_cropping[:<stream_spec>]  select the cropping to apply
 -fix_sub_duration_heartbeat[:<stream_spec>]  set this video output stream to be a heartbeat stream for fix_sub_duration, according to which subtitles should be split at random access points
 -vpre <preset>      set the video options to the indicated preset
--top[:<stream_spec>] <>  deprecated, use the setfield video filter
--qphist             deprecated, does nothing
 
 Audio options:
 -aq <quality>       set audio quality (codec-specific)
@@ -278,6 +274,7 @@ AVCodecContext AVOptions:
      skip_manual                  .D..A...... do not skip samples and export skip information as frame side data
      ass_ro_flush_noop              .D...S..... do not reset ASS ReadOrder field on flush
      icc_profiles                 .D...S..... generate/parse embedded ICC profiles from/to colorimetry tags
+     fixed_frame_size              E...A...... Force a fixed frame size
   -export_side_data  <flags>      ED.VAS..... Export metadata as side data (default 0)
      mvs                          .D.V....... export motion vectors through frame side data
      prft                         E..VAS..... export Producer Reference Time through packet side data
@@ -395,7 +392,7 @@ AVCodecContext AVOptions:
   -rc_init_occupancy <int>        E..V....... number of bits which should be loaded into the rc buffer before decoding starts (from INT_MIN to INT_MAX) (default 0)
   -threads           <int>        ED.VA...... set the number of threads (from 0 to INT_MAX) (default 1)
      auto            0            ED.V....... autodetect a suitable number of threads to use
-  -dc                <int>        E..V....... intra_dc_precision (from -8 to 16) (default 0)
+  -dc                <int>        E..V......P deprecated; use intra_dc_precision for MPEG-2 instead (from -8 to 16) (default 0)
   -nssew             <int>        E..V....... nsse weight (from INT_MIN to INT_MAX) (default 8)
   -skip_top          <int>        .D.V....... number of macroblock rows at the top which are skipped (from INT_MIN to INT_MAX) (default 0)
   -skip_bottom       <int>        .D.V....... number of macroblock rows at the bottom which are skipped (from INT_MIN to INT_MAX) (default 0)
@@ -545,7 +542,9 @@ AVCodecContext AVOptions:
      bt709           1            ED.V....... BT.709
      unknown         2            ED.V....... Unspecified
      gamma22         4            ED.V....... BT.470 M
+     bt470m          4            ED.V....... BT.470 M
      gamma28         5            ED.V....... BT.470 BG
+     bt470bg         5            ED.V....... BT.470 BG
      smpte170m       6            ED.V....... SMPTE 170 M
      smpte240m       7            ED.V....... SMPTE 240 M
      linear          8            ED.V....... Linear
@@ -608,6 +607,11 @@ AVCodecContext AVOptions:
      bottomleft      5            ED.V....... Bottom-left
      bottom          6            ED.V....... Bottom
      unspecified     0            ED.V....... Unspecified
+  -alpha_mode        <int>        ED.V....... alpha mode (from 0 to INT_MAX) (default unknown)
+     unknown         0            ED.V....... Unspecified
+     unspecified     0            ED.V....... Unspecified
+     premultiplied   1            ED.V....... Premultiplied
+     straight        2            ED.V....... Straight
   -slices            <int>        E..V....... set the number of slices, used in parallelized encoding (from 0 to INT_MAX) (default 0)
   -thread_type       <flags>      ED.VA...... select multithreading type (default slice+frame)
      slice                        ED.V.......
@@ -657,6 +661,7 @@ AVCodecContext AVOptions:
      mastering_display_metadata 20           .D..A......
      content_light_level 22           .D..A......
      icc_profile     28           .D..A......
+     exif            40           .D..A......
 
 amv encoder AVOptions:
   -mpv_flags         <flags>      E..V....... Flags common for all mpegvideo-based encoders. (default 0)
@@ -801,6 +806,11 @@ ffv1_vulkan AVOptions:
   -force_pcm         <boolean>    E..V....... Code all slices with no prediction (default false)
   -rct_search        <boolean>    E..V....... Run a search for RCT parameters (level 4 only) (default true)
   -async_depth       <int>        E..V....... Internal parallelization depth (from 1 to INT_MAX) (default 1)
+  -remap_mode        <int>        E..V....... Remap Mode (from -1 to 2) (default auto)
+     auto            -1           E..V....... Automatic
+     off             0            E..V....... Disabled
+     dualrle         1            E..V....... Dual RLE
+     flipdualrle     2            E..V....... Dual RLE
 
 ffvhuff AVOptions:
   -context           <int>        E..V....... Set per-frame huffman tables (from 0 to 1) (default 0)
@@ -1193,6 +1203,7 @@ mpeg2video encoder AVOptions:
   -b_strategy        <int>        E..V....... Strategy to choose between I/P/B-frames (from 0 to 2) (default 0)
   -b_sensitivity     <int>        E..V....... Adjust sensitivity of b_frame_strategy 1 (from 1 to INT_MAX) (default 40)
   -brd_scale         <int>        E..V....... Downscale frames for dynamic B-frame decision (from 0 to 3) (default 0)
+  -intra_dc_precision <int>        E..V....... Precision of the DC coefficient - 8 (from -1 to 3) (default -1)
   -intra_vlc         <boolean>    E..V....... Use MPEG-2 intra VLC table. (default false)
   -non_linear_quant  <boolean>    E..V....... Use nonlinear quantizer. (default false)
   -alternate_scan    <boolean>    E..V....... Enable alternate scantable. (default false)
@@ -1454,6 +1465,28 @@ ProRes encoder AVOptions:
      hq              4            E..V.......
      default         6            E..V.......
   -alpha_bits        <int>        E..V....... bits for alpha plane (from 0 to 16) (default 16)
+
+ProRes vulkan encoder AVOptions:
+  -mbs_per_slice     <int>        E..V....... macroblocks per slice (from 1 to 8) (default 8)
+  -profile           <int>        E..V....... (from -1 to 5) (default auto)
+     auto            -1           E..V.......
+     proxy           0            E..V.......
+     lt              1            E..V.......
+     standard        2            E..V.......
+     hq              3            E..V.......
+     4444            4            E..V.......
+     4444xq          5            E..V.......
+  -vendor            <string>     E..V....... vendor ID (default "Lavc")
+  -bits_per_mb       <int>        E..V....... desired bits per macroblock (from 0 to 8192) (default 0)
+  -quant_mat         <int>        E..V....... quantiser matrix (from -1 to 6) (default auto)
+     auto            -1           E..V.......
+     proxy           0            E..V.......
+     lt              2            E..V.......
+     standard        3            E..V.......
+     hq              4            E..V.......
+     default         6            E..V.......
+  -alpha_bits        <int>        E..V....... bits for alpha plane (from 0 to 16) (default 16)
+  -async_depth       <int>        E..V....... Internal parallelization depth (from 1 to INT_MAX) (default 1)
 
 RoQ AVOptions:
   -quake3_compat     <boolean>    E..V....... Whether to respect known limitations in Quake 3 decoder (default true)
@@ -1995,20 +2028,11 @@ WavPack encoder AVOptions:
   -joint_stereo      <boolean>    E...A......  (default auto)
   -optimize_mono     <boolean>    E...A......  (default false)
 
-ADPCM encoder AVOptions:
-  -block_size        <int>        E...A...... set the block size (from 32 to 8192) (default 1024)
-
 g726 AVOptions:
   -code_size         <int>        E...A...... Bits per code (from 2 to 5) (default 4)
 
 g726 AVOptions:
   -code_size         <int>        E...A...... Bits per code (from 2 to 5) (default 4)
-
-ADPCM encoder AVOptions:
-  -block_size        <int>        E...A...... set the block size (from 32 to 8192) (default 1024)
-
-ADPCM encoder AVOptions:
-  -block_size        <int>        E...A...... set the block size (from 32 to 8192) (default 1024)
 
 ADPCM encoder AVOptions:
   -block_size        <int>        E...A...... set the block size (from 32 to 8192) (default 1024)
@@ -2185,6 +2209,7 @@ libopus AVOptions:
      on              1            E...A...... Use variable bit rate
      constrained     2            E...A...... Use constrained VBR
   -mapping_family    <int>        E...A...... Channel Mapping Family (from -1 to 255) (default -1)
+  -dtx               <boolean>    E...A...... Enable DTX (Discontinuous transmission) (default false)
   -apply_phase_inv   <boolean>    E...A...... Apply intensity stereo phase inversion (default true)
 
 librav1e AVOptions:
@@ -2544,6 +2569,7 @@ libx265 AVOptions:
   -preset            <string>     E..V....... set the x265 preset
   -tune              <string>     E..V....... set the x265 tune parameter
   -profile           <string>     E..V....... set the x265 profile
+  -x265-stats        <string>     E..V....... Filename for 2 pass stats
   -udu_sei           <boolean>    E..V....... Use user data unregistered SEI if available (default false)
   -a53cc             <boolean>    E..V....... Use A53 Closed Captions (if available) (default false)
   -x265-params       <dictionary> E..V....... set the x265 configuration using a :-separated list of key=value parameters
@@ -2572,19 +2598,73 @@ libxvid AVOptions:
   -me_quality        <int>        E..V....... Motion estimation quality (from 0 to 6) (default 4)
   -mpeg_quant        <int>        E..V....... Use MPEG quantizers instead of H.263 (from 0 to 1) (default 0)
 
+av1_d3d12va AVOptions:
+  -idr_interval      <int>        E..V....... Distance (in I-frames) between key frames (from 0 to INT_MAX) (default 0)
+  -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
+  -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
+  -intra_refresh_mode <int>        E..V....... Set intra refresh mode (from 0 to 1) (default none)
+     none            0            E..V....... Disable intra refresh
+     row_based       1            E..V....... Row-based intra refresh
+  -intra_refresh_duration <int>        E..V....... Number of frames over which to spread intra refresh (0 = GOP size) (from 0 to INT_MAX) (default 0)
+  -me_precision      <int>        E..V....... Motion estimation precision mode (from 0 to 4) (default maximum)
+     maximum         0            E..V....... Maximum (best quality, slowest)
+     full_pixel      1            E..V....... Full pixel precision
+     half_pixel      2            E..V....... Half pixel precision
+     quarter_pixel   3            E..V....... Quarter pixel precision
+     eighth_pixel    4            E..V....... Eighth pixel precision
+  -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 4) (default auto)
+     auto            0            E..V....... Choose mode automatically based on other parameters
+     CQP             1            E..V....... Constant-quality
+     CBR             2            E..V....... Constant-bitrate
+     VBR             3            E..V....... Variable-bitrate
+     QVBR            4            E..V....... Quality-defined variable-bitrate
+  -qp                <int>        E..V....... Constant QP (for P-frames; scaled by qfactor/qoffset for I/B) (from 0 to 52) (default 0)
+  -profile           <int>        E..V....... Set profile (general_profile_idc) (from -99 to 255) (default -99)
+     main            0            E..V.......
+     high            1            E..V.......
+     professional    2            E..V.......
+  -tier              <int>        E..V....... Set tier (general_tier_flag) (from 0 to 1) (default main)
+     main            0            E..V.......
+     high            1            E..V.......
+  -level             <int>        E..V....... Set level (general_level_idc) (from -99 to 255) (default -99)
+     2.0             0            E..V.......
+     2.1             1            E..V.......
+     2.2             2            E..V.......
+     2.3             3            E..V.......
+     3.0             4            E..V.......
+     3.1             5            E..V.......
+     3.2             6            E..V.......
+     3.3             7            E..V.......
+     4.0             8            E..V.......
+     4.1             9            E..V.......
+     4.2             10           E..V.......
+     4.3             11           E..V.......
+     5.0             12           E..V.......
+     5.1             13           E..V.......
+     5.2             14           E..V.......
+     5.3             15           E..V.......
+     6.0             16           E..V.......
+     6.1             17           E..V.......
+     6.2             18           E..V.......
+     6.3             19           E..V.......
+     7.0             20           E..V.......
+     7.1             21           E..V.......
+     7.2             22           E..V.......
+     7.3             23           E..V.......
+
 av1_nvenc AVOptions:
-  -preset            <int>        E..V....... Set the encoding preset (from 0 to 18) (default p4)
-     default         0            E..V....... 
-     slow            1            E..V....... hq 2 passes
-     medium          2            E..V....... hq 1 pass
-     fast            3            E..V....... hp 1 pass
-     p1              12           E..V....... fastest (lowest quality)
-     p2              13           E..V....... faster (lower quality)
-     p3              14           E..V....... fast (low quality)
-     p4              15           E..V....... medium (default)
-     p5              16           E..V....... slow (good quality)
-     p6              17           E..V....... slower (better quality)
-     p7              18           E..V....... slowest (best quality)
+  -preset            <int>        E..V....... Set the encoding preset (from 0 to 9) (default p4)
+     slow            0            E..V....... hq 2 passes
+     medium          1            E..V....... hq 1 pass
+     fast            2            E..V....... hp 1 pass
+     p1              3            E..V....... fastest (lowest quality)
+     p2              4            E..V....... faster (lower quality)
+     p3              5            E..V....... fast (low quality)
+     p4              6            E..V....... medium (default)
+     p5              7            E..V....... slow (good quality)
+     p6              8            E..V....... slower (better quality)
+     p7              9            E..V....... slowest (best quality)
   -tune              <int>        E..V....... Set the encoding tuning info (from 1 to 5) (default hq)
      hq              1            E..V....... High quality
      uhq             5            E..V....... Ultra high quality
@@ -2666,10 +2746,11 @@ av1_nvenc AVOptions:
   -strict_gop        <boolean>    E..V....... Set 1 to minimize GOP-to-GOP rate fluctuations (default false)
   -aq-strength       <int>        E..V....... When Spatial AQ is enabled, this field is used to specify AQ strength. AQ strength scale is from 1 (low) - 15 (aggressive) (from 1 to 15) (default 8)
   -weighted_pred     <boolean>    E..V....... Enable weighted prediction (default false)
-  -b_ref_mode        <int>        E..V....... Use B frames as references (from -1 to 2) (default -1)
+  -b_ref_mode        <int>        E..V....... Use B frames as references (from -1 to 4) (default -1)
      disabled        0            E..V....... B frames will not be used for reference
      each            1            E..V....... Each B frame will be used for reference
-     middle          2            E..V....... Only (number of B frames)/2 will be used for reference
+     middle          2            E..V....... Every other B-frame as Altref2 reference, except last in Altref interval
+     hierarchical    4            E..V....... B frames are used as references in a hierarchical manner
   -dpb_size          <int>        E..V....... Specifies the DPB size used for encoding (0 means automatic) (from 0 to INT_MAX) (default 0)
   -ldkfs             <int>        E..V....... Low delay key frame scale; Specifies the Scene Change frame size increase allowed in case of single frame VBV and CBR (from 0 to 255) (default 0)
   -intra-refresh     <boolean>    E..V....... Use Periodic Intra Refresh instead of IDR frames (default false)
@@ -2693,6 +2774,7 @@ av1_nvenc AVOptions:
      forced          1            E..V....... Enabled with number of horizontal strips selected by the driver
      2               2            E..V....... Enabled with number of horizontal strips forced to 2 when number of NVENCs > 1
      3               3            E..V....... Enabled with number of horizontal strips forced to 3 when number of NVENCs > 2
+     4               4            E..V....... Enabled with number of horizontal strips forced to 4 when number of NVENCs > 3
 
 av1_qsv encoder AVOptions:
   -async_depth       <int>        E..V....... Maximum processing parallelism (from 1 to INT_MAX) (default 4)
@@ -2789,7 +2871,7 @@ av1_amf AVOptions:
      none            0            E..V....... 
      gop             1            E..V....... 
      frame           2            E..V....... 
-  -async_depth       <int>        E..V....... Set maximum encoding parallelism. Higher values increase output latency. (from 1 to 16) (default 16)
+  -async_depth       <int>        E..V....... Set maximum encoding parallelism. Higher values increase output latency. (from 1 to 42) (default 16)
   -preencode         <boolean>    E..V....... Enable preencode (default auto)
   -enforce_hrd       <boolean>    E..V....... Enforce HRD (default auto)
   -filler_data       <boolean>    E..V....... Filler Data Enable (default auto)
@@ -2876,7 +2958,7 @@ av1_vaapi AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -low_power         <boolean>    E..V....... Use low-power encoding mode (only available on some platforms; may not support all encoding features) (default false)
-  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
   -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 6) (default auto)
      auto            0            E..V....... Choose mode automatically based on other parameters
      CQP             1            E..V....... Constant-quality
@@ -2916,7 +2998,7 @@ av1_vulkan AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -qp                <int>        E..V....... Use an explicit constant quantizer for the whole stream (from -1 to 255) (default -1)
-  -quality           <int>        E..V....... Set encode quality (trades off against speed, higher is faster) (from 0 to INT_MAX) (default 0)
+  -quality           <int>        E..V....... Set encode quality (trades off against speed, higher is slower) (from 0 to INT_MAX) (default 0)
   -rc_mode           <int>        E..V....... Select rate control type (from 0 to UINT32_MAX) (default auto)
      auto            4294967295   E..V....... Choose mode automatically based on parameters
      driver          0            E..V....... Driver-specific rate control
@@ -3031,14 +3113,16 @@ h264_amf AVOptions:
      6.1             61           E..V....... 
      6.2             62           E..V....... 
   -latency           <boolean>    E..V....... enables low latency mode (default auto)
-  -quality           <int>        E..V....... Set the encoding quality preset (from -1 to 2) (default -1)
+  -quality           <int>        E..V....... Set the encoding quality preset (from -1 to 3) (default -1)
      balanced        0            E..V....... Balanced
      speed           1            E..V....... Prefer Speed
      quality         2            E..V....... Prefer Quality
-  -preset            <int>        E..V....... Set the encoding quality preset (from -1 to 2) (default -1)
+     high_quality    3            E..V....... Prefer High Quality
+  -preset            <int>        E..V....... Set the encoding quality preset (from -1 to 3) (default -1)
      balanced        0            E..V....... Balanced
      speed           1            E..V....... Prefer Speed
      quality         2            E..V....... Prefer Quality
+     high_quality    3            E..V....... Prefer High Quality
   -rc                <int>        E..V....... Rate Control Method (from -1 to 6) (default -1)
      cqp             0            E..V....... Constant Quantization Parameter
      cbr             1            E..V....... Constant Bitrate
@@ -3058,7 +3142,7 @@ h264_amf AVOptions:
   -preencode         <boolean>    E..V....... Pre-encode assisted rate control (default auto)
   -max_au_size       <int>        E..V....... Maximum Access Unit Size for rate control (in bits) (from -1 to INT_MAX) (default -1)
   -header_spacing    <int>        E..V....... Header Insertion Spacing (from -1 to 1000) (default -1)
-  -async_depth       <int>        E..V....... Set maximum encoding parallelism. Higher values increase output latency. (from 1 to 16) (default 16)
+  -async_depth       <int>        E..V....... Set maximum encoding parallelism. Higher values increase output latency. (from 1 to 42) (default 16)
   -bf_delta_qp       <int>        E..V....... B-Picture Delta QP (from -10 to 10) (default 4)
   -bf_ref            <boolean>    E..V....... Enable Reference to B-Frames (default true)
   -bf_ref_delta_qp   <int>        E..V....... Reference B-Picture Delta QP (from -10 to 10) (default 4)
@@ -3110,6 +3194,58 @@ h264_amf AVOptions:
      auto            1            E..V....... auto high motion quality boost
   -pa_adaptive_mini_gop <boolean>    E..V....... Enable Adaptive MiniGOP (default auto)
 
+h264_d3d12va AVOptions:
+  -idr_interval      <int>        E..V....... Distance (in I-frames) between key frames (from 0 to INT_MAX) (default 0)
+  -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
+  -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
+  -intra_refresh_mode <int>        E..V....... Set intra refresh mode (from 0 to 1) (default none)
+     none            0            E..V....... Disable intra refresh
+     row_based       1            E..V....... Row-based intra refresh
+  -intra_refresh_duration <int>        E..V....... Number of frames over which to spread intra refresh (0 = GOP size) (from 0 to INT_MAX) (default 0)
+  -me_precision      <int>        E..V....... Motion estimation precision mode (from 0 to 4) (default maximum)
+     maximum         0            E..V....... Maximum (best quality, slowest)
+     full_pixel      1            E..V....... Full pixel precision
+     half_pixel      2            E..V....... Half pixel precision
+     quarter_pixel   3            E..V....... Quarter pixel precision
+     eighth_pixel    4            E..V....... Eighth pixel precision
+  -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 4) (default auto)
+     auto            0            E..V....... Choose mode automatically based on other parameters
+     CQP             1            E..V....... Constant-quality
+     CBR             2            E..V....... Constant-bitrate
+     VBR             3            E..V....... Variable-bitrate
+     QVBR            4            E..V....... Quality-defined variable-bitrate
+  -qp                <int>        E..V....... Constant QP (for P-frames; scaled by qfactor/qoffset for I/B) (from 0 to 52) (default 0)
+  -profile           <int>        E..V....... Set profile (general_profile_idc) (from -99 to 255) (default -99)
+     main            77           E..V.......
+     high            100          E..V.......
+     high10          110          E..V.......
+  -level             <int>        E..V....... Set level (general_level_idc) (from -99 to 255) (default -99)
+     1               10           E..V.......
+     1.1             11           E..V.......
+     1.2             12           E..V.......
+     1.3             13           E..V.......
+     2               20           E..V.......
+     2.1             21           E..V.......
+     2.2             22           E..V.......
+     3               30           E..V.......
+     3.1             31           E..V.......
+     3.2             32           E..V.......
+     4               40           E..V.......
+     4.1             41           E..V.......
+     4.2             42           E..V.......
+     5               50           E..V.......
+     5.1             51           E..V.......
+     5.2             52           E..V.......
+     6               60           E..V.......
+     6.1             61           E..V.......
+     6.2             62           E..V.......
+  -deblock           <boolean>    E..V....... Deblocking filter mode (default true)
+  -coder             <int>        E..V....... Entropy coder type (from 0 to 1) (default cabac)
+     cavlc           0            E..V.......
+     cabac           1            E..V.......
+  -constrained_intra_pred <boolean>    E..V....... Constrained intra prediction (constrained_intra_pred_flag) (default false)
+
 h264_mf AVOptions:
   -rate_control      <int>        E..V....... Select rate control mode (from -1 to INT_MAX) (default default)
      default         -1           E..V....... Default mode
@@ -3132,32 +3268,23 @@ h264_mf AVOptions:
   -hw_encoding       <boolean>    E..V....... Force hardware encoding (default false)
 
 h264_nvenc AVOptions:
-  -preset            <int>        E..V....... Set the encoding preset (from 0 to 18) (default p4)
-     default         0            E..V....... 
-     slow            1            E..V....... hq 2 passes
-     medium          2            E..V....... hq 1 pass
-     fast            3            E..V....... hp 1 pass
-     hp              4            E..V....... 
-     hq              5            E..V....... 
-     bd              6            E..V....... 
-     ll              7            E..V....... low latency
-     llhq            8            E..V....... low latency hq
-     llhp            9            E..V....... low latency hp
-     lossless        10           E..V....... 
-     losslesshp      11           E..V....... 
-     p1              12           E..V....... fastest (lowest quality)
-     p2              13           E..V....... faster (lower quality)
-     p3              14           E..V....... fast (low quality)
-     p4              15           E..V....... medium (default)
-     p5              16           E..V....... slow (good quality)
-     p6              17           E..V....... slower (better quality)
-     p7              18           E..V....... slowest (best quality)
+  -preset            <int>        E..V....... Set the encoding preset (from 0 to 9) (default p4)
+     slow            0            E..V....... hq 2 passes
+     medium          1            E..V....... hq 1 pass
+     fast            2            E..V....... hp 1 pass
+     p1              3            E..V....... fastest (lowest quality)
+     p2              4            E..V....... faster (lower quality)
+     p3              5            E..V....... fast (low quality)
+     p4              6            E..V....... medium (default)
+     p5              7            E..V....... slow (good quality)
+     p6              8            E..V....... slower (better quality)
+     p7              9            E..V....... slowest (best quality)
   -tune              <int>        E..V....... Set the encoding tuning info (from 1 to 4) (default hq)
      hq              1            E..V....... High quality
      ll              2            E..V....... Low latency
      ull             3            E..V....... Ultra low latency
      lossless        4            E..V....... Lossless
-  -profile           <int>        E..V....... Set the encoding profile (from 0 to 5) (default main)
+  -profile           <int>        E..V....... Set the encoding profile (from 0 to 5) (default high)
      baseline        0            E..V....... 
      main            1            E..V....... 
      high            2            E..V....... 
@@ -3196,17 +3323,8 @@ h264_nvenc AVOptions:
      constqp         0            E..V....... Constant QP mode
      vbr             1            E..V....... Variable bitrate mode
      cbr             2            E..V....... Constant bitrate mode
-     vbr_minqp       8388609      E..V....... Variable bitrate mode with MinQP (deprecated)
-     ll_2pass_quality 8388609      E..V....... Multi-pass optimized for image quality (deprecated)
-     ll_2pass_size   8388610      E..V....... Multi-pass optimized for constant frame size (deprecated)
-     vbr_2pass       8388609      E..V....... Multi-pass variable bitrate mode (deprecated)
-     cbr_ld_hq       8388610      E..V....... Constant bitrate low delay high quality mode
-     cbr_hq          8388610      E..V....... Constant bitrate high quality mode
-     vbr_hq          8388609      E..V....... Variable bitrate high quality mode
   -rc-lookahead      <int>        E..V....... Number of frames to look ahead for rate-control (from 0 to INT_MAX) (default 0)
   -surfaces          <int>        E..V....... Number of concurrent surfaces (from 0 to 64) (default 0)
-  -cbr               <boolean>    E..V....... Use cbr encoding mode (default false)
-  -2pass             <boolean>    E..V....... Use 2pass encoding mode (default auto)
   -gpu               <int>        E..V....... Selects which NVENC capable GPU to use. First GPU is 0, second is 1, and so on. (from -2 to INT_MAX) (default any)
      any             -1           E..V....... Pick the first device available
      list            -2           E..V....... List the available devices
@@ -3219,9 +3337,7 @@ h264_nvenc AVOptions:
   -forced-idr        <boolean>    E..V....... If forcing keyframes, force them as IDR frames. (default false)
   -b_adapt           <boolean>    E..V....... When lookahead is enabled, set this to 0 to disable adaptive B-frame decision (default true)
   -spatial-aq        <boolean>    E..V....... set to 1 to enable Spatial AQ (default false)
-  -spatial_aq        <boolean>    E..V....... set to 1 to enable Spatial AQ (default false)
   -temporal-aq       <boolean>    E..V....... set to 1 to enable Temporal AQ (default false)
-  -temporal_aq       <boolean>    E..V....... set to 1 to enable Temporal AQ (default false)
   -zerolatency       <boolean>    E..V....... Set 1 to indicate zero latency operation (no reordering delay) (default false)
   -nonref_p          <boolean>    E..V....... Set this to 1 to enable automatic insertion of non-reference P-frames (default false)
   -strict_gop        <boolean>    E..V....... Set 1 to minimize GOP-to-GOP rate fluctuations (default false)
@@ -3366,7 +3482,7 @@ h264_vaapi AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -low_power         <boolean>    E..V....... Use low-power encoding mode (only available on some platforms; may not support all encoding features) (default false)
-  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
   -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 6) (default auto)
      auto            0            E..V....... Choose mode automatically based on other parameters
      CQP             1            E..V....... Constant-quality
@@ -3420,7 +3536,7 @@ h264_vulkan AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -qp                <int>        E..V....... Use an explicit constant quantizer for the whole stream (from -1 to 255) (default -1)
-  -quality           <int>        E..V....... Set encode quality (trades off against speed, higher is faster) (from 0 to INT_MAX) (default 0)
+  -quality           <int>        E..V....... Set encode quality (trades off against speed, higher is slower) (from 0 to INT_MAX) (default 0)
   -rc_mode           <int>        E..V....... Select rate control type (from 0 to UINT32_MAX) (default auto)
      auto            4294967295   E..V....... Choose mode automatically based on parameters
      driver          0            E..V....... Driver-specific rate control
@@ -3511,14 +3627,16 @@ hevc_amf AVOptions:
      6.0             180          E..V....... 
      6.1             183          E..V....... 
      6.2             186          E..V....... 
-  -quality           <int>        E..V....... Set the encoding quality preset (from -1 to 10) (default -1)
+  -quality           <int>        E..V....... Set the encoding quality preset (from -1 to 15) (default -1)
      quality         0            E..V....... 
      balanced        5            E..V....... 
      speed           10           E..V....... 
-  -preset            <int>        E..V....... Set the encoding quality preset (from -1 to 10) (default -1)
+     high_quality    15           E..V....... 
+  -preset            <int>        E..V....... Set the encoding quality preset (from -1 to 15) (default -1)
      quality         0            E..V....... 
      balanced        5            E..V....... 
      speed           10           E..V....... 
+     high_quality    15           E..V....... 
   -latency           <boolean>    E..V....... enables low latency mode (default auto)
   -rc                <int>        E..V....... Set the rate control mode (from -1 to 6) (default -1)
      cqp             0            E..V....... Constant Quantization Parameter
@@ -3533,7 +3651,7 @@ hevc_amf AVOptions:
      none            0            E..V....... 
      gop             1            E..V....... 
      idr             2            E..V....... 
-  -async_depth       <int>        E..V....... Set maximum encoding parallelism. Higher values increase output latency. (from 1 to 16) (default 16)
+  -async_depth       <int>        E..V....... Set maximum encoding parallelism. Higher values increase output latency. (from 1 to 42) (default 16)
   -high_motion_quality_boost_enable <boolean>    E..V....... Enable High motion quality boost mode (default auto)
   -gops_per_idr      <int>        E..V....... GOPs per IDR 0-no IDR will be inserted (from 0 to INT_MAX) (default 1)
   -preencode         <boolean>    E..V....... Enable preencode (default auto)
@@ -3591,6 +3709,17 @@ hevc_d3d12va AVOptions:
   -idr_interval      <int>        E..V....... Distance (in I-frames) between key frames (from 0 to INT_MAX) (default 0)
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
+  -intra_refresh_mode <int>        E..V....... Set intra refresh mode (from 0 to 1) (default none)
+     none            0            E..V....... Disable intra refresh
+     row_based       1            E..V....... Row-based intra refresh
+  -intra_refresh_duration <int>        E..V....... Number of frames over which to spread intra refresh (0 = GOP size) (from 0 to INT_MAX) (default 0)
+  -me_precision      <int>        E..V....... Motion estimation precision mode (from 0 to 4) (default maximum)
+     maximum         0            E..V....... Maximum (best quality, slowest)
+     full_pixel      1            E..V....... Full pixel precision
+     half_pixel      2            E..V....... Half pixel precision
+     quarter_pixel   3            E..V....... Quarter pixel precision
+     eighth_pixel    4            E..V....... Eighth pixel precision
   -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 4) (default auto)
      auto            0            E..V....... Choose mode automatically based on other parameters
      CQP             1            E..V....... Constant-quality
@@ -3618,6 +3747,7 @@ hevc_d3d12va AVOptions:
      6               180          E..V.......
      6.1             183          E..V.......
      6.2             186          E..V.......
+  -constrained_intra_pred <boolean>    E..V....... Constrained intra prediction (constrained_intra_pred_flag) (default false)
 
 hevc_mf AVOptions:
   -rate_control      <int>        E..V....... Select rate control mode (from -1 to INT_MAX) (default default)
@@ -3641,26 +3771,17 @@ hevc_mf AVOptions:
   -hw_encoding       <boolean>    E..V....... Force hardware encoding (default false)
 
 hevc_nvenc AVOptions:
-  -preset            <int>        E..V....... Set the encoding preset (from 0 to 18) (default p4)
-     default         0            E..V....... 
-     slow            1            E..V....... hq 2 passes
-     medium          2            E..V....... hq 1 pass
-     fast            3            E..V....... hp 1 pass
-     hp              4            E..V....... 
-     hq              5            E..V....... 
-     bd              6            E..V....... 
-     ll              7            E..V....... low latency
-     llhq            8            E..V....... low latency hq
-     llhp            9            E..V....... low latency hp
-     lossless        10           E..V....... lossless
-     losslesshp      11           E..V....... lossless hp
-     p1              12           E..V....... fastest (lowest quality)
-     p2              13           E..V....... faster (lower quality)
-     p3              14           E..V....... fast (low quality)
-     p4              15           E..V....... medium (default)
-     p5              16           E..V....... slow (good quality)
-     p6              17           E..V....... slower (better quality)
-     p7              18           E..V....... slowest (best quality)
+  -preset            <int>        E..V....... Set the encoding preset (from 0 to 9) (default p4)
+     slow            0            E..V....... hq 2 passes
+     medium          1            E..V....... hq 1 pass
+     fast            2            E..V....... hp 1 pass
+     p1              3            E..V....... fastest (lowest quality)
+     p2              4            E..V....... faster (lower quality)
+     p3              5            E..V....... fast (low quality)
+     p4              6            E..V....... medium (default)
+     p5              7            E..V....... slow (good quality)
+     p6              8            E..V....... slower (better quality)
+     p7              9            E..V....... slowest (best quality)
   -tune              <int>        E..V....... Set the encoding tuning info (from 1 to 5) (default hq)
      hq              1            E..V....... High quality
      uhq             5            E..V....... Ultra high quality
@@ -3700,17 +3821,8 @@ hevc_nvenc AVOptions:
      constqp         0            E..V....... Constant QP mode
      vbr             1            E..V....... Variable bitrate mode
      cbr             2            E..V....... Constant bitrate mode
-     vbr_minqp       8388609      E..V....... Variable bitrate mode with MinQP (deprecated)
-     ll_2pass_quality 8388609      E..V....... Multi-pass optimized for image quality (deprecated)
-     ll_2pass_size   8388610      E..V....... Multi-pass optimized for constant frame size (deprecated)
-     vbr_2pass       8388609      E..V....... Multi-pass variable bitrate mode (deprecated)
-     cbr_ld_hq       8388610      E..V....... Constant bitrate low delay high quality mode
-     cbr_hq          8388610      E..V....... Constant bitrate high quality mode
-     vbr_hq          8388609      E..V....... Variable bitrate high quality mode
   -rc-lookahead      <int>        E..V....... Number of frames to look ahead for rate-control (from 0 to INT_MAX) (default 0)
   -surfaces          <int>        E..V....... Number of concurrent surfaces (from 0 to 64) (default 0)
-  -cbr               <boolean>    E..V....... Use cbr encoding mode (default false)
-  -2pass             <boolean>    E..V....... Use 2pass encoding mode (default auto)
   -gpu               <int>        E..V....... Selects which NVENC capable GPU to use. First GPU is 0, second is 1, and so on. (from -2 to INT_MAX) (default any)
      any             -1           E..V....... Pick the first device available
      list            -2           E..V....... List the available devices
@@ -3721,9 +3833,8 @@ hevc_nvenc AVOptions:
   -delay             <int>        E..V....... Delay frame output by the given amount of frames (from 0 to INT_MAX) (default INT_MAX)
   -no-scenecut       <boolean>    E..V....... When lookahead is enabled, set this to 1 to disable adaptive I-frame insertion at scene cuts (default false)
   -forced-idr        <boolean>    E..V....... If forcing keyframes, force them as IDR frames. (default false)
-  -spatial_aq        <boolean>    E..V....... set to 1 to enable Spatial AQ (default false)
+  -b_adapt           <boolean>    E..V....... When lookahead is enabled, set this to 0 to disable adaptive B-frame decision (default true)
   -spatial-aq        <boolean>    E..V....... set to 1 to enable Spatial AQ (default false)
-  -temporal_aq       <boolean>    E..V....... set to 1 to enable Temporal AQ (default false)
   -temporal-aq       <boolean>    E..V....... set to 1 to enable Temporal AQ (default false)
   -zerolatency       <boolean>    E..V....... Set 1 to indicate zero latency operation (no reordering delay) (default false)
   -nonref_p          <boolean>    E..V....... Set this to 1 to enable automatic insertion of non-reference P-frames (default false)
@@ -3777,6 +3888,7 @@ hevc_nvenc AVOptions:
      forced          1            E..V....... Enabled with number of horizontal strips selected by the driver
      2               2            E..V....... Enabled with number of horizontal strips forced to 2 when number of NVENCs > 1
      3               3            E..V....... Enabled with number of horizontal strips forced to 3 when number of NVENCs > 2
+     4               4            E..V....... Enabled with number of horizontal strips forced to 4 when number of NVENCs > 3
 
 hevc_qsv encoder AVOptions:
   -async_depth       <int>        E..V....... Maximum processing parallelism (from 1 to INT_MAX) (default 4)
@@ -3870,7 +3982,7 @@ h265_vaapi AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -low_power         <boolean>    E..V....... Use low-power encoding mode (only available on some platforms; may not support all encoding features) (default false)
-  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
   -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 6) (default auto)
      auto            0            E..V....... Choose mode automatically based on other parameters
      CQP             1            E..V....... Constant-quality
@@ -3913,7 +4025,7 @@ hevc_vulkan AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -qp                <int>        E..V....... Use an explicit constant quantizer for the whole stream (from -1 to 255) (default -1)
-  -quality           <int>        E..V....... Set encode quality (trades off against speed, higher is faster) (from 0 to INT_MAX) (default 0)
+  -quality           <int>        E..V....... Set encode quality (trades off against speed, higher is slower) (from 0 to INT_MAX) (default 0)
   -rc_mode           <int>        E..V....... Select rate control type (from 0 to UINT32_MAX) (default auto)
      auto            4294967295   E..V....... Choose mode automatically based on parameters
      driver          0            E..V....... Driver-specific rate control
@@ -3973,7 +4085,7 @@ mjpeg_vaapi AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -low_power         <boolean>    E..V....... Use low-power encoding mode (only available on some platforms; may not support all encoding features) (default false)
-  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
   -jfif              <boolean>    E..V....... Include JFIF header (default false)
   -huffman           <boolean>    E..V....... Include huffman tables (default true)
 
@@ -4002,7 +4114,7 @@ mpeg2_vaapi AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -low_power         <boolean>    E..V....... Use low-power encoding mode (only available on some platforms; may not support all encoding features) (default false)
-  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
   -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 6) (default auto)
      auto            0            E..V....... Choose mode automatically based on other parameters
      CQP             1            E..V....... Constant-quality
@@ -4026,7 +4138,7 @@ vp8_vaapi AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -low_power         <boolean>    E..V....... Use low-power encoding mode (only available on some platforms; may not support all encoding features) (default false)
-  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
   -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 6) (default auto)
      auto            0            E..V....... Choose mode automatically based on other parameters
      CQP             1            E..V....... Constant-quality
@@ -4044,7 +4156,7 @@ vp9_vaapi AVOptions:
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
   -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
   -low_power         <boolean>    E..V....... Use low-power encoding mode (only available on some platforms; may not support all encoding features) (default false)
-  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
   -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 6) (default auto)
      auto            0            E..V....... Choose mode automatically based on other parameters
      CQP             1            E..V....... Constant-quality
@@ -4082,24 +4194,6 @@ vp9_qsv encoder AVOptions:
 EXR AVOptions:
   -layer             <string>     .D.V....... Set the decoding layer (default "")
   -part              <int>        .D.V....... Set the decoding part (from 0 to INT_MAX) (default 0)
-  -gamma             <float>      .D.V......P Set the float gamma value when decoding (deprecated, use a scaler) (from 0.001 to FLT_MAX) (default 1)
-  -apply_trc         <int>        .D.V......P color transfer characteristics to apply to EXR linear input (deprecated, use a scaler) (from 1 to 18) (default gamma)
-     bt709           1            .D.V....... BT.709
-     gamma           2            .D.V....... gamma
-     gamma22         4            .D.V....... BT.470 M
-     gamma28         5            .D.V....... BT.470 BG
-     smpte170m       6            .D.V....... SMPTE 170 M
-     smpte240m       7            .D.V....... SMPTE 240 M
-     linear          8            .D.V....... Linear
-     log             9            .D.V....... Log
-     log_sqrt        10           .D.V....... Log square root
-     iec61966_2_4    11           .D.V....... IEC 61966-2-4
-     bt1361          12           .D.V....... BT.1361
-     iec61966_2_1    13           .D.V....... IEC 61966-2-1
-     bt2020_10bit    14           .D.V....... BT.2020 - 10 bit
-     bt2020_12bit    15           .D.V....... BT.2020 - 12 bit
-     smpte2084       16           .D.V....... SMPTE ST 2084
-     smpte428_1      17           .D.V....... SMPTE ST 428-1
 
 FIC decoder AVOptions:
   -skip_cursor       <boolean>    .D.V....... skip the cursor (default false)
@@ -4151,7 +4245,7 @@ jpeg2000 AVOptions:
   -lowres            <int>        .D.V....... Lower the decoding resolution by a power of two (from 0 to 33) (default 0)
 
 MJPEG decoder AVOptions:
-  -extern_huff       <boolean>    .D.V....... Use external huffman table. (default false)
+  -extern_huff       <boolean>    .D.V......P Use external huffman table. (default false)
 
 MPEG-2 video AVOptions:
   -cc_format         <int>        .D.V....... extract a specific Closed Captions format (from 0 to 4) (default auto)
@@ -4210,6 +4304,7 @@ AAC decoder AVOptions:
   -channel_order     <int>        .D..A...... Order in which the channels are to be exported (from 0 to 1) (default default)
      default         0            .D..A...... normal libavcodec channel order
      coded           1            .D..A...... order in which the channels are coded in the bitstream
+  -target_level      <int>        .D..A...... Target output loudness in dBFS for xHE-AAC normalization (0 = disabled) (from -70 to 0) (default 0)
 
 AAC decoder AVOptions:
   -dual_mono_mode    <int>        .D..A...... Select the channel to decode for dual mono (from -1 to 2) (default auto)
@@ -4220,6 +4315,7 @@ AAC decoder AVOptions:
   -channel_order     <int>        .D..A...... Order in which the channels are to be exported (from 0 to 1) (default default)
      default         0            .D..A...... normal libavcodec channel order
      coded           1            .D..A...... order in which the channels are coded in the bitstream
+  -target_level      <int>        .D..A...... Target output loudness in dBFS for xHE-AAC normalization (0 = disabled) (from -70 to 0) (default 0)
 
 (E-)AC3 decoder AVOptions:
   -cons_noisegen     <boolean>    .D..A...... enable consistent noise generation (default false)
@@ -4358,8 +4454,6 @@ libaribb24 decoder AVOptions:
      c               1            .D...S..... Profile C
 
 libdav1d decoder AVOptions:
-  -tilethreads       <int>        .D.V......P Tile threads (from 0 to 256) (default 0)
-  -framethreads      <int>        .D.V......P Frame threads (from 0 to 256) (default 0)
   -max_frame_delay   <int>        .D.V....... Max frame delay (from 0 to 256) (default 0)
   -filmgrain         <boolean>    .D.V......P Apply Film Grain (default auto)
   -oppoint           <int>        .D.V....... Select an operating point of the scalable bitstream (from -1 to 31) (default -1)
@@ -4621,6 +4715,7 @@ AVFormatContext AVOptions:
   -rtbufsize         <int>        .D......... max memory used for buffering real-time frames (from 0 to INT_MAX) (default 3041280)
   -fdebug            <flags>      ED......... print specific debug info (default 0)
      ts                           ED.........
+     id3v2                        ED.........
   -max_delay         <int>        ED......... maximum muxing or demuxing delay in microseconds (from -1 to INT_MAX) (default -1)
   -start_time_realtime <int64>      E.......... wall-clock time when stream begins (PTS==0) (from I64_MIN to I64_MAX) (default I64_MIN)
   -fpsprobesize      <int>        .D......... number of frames used to probe fps (from -1 to 2.14748e+09) (default -1)
@@ -4721,6 +4816,7 @@ file AVOptions:
   -blocksize         <int>        E.......... set I/O operation maximum block size (from 1 to INT_MAX) (default INT_MAX)
   -follow            <int>        .D......... Follow a file as it is being written (from 0 to 1) (default 0)
   -seekable          <int>        ED......... Sets if the file is seekable (from -1 to 0) (default -1)
+  -pkt_size          <int>        ED......... Maximum packet size (from 0 to INT_MAX) (default 0)
 
 ftp AVOptions:
   -timeout           <int>        ED......... set timeout of socket I/O operations (from -1 to INT_MAX) (default -1)
@@ -4735,9 +4831,11 @@ http AVOptions:
   -http_proxy        <string>     ED......... set HTTP proxy to tunnel through
   -headers           <string>     ED......... set custom HTTP headers, can override built in default headers
   -content_type      <string>     ED......... set a specific content type for the POST messages
-  -user_agent        <string>     .D......... override User-Agent header (default "Lavf/62.3.100")
+  -user_agent        <string>     .D......... override User-Agent header (default "Lavf/63.1.100")
   -referer           <string>     .D......... override referer header
   -multiple_requests <boolean>    ED......... use persistent connections (default false)
+  -request_size      <int64>      .D......... size (in bytes) of requests to make (from 0 to I64_MAX) (default 0)
+  -initial_request_size <int64>      .D......... size (in bytes) of initial requests made during probing / header parsing (from 0 to I64_MAX) (default 0)
   -post_data         <binary>     ED......... set custom HTTP post data
   -cookies           <string>     .D......... set cookies to be sent in applicable future requests, use newline delimited Set-Cookie HTTP field value syntax
   -icy               <boolean>    .D......... request ICY metadata (default true)
@@ -4762,6 +4860,7 @@ http AVOptions:
   -resource          <string>     E.......... The resource requested by a client
   -reply_code        <int>        E.......... The http status code to return to a client (from INT_MIN to 599) (default 200)
   -short_seek_size   <int>        .D......... Threshold to favor readahead over seek. (from 0 to INT_MAX) (default 0)
+  -max_redirects     <int>        .D......... Maximum number of redirects (from 0 to INT_MAX) (default 8)
 
 https AVOptions:
   -seekable          <boolean>    .D......... control seekability of connection (default auto)
@@ -4769,9 +4868,11 @@ https AVOptions:
   -http_proxy        <string>     ED......... set HTTP proxy to tunnel through
   -headers           <string>     ED......... set custom HTTP headers, can override built in default headers
   -content_type      <string>     ED......... set a specific content type for the POST messages
-  -user_agent        <string>     .D......... override User-Agent header (default "Lavf/62.3.100")
+  -user_agent        <string>     .D......... override User-Agent header (default "Lavf/63.1.100")
   -referer           <string>     .D......... override referer header
   -multiple_requests <boolean>    ED......... use persistent connections (default false)
+  -request_size      <int64>      .D......... size (in bytes) of requests to make (from 0 to I64_MAX) (default 0)
+  -initial_request_size <int64>      .D......... size (in bytes) of initial requests made during probing / header parsing (from 0 to I64_MAX) (default 0)
   -post_data         <binary>     ED......... set custom HTTP post data
   -cookies           <string>     .D......... set cookies to be sent in applicable future requests, use newline delimited Set-Cookie HTTP field value syntax
   -icy               <boolean>    .D......... request ICY metadata (default true)
@@ -4796,6 +4897,7 @@ https AVOptions:
   -resource          <string>     E.......... The resource requested by a client
   -reply_code        <int>        E.......... The http status code to return to a client (from INT_MIN to 599) (default 200)
   -short_seek_size   <int>        .D......... Threshold to favor readahead over seek. (from 0 to INT_MAX) (default 0)
+  -max_redirects     <int>        .D......... Maximum number of redirects (from 0 to INT_MAX) (default 8)
 
 icecast AVOptions:
   -ice_genre         <string>     E.......... set stream genre
@@ -4966,8 +5068,12 @@ rtp AVOptions:
   -ttl               <int>        ED......... Time to live (multicast only) (from -1 to 255) (default -1)
   -buffer_size       <int>        ED......... Send/Receive buffer size (in bytes) (from -1 to INT_MAX) (default -1)
   -rtcp_port         <int>        ED......... Custom rtcp port (from -1 to INT_MAX) (default -1)
+  -rtcpport          <int>        ED......... Custom rtcp port (from -1 to INT_MAX) (default -1)
   -local_rtpport     <int>        ED......... Local rtp port (from -1 to INT_MAX) (default -1)
+  -localrtpport      <int>        ED......... Local rtp port (from -1 to INT_MAX) (default -1)
+  -localport         <int>        ED........P Local rtp port (from -1 to INT_MAX) (default -1)
   -local_rtcpport    <int>        ED......... Local rtcp port (from -1 to INT_MAX) (default -1)
+  -localrtcpport     <int>        ED......... Local rtcp port (from -1 to INT_MAX) (default -1)
   -connect           <boolean>    ED......... Connect socket (default false)
   -write_to_source   <boolean>    ED......... Send packets to the source address of the latest received packet (default false)
   -pkt_size          <int>        ED......... Maximum packet size (from -1 to INT_MAX) (default -1)
@@ -4997,19 +5103,24 @@ tcp AVOptions:
   -send_buffer_size  <int>        ED......... Socket send buffer size (in bytes) (from -1 to INT_MAX) (default -1)
   -recv_buffer_size  <int>        ED......... Socket receive buffer size (in bytes) (from -1 to INT_MAX) (default -1)
   -tcp_nodelay       <boolean>    ED......... Use TCP_NODELAY to disable nagle's algorithm (default false)
+  -tcp_keepalive     <boolean>    ED......... Use TCP keepalive to detect dead connections and keep long-lived connections active. (default false)
 
 tls AVOptions:
   -listen            <int>        ED......... Listen for incoming connections (from 0 to 1) (default 0)
   -http_proxy        <string>     ED......... Set proxy to tunnel through
-  -external_sock     <int>        ED......... Use external socket (from 0 to 1) (default 0)
+  -external_sock     <boolean>    ED......... Use external socket (default false)
+  -use_srtp          <boolean>    ED......... Enable use_srtp DTLS extension (default false)
   -mtu               <int>        ED......... Maximum Transmission Unit (from 0 to INT_MAX) (default 0)
   -cert_pem          <string>     ED......... Certificate PEM string
   -key_pem           <string>     ED......... Private key PEM string
   -ca_file           <string>     ED......... Certificate Authority database file
   -cafile            <string>     ED......... Certificate Authority database file
-  -tls_verify        <int>        ED......... Verify the peer certificate (from 0 to 1) (default 0)
+  -tls_verify        <boolean>    ED......... Verify the peer certificate (default true)
+  -verify            <boolean>    ED......... Verify the peer certificate (default true)
   -cert_file         <string>     ED......... Certificate file
+  -cert              <string>     ED......... Certificate file
   -key_file          <string>     ED......... Private key file
+  -key               <string>     ED......... Private key file
   -verifyhost        <string>     ED......... Verify against a specific hostname
   -cert_store_subject <string>     ED......... Load certificate (and associated key) from users keystore by subject
   -cert_store_name   <string>     ED......... Name of the specific cert store to search in (for cert_store_subject) (default "MY")
@@ -5017,15 +5128,19 @@ tls AVOptions:
 dtls AVOptions:
   -listen            <int>        ED......... Listen for incoming connections (from 0 to 1) (default 0)
   -http_proxy        <string>     ED......... Set proxy to tunnel through
-  -external_sock     <int>        ED......... Use external socket (from 0 to 1) (default 0)
+  -external_sock     <boolean>    ED......... Use external socket (default false)
+  -use_srtp          <boolean>    ED......... Enable use_srtp DTLS extension (default false)
   -mtu               <int>        ED......... Maximum Transmission Unit (from 0 to INT_MAX) (default 0)
   -cert_pem          <string>     ED......... Certificate PEM string
   -key_pem           <string>     ED......... Private key PEM string
   -ca_file           <string>     ED......... Certificate Authority database file
   -cafile            <string>     ED......... Certificate Authority database file
-  -tls_verify        <int>        ED......... Verify the peer certificate (from 0 to 1) (default 0)
+  -tls_verify        <boolean>    ED......... Verify the peer certificate (default true)
+  -verify            <boolean>    ED......... Verify the peer certificate (default true)
   -cert_file         <string>     ED......... Certificate file
+  -cert              <string>     ED......... Certificate file
   -key_file          <string>     ED......... Private key file
+  -key               <string>     ED......... Private key file
   -verifyhost        <string>     ED......... Verify against a specific hostname
   -cert_store_subject <string>     ED......... Load certificate (and associated key) from users keystore by subject
   -cert_store_name   <string>     ED......... Name of the specific cert store to search in (for cert_store_subject) (default "MY")
@@ -5043,8 +5158,9 @@ udp AVOptions:
   -reuse_socket      <boolean>    ED......... explicitly allow reusing UDP sockets (default auto)
   -broadcast         <boolean>    E.......... explicitly allow or disallow broadcast destination (default false)
   -ttl               <int>        E.......... Time to live (multicast only) (from 0 to 255) (default 16)
+  -dscp              <int>        E.......... DSCP class for outgoing packets (from -1 to 63) (default -1)
   -connect           <boolean>    ED......... set if connect() should be called on socket (default false)
-  -fifo_size         <int>        .D......... set the UDP receiving circular buffer size, expressed as a number of packets with size of 188 bytes (from 0 to INT_MAX) (default 28672)
+  -fifo_size         <int>        .D......... set the UDP circular buffer size (in 188-byte packets) (from 0 to INT_MAX) (default 28672)
   -overrun_nonfatal  <boolean>    .D......... survive in case of UDP receiving circular buffer overrun (default false)
   -timeout           <int>        .D......... set raise error timeout, in microseconds (only in read mode) (from 0 to INT_MAX) (default 0)
   -sources           <string>     ED......... Source list
@@ -5063,8 +5179,9 @@ udplite AVOptions:
   -reuse_socket      <boolean>    ED......... explicitly allow reusing UDP sockets (default auto)
   -broadcast         <boolean>    E.......... explicitly allow or disallow broadcast destination (default false)
   -ttl               <int>        E.......... Time to live (multicast only) (from 0 to 255) (default 16)
+  -dscp              <int>        E.......... DSCP class for outgoing packets (from -1 to 63) (default -1)
   -connect           <boolean>    ED......... set if connect() should be called on socket (default false)
-  -fifo_size         <int>        .D......... set the UDP receiving circular buffer size, expressed as a number of packets with size of 188 bytes (from 0 to INT_MAX) (default 28672)
+  -fifo_size         <int>        .D......... set the UDP circular buffer size (in 188-byte packets) (from 0 to INT_MAX) (default 28672)
   -overrun_nonfatal  <boolean>    .D......... survive in case of UDP receiving circular buffer overrun (default false)
   -timeout           <int>        .D......... set raise error timeout, in microseconds (only in read mode) (from 0 to INT_MAX) (default 0)
   -sources           <string>     ED......... Source list
@@ -5131,6 +5248,7 @@ libsrt AVOptions:
      file            1            ED.........
   -linger            <int>        ED......... Number of seconds that the socket waits for unsent data when closing (from -1 to INT_MAX) (default -1)
   -tsbpd             <boolean>    ED......... Timestamp-based packet delivery (default auto)
+  -ipv6only          <boolean>    ED......... Accept IPv4 or not while using the IPv6 wildcard address (default auto)
 
 libssh AVOptions:
   -timeout           <int>        ED......... set timeout of socket I/O operations (from -1 to INT_MAX) (default -1)
@@ -5237,7 +5355,9 @@ dash muxer AVOptions:
   -seg_duration      <duration>   E.......... segment duration (in seconds, fractional value can be set) (default 5)
   -single_file       <boolean>    E.......... Store all segments in one file, accessed using byte ranges (default false)
   -single_file_name  <string>     E.......... DASH-templated name to be used for baseURL. Implies storing all segments in one file, accessed using byte ranges
+  -availability_start_time_ms <int64>      E.......... set MPD availabilityStartTime as epoch milliseconds (from 0 to 9.22337e+15) (default 0)
   -streaming         <boolean>    E.......... Enable/Disable streaming mode of output. Each frame will be moof fragment (default false)
+  -suggested_presentation_delay <duration>   E.......... set MPD suggestedPresentationDelay (default 0)
   -target_latency    <duration>   E.......... Set desired target latency for Low-latency dash (default 0)
   -timeout           <duration>   E.......... set timeout for socket I/O operations (default -0.000001)
   -update_period     <int64>      E.......... Set the mpd update interval (from 0 to I64_MAX) (default 0)
@@ -5288,7 +5408,7 @@ mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -moov_size         <int>        E.......... maximum moov size so it can be placed at the begin (from 0 to INT_MAX) (default 0)
   -min_frag_duration <int>        E.......... Minimum fragment duration (from 0 to INT_MAX) (default 0)
   -mov_gamma         <float>      E.......... gamma value for gama atom (from 0 to 10) (default 0)
-  -movie_timescale   <int>        E.......... set movie timescale (from 1 to INT_MAX) (default 1000)
+  -movie_timescale   <int>        E.......... set movie timescale (from 0 to INT_MAX) (default 0)
   -rtpflags          <flags>      E.......... RTP muxer flags (default 0)
      latm                         E.......... Use MP4A-LATM packetization instead of MPEG4-GENERIC for AAC
      rfc2190                      E.......... Use RFC 2190 packetization instead of RFC 4629 for H.263
@@ -5459,7 +5579,7 @@ mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -moov_size         <int>        E.......... maximum moov size so it can be placed at the begin (from 0 to INT_MAX) (default 0)
   -min_frag_duration <int>        E.......... Minimum fragment duration (from 0 to INT_MAX) (default 0)
   -mov_gamma         <float>      E.......... gamma value for gama atom (from 0 to 10) (default 0)
-  -movie_timescale   <int>        E.......... set movie timescale (from 1 to INT_MAX) (default 1000)
+  -movie_timescale   <int>        E.......... set movie timescale (from 0 to INT_MAX) (default 0)
   -rtpflags          <flags>      E.......... RTP muxer flags (default 0)
      latm                         E.......... Use MP4A-LATM packetization instead of MPEG4-GENERIC for AAC
      rfc2190                      E.......... Use RFC 2190 packetization instead of RFC 4629 for H.263
@@ -5517,7 +5637,7 @@ mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -moov_size         <int>        E.......... maximum moov size so it can be placed at the begin (from 0 to INT_MAX) (default 0)
   -min_frag_duration <int>        E.......... Minimum fragment duration (from 0 to INT_MAX) (default 0)
   -mov_gamma         <float>      E.......... gamma value for gama atom (from 0 to 10) (default 0)
-  -movie_timescale   <int>        E.......... set movie timescale (from 1 to INT_MAX) (default 1000)
+  -movie_timescale   <int>        E.......... set movie timescale (from 0 to INT_MAX) (default 0)
   -rtpflags          <flags>      E.......... RTP muxer flags (default 0)
      latm                         E.......... Use MP4A-LATM packetization instead of MPEG4-GENERIC for AAC
      rfc2190                      E.......... Use RFC 2190 packetization instead of RFC 4629 for H.263
@@ -5623,7 +5743,7 @@ mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -moov_size         <int>        E.......... maximum moov size so it can be placed at the begin (from 0 to INT_MAX) (default 0)
   -min_frag_duration <int>        E.......... Minimum fragment duration (from 0 to INT_MAX) (default 0)
   -mov_gamma         <float>      E.......... gamma value for gama atom (from 0 to 10) (default 0)
-  -movie_timescale   <int>        E.......... set movie timescale (from 1 to INT_MAX) (default 1000)
+  -movie_timescale   <int>        E.......... set movie timescale (from 0 to INT_MAX) (default 0)
   -rtpflags          <flags>      E.......... RTP muxer flags (default 0)
      latm                         E.......... Use MP4A-LATM packetization instead of MPEG4-GENERIC for AAC
      rfc2190                      E.......... Use RFC 2190 packetization instead of RFC 4629 for H.263
@@ -5686,7 +5806,7 @@ mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -moov_size         <int>        E.......... maximum moov size so it can be placed at the begin (from 0 to INT_MAX) (default 0)
   -min_frag_duration <int>        E.......... Minimum fragment duration (from 0 to INT_MAX) (default 0)
   -mov_gamma         <float>      E.......... gamma value for gama atom (from 0 to 10) (default 0)
-  -movie_timescale   <int>        E.......... set movie timescale (from 1 to INT_MAX) (default 1000)
+  -movie_timescale   <int>        E.......... set movie timescale (from 0 to INT_MAX) (default 0)
   -rtpflags          <flags>      E.......... RTP muxer flags (default 0)
      latm                         E.......... Use MP4A-LATM packetization instead of MPEG4-GENERIC for AAC
      rfc2190                      E.......... Use RFC 2190 packetization instead of RFC 4629 for H.263
@@ -5804,27 +5924,22 @@ nutenc AVOptions:
 
 Ogg (audio/video/Speex/Opus) muxer AVOptions:
   -serial_offset     <int>        E.......... serial number offset (from 0 to INT_MAX) (default 0)
-  -oggpagesize       <int>        E.......... Set preferred Ogg page size. (from 0 to 65025) (default 0)
-  -pagesize          <int>        E.......... preferred page size in bytes (deprecated) (from 0 to 65025) (default 0)
   -page_duration     <int64>      E.......... preferred page duration, in microseconds (from 0 to I64_MAX) (default 1000000)
 
 Ogg (audio/video/Speex/Opus) muxer AVOptions:
   -serial_offset     <int>        E.......... serial number offset (from 0 to INT_MAX) (default 0)
-  -oggpagesize       <int>        E.......... Set preferred Ogg page size. (from 0 to 65025) (default 0)
-  -pagesize          <int>        E.......... preferred page size in bytes (deprecated) (from 0 to 65025) (default 0)
   -page_duration     <int64>      E.......... preferred page duration, in microseconds (from 0 to I64_MAX) (default 1000000)
 
 Ogg (audio/video/Speex/Opus) muxer AVOptions:
   -serial_offset     <int>        E.......... serial number offset (from 0 to INT_MAX) (default 0)
-  -oggpagesize       <int>        E.......... Set preferred Ogg page size. (from 0 to 65025) (default 0)
-  -pagesize          <int>        E.......... preferred page size in bytes (deprecated) (from 0 to 65025) (default 0)
   -page_duration     <int64>      E.......... preferred page duration, in microseconds (from 0 to I64_MAX) (default 1000000)
 
 Ogg (audio/video/Speex/Opus) muxer AVOptions:
   -serial_offset     <int>        E.......... serial number offset (from 0 to INT_MAX) (default 0)
-  -oggpagesize       <int>        E.......... Set preferred Ogg page size. (from 0 to 65025) (default 0)
-  -pagesize          <int>        E.......... preferred page size in bytes (deprecated) (from 0 to 65025) (default 0)
   -page_duration     <int64>      E.......... preferred page duration, in microseconds (from 0 to I64_MAX) (default 1000000)
+
+PDV muxer AVOptions:
+  -max_frames        <int>        E.......... maximum number of frames reserved in table (mandatory) (from -1 to 65535) (default -1)
 
 mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -brand             <string>     E.......... Override major brand
@@ -5867,7 +5982,7 @@ mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -moov_size         <int>        E.......... maximum moov size so it can be placed at the begin (from 0 to INT_MAX) (default 0)
   -min_frag_duration <int>        E.......... Minimum fragment duration (from 0 to INT_MAX) (default 0)
   -mov_gamma         <float>      E.......... gamma value for gama atom (from 0 to 10) (default 0)
-  -movie_timescale   <int>        E.......... set movie timescale (from 1 to INT_MAX) (default 1000)
+  -movie_timescale   <int>        E.......... set movie timescale (from 0 to INT_MAX) (default 0)
   -rtpflags          <flags>      E.......... RTP muxer flags (default 0)
      latm                         E.......... Use MP4A-LATM packetization instead of MPEG4-GENERIC for AAC
      rfc2190                      E.......... Use RFC 2190 packetization instead of RFC 4629 for H.263
@@ -5892,7 +6007,7 @@ RTP muxer AVOptions:
      h264_mode0                   E.......... Use mode 0 for H.264 in RTP
      send_bye                     E.......... Send RTCP BYE packets when finishing
   -payload_type      <int>        E.......... Specify RTP payload type (from -1 to 127) (default -1)
-  -ssrc              <int>        E.......... Stream identifier (from INT_MIN to INT_MAX) (default 0)
+  -ssrc              <unsigned>   E.......... Stream identifier (from 0 to UINT32_MAX) (default 0)
   -cname             <string>     E.......... CNAME to include in RTCP SR packets
   -seq               <int>        E.......... Starting sequence number (from -1 to 65535) (default -1)
 
@@ -5931,12 +6046,15 @@ RTSP muxer AVOptions:
   -reorder_queue_size <int>        .D......... set number of packets to buffer for handling of reordered packets (from -1 to INT_MAX) (default -1)
   -buffer_size       <int>        ED......... Underlying protocol send/receive buffer size (from -1 to INT_MAX) (default -1)
   -pkt_size          <int>        E.......... Underlying protocol send packet size (from -1 to INT_MAX) (default 1472)
-  -user_agent        <string>     .D......... override User-Agent header (default "Lavf62.3.100")
+  -user_agent        <string>     .D......... override User-Agent header (default "Lavf63.1.100")
   -ca_file           <string>     ED......... Certificate Authority database file
   -cafile            <string>     ED......... Certificate Authority database file
-  -tls_verify        <int>        ED......... Verify the peer certificate (from 0 to 1) (default 0)
+  -tls_verify        <boolean>    ED......... Verify the peer certificate (default true)
+  -verify            <boolean>    ED......... Verify the peer certificate (default true)
   -cert_file         <string>     ED......... Certificate file
+  -cert              <string>     ED......... Certificate file
   -key_file          <string>     ED......... Private key file
+  -key               <string>     ED......... Private key file
   -verifyhost        <string>     ED......... Verify against a specific hostname
 
 (stream) segment muxer AVOptions:
@@ -6024,8 +6142,6 @@ smooth streaming muxer AVOptions:
 
 Ogg (audio/video/Speex/Opus) muxer AVOptions:
   -serial_offset     <int>        E.......... serial number offset (from 0 to INT_MAX) (default 0)
-  -oggpagesize       <int>        E.......... Set preferred Ogg page size. (from 0 to 65025) (default 0)
-  -pagesize          <int>        E.......... preferred page size in bytes (deprecated) (from 0 to 65025) (default 0)
   -page_duration     <int64>      E.......... preferred page duration, in microseconds (from 0 to I64_MAX) (default 1000000)
 
 spdif AVOptions:
@@ -6082,7 +6198,7 @@ mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -moov_size         <int>        E.......... maximum moov size so it can be placed at the begin (from 0 to INT_MAX) (default 0)
   -min_frag_duration <int>        E.......... Minimum fragment duration (from 0 to INT_MAX) (default 0)
   -mov_gamma         <float>      E.......... gamma value for gama atom (from 0 to 10) (default 0)
-  -movie_timescale   <int>        E.......... set movie timescale (from 1 to INT_MAX) (default 1000)
+  -movie_timescale   <int>        E.......... set movie timescale (from 0 to INT_MAX) (default 0)
   -rtpflags          <flags>      E.......... RTP muxer flags (default 0)
      latm                         E.......... Use MP4A-LATM packetization instead of MPEG4-GENERIC for AAC
      rfc2190                      E.......... Use RFC 2190 packetization instead of RFC 4629 for H.263
@@ -6140,7 +6256,7 @@ mov/mp4/tgp/psp/tg2/ipod/ismv/f4v muxer AVOptions:
   -moov_size         <int>        E.......... maximum moov size so it can be placed at the begin (from 0 to INT_MAX) (default 0)
   -min_frag_duration <int>        E.......... Minimum fragment duration (from 0 to INT_MAX) (default 0)
   -mov_gamma         <float>      E.......... gamma value for gama atom (from 0 to 10) (default 0)
-  -movie_timescale   <int>        E.......... set movie timescale (from 1 to INT_MAX) (default 1000)
+  -movie_timescale   <int>        E.......... set movie timescale (from 0 to INT_MAX) (default 0)
   -rtpflags          <flags>      E.......... RTP muxer flags (default 0)
      latm                         E.......... Use MP4A-LATM packetization instead of MPEG4-GENERIC for AAC
      rfc2190                      E.......... Use RFC 2190 packetization instead of RFC 4629 for H.263
@@ -6207,7 +6323,12 @@ WebP muxer AVOptions:
 
 WHIP muxer AVOptions:
   -handshake_timeout <int>        E.......... Timeout in milliseconds for ICE and DTLS handshake. (from -1 to INT_MAX) (default 5000)
+  -timeout           <duration>   E.......... Set timeout for socket I/O operations (default -0.000001)
   -pkt_size          <int>        E.......... The maximum size, in bytes, of RTP packets that send out (from -1 to INT_MAX) (default 1200)
+  -ts_buffer_size    <int>        E.......... The buffer size, in bytes, of underlying protocol (from -1 to INT_MAX) (default -1)
+  -whip_flags        <flags>      E.......... Set flags affecting WHIP connection behavior (default 0)
+     dtls_active                  E.......... Set dtls role as active
+  -rtp_history       <int>        E.......... The number of RTP history items to store (from 64 to 2048) (default 512)
   -authorization     <string>     E.......... The optional Bearer token for WHIP Authorization
   -cert_file         <string>     E.......... The optional certificate file path for DTLS
   -key_file          <string>     E.......... The optional private key file path for DTLS
@@ -6233,6 +6354,9 @@ Artworx Data Format demuxer AVOptions:
   -linespeed         <int>        .D......... set simulated line speed (bytes per second) (from 1 to INT_MAX) (default 6000)
   -video_size        <image_size> .D......... set video size, such as 640x480 or hd720.
   -framerate         <video_rate> .D......... set framerate (frames per second) (default "25")
+
+generic raw demuxer AVOptions:
+  -raw_packet_size   <int>        .D.........  (from 1 to INT_MAX) (default 1024)
 
 generic raw demuxer AVOptions:
   -raw_packet_size   <int>        .D.........  (from 1 to INT_MAX) (default 1024)
@@ -6287,7 +6411,7 @@ Binary text demuxer AVOptions:
   -framerate         <video_rate> .D......... set framerate (frames per second) (default "25")
 
 bitpacked demuxer AVOptions:
-  -pixel_format      <string>     .D......... set pixel format (default "yuv420p")
+  -pixel_format      <pix_fmt>    .D......... set pixel format (default yuv420p)
   -video_size        <image_size> .D......... set frame size
   -framerate         <video_rate> .D......... set frame rate (default "25")
 
@@ -6322,10 +6446,13 @@ concat demuxer AVOptions:
   -safe              <boolean>    .D......... enable safe mode (default true)
   -auto_convert      <boolean>    .D......... automatically convert bitstream format (default true)
   -segment_time_metadata <boolean>    .D......... output file segment start time and duration as packet metadata (default false)
+  -recursion_depth   <int>        .D......... max recursion depth (from 0 to INT_MAX) (default 10)
 
 dash AVOptions:
   -allowed_extensions <string>     .D......... List of file extensions that dash is allowed to access (default "aac,m4a,m4s,m4v,mov,mp4,webm,ts")
-  -cenc_decryption_key <string>     .D......... Media decryption key (hex)
+  -cenc_decryption_key <string>     .D......... Media default decryption key (hex)
+  -cenc_decryption_keys <string>     .D......... Media decryption keys by KID (hex)
+  -max_reload        <int>        .D......... Maximum number of manifest reloads in get_current_fragment() before giving up (from 0 to INT_MAX) (default 100)
 
 generic raw demuxer AVOptions:
   -raw_packet_size   <int>        .D.........  (from 1 to INT_MAX) (default 1024)
@@ -6441,7 +6568,6 @@ iCE Draw File demuxer AVOptions:
 
 image2 demuxer AVOptions:
   -pattern_type      <int>        .D......... set pattern type (from 0 to INT_MAX) (default 4)
-     glob_sequence   0            .D......... select glob/sequence pattern type
      glob            1            .D......... select glob pattern type
      sequence        2            .D......... select sequence pattern type
      none            3            .D......... disable pattern matching
@@ -6450,7 +6576,7 @@ image2 demuxer AVOptions:
   -ts_from_file      <int>        .D......... set frame timestamp from file's one (from 0 to 2) (default none)
      none            0            .D......... none
      sec             1            .D......... second precision
-     ns              2            .D......... nano second precision
+     ns              2            .D......... nanosecond precision
   -export_path_metadata <boolean>    .D......... enable metadata containing input path information (default false)
   -framerate         <video_rate> .D......... set the video framerate (default "25")
   -pixel_format      <string>     .D......... set video pixel format
@@ -6466,7 +6592,6 @@ imagepipe demuxer AVOptions:
 
 alias_pix demuxer AVOptions:
   -pattern_type      <int>        .D......... set pattern type (from 0 to INT_MAX) (default 4)
-     glob_sequence   0            .D......... select glob/sequence pattern type
      glob            1            .D......... select glob pattern type
      sequence        2            .D......... select sequence pattern type
      none            3            .D......... disable pattern matching
@@ -6475,7 +6600,7 @@ alias_pix demuxer AVOptions:
   -ts_from_file      <int>        .D......... set frame timestamp from file's one (from 0 to 2) (default none)
      none            0            .D......... none
      sec             1            .D......... second precision
-     ns              2            .D......... nano second precision
+     ns              2            .D......... nanosecond precision
   -export_path_metadata <boolean>    .D......... enable metadata containing input path information (default false)
   -framerate         <video_rate> .D......... set the video framerate (default "25")
   -pixel_format      <string>     .D......... set video pixel format
@@ -6484,7 +6609,6 @@ alias_pix demuxer AVOptions:
 
 brender_pix demuxer AVOptions:
   -pattern_type      <int>        .D......... set pattern type (from 0 to INT_MAX) (default 4)
-     glob_sequence   0            .D......... select glob/sequence pattern type
      glob            1            .D......... select glob pattern type
      sequence        2            .D......... select sequence pattern type
      none            3            .D......... disable pattern matching
@@ -6493,7 +6617,7 @@ brender_pix demuxer AVOptions:
   -ts_from_file      <int>        .D......... set frame timestamp from file's one (from 0 to 2) (default none)
      none            0            .D......... none
      sec             1            .D......... second precision
-     ns              2            .D......... nano second precision
+     ns              2            .D......... nanosecond precision
   -export_path_metadata <boolean>    .D......... enable metadata containing input path information (default false)
   -framerate         <video_rate> .D......... set the video framerate (default "25")
   -pixel_format      <string>     .D......... set video pixel format
@@ -6556,7 +6680,8 @@ mov,mp4,m4a,3gp,3g2,mj2 AVOptions:
   -audible_key       <binary>     .D......... AES-128 Key for Audible AAXC files
   -audible_iv        <binary>     .D......... AES-128 IV for Audible AAXC files
   -audible_fixed_key <binary>     .D......... Fixed key used for handling Audible AAX files
-  -decryption_key    <binary>     .D......... The media decryption key (hex)
+  -decryption_key    <binary>     .D......... The default media decryption key (hex)
+  -decryption_keys   <dictionary> .D......... The media decryption keys by KID (hex)
   -enable_drefs      <boolean>    .D.V....... Enable external track support. (default false)
   -max_stts_delta    <int>        .D......... treat offsets above this value as invalid (from 0 to UINT32_MAX) (default 4294487295)
   -interleaved_read  <boolean>    .D......... Interleave packets from multiple tracks at demuxer level (default true)
@@ -6677,7 +6802,8 @@ pcm demuxer AVOptions:
   -ch_layout         <channel_layout> .D.........  (default "mono")
 
 rawvideo demuxer AVOptions:
-  -pixel_format      <string>     .D......... set pixel format (default "yuv420p")
+  -stride            [<int>     ].D......... frame line size in bytes
+  -pixel_format      <pix_fmt>    .D......... set pixel format (default yuv420p)
   -video_size        <image_size> .D......... set frame size
   -framerate         <video_rate> .D......... set frame rate (default "25")
 
@@ -6726,12 +6852,15 @@ RTSP demuxer AVOptions:
   -reorder_queue_size <int>        .D......... set number of packets to buffer for handling of reordered packets (from -1 to INT_MAX) (default -1)
   -buffer_size       <int>        ED......... Underlying protocol send/receive buffer size (from -1 to INT_MAX) (default -1)
   -pkt_size          <int>        E.......... Underlying protocol send packet size (from -1 to INT_MAX) (default 1472)
-  -user_agent        <string>     .D......... override User-Agent header (default "Lavf62.3.100")
+  -user_agent        <string>     .D......... override User-Agent header (default "Lavf63.1.100")
   -ca_file           <string>     ED......... Certificate Authority database file
   -cafile            <string>     ED......... Certificate Authority database file
-  -tls_verify        <int>        ED......... Verify the peer certificate (from 0 to 1) (default 0)
+  -tls_verify        <boolean>    ED......... Verify the peer certificate (default true)
+  -verify            <boolean>    ED......... Verify the peer certificate (default true)
   -cert_file         <string>     ED......... Certificate file
+  -cert              <string>     ED......... Certificate file
   -key_file          <string>     ED......... Private key file
+  -key               <string>     ED......... Private key file
   -verifyhost        <string>     ED......... Verify against a specific hostname
 
 generic raw demuxer AVOptions:
@@ -6812,6 +6941,13 @@ WebM DASH Manifest demuxer AVOptions:
   -live              <boolean>    .D......... flag indicating that the input is a live file that only has the headers. (default false)
   -bandwidth         <int>        .D......... bandwidth of this stream to be specified in the DASH manifest. (from 0 to INT_MAX) (default 0)
 
+Animated WebP demuxer AVOptions:
+  -min_delay         <int>        .D......... minimum valid delay between frames (in milliseconds) (from 0 to 60000) (default 10)
+  -max_webp_delay    <int>        .D......... maximum valid delay between frames (in milliseconds) (from 0 to 1.67772e+07) (default 16777215)
+  -default_delay     <int>        .D......... default delay between frames (in milliseconds) (from 0 to 60000) (default 100)
+  -ignore_loop       <boolean>    .D......... ignore loop setting (default true)
+  -usebgcolor        <boolean>    .D......... use background color from ANIM chunk (default false)
+
 WebVTT demuxer AVOptions:
   -kind              <int>        .D...S..... Set kind of WebVTT track (from 0 to INT_MAX) (default subtitles)
      subtitles       0            .D...S..... WebVTT subtitles kind
@@ -6826,6 +6962,13 @@ eXtended BINary text (XBIN) demuxer AVOptions:
   -linespeed         <int>        .D......... set simulated line speed (bytes per second) (from 1 to INT_MAX) (default 6000)
   -video_size        <image_size> .D......... set video size, such as 640x480 or hd720.
   -framerate         <video_rate> .D......... set framerate (frames per second) (default "25")
+
+imagepipe demuxer AVOptions:
+  -frame_size        <int>        .D......... force frame size in bytes (from 0 to INT_MAX) (default 0)
+  -framerate         <video_rate> .D......... set the video framerate (default "25")
+  -pixel_format      <string>     .D......... set video pixel format
+  -video_size        <image_size> .D......... set video size
+  -loop              <boolean>    .D......... force loop over input file sequence (default false)
 
 imagepipe demuxer AVOptions:
   -frame_size        <int>        .D......... force frame size in bytes (from 0 to INT_MAX) (default 0)
@@ -7187,6 +7330,30 @@ SWScaler AVOptions:
      full_chroma_inp              E..V....... full chroma input
      bitexact                     E..V....... bit-exact mode
      error_diffusion              E..V....... error diffusion dither
+     unstable                     E..V....... allow experimental new code
+     strict                       E..V....... require all metadata to be set
+  -scaler            <int>        E..V....... set scaling algorithm (from 0 to 8) (default auto)
+     auto            0            E..V....... automatic selection
+     bilinear        1            E..V....... bilinear filtering
+     bicubic         2            E..V....... 2-tap cubic B-spline
+     point           3            E..V....... point sampling
+     neighbor        3            E..V....... nearest neighbor
+     area            4            E..V....... area averaging
+     gaussian        5            E..V....... 2-tap gaussian approximation
+     sinc            6            E..V....... unwindowed sinc
+     lanczos         7            E..V....... 3-tap sinc/sinc
+     spline          8            E..V....... 2-tap cubic BC spline
+  -scaler_sub        <int>        E..V....... set subsampling algorithm (from 0 to 8) (default auto)
+     auto            0            E..V....... automatic selection
+     bilinear        1            E..V....... bilinear filtering
+     bicubic         2            E..V....... 2-tap cubic B-spline
+     point           3            E..V....... point sampling
+     neighbor        3            E..V....... nearest neighbor
+     area            4            E..V....... area averaging
+     gaussian        5            E..V....... 2-tap gaussian approximation
+     sinc            6            E..V....... unwindowed sinc
+     lanczos         7            E..V....... 3-tap sinc/sinc
+     spline          8            E..V....... 2-tap cubic BC spline
   -param0            <double>     E..V....... scaler param 0 (from INT_MIN to INT_MAX) (default 123456)
   -param1            <double>     E..V....... scaler param 1 (from INT_MIN to INT_MAX) (default 123456)
   -srcw              <int>        E..V....... source width (from 1 to INT_MAX) (default 16)
@@ -7220,6 +7387,17 @@ SWScaler AVOptions:
      relative_colorimetric 1            E..V....... relative colorimetric clipping
      saturation      2            E..V....... saturation mapping
      absolute_colorimetric 3            E..V....... absolute colorimetric clipping
+  -sws_backends      <flags>      E..V....... set allowed swscale backends (default 0)
+     auto                         E..V....... automatic selection
+     stable                       E..V....... All stable backends
+     unstable                     E..V....... All unstable backends
+     all                          E..V....... All available backends
+     legacy                       E..V....... legacy swscale code
+     c                            E..V....... template-based reference code
+     memcpy                       E..V....... fast path using libc memcpy
+     x86                          E..V....... x86 SIMD kernels
+     aarch64                      E..V....... AArch64 NEON kernels
+     spirv                        E..V....... Vulkan SPIR-V backend
 
 SWResampler AVOptions:
   -isr               <int>        ....A...... set input sample rate (from 0 to INT_MAX) (default 0)
@@ -7348,6 +7526,8 @@ acontrast AVOptions:
    buffer            <duration>   ..FVA...... buffer duration in seconds (default 0)
 
 acrossfade AVOptions:
+   inputs            <int>        ..F.A...... set number of input files to cross fade (from 1 to INT_MAX) (default 2)
+   n                 <int>        ..F.A...... set number of input files to cross fade (from 1 to INT_MAX) (default 2)
    nb_samples        <int64>      ..F.A...... set number of samples for cross fade duration (from 1 to 2.14748e+08) (default 44100)
    ns                <int64>      ..F.A...... set number of samples for cross fade duration (from 1 to 2.14748e+08) (default 44100)
    duration          <duration>   ..F.A...... set cross fade duration (default 0)
@@ -8027,6 +8207,10 @@ aloop AVOptions:
 
 amerge AVOptions:
    inputs            <int>        ..F.A...... specify the number of inputs (from 1 to 64) (default 2)
+   layout_mode       <int>        ..F.A...... method used to determine the output channel layout (from 0 to 2) (default legacy)
+     legacy          0            ..F.A......
+     reset           1            ..F.A......
+     normal          2            ..F.A......
 
 ametadata AVOptions:
    mode              <int>        ..F.A...... set a mode of operation (from 0 to 4) (default select)
@@ -8332,7 +8516,8 @@ asidedata AVOptions:
      SPHERICAL       13           ..F.A...... 
      CONTENT_LIGHT_LEVEL 14           ..F.A...... 
      ICC_PROFILE     15           ..F.A...... 
-     S12M_TIMECOD    16           ..F.A...... 
+     S12M_TIMECOD    16           ..F.A.....P 
+     S12M_TIMECODE   16           ..F.A...... 
      DYNAMIC_HDR_PLUS 17           ..F.A...... 
      REGIONS_OF_INTEREST 18           ..F.A...... 
      VIDEO_ENC_PARAMS 19           ..F.A...... 
@@ -9175,6 +9360,7 @@ loudnorm AVOptions:
      none            0            ..F.A......
      json            1            ..F.A......
      summary         2            ..F.A......
+   stats_file        <string>     ..F.A...... set stats output file
 
 lowpass AVOptions:
    frequency         <double>     ..F.A....T. set frequency (from 0 to 999999) (default 500)
@@ -9726,19 +9912,6 @@ volume AVOptions:
      album           3            ..F.A...... album gain is preferred
    replaygain_preamp <double>     ..F.A...... Apply replaygain pre-amplification (from -15 to 15) (default 0)
    replaygain_noclip <boolean>    ..F.A...... Apply replaygain clipping prevention (default true)
-
-whisper AVOptions:
-   model             <string>     ..F.A...... Path to the whisper.cpp model file
-   language          <string>     ..F.A...... Language for transcription ('auto' for auto-detect) (default "auto")
-   queue             <duration>   ..F.A...... Audio queue size (default 3)
-   use_gpu           <boolean>    ..F.A...... Use GPU for processing (default true)
-   gpu_device        <int>        ..F.A...... GPU device to use (from 0 to INT_MAX) (default 0)
-   destination       <string>     ..F.A...... Output destination (default "")
-   format            <string>     ..F.A...... Output format (text|srt|json) (default "text")
-   vad_model         <string>     ..F.A...... Path to the VAD model file
-   vad_threshold     <float>      ..F.A...... VAD threshold (from 0 to 1) (default 0.5)
-   vad_min_speech_duration <duration>   ..F.A...... Minimum speech duration for VAD (default 0.1)
-   vad_min_silence_duration <duration>   ..F.A...... Minimum silence duration for VAD (default 0.5)
 
 aevalsrc AVOptions:
    exprs             <string>     ..F.A...... set the '|'-separated list of channels expressions
@@ -10460,25 +10633,225 @@ framesync AVOptions:
 
 blend_vulkan AVOptions:
    c0_mode           <int>        ..FV....... set component #0 blend mode (from 0 to 39) (default normal)
-     normal          0            ..FV....... 
+     addition        1            ..FV....... 
+     addition128     28           ..FV....... 
+     grainmerge      28           ..FV....... 
+     and             2            ..FV....... 
+     average         3            ..FV....... 
+     burn            4            ..FV....... 
+     darken          5            ..FV....... 
+     difference      6            ..FV....... 
+     difference128   7            ..FV....... 
+     grainextract    7            ..FV....... 
+     divide          8            ..FV....... 
+     dodge           9            ..FV....... 
+     exclusion       10           ..FV....... 
+     extremity       32           ..FV....... 
+     freeze          31           ..FV....... 
+     glow            27           ..FV....... 
+     hardlight       11           ..FV....... 
+     hardmix         25           ..FV....... 
+     heat            30           ..FV....... 
+     lighten         12           ..FV....... 
+     linearlight     26           ..FV....... 
      multiply        13           ..FV....... 
+     multiply128     29           ..FV....... 
+     negation        14           ..FV....... 
+     normal          0            ..FV....... 
+     or              15           ..FV....... 
+     overlay         16           ..FV....... 
+     phoenix         17           ..FV....... 
+     pinlight        18           ..FV....... 
+     reflect         19           ..FV....... 
+     screen          20           ..FV....... 
+     softlight       21           ..FV....... 
+     subtract        22           ..FV....... 
+     vividlight      23           ..FV....... 
+     xor             24           ..FV....... 
+     softdifference  33           ..FV....... 
+     geometric       34           ..FV....... 
+     harmonic        35           ..FV....... 
+     bleach          36           ..FV....... 
+     stain           37           ..FV....... 
+     interpolate     38           ..FV....... 
+     hardoverlay     39           ..FV....... 
    c1_mode           <int>        ..FV....... set component #1 blend mode (from 0 to 39) (default normal)
-     normal          0            ..FV....... 
+     addition        1            ..FV....... 
+     addition128     28           ..FV....... 
+     grainmerge      28           ..FV....... 
+     and             2            ..FV....... 
+     average         3            ..FV....... 
+     burn            4            ..FV....... 
+     darken          5            ..FV....... 
+     difference      6            ..FV....... 
+     difference128   7            ..FV....... 
+     grainextract    7            ..FV....... 
+     divide          8            ..FV....... 
+     dodge           9            ..FV....... 
+     exclusion       10           ..FV....... 
+     extremity       32           ..FV....... 
+     freeze          31           ..FV....... 
+     glow            27           ..FV....... 
+     hardlight       11           ..FV....... 
+     hardmix         25           ..FV....... 
+     heat            30           ..FV....... 
+     lighten         12           ..FV....... 
+     linearlight     26           ..FV....... 
      multiply        13           ..FV....... 
+     multiply128     29           ..FV....... 
+     negation        14           ..FV....... 
+     normal          0            ..FV....... 
+     or              15           ..FV....... 
+     overlay         16           ..FV....... 
+     phoenix         17           ..FV....... 
+     pinlight        18           ..FV....... 
+     reflect         19           ..FV....... 
+     screen          20           ..FV....... 
+     softlight       21           ..FV....... 
+     subtract        22           ..FV....... 
+     vividlight      23           ..FV....... 
+     xor             24           ..FV....... 
+     softdifference  33           ..FV....... 
+     geometric       34           ..FV....... 
+     harmonic        35           ..FV....... 
+     bleach          36           ..FV....... 
+     stain           37           ..FV....... 
+     interpolate     38           ..FV....... 
+     hardoverlay     39           ..FV....... 
    c2_mode           <int>        ..FV....... set component #2 blend mode (from 0 to 39) (default normal)
-     normal          0            ..FV....... 
+     addition        1            ..FV....... 
+     addition128     28           ..FV....... 
+     grainmerge      28           ..FV....... 
+     and             2            ..FV....... 
+     average         3            ..FV....... 
+     burn            4            ..FV....... 
+     darken          5            ..FV....... 
+     difference      6            ..FV....... 
+     difference128   7            ..FV....... 
+     grainextract    7            ..FV....... 
+     divide          8            ..FV....... 
+     dodge           9            ..FV....... 
+     exclusion       10           ..FV....... 
+     extremity       32           ..FV....... 
+     freeze          31           ..FV....... 
+     glow            27           ..FV....... 
+     hardlight       11           ..FV....... 
+     hardmix         25           ..FV....... 
+     heat            30           ..FV....... 
+     lighten         12           ..FV....... 
+     linearlight     26           ..FV....... 
      multiply        13           ..FV....... 
+     multiply128     29           ..FV....... 
+     negation        14           ..FV....... 
+     normal          0            ..FV....... 
+     or              15           ..FV....... 
+     overlay         16           ..FV....... 
+     phoenix         17           ..FV....... 
+     pinlight        18           ..FV....... 
+     reflect         19           ..FV....... 
+     screen          20           ..FV....... 
+     softlight       21           ..FV....... 
+     subtract        22           ..FV....... 
+     vividlight      23           ..FV....... 
+     xor             24           ..FV....... 
+     softdifference  33           ..FV....... 
+     geometric       34           ..FV....... 
+     harmonic        35           ..FV....... 
+     bleach          36           ..FV....... 
+     stain           37           ..FV....... 
+     interpolate     38           ..FV....... 
+     hardoverlay     39           ..FV....... 
    c3_mode           <int>        ..FV....... set component #3 blend mode (from 0 to 39) (default normal)
-     normal          0            ..FV....... 
+     addition        1            ..FV....... 
+     addition128     28           ..FV....... 
+     grainmerge      28           ..FV....... 
+     and             2            ..FV....... 
+     average         3            ..FV....... 
+     burn            4            ..FV....... 
+     darken          5            ..FV....... 
+     difference      6            ..FV....... 
+     difference128   7            ..FV....... 
+     grainextract    7            ..FV....... 
+     divide          8            ..FV....... 
+     dodge           9            ..FV....... 
+     exclusion       10           ..FV....... 
+     extremity       32           ..FV....... 
+     freeze          31           ..FV....... 
+     glow            27           ..FV....... 
+     hardlight       11           ..FV....... 
+     hardmix         25           ..FV....... 
+     heat            30           ..FV....... 
+     lighten         12           ..FV....... 
+     linearlight     26           ..FV....... 
      multiply        13           ..FV....... 
+     multiply128     29           ..FV....... 
+     negation        14           ..FV....... 
+     normal          0            ..FV....... 
+     or              15           ..FV....... 
+     overlay         16           ..FV....... 
+     phoenix         17           ..FV....... 
+     pinlight        18           ..FV....... 
+     reflect         19           ..FV....... 
+     screen          20           ..FV....... 
+     softlight       21           ..FV....... 
+     subtract        22           ..FV....... 
+     vividlight      23           ..FV....... 
+     xor             24           ..FV....... 
+     softdifference  33           ..FV....... 
+     geometric       34           ..FV....... 
+     harmonic        35           ..FV....... 
+     bleach          36           ..FV....... 
+     stain           37           ..FV....... 
+     interpolate     38           ..FV....... 
+     hardoverlay     39           ..FV....... 
    all_mode          <int>        ..FV....... set blend mode for all components (from -1 to 39) (default -1)
-     normal          0            ..FV....... 
+     addition        1            ..FV....... 
+     addition128     28           ..FV....... 
+     grainmerge      28           ..FV....... 
+     and             2            ..FV....... 
+     average         3            ..FV....... 
+     burn            4            ..FV....... 
+     darken          5            ..FV....... 
+     difference      6            ..FV....... 
+     difference128   7            ..FV....... 
+     grainextract    7            ..FV....... 
+     divide          8            ..FV....... 
+     dodge           9            ..FV....... 
+     exclusion       10           ..FV....... 
+     extremity       32           ..FV....... 
+     freeze          31           ..FV....... 
+     glow            27           ..FV....... 
+     hardlight       11           ..FV....... 
+     hardmix         25           ..FV....... 
+     heat            30           ..FV....... 
+     lighten         12           ..FV....... 
+     linearlight     26           ..FV....... 
      multiply        13           ..FV....... 
-   c0_opacity        <double>     ..FV....... set color component #0 opacity (from 0 to 1) (default 1)
-   c1_opacity        <double>     ..FV....... set color component #1 opacity (from 0 to 1) (default 1)
-   c2_opacity        <double>     ..FV....... set color component #2 opacity (from 0 to 1) (default 1)
-   c3_opacity        <double>     ..FV....... set color component #3 opacity (from 0 to 1) (default 1)
-   all_opacity       <double>     ..FV....... set opacity for all color components (from 0 to 1) (default 1)
+     multiply128     29           ..FV....... 
+     negation        14           ..FV....... 
+     normal          0            ..FV....... 
+     or              15           ..FV....... 
+     overlay         16           ..FV....... 
+     phoenix         17           ..FV....... 
+     pinlight        18           ..FV....... 
+     reflect         19           ..FV....... 
+     screen          20           ..FV....... 
+     softlight       21           ..FV....... 
+     subtract        22           ..FV....... 
+     vividlight      23           ..FV....... 
+     xor             24           ..FV....... 
+     softdifference  33           ..FV....... 
+     geometric       34           ..FV....... 
+     harmonic        35           ..FV....... 
+     bleach          36           ..FV....... 
+     stain           37           ..FV....... 
+     interpolate     38           ..FV....... 
+     hardoverlay     39           ..FV....... 
+   c0_opacity        <float>      ..FV....... set color component #0 opacity (from 0 to 1) (default 1)
+   c1_opacity        <float>      ..FV....... set color component #1 opacity (from 0 to 1) (default 1)
+   c2_opacity        <float>      ..FV....... set color component #2 opacity (from 0 to 1) (default 1)
+   c3_opacity        <float>      ..FV....... set color component #3 opacity (from 0 to 1) (default 1)
+   all_opacity       <float>      ..FV....... set opacity for all color components (from 0 to 1) (default 1)
 
 blockdetect AVOptions:
    period_min        <int>        ..FV....... Minimum period to search for (from 2 to 32) (default 3)
@@ -10862,7 +11235,7 @@ colorspace AVOptions:
      mpeg            1            ..FV....... 
      pc              2            ..FV....... 
      jpeg            2            ..FV....... 
-   primaries         <int>        ..FV....... Output color primaries (from 0 to 22) (default 2)
+   primaries         <int>        ..FV....... Output color primaries (from 0 to 256) (default 2)
      bt709           1            ..FV....... 
      bt470m          4            ..FV....... 
      bt470bg         5            ..FV....... 
@@ -10875,7 +11248,8 @@ colorspace AVOptions:
      bt2020          9            ..FV....... 
      jedec-p22       22           ..FV....... 
      ebu3213         22           ..FV....... 
-   trc               <int>        ..FV....... Output transfer characteristics (from 0 to 18) (default 2)
+     vgamut          256          ..FV....... 
+   trc               <int>        ..FV....... Output transfer characteristics (from 0 to 256) (default 2)
      bt709           1            ..FV....... 
      bt470m          4            ..FV....... 
      gamma22         4            ..FV....... 
@@ -10890,6 +11264,7 @@ colorspace AVOptions:
      iec61966-2-4    11           ..FV....... 
      bt2020-10       14           ..FV....... 
      bt2020-12       15           ..FV....... 
+     vlog            256          ..FV....... 
    format            <int>        ..FV....... Output pixel format (from -1 to 161) (default -1)
      yuv420p         0            ..FV....... 
      yuv420p10       62           ..FV....... 
@@ -10908,6 +11283,9 @@ colorspace AVOptions:
      bradford        0            ..FV....... 
      vonkries        1            ..FV....... 
      identity        2            ..FV....... 
+   clipgamut         <int>        ..FV....... Controls how to clip out-of-gamut colors that arise as a result of colorspace conversion. (from 0 to 1) (default none)
+     none            0            ..FV....... 
+     rgb             1            ..FV....... 
    iall              <int>        ..FV....... Set all input color properties together (from 0 to 8) (default 0)
      bt470m          1            ..FV....... 
      bt470bg         2            ..FV....... 
@@ -10932,7 +11310,7 @@ colorspace AVOptions:
      mpeg            1            ..FV....... 
      pc              2            ..FV....... 
      jpeg            2            ..FV....... 
-   iprimaries        <int>        ..FV....... Input color primaries (from 0 to 22) (default 2)
+   iprimaries        <int>        ..FV....... Input color primaries (from 0 to 256) (default 2)
      bt709           1            ..FV....... 
      bt470m          4            ..FV....... 
      bt470bg         5            ..FV....... 
@@ -10945,7 +11323,8 @@ colorspace AVOptions:
      bt2020          9            ..FV....... 
      jedec-p22       22           ..FV....... 
      ebu3213         22           ..FV....... 
-   itrc              <int>        ..FV....... Input transfer characteristics (from 0 to 18) (default 2)
+     vgamut          256          ..FV....... 
+   itrc              <int>        ..FV....... Input transfer characteristics (from 0 to 256) (default 2)
      bt709           1            ..FV....... 
      bt470m          4            ..FV....... 
      gamma22         4            ..FV....... 
@@ -10960,6 +11339,7 @@ colorspace AVOptions:
      iec61966-2-4    11           ..FV....... 
      bt2020-10       14           ..FV....... 
      bt2020-12       15           ..FV....... 
+     vlog            256          ..FV....... 
 
 colorspace_cuda AVOptions:
    range             <int>        ..FV....... Output video range (from 0 to 2) (default 0)
@@ -11233,6 +11613,18 @@ deinterlace_qsv AVOptions:
    mode              <int>        ..FV....... set deinterlace mode (from 1 to 2) (default advanced)
      bob             1            ..FV....... bob algorithm
      advanced        2            ..FV....... Motion adaptive algorithm
+
+deinterlace_d3d12 AVOptions:
+   method            <int>        ..FV....... Deinterlacing method (from 0 to 2) (default default)
+     default         0            ..FV....... Use best available deinterlacing method
+     bob             1            ..FV....... Bob deinterlacing (simple field interpolation)
+     custom          2            ..FV....... Driver-defined advanced deinterlacing
+   mode              <int>        ..FV....... Specify the interlacing mode (from 0 to 1) (default frame)
+     frame           0            ..FV....... Send one frame for each frame
+     field           1            ..FV....... Send one frame for each field
+   deint             <int>        ..FV....... Specify which frames to deinterlace (from 0 to 1) (default all)
+     all             0            ..FV....... Deinterlace all frames
+     interlaced      1            ..FV....... Only deinterlace frames marked as interlaced
 
 deinterlace_vaapi AVOptions:
    mode              <int>        ..FV....... Deinterlacing mode (from 0 to 4) (default default)
@@ -11701,8 +12093,8 @@ find_rect AVOptions:
    mipmaps           <int>        ..FV....... set mipmaps (from 1 to 5) (default 3)
    xmin              <int>        ..FV.......  (from 0 to INT_MAX) (default 0)
    ymin              <int>        ..FV.......  (from 0 to INT_MAX) (default 0)
-   xmax              <int>        ..FV.......  (from 0 to INT_MAX) (default 0)
-   ymax              <int>        ..FV.......  (from 0 to INT_MAX) (default 0)
+   xmax              <int>        ..FV.......  (from 0 to INT_MAX) (default INT_MAX)
+   ymax              <int>        ..FV.......  (from 0 to INT_MAX) (default INT_MAX)
    discard           <boolean>    ..FV.......  (default false)
 
 flip_vulkan AVOptions:
@@ -11723,6 +12115,7 @@ floodfill AVOptions:
    pix_fmts          <string>     ..FV....... A '|'-separated list of pixel formats
    color_spaces      <string>     ..FV....... A '|'-separated list of color spaces
    color_ranges      <string>     ..FV....... A '|'-separated list of color ranges
+   alpha_modes       <string>     ..FV....... A '|'-separated list of alpha modes
 
 fps AVOptions:
    fps               <string>     ..FV....... A string describing desired output framerate (default "25")
@@ -12205,6 +12598,16 @@ libplacebo AVOptions:
    reset_sar         <boolean>    ..FV....... force SAR normalization to 1:1 by adjusting pos_x/y/w/h (default false)
    normalize_sar     <boolean>    ..FV....... like reset_sar, but pad/crop instead of stretching the video (default false)
    pad_crop_ratio    <float>      ..FV.....T. ratio between padding and cropping when normalizing SAR (0=pad, 1=crop) (from 0 to 1) (default 0)
+   fit_mode          <int>        ..FV....... Content fit strategy for placing input layers in the output (from 0 to 4) (default fill)
+     fill            0            ..FV....... Stretch content, ignoring aspect ratio
+     contain         1            ..FV....... Stretch content, padding to preserve aspect
+     cover           2            ..FV....... Stretch content, cropping to preserve aspect
+     none            3            ..FV....... Keep input unscaled, padding and cropping as needed
+     place           3            ..FV....... Keep input unscaled, padding and cropping as needed
+     scale_down      4            ..FV....... Downscale only if larger, padding to preserve aspect
+   fit_sense         <int>        ..FV....... Output size strategy (for the base layer only) (from 0 to 1) (default target)
+     target          0            ..FV....... Computed resolution is the exact output size
+     constraint      1            ..FV....... Computed resolution constrains the output size
    fillcolor         <color>      ..FV.....T. Background fill color (default "black@0")
    corner_rounding   <float>      ..FV.....T. Corner rounding radius (from 0 to 1) (default 0)
    lut               <string>     ..FV....... Path to custom LUT file to apply
@@ -12237,7 +12640,7 @@ libplacebo AVOptions:
      full            2            ..FV.......
      pc              2            ..FV.......
      jpeg            2            ..FV.......
-   color_primaries   <int>        ..FV.....T. select color primaries (from -1 to 22) (default auto)
+   color_primaries   <int>        ..FV.....T. select color primaries (from -1 to 256) (default auto)
      auto            -1           ..FV....... keep the same color primaries
      bt709           1            ..FV.......
      unknown         2            ..FV.......
@@ -12252,11 +12655,14 @@ libplacebo AVOptions:
      smpte432        12           ..FV.......
      jedec-p22       22           ..FV.......
      ebu3213         22           ..FV.......
-   color_trc         <int>        ..FV.....T. select color transfer (from -1 to 18) (default auto)
+     vgamut          256          ..FV.......
+   color_trc         <int>        ..FV.....T. select color transfer (from -1 to 256) (default auto)
      auto            -1           ..FV....... keep the same color transfer
      bt709           1            ..FV.......
      unknown         2            ..FV.......
+     gamma22         4            ..FV.......
      bt470m          4            ..FV.......
+     gamma28         5            ..FV.......
      bt470bg         5            ..FV.......
      smpte170m       6            ..FV.......
      smpte240m       7            ..FV.......
@@ -12268,12 +12674,29 @@ libplacebo AVOptions:
      bt2020-12       15           ..FV.......
      smpte2084       16           ..FV.......
      arib-std-b67    18           ..FV.......
+     vlog            256          ..FV.......
+   chroma_location   <int>        ..FV.....T. select chroma location (from -1 to 6) (default auto)
+     auto            -1           ..FV....... keep the same chroma location
+     unspecified     0            ..FV.......
+     unknown         0            ..FV.......
+     left            1            ..FV.......
+     center          2            ..FV.......
+     topleft         3            ..FV.......
+     top             4            ..FV.......
+     bottomleft      5            ..FV.......
+     bottom          6            ..FV.......
    rotate            <int>        ..FV.....T. rotate the input clockwise (from 0 to 4) (default 0)
      0               0            ..FV.......
      90              1            ..FV.......
      180             2            ..FV.......
      270             3            ..FV.......
      360             4            ..FV.......
+   alpha_mode        <int>        ..FV.....T. select alpha moda (from -1 to 2) (default auto)
+     auto            -1           ..FV.....T. keep the same alpha mode
+     unspecified     0            ..FV.....T.
+     unknown         0            ..FV.....T.
+     premultiplied   1            ..FV.....T.
+     straight        2            ..FV.....T.
    upscaler          <string>     ..FV.....T. Upscaler function (default "spline36")
    downscaler        <string>     ..FV.....T. Downscaler function (default "mitchell")
    frame_mixer       <string>     ..FV.....T. Frame mixing function (default "none")
@@ -12285,6 +12708,7 @@ libplacebo AVOptions:
      weave           0            ..FV....... Weave fields together (no-op)
      bob             1            ..FV....... Naive bob deinterlacing
      yadif           2            ..FV....... Yet another deinterlacing filter
+     bwdif           3            ..FV....... Bob weaver deinterlacing filter
    skip_spatial_check <boolean>    ..FV.....T. Skip yadif spatial check (default false)
    send_fields       <boolean>    ..FV.....T. Output a frame for each field (default false)
    deband            <boolean>    ..FV.....T. Enable debanding (default false)
@@ -12297,10 +12721,11 @@ libplacebo AVOptions:
    saturation        <float>      ..FV.....T. Saturation gain (from 0 to 16) (default 1)
    hue               <float>      ..FV.....T. Hue shift (from -3.14159 to 3.14159) (default 0)
    gamma             <float>      ..FV.....T. Gamma adjustment (from 0 to 16) (default 1)
+   temperature       <float>      ..FV.....T. Color temperature adjustment (kelvin) (from 1667 to 25000) (default 6500)
    peak_detect       <boolean>    ..FV.....T. Enable dynamic peak detection for HDR tone-mapping (default true)
-   smoothing_period  <float>      ..FV.....T. Peak detection smoothing period (from 0 to 1000) (default 100)
-   scene_threshold_low <float>      ..FV.....T. Scene change low threshold (from -1 to 100) (default 5.5)
-   scene_threshold_high <float>      ..FV.....T. Scene change high threshold (from -1 to 100) (default 10)
+   smoothing_period  <float>      ..FV.....T. Peak detection smoothing period (from 0 to 1000) (default 20)
+   scene_threshold_low <float>      ..FV.....T. Scene change low threshold (from -1 to 100) (default 1)
+   scene_threshold_high <float>      ..FV.....T. Scene change high threshold (from -1 to 100) (default 3)
    percentile        <float>      ..FV.....T. Peak detection percentile (from 0 to 100) (default 99.995)
    gamut_mode        <int>        ..FV.....T. Gamut-mapping mode (from 0 to 8) (default perceptual)
      clip            0            ..FV....... Hard-clip (RGB per-channel)
@@ -12542,6 +12967,9 @@ mestimate AVOptions:
    mb_size           <int>        ..FV....... macroblock size (from 8 to INT_MAX) (default 16)
    search_param      <int>        ..FV....... search parameter (from 4 to INT_MAX) (default 7)
 
+mestimate_d3d12 AVOptions:
+   mb_size           <int>        ..FV....... macroblock size, only 8 and 16 are supported (from 8 to 16) (default 16)
+
 metadata AVOptions:
    mode              <int>        ..FV....... set a mode of operation (from 0 to 4) (default select)
      select          0            ..FV....... select frame
@@ -12688,14 +13116,14 @@ nlmeans_opencl AVOptions:
    rc                <int>        ..FV....... research window for chroma planes (from 0 to 99) (default 0)
 
 nlmeans_vulkan AVOptions:
-   s                 <double>     ..FV....... denoising strength for all components (from 1 to 100) (default 1)
+   s                 <double>     ..FV....... denoising strength for all components (from 0 to 100) (default 1)
    p                 <int>        ..FV....... patch size for all components (from 0 to 99) (default 7)
-   r                 <int>        ..FV....... research window radius (from 0 to 99) (default 15)
-   t                 <int>        ..FV....... parallelism (from 1 to 168) (default 36)
-   s1                <double>     ..FV....... denoising strength for component 1 (from 1 to 100) (default 1)
-   s2                <double>     ..FV....... denoising strength for component 2 (from 1 to 100) (default 1)
-   s3                <double>     ..FV....... denoising strength for component 3 (from 1 to 100) (default 1)
-   s4                <double>     ..FV....... denoising strength for component 4 (from 1 to 100) (default 1)
+   r                 <int>        ..FV....... research window size (from 0 to 99) (default 15)
+   t                 <int>        ..FV....... parallelism (from 1 to 64) (default 8)
+   s1                <double>     ..FV....... denoising strength for component 1 (from 0 to 100) (default nan)
+   s2                <double>     ..FV....... denoising strength for component 2 (from 0 to 100) (default nan)
+   s3                <double>     ..FV....... denoising strength for component 3 (from 0 to 100) (default nan)
+   s4                <double>     ..FV....... denoising strength for component 4 (from 0 to 100) (default nan)
    p1                <int>        ..FV....... patch size for component 1 (from 0 to 99) (default 0)
    p2                <int>        ..FV....... patch size for component 2 (from 0 to 99) (default 0)
    p3                <int>        ..FV....... patch size for component 3 (from 0 to 99) (default 0)
@@ -12747,6 +13175,7 @@ nnedi AVOptions:
    pix_fmts          <string>     ..FV....... A '|'-separated list of pixel formats
    color_spaces      <string>     ..FV....... A '|'-separated list of color spaces
    color_ranges      <string>     ..FV....... A '|'-separated list of color ranges
+   alpha_modes       <string>     ..FV....... A '|'-separated list of alpha modes
 
 noise AVOptions:
    all_seed          <int>        ..FV....... set component #0 noise seed (from -1 to INT_MAX) (default -1)
@@ -12859,8 +13288,10 @@ overlay AVOptions:
      gbrp            7            ..FV....... 
      auto            8            ..FV....... 
    repeatlast        <boolean>    ..FV....... repeat overlay of the last overlay frame (default true)
-   alpha             <int>        ..FV....... alpha format (from 0 to 1) (default straight)
-     straight        0            ..FV....... 
+   alpha             <int>        ..FV....... alpha format (from 0 to 2) (default auto)
+     auto            0            ..FV....... 
+     unknown         0            ..FV....... 
+     straight        2            ..FV....... 
      premultiplied   1            ..FV....... 
 
 framesync AVOptions:
@@ -13107,6 +13538,10 @@ pp7 AVOptions:
    planes            <int>        ..FV....... set planes (from 0 to 15) (default 15)
    inplace           <boolean>    ..FV....... enable inplace mode (default false)
 
+(un)premultiply AVOptions:
+   planes            <int>        ..FV....... set planes (from 0 to 15) (default 15)
+   inplace           <boolean>    ..FV....... enable inplace mode (default false)
+
 kirsch/prewitt/roberts/scharr/sobel AVOptions:
    planes            <int>        ..FV.....T. set planes to filter (from 0 to 15) (default 15)
    scale             <float>      ..FV.....T. set scale (from 0 to 65535) (default 1)
@@ -13335,19 +13770,23 @@ scale AVOptions:
      bt601           5            ..FV.......
      bt470           5            ..FV.......
      smpte170m       5            ..FV.......
+     bt470bg         5            ..FV.......
      bt709           1            ..FV.......
      fcc             4            ..FV.......
      smpte240m       7            ..FV.......
      bt2020          9            ..FV.......
+     bt2020nc        9            ..FV.......
    out_color_matrix  <int>        ..FV....... set output YCbCr type (from 0 to 17) (default 2)
      auto            -1           ..FV.......
      bt601           5            ..FV.......
      bt470           5            ..FV.......
      smpte170m       5            ..FV.......
+     bt470bg         5            ..FV.......
      bt709           1            ..FV.......
      fcc             4            ..FV.......
      smpte240m       7            ..FV.......
      bt2020          9            ..FV.......
+     bt2020nc        9            ..FV.......
    in_range          <int>        ..FV....... set input color range (from 0 to 2) (default auto)
      auto            0            ..FV.......
      unknown         0            ..FV.......
@@ -13487,6 +13926,30 @@ SWScaler AVOptions:
      full_chroma_inp              E..V....... full chroma input
      bitexact                     E..V....... bit-exact mode
      error_diffusion              E..V....... error diffusion dither
+     unstable                     E..V....... allow experimental new code
+     strict                       E..V....... require all metadata to be set
+  -scaler            <int>        E..V....... set scaling algorithm (from 0 to 8) (default auto)
+     auto            0            E..V....... automatic selection
+     bilinear        1            E..V....... bilinear filtering
+     bicubic         2            E..V....... 2-tap cubic B-spline
+     point           3            E..V....... point sampling
+     neighbor        3            E..V....... nearest neighbor
+     area            4            E..V....... area averaging
+     gaussian        5            E..V....... 2-tap gaussian approximation
+     sinc            6            E..V....... unwindowed sinc
+     lanczos         7            E..V....... 3-tap sinc/sinc
+     spline          8            E..V....... 2-tap cubic BC spline
+  -scaler_sub        <int>        E..V....... set subsampling algorithm (from 0 to 8) (default auto)
+     auto            0            E..V....... automatic selection
+     bilinear        1            E..V....... bilinear filtering
+     bicubic         2            E..V....... 2-tap cubic B-spline
+     point           3            E..V....... point sampling
+     neighbor        3            E..V....... nearest neighbor
+     area            4            E..V....... area averaging
+     gaussian        5            E..V....... 2-tap gaussian approximation
+     sinc            6            E..V....... unwindowed sinc
+     lanczos         7            E..V....... 3-tap sinc/sinc
+     spline          8            E..V....... 2-tap cubic BC spline
   -param0            <double>     E..V....... scaler param 0 (from INT_MIN to INT_MAX) (default 123456)
   -param1            <double>     E..V....... scaler param 1 (from INT_MIN to INT_MAX) (default 123456)
   -srcw              <int>        E..V....... source width (from 1 to INT_MAX) (default 16)
@@ -13520,6 +13983,17 @@ SWScaler AVOptions:
      relative_colorimetric 1            E..V....... relative colorimetric clipping
      saturation      2            E..V....... saturation mapping
      absolute_colorimetric 3            E..V....... absolute colorimetric clipping
+  -sws_backends      <flags>      E..V....... set allowed swscale backends (default 0)
+     auto                         E..V....... automatic selection
+     stable                       E..V....... All stable backends
+     unstable                     E..V....... All unstable backends
+     all                          E..V....... All available backends
+     legacy                       E..V....... legacy swscale code
+     c                            E..V....... template-based reference code
+     memcpy                       E..V....... fast path using libc memcpy
+     x86                          E..V....... x86 SIMD kernels
+     aarch64                      E..V....... AArch64 NEON kernels
+     spirv                        E..V....... Vulkan SPIR-V backend
 
 framesync AVOptions:
    eof_action        <int>        ..FV....... Action to take when encountering EOF from secondary input  (from 0 to 2) (default repeat)
@@ -13543,10 +14017,13 @@ vpp_amf AVOptions:
      bt601           0            ..FV....... BT.601
      bt709           1            ..FV....... BT.709
      bt2020          2            ..FV....... BT.2020
-   color_range       <int>        ..FV....... Color range (from 0 to 2) (default 0)
+   in_color_range    <int>        ..FV....... Input color range (from 0 to 2) (default 0)
      studio          1            ..FV....... Studio
      full            2            ..FV....... Full
-   primaries         <int>        ..FV....... Output color primaries (from 0 to 22) (default 0)
+   out_color_range   <int>        ..FV....... Output color range (from 0 to 2) (default 0)
+     studio          1            ..FV....... Studio
+     full            2            ..FV....... Full
+   in_primaries      <int>        ..FV....... Input color primaries (from 0 to 22) (default 0)
      bt709           1            ..FV....... BT.709
      bt470m          4            ..FV....... BT.470M
      bt470bg         5            ..FV....... BT.470BG
@@ -13558,7 +14035,36 @@ vpp_amf AVOptions:
      smpte431        11           ..FV....... SMPTE431
      smpte432        12           ..FV....... SMPTE432
      jedec-p22       22           ..FV....... JEDEC_P22
-   trc               <int>        ..FV....... Output transfer characteristics (from 0 to 18) (default 0)
+   out_primaries     <int>        ..FV....... Output color primaries (from 0 to 22) (default 0)
+     bt709           1            ..FV....... BT.709
+     bt470m          4            ..FV....... BT.470M
+     bt470bg         5            ..FV....... BT.470BG
+     smpte170m       6            ..FV....... SMPTE170M
+     smpte240m       7            ..FV....... SMPTE240M
+     film            8            ..FV....... FILM
+     bt2020          9            ..FV....... BT2020
+     smpte428        10           ..FV....... SMPTE428
+     smpte431        11           ..FV....... SMPTE431
+     smpte432        12           ..FV....... SMPTE432
+     jedec-p22       22           ..FV....... JEDEC_P22
+   in_trc            <int>        ..FV....... Input transfer characteristics (from 0 to 18) (default 0)
+     bt709           1            ..FV....... BT.709
+     gamma22         4            ..FV....... GAMMA22
+     gamma28         5            ..FV....... GAMMA28
+     smpte170m       6            ..FV....... SMPTE170M
+     smpte240m       7            ..FV....... SMPTE240M
+     linear          8            ..FV....... Linear
+     log             9            ..FV....... LOG
+     log-sqrt        10           ..FV....... LOG_SQRT
+     iec61966-2-4    11           ..FV....... IEC61966_2_4
+     bt1361-ecg      12           ..FV....... BT1361_ECG
+     iec61966-2-1    13           ..FV....... IEC61966_2_1
+     bt2020-10       14           ..FV....... BT.2020_10
+     bt2020-12       15           ..FV....... BT.2020-12
+     smpte2084       16           ..FV....... SMPTE2084
+     smpte428        17           ..FV....... SMPTE428
+     arib-std-b67    18           ..FV....... ARIB_STD_B67
+   out_trc           <int>        ..FV....... Output transfer characteristics (from 0 to 18) (default 0)
      bt709           1            ..FV....... BT.709
      gamma22         4            ..FV....... GAMMA22
      gamma28         5            ..FV....... GAMMA28
@@ -13596,6 +14102,24 @@ sr_amf AVOptions:
      point           3            ..FV....... Point
      sr1-1           4            ..FV....... Video SR1.1
 
+frc_amf AVOptions:
+   engine_type       <int>        ..FV....... Engine type (from -1 to 3) (default -1)
+     dx11            3            ..FV....... DirectX 11
+     dx12            1            ..FV....... DirectX 12
+   enable            <boolean>    ..FV....... Enable FRC (default true)
+   fallback_mode     <int>        ..FV....... Fallback behavior in case of low interpolation confidence (from 0 to 1) (default blend)
+     duplicate       0            ..FV....... Duplicate frame
+     blend           1            ..FV....... Blend two frames together
+   indicator         <boolean>    ..FV....... Show FRC indicator square in the top left corner of the video. (default false)
+   profile           <int>        ..FV....... Level of hierarchical motion search (from 0 to 2) (default high)
+     low             0            ..FV....... Less levels of hierarchical motion search. Only recommended for extremely low resolutions.
+     high            1            ..FV....... Recommended for any resolution up to 1440p.
+     super           2            ..FV....... More levels of hierarchical motion search. Recommended for resolutions 1440p or higher.
+   mv_search_mode    <int>        ..FV....... Performance mode of the motion search (from 0 to 1) (default native)
+     native          0            ..FV....... Conduct motion search on the full resolution of source images.
+     performance     1            ..FV....... Conduct motion search on the down scaled source images. Recommended for APU or low end GPU for better performance.
+   use_future_frame  <boolean>    ..FV....... Enable dependency on future frame, improves quality for the cost of latency (default true)
+
 cudascale AVOptions:
    w                 <string>     ..FV....... Output video width (default "iw")
    h                 <string>     ..FV....... Output video height (default "ih")
@@ -13606,6 +14130,8 @@ cudascale AVOptions:
      lanczos         4            ..FV....... lanczos
    format            <pix_fmt>    ..FV....... Output video pixel format (default none)
    passthrough       <boolean>    ..FV....... Do not process frames at all if parameters match (default true)
+   use_filters       <int>        ..FV....... Use generic filters instead of fixed function kernels (from -1 to 1) (default auto)
+     auto            -1           ..FV.......
    param             <float>      ..FV....... Algorithm-Specific parameter (from -FLT_MAX to FLT_MAX) (default 999999)
    force_original_aspect_ratio <int>        ..FV....... decrease or increase w/h if necessary to keep the original AR (from 0 to 2) (default disable)
      disable         0            ..FV.......
@@ -13617,6 +14143,11 @@ cudascale AVOptions:
 scale_d3d11 AVOptions:
    width             <string>     ..FV....... Output video width (default "iw")
    height            <string>     ..FV....... Output video height (default "ih")
+   format            <pix_fmt>    ..FV....... Output video pixel format (default none)
+
+scale_d3d12 AVOptions:
+   w                 <string>     ..FV....... Output video width (default "iw")
+   h                 <string>     ..FV....... Output video height (default "ih")
    format            <pix_fmt>    ..FV....... Output video pixel format (default none)
 
 scale_qsv AVOptions:
@@ -13689,19 +14220,23 @@ scale(2ref) AVOptions:
      bt601           5            ..FV.......
      bt470           5            ..FV.......
      smpte170m       5            ..FV.......
+     bt470bg         5            ..FV.......
      bt709           1            ..FV.......
      fcc             4            ..FV.......
      smpte240m       7            ..FV.......
      bt2020          9            ..FV.......
+     bt2020nc        9            ..FV.......
    out_color_matrix  <int>        ..FV....... set output YCbCr type (from 0 to 17) (default 2)
      auto            -1           ..FV.......
      bt601           5            ..FV.......
      bt470           5            ..FV.......
      smpte170m       5            ..FV.......
+     bt470bg         5            ..FV.......
      bt709           1            ..FV.......
      fcc             4            ..FV.......
      smpte240m       7            ..FV.......
      bt2020          9            ..FV.......
+     bt2020nc        9            ..FV.......
    in_range          <int>        ..FV....... set input color range (from 0 to 2) (default auto)
      auto            0            ..FV.......
      unknown         0            ..FV.......
@@ -13841,6 +14376,30 @@ SWScaler AVOptions:
      full_chroma_inp              E..V....... full chroma input
      bitexact                     E..V....... bit-exact mode
      error_diffusion              E..V....... error diffusion dither
+     unstable                     E..V....... allow experimental new code
+     strict                       E..V....... require all metadata to be set
+  -scaler            <int>        E..V....... set scaling algorithm (from 0 to 8) (default auto)
+     auto            0            E..V....... automatic selection
+     bilinear        1            E..V....... bilinear filtering
+     bicubic         2            E..V....... 2-tap cubic B-spline
+     point           3            E..V....... point sampling
+     neighbor        3            E..V....... nearest neighbor
+     area            4            E..V....... area averaging
+     gaussian        5            E..V....... 2-tap gaussian approximation
+     sinc            6            E..V....... unwindowed sinc
+     lanczos         7            E..V....... 3-tap sinc/sinc
+     spline          8            E..V....... 2-tap cubic BC spline
+  -scaler_sub        <int>        E..V....... set subsampling algorithm (from 0 to 8) (default auto)
+     auto            0            E..V....... automatic selection
+     bilinear        1            E..V....... bilinear filtering
+     bicubic         2            E..V....... 2-tap cubic B-spline
+     point           3            E..V....... point sampling
+     neighbor        3            E..V....... nearest neighbor
+     area            4            E..V....... area averaging
+     gaussian        5            E..V....... 2-tap gaussian approximation
+     sinc            6            E..V....... unwindowed sinc
+     lanczos         7            E..V....... 3-tap sinc/sinc
+     spline          8            E..V....... 2-tap cubic BC spline
   -param0            <double>     E..V....... scaler param 0 (from INT_MIN to INT_MAX) (default 123456)
   -param1            <double>     E..V....... scaler param 1 (from INT_MIN to INT_MAX) (default 123456)
   -srcw              <int>        E..V....... source width (from 1 to INT_MAX) (default 16)
@@ -13874,6 +14433,17 @@ SWScaler AVOptions:
      relative_colorimetric 1            E..V....... relative colorimetric clipping
      saturation      2            E..V....... saturation mapping
      absolute_colorimetric 3            E..V....... absolute colorimetric clipping
+  -sws_backends      <flags>      E..V....... set allowed swscale backends (default 0)
+     auto                         E..V....... automatic selection
+     stable                       E..V....... All stable backends
+     unstable                     E..V....... All unstable backends
+     all                          E..V....... All available backends
+     legacy                       E..V....... legacy swscale code
+     c                            E..V....... template-based reference code
+     memcpy                       E..V....... fast path using libc memcpy
+     x86                          E..V....... x86 SIMD kernels
+     aarch64                      E..V....... AArch64 NEON kernels
+     spirv                        E..V....... Vulkan SPIR-V backend
 
 scdet AVOptions:
    threshold         <double>     ..FV....... set scene change detect threshold (from 0 to 100) (default 10)
@@ -13960,7 +14530,7 @@ setparams AVOptions:
      full            2            ..FV.......
      pc              2            ..FV.......
      jpeg            2            ..FV.......
-   color_primaries   <int>        ..FV....... select color primaries (from -1 to 22) (default auto)
+   color_primaries   <int>        ..FV....... select color primaries (from -1 to 256) (default auto)
      auto            -1           ..FV....... keep the same color primaries
      bt709           1            ..FV.......
      unknown         2            ..FV.......
@@ -13975,7 +14545,8 @@ setparams AVOptions:
      smpte432        12           ..FV.......
      jedec-p22       22           ..FV.......
      ebu3213         22           ..FV.......
-   color_trc         <int>        ..FV....... select color transfer (from -1 to 18) (default auto)
+     vgamut          256          ..FV.......
+   color_trc         <int>        ..FV....... select color transfer (from -1 to 256) (default auto)
      auto            -1           ..FV....... keep the same color transfer
      bt709           1            ..FV.......
      unknown         2            ..FV.......
@@ -13994,6 +14565,7 @@ setparams AVOptions:
      smpte2084       16           ..FV.......
      smpte428        17           ..FV.......
      arib-std-b67    18           ..FV.......
+     vlog            256          ..FV.......
    colorspace        <int>        ..FV....... select colorspace (from -1 to 17) (default auto)
      auto            -1           ..FV....... keep the same colorspace
      gbr             0            ..FV.......
@@ -14023,6 +14595,12 @@ setparams AVOptions:
      top             4            ..FV.......
      bottomleft      5            ..FV.......
      bottom          6            ..FV.......
+   alpha_mode        <int>        ..FV....... select alpha moda (from -1 to 2) (default auto)
+     auto            -1           ..FV....... keep the same alpha mode
+     unspecified     0            ..FV.......
+     unknown         0            ..FV.......
+     premultiplied   1            ..FV.......
+     straight        2            ..FV.......
 
 setpts AVOptions:
    expr              <string>     ..FV.....T. Expression determining the frame timestamp (default "PTS")
@@ -14121,7 +14699,8 @@ sidedata AVOptions:
      SPHERICAL       13           ..FV....... 
      CONTENT_LIGHT_LEVEL 14           ..FV....... 
      ICC_PROFILE     15           ..FV....... 
-     S12M_TIMECOD    16           ..FV....... 
+     S12M_TIMECOD    16           ..FV......P 
+     S12M_TIMECODE   16           ..FV....... 
      DYNAMIC_HDR_PLUS 17           ..FV....... 
      REGIONS_OF_INTEREST 18           ..FV....... 
      VIDEO_ENC_PARAMS 19           ..FV....... 
@@ -14365,6 +14944,10 @@ subtitles AVOptions:
    si                <int>        ..FV....... set stream index (from -1 to INT_MAX) (default -1)
    force_style       <string>     ..FV....... force subtitle style
    wrap_unicode      <boolean>    ..FV....... break lines according to the Unicode Line Breaking Algorithm (default auto)
+   shaping           <int>        ..FV....... set shaping engine (from -1 to 1) (default auto)
+     auto            -1           ..FV.......
+     simple          0            ..FV....... simple shaping
+     complex         1            ..FV....... complex shaping
 
 swaprect AVOptions:
    w                 <string>     ..FV.....T. set rect width (default "w/2")
@@ -14800,6 +15383,20 @@ transpose AVOptions:
      portrait        2            ..FV....... preserve portrait geometry
      landscape       1            ..FV....... preserve landscape geometry
 
+cudatranspose AVOptions:
+   dir               <int>        ..FV....... set transpose direction (from 0 to 6) (default cclock_flip)
+     cclock_flip     0            ..FV....... rotate counter-clockwise with vertical flip
+     clock           1            ..FV....... rotate clockwise
+     cclock          2            ..FV....... rotate counter-clockwise
+     clock_flip      3            ..FV....... rotate clockwise with vertical flip
+     reversal        4            ..FV....... rotate by half-turn
+     hflip           5            ..FV....... flip horizontally
+     vflip           6            ..FV....... flip vertically
+   passthrough       <int>        ..FV....... do not apply transposition if the input matches the specified geometry (from 0 to 2) (default none)
+     none            0            ..FV....... always apply transposition
+     landscape       1            ..FV....... preserve landscape geometry
+     portrait        2            ..FV....... preserve portrait geometry
+
 transpose_opencl AVOptions:
    dir               <int>        ..FV....... set transpose direction (from 0 to 3) (default cclock_flip)
      cclock_flip     0            ..FV....... rotate counter-clockwise with vertical flip
@@ -14826,15 +15423,15 @@ transpose_vaapi AVOptions:
      landscape       1            ..FV....... preserve landscape geometry
 
 transpose_vulkan AVOptions:
-   dir               <int>        ..FV....... set transpose direction (from 0 to 7) (default cclock_flip)
-     cclock_flip     0            ..FV....... rotate counter-clockwise with vertical flip
-     clock           1            ..FV....... rotate clockwise
-     cclock          2            ..FV....... rotate counter-clockwise
-     clock_flip      3            ..FV....... rotate clockwise with vertical flip
-   passthrough       <int>        ..FV....... do not apply transposition if the input matches the specified geometry (from 0 to INT_MAX) (default none)
-     none            0            ..FV....... always apply transposition
-     portrait        2            ..FV....... preserve portrait geometry
-     landscape       1            ..FV....... preserve landscape geometry
+   dir               <int>        ..FV.....T. set transpose direction (from 0 to 7) (default cclock_flip)
+     cclock_flip     0            ..FV.....T. rotate counter-clockwise with vertical flip
+     clock           1            ..FV.....T. rotate clockwise
+     cclock          2            ..FV.....T. rotate counter-clockwise
+     clock_flip      3            ..FV.....T. rotate clockwise with vertical flip
+   passthrough       <int>        ..FV.....T. do not apply transposition if the input matches the specified geometry (from 0 to INT_MAX) (default none)
+     none            0            ..FV.....T. always apply transposition
+     portrait        2            ..FV.....T. preserve portrait geometry
+     landscape       1            ..FV.....T. preserve landscape geometry
 
 trim AVOptions:
    start             <duration>   ..FV....... Timestamp of the first frame that should be passed (default INT64_MAX)
@@ -15011,6 +15608,32 @@ v360 AVOptions:
    v_offset          <float>      ..FV.....T. output vertical off-axis offset (from -1 to 1) (default 0)
    alpha_mask        <boolean>    ..FV....... build mask in alpha plane (default false)
    reset_rot         <boolean>    ..FV.....T. reset rotation (default false)
+
+v360_vulkan AVOptions:
+   input             <int>        ..FV....... set input projection (from 0 to 24) (default e)
+     e               0            ..FV....... equirectangular
+     equirect        0            ..FV....... equirectangular
+     flat            4            ..FV....... regular video
+     dfisheye        5            ..FV....... dual fisheye
+     sg              8            ..FV....... stereographic
+     fisheye         13           ..FV....... fisheye
+   output            <int>        ..FV....... set output projection (from 0 to 24) (default flat)
+     e               0            ..FV....... equirectangular
+     equirect        0            ..FV....... equirectangular
+     flat            4            ..FV....... regular video
+     dfisheye        5            ..FV....... dual fisheye
+     sg              8            ..FV....... stereographic
+     fisheye         13           ..FV....... fisheye
+   w                 <int>        ..FV....... output width (from 0 to 32767) (default 0)
+   h                 <int>        ..FV....... output height (from 0 to 32767) (default 0)
+   yaw               <float>      ..FV.....T. yaw rotation (from -180 to 180) (default 0)
+   pitch             <float>      ..FV.....T. pitch rotation (from -180 to 180) (default 0)
+   roll              <float>      ..FV.....T. roll rotation (from -180 to 180) (default 0)
+   rorder            <string>     ..FV....... rotation order (default "ypr")
+   h_fov             <float>      ..FV.....T. set output horizontal FOV angle (from 1e-05 to 360) (default 90)
+   v_fov             <float>      ..FV.....T. set output vertical FOV angle (from 1e-05 to 360) (default 45)
+   ih_fov            <float>      ..FV.....T. set input horizontal FOV angle (from 1e-05 to 360) (default 90)
+   iv_fov            <float>      ..FV.....T. set input vertical FOV angle (from 1e-05 to 360) (default 45)
 
 vaguedenoiser AVOptions:
    threshold         <float>      ..FV....... set filtering strength (from 0 to DBL_MAX) (default 2)
@@ -15587,19 +16210,21 @@ zscale AVOptions:
      ordered         1            ..FV.......
      random          2            ..FV.......
      error_diffusion 3            ..FV.......
-   filter            <int>        ..FV....... set filter type (from 0 to 5) (default bilinear)
+   filter            <int>        ..FV....... set filter type (from 0 to 6) (default bilinear)
      point           0            ..FV.......
      bilinear        1            ..FV.......
      bicubic         2            ..FV.......
      spline16        3            ..FV.......
      spline36        4            ..FV.......
+     spline64        6            ..FV.......
      lanczos         5            ..FV.......
-   f                 <int>        ..FV....... set filter type (from 0 to 5) (default bilinear)
+   f                 <int>        ..FV....... set filter type (from 0 to 6) (default bilinear)
      point           0            ..FV.......
      bilinear        1            ..FV.......
      bicubic         2            ..FV.......
      spline16        3            ..FV.......
      spline36        4            ..FV.......
+     spline64        6            ..FV.......
      lanczos         5            ..FV.......
    out_range         <int>        ..FV....... set color range (from -1 to 1) (default input)
      input           -1           ..FV.......
@@ -16009,6 +16634,15 @@ allyuv/allrgb AVOptions:
    d                 <duration>   ..FV....... set video duration (default -0.000001)
    sar               <rational>   ..FV....... set video sample aspect ratio (from 0 to INT_MAX) (default 1/1)
 
+amf_capture AVOptions:
+   monitor_index     <int>        ..FV....... Index of display monitor to capture (from 0 to 8) (default 0)
+   framerate         <video_rate> ..FV....... Capture framerate (default "60")
+   duplicate_output  <boolean>    ..FV....... Use display output duplication for screen capture (default true)
+   capture_mode      <int>        ..FV....... Capture synchronization mode (from 0 to 2) (default keep_framerate)
+     keep_framerate  0            ..FV....... Capture component maintains the frame rate
+     wait_for_present 1            ..FV....... Capture component waits for flip (present) event
+     get_current     2            ..FV....... Returns current visible surface immediately
+
 cellauto AVOptions:
    filename          <string>     ..FV....... read initial pattern from file
    f                 <string>     ..FV....... read initial pattern from file
@@ -16106,6 +16740,41 @@ frei0r_src AVOptions:
    framerate         <video_rate> ..FV....... (default "25")
    filter_name       <string>     ..FV.......
    filter_params     <string>     ..FV.......
+
+gfxcapture AVOptions:
+   window_title      <string>     ..FV....... ECMAScript regular expression to match against the window title. Supports PCRE style (?i) prefix for case-insensitivity.
+   window_class      <string>     ..FV....... as window_title, but against the window class
+   window_exe        <string>     ..FV....... as window_title, but against the windows executable name
+   monitor_idx       <int>        ..FV....... index of the monitor to capture (from -2 to INT_MAX) (default -2)
+     window          -1           ..FV....... derive from selected window
+   capture_cursor    <boolean>    ..FV....... capture mouse cursor (default true)
+   capture_border    <boolean>    ..FV....... capture full window border (default false)
+   display_border    <boolean>    ..FV....... display yellow border around captured window (default false)
+   max_framerate     <video_rate> ..FV....... set maximum capture frame rate (default "60")
+   hwnd              <uint64>     ..FV....... pre-existing HWND handle (from 0 to 1.84467e+19) (default 0)
+   hmonitor          <uint64>     ..FV....... pre-existing HMONITOR handle (from 0 to 1.84467e+19) (default 0)
+   width             <int>        ..FV....... force width of the output frames, negative values round down the width to the nearest multiple of that number (from INT_MIN to INT_MAX) (default 0)
+   height            <int>        ..FV....... force height of the output frames, negative values round down the height to the nearest multiple of that number (from INT_MIN to INT_MAX) (default 0)
+   crop_left         <int>        ..FV....... number of pixels to crop from the left of the captured area (from 0 to INT_MAX) (default 0)
+   crop_top          <int>        ..FV....... number of pixels to crop from the top of the captured area (from 0 to INT_MAX) (default 0)
+   crop_right        <int>        ..FV....... number of pixels to crop from the right of the captured area (from 0 to INT_MAX) (default 0)
+   crop_bottom       <int>        ..FV....... number of pixels to crop from the bottom of the captured area (from 0 to INT_MAX) (default 0)
+   premultiplied     <boolean>    ..FV....... return premultiplied alpha frames (default false)
+   resize_mode       <int>        ..FV....... capture source resize behavior (from 0 to 2) (default crop)
+     crop            0            ..FV....... crop or add black bars into frame
+     scale           1            ..FV....... scale source to fit initial size
+     scale_aspect    2            ..FV....... scale source to fit initial size while preserving aspect ratio
+   scale_mode        <int>        ..FV....... scaling algorithm (from 0 to 2) (default bilinear)
+     point           0            ..FV....... use point scaling
+     bilinear        1            ..FV....... use bilinear scaling
+     bicubic         2            ..FV....... use bicubic scaling
+   output_fmt        <int>        ..FV....... desired output format (from 0 to INT_MAX) (default 8bit)
+     8bit            28           ..FV....... output default 8 Bit format
+     bgra            28           ..FV....... output 8 Bit BGRA
+     10bit           195          ..FV....... output default 10 Bit format
+     x2bgr10         195          ..FV....... output 10 Bit X2BGR10
+     16bit           207          ..FV....... output default 16 Bit format
+     rgbaf16         207          ..FV....... output 16 Bit RGBAF16
 
 gradients AVOptions:
    size              <image_size> ..FV....... set frame size (default "640x480")
@@ -17099,23 +17768,22 @@ buffer AVOptions:
      full            2            ..FV.......
      pc              2            ..FV.......
      jpeg            2            ..FV.......
+   alpha_mode        <int>        ..FV....... select alpha mode (from 0 to 2) (default unspecified)
+     unspecified     0            ..FV.......
+     unknown         0            ..FV.......
+     straight        2            ..FV.......
+     premultiplied   1            ..FV.......
 
 abuffersink AVOptions:
-   sample_fmts       <binary>     ..F.A.....P set the supported sample formats
-   sample_rates      <binary>     ..F.A.....P set the supported sample rates
-   ch_layouts        <string>     ..F.A.....P set a '|'-separated list of supported channel layouts
-   all_channel_counts <boolean>    ..F.A.....P accept all channel counts (default false)
    sample_formats    [<sample_fmt>]..F.A...... array of supported sample formats
    samplerates       [<int>     ]..F.A...... array of supported sample formats
    channel_layouts   [<channel_layout>]..F.A...... array of supported channel layouts
 
 buffersink AVOptions:
-   pix_fmts          <binary>     ..FV......P set the supported pixel formats
-   color_spaces      <binary>     ..FV......P set the supported color spaces
-   color_ranges      <binary>     ..FV......P set the supported color ranges
    pixel_formats     [<pix_fmt> ]..FV....... array of supported pixel formats
    colorspaces       [<int>     ]..FV....... array of supported color spaces
    colorranges       [<int>     ]..FV....... array of supported color ranges
+   alphamodes        [<int>     ]..FV....... array of supported color ranges
 
 apv_metadata_bsf AVOptions:
   -color_primaries   <int>        ...V....B.. Set color primaries (section 5.3.5) (from -1 to 255) (default -1)
@@ -17157,6 +17825,13 @@ dovi_rpu_bsf AVOptions:
      none            0            ...V....B.. Don't compress metadata
      limited         1            ...V....B.. Limited metadata compression
      extended        3            ...V....B.. Extended metadata compression
+
+dovi_split_bsf AVOptions:
+  -mode              <int>        ...V....B.. Which Dolby Vision components to keep in the output bitstream (from 0 to 3) (default bl)
+     bl              0            ...V....B.. Base layer only
+     bl_rpu          1            ...V....B.. Base layer with the RPU NAL
+     el              2            ...V....B.. Enhancement layer only
+     el_rpu          3            ...V....B.. Enhancement layer with the RPU NAL
 
 dv_error_marker AVOptions:
   -color             <color>      ...V....B.. set color (default "yellow")
@@ -17313,6 +17988,16 @@ h265_metadata_bsf AVOptions:
      6.2             186          ...V....B..
      8.5             255          ...V....B..
 
+lcevc_metadata_bsf AVOptions:
+  -overscan_appropriate_flag <boolean>    ...V....B.. Set VUI overscan appropriate flag (default auto)
+  -video_format      <int>        ...V....B.. Set video format (table E-2) (from -1 to 5) (default -1)
+  -video_full_range_flag <boolean>    ...V....B.. Set video full range flag (default auto)
+  -colour_primaries  <int>        ...V....B.. Set colour primaries (table E-3) (from -1 to 255) (default -1)
+  -transfer_characteristics <int>        ...V....B.. Set transfer characteristics (table E-4) (from -1 to 255) (default -1)
+  -matrix_coefficients <int>        ...V....B.. Set matrix coefficients (table E-5) (from -1 to 255) (default -1)
+  -chroma_sample_loc_type <int>        ...V....B.. Set chroma sample location type (figure E-1) (from -1 to 5) (default -1)
+  -delete_filler     <boolean>    ...V....B.. Delete all filler (default false)
+
 mpeg2_metadata_bsf AVOptions:
   -display_aspect_ratio <rational>   ...V....B.. Set display aspect ratio (table 6-3) (from 0 to 65535) (default 0/1)
   -frame_rate        <rational>   ...V....B.. Set frame rate (from 0 to UINT32_MAX) (default 0/1)
@@ -17373,6 +18058,7 @@ setts_bsf AVOptions:
   -dts               <string>     ...VAS..B.. set expression for packet DTS
   -duration          <string>     ...VAS..B.. set expression for packet duration (default "DURATION")
   -time_base         <rational>   ...VAS..B.. set output timebase (from 0 to INT_MAX) (default 0/1)
+  -prescale          <boolean>    ...VAS..B.. convert to output timebase before evaluation (default false)
 
 vp9_metadata_bsf AVOptions:
   -color_space       <int>        ...V....B.. Set colour space (section 7.2.2) (from -1 to 7) (default -1)

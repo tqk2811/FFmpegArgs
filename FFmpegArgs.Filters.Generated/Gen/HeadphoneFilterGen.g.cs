@@ -75,6 +75,6 @@
         /// <summary>
         /// Apply headphone binaural spatialization with HRTFs in additional streams.
         /// </summary>
-        public static HeadphoneFilterGen HeadphoneFilterGen(this AudioMap input) => new HeadphoneFilterGen(input);
+        public static HeadphoneFilterGen HeadphoneFilterGen(this AudioMap input, params AudioMap[] inputs) => new HeadphoneFilterGen([input, ..inputs]);
     }
 }

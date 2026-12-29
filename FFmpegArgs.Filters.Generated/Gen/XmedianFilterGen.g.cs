@@ -29,6 +29,6 @@
         /// <summary>
         /// Pick median pixels from several video inputs.
         /// </summary>
-        public static XmedianFilterGen XmedianFilterGen(this ImageMap input) => new XmedianFilterGen(input);
+        public static XmedianFilterGen XmedianFilterGen(this ImageMap input, params ImageMap[] inputs) => new XmedianFilterGen([input, ..inputs]);
     }
 }

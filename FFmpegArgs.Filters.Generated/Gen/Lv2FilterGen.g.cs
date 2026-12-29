@@ -37,6 +37,6 @@
         /// <summary>
         /// Apply LV2 effect.
         /// </summary>
-        public static Lv2FilterGen Lv2FilterGen(this AudioMap input) => new Lv2FilterGen(input);
+        public static Lv2FilterGen Lv2FilterGen(this AudioMap input, params AudioMap[] inputs) => new Lv2FilterGen([input, ..inputs]);
     }
 }

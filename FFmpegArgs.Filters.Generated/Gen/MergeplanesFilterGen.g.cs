@@ -57,6 +57,6 @@
         /// <summary>
         /// Merge planes.
         /// </summary>
-        public static MergeplanesFilterGen MergeplanesFilterGen(this ImageMap input) => new MergeplanesFilterGen(input);
+        public static MergeplanesFilterGen MergeplanesFilterGen(this ImageMap input, params ImageMap[] inputs) => new MergeplanesFilterGen([input, ..inputs]);
     }
 }

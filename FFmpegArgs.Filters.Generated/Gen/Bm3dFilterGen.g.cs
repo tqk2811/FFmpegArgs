@@ -78,6 +78,6 @@
         /// <summary>
         /// Block-Matching 3D denoiser.
         /// </summary>
-        public static Bm3dFilterGen Bm3dFilterGen(this ImageMap input) => new Bm3dFilterGen(input);
+        public static Bm3dFilterGen Bm3dFilterGen(this ImageMap input, params ImageMap[] inputs) => new Bm3dFilterGen([input, ..inputs]);
     }
 }

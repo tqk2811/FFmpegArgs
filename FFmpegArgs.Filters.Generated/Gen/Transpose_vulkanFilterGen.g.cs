@@ -26,22 +26,22 @@
     public enum Transpose_vulkanFilterGenDir
     {
         /// <summary>
-        /// cclock_flip     0            ..FV....... rotate counter-clockwise with vertical flip
+        /// cclock_flip     0            ..FV.....T. rotate counter-clockwise with vertical flip
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("cclock_flip")]
         cclock_flip = 0,
         /// <summary>
-        /// clock           1            ..FV....... rotate clockwise
+        /// clock           1            ..FV.....T. rotate clockwise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("clock")]
         clock = 1,
         /// <summary>
-        /// cclock          2            ..FV....... rotate counter-clockwise
+        /// cclock          2            ..FV.....T. rotate counter-clockwise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("cclock")]
         cclock = 2,
         /// <summary>
-        /// clock_flip      3            ..FV....... rotate clockwise with vertical flip
+        /// clock_flip      3            ..FV.....T. rotate clockwise with vertical flip
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("clock_flip")]
         clock_flip = 3
@@ -53,17 +53,17 @@
     public enum Transpose_vulkanFilterGenPassthrough
     {
         /// <summary>
-        /// none            0            ..FV....... always apply transposition
+        /// none            0            ..FV.....T. always apply transposition
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("none")]
         none = 0,
         /// <summary>
-        /// portrait        2            ..FV....... preserve portrait geometry
+        /// portrait        2            ..FV.....T. preserve portrait geometry
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("portrait")]
         portrait = 2,
         /// <summary>
-        /// landscape       1            ..FV....... preserve landscape geometry
+        /// landscape       1            ..FV.....T. preserve landscape geometry
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("landscape")]
         landscape = 1

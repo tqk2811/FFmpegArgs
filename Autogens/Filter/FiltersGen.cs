@@ -272,8 +272,21 @@ namespace Autogens.Filter
                         {
                             List<ParameterSyntax> parameters = new List<ParameterSyntax>();
                             List<ArgumentSyntax> arguments = new List<ArgumentSyntax>();
+                            ParameterSyntax? multiInputs = null;
 
-                            if (InputCount == 0)// |->
+                            if (InputCount == 0 && !inputType.IsInterface)// N->
+                            {
+                                //(this <inputType> input, params <inputType>[] inputs) => new([input, .. inputs])
+                                parameters.Add(Parameter(Identifier("input"))
+                                    .WithType(IdentifierName(inputType.Name))
+                                    .WithModifiers(TokenList(Token(SyntaxKind.ThisKeyword))));
+                                multiInputs = Parameter(Identifier("inputs"))
+                                    .WithType(ParseTypeName($"{inputType.Name}[]"))
+                                    .WithModifiers(TokenList(Token(SyntaxKind.ParamsKeyword)));
+
+                                arguments.Add(Argument(ParseExpression("[input, .. inputs]")));
+                            }
+                            else if (InputCount == 0)// |->
                             {
                                 ParameterSyntax parameterSyntax = Parameter(Identifier("input"))
                                     .WithType(IdentifierName(inputType.Name))
@@ -304,6 +317,7 @@ namespace Autogens.Filter
 
                                 arguments.Add(Argument(IdentifierName($"outputCount")));
                             }
+                            if (multiInputs is not null) parameters.Add(multiInputs);// params must be the last one
 
 
                             var methodDecl = MethodDeclaration(IdentifierName(className), Identifier(className))

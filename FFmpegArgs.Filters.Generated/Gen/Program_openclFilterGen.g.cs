@@ -33,6 +33,6 @@
         /// <summary>
         /// Filter video using an OpenCL program
         /// </summary>
-        public static Program_openclFilterGen Program_openclFilterGen(this ImageMap input) => new Program_openclFilterGen(input);
+        public static Program_openclFilterGen Program_openclFilterGen(this ImageMap input, params ImageMap[] inputs) => new Program_openclFilterGen([input, ..inputs]);
     }
 }

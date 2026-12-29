@@ -29,6 +29,6 @@
         /// <summary>
         /// &quot;Quick Sync Video&quot; hstack
         /// </summary>
-        public static Hstack_qsvFilterGen Hstack_qsvFilterGen(this ImageMap input) => new Hstack_qsvFilterGen(input);
+        public static Hstack_qsvFilterGen Hstack_qsvFilterGen(this ImageMap input, params ImageMap[] inputs) => new Hstack_qsvFilterGen([input, ..inputs]);
     }
 }

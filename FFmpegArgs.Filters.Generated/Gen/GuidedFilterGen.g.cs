@@ -75,6 +75,6 @@
         /// <summary>
         /// Apply Guided filter.
         /// </summary>
-        public static GuidedFilterGen GuidedFilterGen(this ImageMap input) => new GuidedFilterGen(input);
+        public static GuidedFilterGen GuidedFilterGen(this ImageMap input, params ImageMap[] inputs) => new GuidedFilterGen([input, ..inputs]);
     }
 }

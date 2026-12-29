@@ -30,7 +30,7 @@ Codecs:
  DEVIL. asv2                 ASUS V2
  D.VIL. aura                 Auravision AURA
  D.VIL. aura2                Auravision Aura 2
- DEV.L. av1                  Alliance for Open Media AV1 (decoders: libdav1d libaom-av1 av1 av1_cuvid av1_qsv av1_amf) (encoders: libaom-av1 librav1e libsvtav1 av1_nvenc av1_qsv av1_amf av1_mf av1_vaapi av1_vulkan)
+ DEV.LS av1                  Alliance for Open Media AV1 (decoders: libdav1d libaom-av1 av1 av1_cuvid av1_qsv av1_amf) (encoders: libaom-av1 librav1e libsvtav1 av1_d3d12va av1_nvenc av1_qsv av1_amf av1_mf av1_vaapi av1_vulkan)
  D.VI.S avrn                 Avid AVI Codec
  DEVI.S avrp                 Avid 1:1 10-bit RGB Packer
  D.V.L. avs                  AVS (Audio Video Standard) video
@@ -95,10 +95,10 @@ Codecs:
  DEV.L. h263                 H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2
  D.V.L. h263i                Intel H.263
  DEV.L. h263p                H.263+ / H.263-1998 / H.263 version 2
- DEV.LS h264                 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (decoders: h264 h264_qsv libopenh264 h264_amf h264_cuvid) (encoders: libx264 libx264rgb libopenh264 h264_amf h264_mf h264_nvenc h264_qsv h264_vaapi h264_vulkan)
+ DEV.LS h264                 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (decoders: h264 h264_qsv libopenh264 h264_amf h264_cuvid) (encoders: libx264 libx264rgb libopenh264 h264_amf h264_d3d12va h264_mf h264_nvenc h264_qsv h264_vaapi h264_vulkan)
  DEVIL. hap                  Vidvox Hap
  DEVIL. hdr                  HDR (Radiance RGBE format) image
- DEV.L. hevc                 H.265 / HEVC (High Efficiency Video Coding) (decoders: hevc hevc_qsv hevc_amf hevc_cuvid) (encoders: libx265 hevc_amf hevc_d3d12va hevc_mf hevc_nvenc hevc_qsv hevc_vaapi hevc_vulkan libkvazaar)
+ DEV.LS hevc                 H.265 / HEVC (High Efficiency Video Coding) (decoders: hevc hevc_qsv hevc_amf hevc_cuvid) (encoders: libx265 hevc_amf hevc_d3d12va hevc_mf hevc_nvenc hevc_qsv hevc_vaapi hevc_vulkan libkvazaar)
  D.V.L. hnm4video            HNM 4 video
  D.VIL. hq_hqa               Canopus HQ/HQA
  D.VIL. hqx                  Canopus HQX
@@ -119,10 +119,12 @@ Codecs:
  DEVILS jpegls               JPEG-LS
  DEVILS jpegxl               JPEG XL (decoders: libjxl) (encoders: libjxl)
  DEV.LS jpegxl_anim          JPEG XL animated (decoders: libjxl_anim) (encoders: libjxl_anim)
+ ..VILS jpegxs               JPEG XS
  D.V.L. jv                   Bitmap Brothers JV video
  D.V.L. kgv1                 Kega Game Video
  D.V.L. kmvc                 Karl Morton's video codec
  D.VI.S lagarith             Lagarith lossless
+ ..V... lcevc                LCEVC (Low Complexity Enhancement Video Coding) / MPEG-5 LCEVC / MPEG-5 part 2
  D.VIL. lead                 LEAD MCMP
  .EVI.S ljpeg                Lossless JPEG
  D.VI.S loco                 LOCO
@@ -166,7 +168,7 @@ Codecs:
  DEVI.S pam                  PAM (Portable AnyMap) image
  DEVI.S pbm                  PBM (Portable BitMap) image
  DEVI.S pcx                  PC Paintbrush PCX image
- D.V.L. pdv                  PDV (PlayDate Video)
+ DEV.L. pdv                  PDV (PlayDate Video)
  DEVI.S pfm                  PFM (Portable FloatMap) image
  DEVI.S pgm                  PGM (Portable GrayMap) image
  DEVI.S pgmyuv               PGMYUV (Portable GrayMap YUV) image
@@ -177,7 +179,7 @@ Codecs:
  D.VIL. pixlet               Apple Pixlet
  DEV..S png                  PNG (Portable Network Graphics) image
  DEVI.S ppm                  PPM (Portable PixelMap) image
- DEVIL. prores               Apple ProRes (iCodec Pro) (encoders: prores prores_aw prores_ks)
+ DEVIL. prores               Apple ProRes (iCodec Pro) (encoders: prores prores_aw prores_ks prores_ks_vulkan)
  D.VIL. prores_raw           Apple ProRes RAW
  D.VIL. prosumer             Brooktree ProSumer Video
  D.VI.S psd                  Photoshop PSD file
@@ -240,9 +242,6 @@ Codecs:
  DEVI.S utvideo              Ut Video
  DEVI.S v210                 Uncompressed 4:2:2 10-bit
  D.VI.S v210x                Uncompressed 4:2:2 10-bit
- DEVI.S v308                 Uncompressed packed 4:4:4
- DEVI.S v408                 Uncompressed packed QT 4:4:4:4
- DEVI.S v410                 Uncompressed 4:4:4 10-bit
  D.V.L. vb                   Beam Software VB
  D.VI.S vble                 VBLE Lossless Codec
  DEVIL. vbn                  Vizrt Binary Image
@@ -268,6 +267,7 @@ Codecs:
  DEVI.S wbmp                 WBMP (Wireless Application Protocol Bitmap) image
  D.V..S wcmv                 WinCAM Motion Video
  DEVILS webp                 WebP (encoders: libwebp_anim libwebp)
+ D.V.LS webp_anim            Animated WebP
  DEV.L. wmv1                 Windows Media Video 7
  DEV.L. wmv2                 Windows Media Video 8
  D.V.L. wmv3                 Windows Media Video 9
@@ -303,6 +303,7 @@ Codecs:
  D.AIL. adpcm_agm            ADPCM AmuseGraphics Movie AGM
  D.AIL. adpcm_aica           ADPCM Yamaha AICA
  DEAIL. adpcm_argo           ADPCM Argonaut Games
+ D.AIL. adpcm_circus         ADPCM Circus
  D.AIL. adpcm_ct             ADPCM Creative Technology
  D.AIL. adpcm_dtk            ADPCM Nintendo Gamecube DTK
  D.AIL. adpcm_ea             ADPCM Electronic Arts
@@ -325,10 +326,15 @@ Codecs:
  D.AIL. adpcm_ima_dk4        ADPCM IMA Duck DK4
  D.AIL. adpcm_ima_ea_eacs    ADPCM IMA Electronic Arts EACS
  D.AIL. adpcm_ima_ea_sead    ADPCM IMA Electronic Arts SEAD
+ D.AIL. adpcm_ima_escape     ADPCM IMA Acorn Escape
+ D.A.L. adpcm_ima_hvqm2      ADPCM IMA HVQM2
+ D.AIL. adpcm_ima_hvqm4      ADPCM IMA HVQM4
  D.AIL. adpcm_ima_iss        ADPCM IMA Funcom ISS
+ D.AIL. adpcm_ima_magix      ADPCM IMA Magix
  D.AIL. adpcm_ima_moflex     ADPCM IMA MobiClip MOFLEX
  D.AIL. adpcm_ima_mtf        ADPCM IMA Capcom's MT Framework
  D.AIL. adpcm_ima_oki        ADPCM IMA Dialogic OKI
+ D.AIL. adpcm_ima_pda        ADPCM IMA PlayDate
  DEAIL. adpcm_ima_qt         ADPCM IMA QuickTime
  D.AIL. adpcm_ima_rad        ADPCM IMA Radical
  D.AIL. adpcm_ima_smjpeg     ADPCM IMA Loki SDL MJPEG
@@ -338,7 +344,9 @@ Codecs:
  D.AIL. adpcm_ima_xbox       ADPCM IMA Xbox
  DEAIL. adpcm_ms             ADPCM Microsoft
  D.AIL. adpcm_mtaf           ADPCM MTAF
+ D.AIL. adpcm_n64            ADPCM Silicon Graphics N64
  D.AIL. adpcm_psx            ADPCM Playstation
+ D.AIL. adpcm_psxc           ADPCM Playstation C
  D.AIL. adpcm_sanyo          ADPCM Sanyo
  D.AIL. adpcm_sbpro_2        ADPCM Sound Blaster Pro 2-bit
  D.AIL. adpcm_sbpro_3        ADPCM Sound Blaster Pro 2.6-bit
@@ -351,12 +359,14 @@ Codecs:
  D.AIL. adpcm_xmd            ADPCM Konami XMD
  DEAIL. adpcm_yamaha         ADPCM Yamaha
  D.AIL. adpcm_zork           ADPCM Zork
+ D.AIL. ahx                  CRI AHX
  DEAI.S alac                 ALAC (Apple Lossless Audio Codec)
  DEAIL. amr_nb               AMR-NB (Adaptive Multi-Rate NarrowBand) (decoders: amrnb libopencore_amrnb) (encoders: libopencore_amrnb)
  D.AIL. amr_wb               AMR-WB (Adaptive Multi-Rate WideBand) (decoders: amrwb libopencore_amrwb)
  DEA... anull                Null audio codec
  D.AI.S apac                 Marian's A-pac audio
  D.AI.S ape                  Monkey's Audio
+ ..A.L. apple_apac           Apple Positional Audio Codec
  DEAIL. aptx                 aptX (Audio Processing Technology for Bluetooth)
  DEAIL. aptx_hd              aptX HD (Audio Processing Technology for Bluetooth)
  D.AIL. atrac1               ATRAC1 (Adaptive TRansform Acoustic Coding)
@@ -478,7 +488,7 @@ Codecs:
  D.AIL. smackaudio           Smacker audio (decoders: smackaud)
  ..AIL. smv                  SMV (Selectable Mode Vocoder)
  D.AIL. sol_dpcm             DPCM Sol
- D.AI.. sonic                Sonic
+ ..AI.. sonic                Sonic
  ..AI.. sonicls              Sonic lossless
  D.AIL. speex                Speex
  D.A..S tak                  TAK (Tom's lossless Audio Kompressor)
@@ -505,7 +515,6 @@ Codecs:
  ..D... dvd_nav_packet       DVD Nav packet
  ..D... epg                  Electronic Program Guide
  ..D... klv                  SMPTE 336M Key-Length-Value (KLV) metadata
- ..D... lcevc                LCEVC (Low Complexity Enhancement Video Coding) / MPEG-5 LCEVC / MPEG-5 part 2
  ..D... mpegts               raw MPEG-TS stream
  ..D... otf                  OpenType font
  ..D... scte_35              SCTE 35 Message Queue

@@ -41,6 +41,6 @@
         /// <summary>
         /// &quot;Quick Sync Video&quot; xstack
         /// </summary>
-        public static Xstack_qsvFilterGen Xstack_qsvFilterGen(this ImageMap input) => new Xstack_qsvFilterGen(input);
+        public static Xstack_qsvFilterGen Xstack_qsvFilterGen(this ImageMap input, params ImageMap[] inputs) => new Xstack_qsvFilterGen([input, ..inputs]);
     }
 }

@@ -11,7 +11,7 @@ namespace Autogens
     {
         static void Main(string[] args)
         {
-            var filters = GetDoc("-filters").Skip(8).Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x.TrimStart()).ToList();
+            var filters = GetDoc("-filters").Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x.TrimStart()).ToList();
             var fulls = DocLine.GetDocLine(GetDoc("-h full").ToList());
             FiltersGen.Gen(filters, fulls);
 
@@ -25,10 +25,12 @@ namespace Autogens
         static IEnumerable<string> GetDoc(string arg)
         {
             ProcessStartInfo processStart = new ProcessStartInfo();
-            processStart.FileName = "ffmpeg.exe";
+            processStart.FileName = System.IO.Path.Combine(AppContext.BaseDirectory, "ffmpeg.exe");// from the NuGet package
             processStart.Arguments = arg;
             processStart.UseShellExecute = false;
             processStart.RedirectStandardOutput = true;
+            // ffmpeg prints UTF-8; the default is the code page of the console.
+            processStart.StandardOutputEncoding = System.Text.Encoding.UTF8;
             processStart.CreateNoWindow = true;
             using Process process = Process.Start(processStart);
             do

@@ -15,7 +15,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(ClockTest)}-{screenMode}.mp4";
             string filterFileName = $"{nameof(ClockTest)}-{screenMode}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             TimeSpan TOTAL_DURATION = (config.ImageDuration + config.TransitionDuration) * images_inputmap.Count - config.TransitionDuration;
@@ -71,7 +71,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             var out_map = overlaids.ConcatOverlaidsAndBlendeds(blendeds);
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
-            imageFileOutput.ImageStreams.First()
+            imageFileOutput.ImageStreams.First().FpsMode(FrameRateMode.vfr)
               .Codec("libx264")
               //.Fps(config.Fps)
               .SetOption("-g", "0")
@@ -91,7 +91,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(ClockTestCustom)}-{screenMode}.mp4";
             string filterFileName = $"{nameof(ClockTestCustom)}-{screenMode}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             TimeSpan TOTAL_DURATION = (config.ImageDuration + config.TransitionDuration) * images_inputmap.Count - config.TransitionDuration;
@@ -123,7 +123,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             var out_map = overlaids.ConcatOverlaidsAndBlendeds(blendeds);
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
-            imageFileOutput.ImageStreams.First()
+            imageFileOutput.ImageStreams.First().FpsMode(FrameRateMode.vfr)
               .Codec("libx264")
               //.Fps(config.Fps)
               .SetOption("-g", "0")

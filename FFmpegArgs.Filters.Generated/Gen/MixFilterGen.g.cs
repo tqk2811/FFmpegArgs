@@ -59,6 +59,6 @@
         /// <summary>
         /// Mix video inputs.
         /// </summary>
-        public static MixFilterGen MixFilterGen(this ImageMap input) => new MixFilterGen(input);
+        public static MixFilterGen MixFilterGen(this ImageMap input, params ImageMap[] inputs) => new MixFilterGen([input, ..inputs]);
     }
 }

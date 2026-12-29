@@ -59,6 +59,6 @@
         /// <summary>
         /// Audio mixing.
         /// </summary>
-        public static AmixFilterGen AmixFilterGen(this AudioMap input) => new AmixFilterGen(input);
+        public static AmixFilterGen AmixFilterGen(this AudioMap input, params AudioMap[] inputs) => new AmixFilterGen([input, ..inputs]);
     }
 }

@@ -41,6 +41,6 @@
         /// <summary>
         /// &quot;VA-API&quot; xstack
         /// </summary>
-        public static Xstack_vaapiFilterGen Xstack_vaapiFilterGen(this ImageMap input) => new Xstack_vaapiFilterGen(input);
+        public static Xstack_vaapiFilterGen Xstack_vaapiFilterGen(this ImageMap input, params ImageMap[] inputs) => new Xstack_vaapiFilterGen([input, ..inputs]);
     }
 }

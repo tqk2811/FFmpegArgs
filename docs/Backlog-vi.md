@@ -40,13 +40,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: extension này không có cách dùng đúng. Cần quyết định: bỏ hẳn (hoặc `[Obsolete]`), hay cho nó thay đường dẫn của input.
 - Ngày ghi: 2026-11-30
 
-### [Cao] Filter nhiều input động (N->A, N->V) chỉ nhận được 1 input
-
-- Vấn đề: với kiểu `N->...`, `InputCount` = 0 nên extension sinh ra `this AudioMap input` / `this ImageMap input` (một input), trong khi ctor `params AudioMap[] inputs` lại là `internal`. Người dùng không có cách nào truyền 2+ input cho amix, hstack_qsv, hstack_vaapi, ... (78 file có `params`).
-- Vị trí: `Autogens/Filter/FiltersGen.cs:276-284` (nhánh `InputCount == 0` dùng chung cho `|->` và `N->`); mẫu sinh ra `FFmpegArgs.Filters.Generated/Gen/AmixFilterGen.g.cs:62`, `FFmpegArgs.Filters.Generated/Gen/Hstack_qsvFilterGen.g.cs:32`.
-- Vì sao: các filter trộn/ghép (amix, *stack, ...) dùng qua bản Generated là vô dụng. Sửa: khi `inputType` không phải interface thì sinh `this TMap input0, params TMap[] others` (hoặc `this IEnumerable<TMap>`).
-- Ngày ghi: 2026-11-30
-
 ### [Vừa] FiltergraphEscapingLv1 nhân backslash lên 8 cho mọi option filter
 - Vấn đề: Lv1 thay `\` bằng 8 backslash, Lv2 không đụng backslash trơn. Sau 2 tầng unescape của ffmpeg (filtergraph rồi option) còn lại 2 backslash thật. Theo tài liệu "Notes on filtergraph escaping", 2 tầng chỉ cần 4; 8 chỉ đúng cho `drawtext text` (có tầng expansion thứ 3). Với giá trị khác (đường dẫn `movie`/`subtitles`/`fontfile`, chuỗi UNC `\server\share`, regex...) giá trị nhận được bị nhân đôi backslash.
 - Vị trí: `FFmpegArgs.Cores/Extensions/FilterExtensions.cs:15`, áp chung ở `FFmpegArgs.Cores/Filters/BaseFilter.cs:83` (dòng `GetFilterOptions`).
@@ -214,9 +207,9 @@ Ghi chú đã kiểm, không phải lỗi: định dạng số qua `SetOption(ob
 
 ### [Thấp] Thiếu test cho FFmpegArgs.Filters.Generated
 
-- Vấn đề: Test và Test.Render có reference tới project Generated nhưng không test nào dùng class `*FilterGen`; các mẫu rủi ro (multi-input, flags, duration, range hằng) không được kiểm.
+- Vấn đề: Test và Test.Render có reference tới project Generated nhưng mới có test cho multi-input (`FFmpegArgs.Test/FFmpeg9Test.cs`); các mẫu rủi ro khác (flags, duration, range hằng) không được kiểm.
 - Vị trí: `FFmpegArgs.Test/FFmpegArgs.Test.csproj:35`, `FFmpegArgs.Test.Render/FFmpegArgs.Test.Render.csproj:35`.
-- Vì sao: lỗi generator lọt ra package mà không ai biết. Nên thêm vài test snapshot chuỗi filter cho amix, drawtext flags, trim duration.
+- Vì sao: lỗi generator lọt ra package mà không ai biết. Nên thêm vài test snapshot chuỗi filter cho drawtext flags, trim duration.
 - Ngày ghi: 2026-11-30
 
 ## Đợt rà toàn bộ code 2026-12-29 (master sau khi merge dev2.3)
@@ -278,9 +271,15 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Ngày ghi: 2026-12-29
 
 ### [Vừa] Bộ sinh filter đọc `-h full` nên lấy nhầm và bỏ sót
-- Vấn đề: `ZmqFilterGen` lấy option của protocol zmq; 88 filter bị bỏ sót (mục AVOptions dùng tên chung như "erosion/dilation", hoặc filter không có option); filter đầu tiên bị bỏ vì `Skip(8)` trong khi header nay có 7 dòng; output lẫn audio/video (`ebur128`, `aphasemeter`, `aiir`, `anequalizer`, `avsynctest`) bị gán sai kiểu map.
-- Vị trí: `Autogens/Filter/FiltersGen.cs:53-57`, `:87-107`, `:180-212`, `Autogens/Program.cs:15`.
+- Vấn đề: `ZmqFilterGen` lấy option của protocol zmq; 88 filter bị bỏ sót (mục AVOptions dùng tên chung như "erosion/dilation", hoặc filter không có option); output lẫn audio/video (`ebur128`, `aphasemeter`, `aiir`, `anequalizer`, `avsynctest`) bị gán sai kiểu map.
+- Vị trí: `Autogens/Filter/FiltersGen.cs:53-57`, `:87-107`, `:180-212`.
 - Vì sao: Sửa: đọc `-h filter=<name>` cho từng filter.
+- Ngày ghi: 2026-12-29
+
+### [Vừa] Enum Codecs/DemuxingFileFormat/MuxingFileFormat còn theo ffmpeg 8.0.1
+- Vấn đề: đợt nâng lên ffmpeg 9.0 chỉ sinh lại `FFmpegArgs.Filters.Generated`. Ba enum này thiếu giá trị mới (`jpegxs`, `webp_anim`, `apple_apac`, `pdv`...) và còn `v308`/`v408`/`v410` mà 9.0 đã bỏ.
+- Vị trí: `FFmpegArgs.Cores/Enums/Codecs.g.cs`, `DemuxingFileFormat.g.cs`, `MuxingFileFormat.g.cs`; sinh bởi `Autogens/Codec/CodecGen.cs`, `Autogens/Format/FormatsGen.cs`.
+- Vì sao: chưa làm vì xoá thành viên enum là breaking change. Chạy lại Autogens là có.
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] Range và enum cũ hơn ffmpeg 8.0.1

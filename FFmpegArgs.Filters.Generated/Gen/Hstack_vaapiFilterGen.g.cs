@@ -29,6 +29,6 @@
         /// <summary>
         /// &quot;VA-API&quot; hstack
         /// </summary>
-        public static Hstack_vaapiFilterGen Hstack_vaapiFilterGen(this ImageMap input) => new Hstack_vaapiFilterGen(input);
+        public static Hstack_vaapiFilterGen Hstack_vaapiFilterGen(this ImageMap input, params ImageMap[] inputs) => new Hstack_vaapiFilterGen([input, ..inputs]);
     }
 }

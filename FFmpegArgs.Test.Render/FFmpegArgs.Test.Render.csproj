@@ -7,6 +7,8 @@
 		<FileVersion>1.0.0.0</FileVersion>
 		<GenerateDocumentationFile>False</GenerateDocumentationFile>
 		<IsPackable>false</IsPackable>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<SelfContained>false</SelfContained>
 	</PropertyGroup>
 
 	<!-- Debug: dinh nghia 'Render' de TestRender thuc thi ffmpeg that.
@@ -20,6 +22,8 @@
 		<PackageReference Include="MSTest.TestAdapter" Version="2.2.3" />
 		<PackageReference Include="MSTest.TestFramework" Version="2.2.3" />
 		<PackageReference Include="coverlet.collector" Version="3.0.2" />
+		<!-- ffmpeg of the tests: copied next to the output because of RuntimeIdentifier -->
+		<PackageReference Include="TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64" Version="9.0.2" />
 	</ItemGroup>
 
 	<ItemGroup>

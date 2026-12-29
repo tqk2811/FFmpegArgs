@@ -33,6 +33,6 @@
         /// <summary>
         /// Apply filtering with limiting difference.
         /// </summary>
-        public static LimitdiffFilterGen LimitdiffFilterGen(this ImageMap input) => new LimitdiffFilterGen(input);
+        public static LimitdiffFilterGen LimitdiffFilterGen(this ImageMap input, params ImageMap[] inputs) => new LimitdiffFilterGen([input, ..inputs]);
     }
 }

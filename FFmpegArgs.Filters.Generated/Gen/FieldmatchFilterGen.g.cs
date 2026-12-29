@@ -202,6 +202,6 @@
         /// <summary>
         /// Field matching for inverse telecine.
         /// </summary>
-        public static FieldmatchFilterGen FieldmatchFilterGen(this ImageMap input) => new FieldmatchFilterGen(input);
+        public static FieldmatchFilterGen FieldmatchFilterGen(this ImageMap input, params ImageMap[] inputs) => new FieldmatchFilterGen([input, ..inputs]);
     }
 }

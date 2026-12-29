@@ -19,7 +19,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(PushHorizontalFilmTest)}-{screenMode}-{direction}.mp4";
             string filterFileName = $"{nameof(PushHorizontalFilmTest)}-{screenMode}-{direction}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             TimeSpan TOTAL_DURATION = config.TransitionDuration * images_inputmap.Count;
@@ -128,7 +128,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
                 .FpsFilter().Fps(config.Fps).MapOut
                 .FormatFilter(PixFmt.yuv420p).MapOut;
             var videoOut = new ImageFileOutput(outputFileName, out_map);
-            videoOut.ImageStreams.First()
+            videoOut.ImageStreams.First().FpsMode(FrameRateMode.vfr)
                 .Codec("libx264")
                 .SetOption("-rc-lookahead", 0)
                 .SetOption("-g", 0)
@@ -152,7 +152,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
         {
             string outputFileName = $"{nameof(PushVerticalFilmTest)}-{screenMode}-{direction}.mp4";
             string filterFileName = $"{nameof(PushVerticalFilmTest)}-{screenMode}-{direction}.txt";
-            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput().VSync(VSyncMethod.vfr);
+            FFmpegArg ffmpegArg = new FFmpegArg().OverWriteOutput();
             var images_inputmap = ffmpegArg.GetImagesInput();
             Config config = new Config();
             TimeSpan TOTAL_DURATION = config.TransitionDuration * images_inputmap.Count;
@@ -262,7 +262,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
                 .FpsFilter().Fps(config.Fps).MapOut
                 .FormatFilter(PixFmt.yuv420p).MapOut;
             var videoOut = new ImageFileOutput(outputFileName, out_map);
-            videoOut.ImageStreams.First()                
+            videoOut.ImageStreams.First().FpsMode(FrameRateMode.vfr)                
                 .SetOption("-rc-lookahead", 0)
                 .SetOption("-g", 0)
                 .Codec("libx264")
