@@ -306,3 +306,9 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vị trí: `FFplayArgs/FFplayArg.cs` (`GetInputsArgs`).
 - Vì sao: nên báo lỗi rõ ngay khi dựng lệnh.
 - Ngày ghi: 2026-12-29
+
+### [Thấp] Test DestinationThrows (async) thỉnh thoảng hỏng khi máy bận
+- Vấn đề: báo "ffmpeg is still running" vì file output còn bị giữ ngay sau khi `ExecuteAsync` ném lỗi. Gặp 1 lần khi chạy song song với `dotnet pack`, chạy lại thì đạt.
+- Vị trí: `FFmpegArgs.Test.Render/ProcessTest/FFmpegRenderPipeTest.cs:58`, `FFmpegArgs.Executes/ProcessPipeRunner.cs:119`.
+- Vì sao: chưa rõ do code trả về trước khi tiến trình thoát hẳn hay do test kiểm quá sớm. Cần xem đường async có chờ tiến trình thoát sau khi kill không.
+- Ngày ghi: 2026-12-29
