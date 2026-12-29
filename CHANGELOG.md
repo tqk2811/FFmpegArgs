@@ -8,6 +8,8 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [2.3.0]
 
+- *(build)* **(autogen)** Sync codec and format enums to ffmpeg n9.0
+- *(docs)* Update changelog
 - *(build)* **(autogen)** Sync generated filters and dumps to ffmpeg n9.0
 - *(feat)* **(options)** Support ffmpeg 9.0
 - *(ci)* **(release)** Publish a hotfix of a single package from its own tag
