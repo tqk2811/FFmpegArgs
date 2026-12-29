@@ -8,6 +8,11 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [2.3.0]
 
+- *(build)* **(autogen)** Sync generated filters and dumps to ffmpeg n9.0
+- *(feat)* **(options)** Support ffmpeg 9.0
+- *(ci)* **(release)** Publish a hotfix of a single package from its own tag
+- *(docs)* **(backlog)** Add the flaky DestinationThrows test
+- *(docs)* Update roadmap and changelog for 2.3.0
 - *(fix)* **(validate)** Do not report an input map used by several filters
 - *(feat)* **(validate)** Add opt-in read-only graph validation
 - *(feat)* **(hwaccel)** Add -hwaccel family input + global options
