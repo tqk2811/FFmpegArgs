@@ -173,8 +173,19 @@
         /// <param name="t"></param>
         /// <param name="top"></param>
         /// <returns></returns>
+        [Obsolete("-top was removed in ffmpeg 9.0, use the setfield filter instead.")]
         public static T Top<T>(this T t, OutputVStreamTop top) where T : ImageOutputAVStream // (output,per-stream)
             => t.SetOption("-top", (int)top);
+
+        /// <summary>
+        /// Set the framerate mode of the video stream (ffmpeg &gt;= 5.1).
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="t"></param>
+        /// <param name="mode"></param>
+        /// <returns></returns>
+        public static T FpsMode<T>(this T t, FrameRateMode mode) where T : ImageOutputAVStream // (output,per-stream)
+            => t.SetOption("-fps_mode", mode);
 
         // -dc precision
 
@@ -205,6 +216,29 @@
 
         // -hwaccels
         #endregion
+    }
+
+    /// <summary>
+    /// Values of -fps_mode
+    /// </summary>
+    public enum FrameRateMode
+    {
+        /// <summary>
+        /// Chooses between cfr and vfr depending on muxer capabilities. This is the default.
+        /// </summary>
+        auto,
+        /// <summary>
+        /// Each frame is passed with its timestamp from the demuxer to the muxer.
+        /// </summary>
+        passthrough,
+        /// <summary>
+        /// Frames will be duplicated and dropped to achieve exactly the requested constant frame rate.
+        /// </summary>
+        cfr,
+        /// <summary>
+        /// Frames are passed through with their timestamp or dropped so as to prevent 2 frames from having the same timestamp.
+        /// </summary>
+        vfr
     }
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member

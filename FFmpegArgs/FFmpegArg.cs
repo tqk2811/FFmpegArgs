@@ -223,7 +223,7 @@ namespace FFmpegArgs
             [
                 .. GetGlobalArgs(),
                 .. GetInputsArgs(),
-                "-filter_complex_script",
+                "-/filter_complex",// ffmpeg >= 7.0; -filter_complex_script was removed in 9.0
                 script_name_or_path,
                 .. GetOutputsArgs()
             ];

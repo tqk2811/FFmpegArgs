@@ -107,6 +107,7 @@ namespace FFmpegArgs
         /// <param name="output"></param>
         /// <param name="vsync"></param>
         /// <returns></returns>
+        [Obsolete("-vsync was removed in ffmpeg 9.0, use FpsMode of the output stream instead.")]
         public static T VSync<T>(this T output, VSyncMethod vsync) where T : BaseOption, IFFmpegArg
             => output.SetOption("-vsync", vsync);
 
