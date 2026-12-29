@@ -27,7 +27,8 @@
 		<ContinuousIntegrationBuild Condition="'$(ContinuousIntegrationBuild)' == '' and ('$(CI)' == 'true' or '$(GITHUB_ACTIONS)' == 'true')">true</ContinuousIntegrationBuild>
 
 		<!-- ===== Versioning =====
-		     A release is the tag vMAJOR.MINOR.PATCH: release.yml builds and packs with -p:Version=MAJOR.MINOR.PATCH.
+		     A release is the tag vMAJOR.MINOR.PATCH (every package) or <PackageId>/vMAJOR.MINOR.PATCH (hotfix of one package):
+		     release.yml builds and packs with -p:Version=MAJOR.MINOR.PATCH.
 		     Local builds have no version of their own and stay at 0.0.0-dev.
 		     AssemblyVersion is Major.Minor.0.0 so that patch releases need no binding redirect. -->
 		<Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
@@ -38,9 +39,11 @@
 		<FileVersion>$(_VersionCore).0</FileVersion>
 		<InformationalVersion>$(Version)</InformationalVersion>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-		<!-- $version$ in the nuspec is also the version of the FFmpegArgs.* dependencies: all packages are released together -->
+		<!-- $dependencyVersion$ in the nuspec is the version of the FFmpegArgs.* dependencies. It is the version of the package itself,
+		     except for a hotfix of one package: there it is the last common release, because the other packages are not published again. -->
+		<DependencyVersion Condition="'$(DependencyVersion)' == ''">$(Version)</DependencyVersion>
 		<NuspecFile>$(MSBuildProjectName).nuspec</NuspecFile>
-		<NuspecProperties>id=$(MSBuildProjectName);version=$(Version)</NuspecProperties>
+		<NuspecProperties>id=$(MSBuildProjectName);version=$(Version);dependencyVersion=$(DependencyVersion)</NuspecProperties>
 	</PropertyGroup>
 	<!-- SourceLink GitHub: ghi commit và URL repo vào PDB. Source để debug lấy từ bản nhúng, không dựa vào URL này (PathMap đã đổi đường dẫn).
 	     PrivateAssets=all → chỉ dùng lúc build, không thành dependency của package. -->

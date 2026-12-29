@@ -179,13 +179,28 @@ using FFmpegArgs.Outputs;
 ________________________________________
 
 # Release
-All packages share one version, taken from the tag. On a commit of `master`:
+All packages share one version, taken from the tag (except hotfixes, see below). On a commit of `master`:
 ```
 git tag v2.3.0
 git push origin v2.3.0
 ```
 [release.yml](.github/workflows/release.yml) runs the tests, packs, creates the GitHub Release and publishes to nuget.org
 with Trusted Publishing (no API key). Builds without a tag have version `0.0.0-dev`.
+
+To publish an urgent fix of a single package, put the package id in front of the version:
+```
+git tag FFmpegArgs.Codec/v2.3.1
+git push origin FFmpegArgs.Codec/v2.3.1
+```
+- Only PATCH may be raised, starting from the last common release. The `FFmpegArgs.*` dependencies of the package stay at
+  that common release.
+- The release fails if a dependency of the package has changed since the common release: release every package instead.
+- The hotfix contains everything that changed in the package since then, and must stay compatible with the packages using it.
+- NuGet picks the lowest matching version, so projects that get the package through another one must reference the hotfix
+  directly.
+- The next common release must be higher than every hotfix.
+- Only the packages of `Get-PackageIds` in [FunctionModule.psm1](FunctionModule.psm1) can be released.
+- If a release fails before anything is on nuget.org, delete its tag before trying again.
 ________________________________________
 
 # LICENCE  

@@ -170,8 +170,9 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 
 - **Đóng gói NuGet** bằng PowerShell + `dotnet pack` + `.nuspec` per-project:
   - **Phát hành bằng tag** `vMAJOR.MINOR.PATCH` trên `master`: [release.yml](../.github/workflows/release.yml) chạy test → pack đúng version của tag → GitHub Release → nuget.org qua Trusted Publishing (OIDC, không có API key).
+  - **Hotfix một gói** bằng tag `<Gói>/vMAJOR.MINOR.PATCH` (vd `FFmpegArgs.Codec/v2.3.1`): chỉ phát hành gói đó, phụ thuộc `FFmpegArgs.*` giữ ở bản chung gần nhất. Luật của cả hai loại tag nằm ở `Resolve-Release` trong [FunctionModule.psm1](../FunctionModule.psm1), cách dùng ở mục Release của [README.MD](../README.MD).
   - Danh sách gói phát hành: `Get-PackageIds` trong [FunctionModule.psm1](../FunctionModule.psm1). [NugetAll.ps1](../NugetAll.ps1) và [BuildSingle.psm1](../BuildSingle.psm1) chỉ pack ở máy vào `artifacts/`, không push.
-  - Version truyền qua `-p:Version=...`; không truyền thì là `0.0.0-dev`. [ProjectBuildProperties.targets](../ProjectBuildProperties.targets) suy ra `AssemblyVersion = Major.Minor.0.0` và token nuspec `$version$`, dùng cho cả version gói lẫn phụ thuộc giữa các gói `FFmpegArgs.*` (vd `version="2.3.0"`).
+  - Version truyền qua `-p:Version=...`; không truyền thì là `0.0.0-dev`. [ProjectBuildProperties.targets](../ProjectBuildProperties.targets) suy ra `AssemblyVersion = Major.Minor.0.0` và hai token nuspec: `$version$` (version gói) và `$dependencyVersion$` (version các gói `FFmpegArgs.*` nó phụ thuộc; bằng `$version$`, trừ khi hotfix).
   - Đóng gói `.dll/.xml` + README; PDB và source nhúng trong DLL (`DebugType=embedded`, `EmbedAllSources`), không có `.snupkg`.
 - **Test** (2 project, MSTest net8.0):
   - [FFmpegArgs.Test/](../FFmpegArgs.Test/) — **không phụ thuộc ffmpeg**, chỉ dựng & kiểm tra chuỗi argument (build-args [BuildTest/](../FFmpegArgs.Test/BuildTest/), feature [FeatureTest/](../FFmpegArgs.Test/FeatureTest/): Expression/Rational, codec, render-progress, escaping...). Chạy được trên CI, không cần `ffmpeg`/media.

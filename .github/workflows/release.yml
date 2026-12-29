@@ -2,6 +2,8 @@ name: Release
 
 # Push a tag vMAJOR.MINOR.PATCH on a commit of master:
 #   test -> pack every package with the version of the tag -> GitHub Release -> nuget.org
+# Push a tag <PackageId>/vMAJOR.MINOR.PATCH (e.g. FFmpegArgs.Codec/v2.3.1): the same for that package only (hotfix).
+# The rules for both kinds of tags are in Resolve-Release, FunctionModule.psm1.
 # nuget.org uses Trusted Publishing (OIDC), so there is no API key. The policy on nuget.org is bound to
 # this repository and to the file name release.yml: do not rename this file.
 
@@ -9,6 +11,8 @@ on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'FFmpegArgs/v[0-9]+.[0-9]+.[0-9]+'
+      - 'FFmpegArgs.*/v[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:   # run a release again: choose the TAG as the ref, not a branch
 
 permissions:
@@ -37,13 +41,16 @@ jobs:
           fetch-depth: 0
 
       - name: Check the tag
-        id: version
+        id: release
         run: |
-          if ($env:GITHUB_REF_NAME -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Tag '$env:GITHUB_REF_NAME' is not vMAJOR.MINOR.PATCH." }
-          $version = $Matches[1]
+          $ErrorActionPreference = 'Stop'
           git merge-base --is-ancestor $env:GITHUB_SHA origin/master
           if ($LASTEXITCODE -ne 0) { throw "Commit $env:GITHUB_SHA is not on master." }
-          "version=$version" >> $env:GITHUB_OUTPUT
+          Import-Module ./FunctionModule.psm1 -Force
+          $release = Resolve-Release -Tag $env:GITHUB_REF_NAME -Commit $env:GITHUB_SHA
+          $release | Format-List | Out-Host
+          if ($release.IsHotfix) { Assert-DependencyPublished -Id $release.Ids[0] -Version $release.DependencyVersion }
+          "json=$($release | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -52,24 +59,30 @@ jobs:
 
       - name: Pack
         env:
-          VERSION: ${{ steps.version.outputs.version }}
+          RELEASE: ${{ steps.release.outputs.json }}
         run: |
           $ErrorActionPreference = 'Stop'
           Import-Module ./FunctionModule.psm1 -Force
-          $ids = Get-PackageIds
-          Invoke-NugetPack -Id $ids -Version $env:VERSION -OutputDirectory artifacts
-          $expected = $ids | ForEach-Object { "$_.$env:VERSION.nupkg" } | Sort-Object
+          $release = $env:RELEASE | ConvertFrom-Json
+          Invoke-NugetPack -Id $release.Ids -Version $release.Version -DependencyVersion $release.DependencyVersion -OutputDirectory artifacts
+          $expected = $release.Ids | ForEach-Object { "$_.$($release.Version).nupkg" } | Sort-Object
           $actual = Get-ChildItem artifacts -Filter *.nupkg | ForEach-Object Name | Sort-Object
           if (Compare-Object $expected $actual) { throw "Unexpected packages: $($actual -join ', ')" }
 
       - name: GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ steps.release.outputs.json }}
         run: |
+          $release = $env:RELEASE | ConvertFrom-Json
           $tag = $env:GITHUB_REF_NAME
           gh release view $tag *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --title $tag --generate-notes --verify-tag
+            $options = @('--title', $tag, '--generate-notes', '--verify-tag')
+            if ($release.PreviousTag) { $options += @('--notes-start-tag', $release.PreviousTag) }
+            # "Latest" stays on the last common release.
+            if ($release.IsHotfix) { $options += '--latest=false' }
+            gh release create $tag @options
             if ($LASTEXITCODE -ne 0) { throw 'Creating the release failed.' }
           }
           gh release upload $tag (Get-ChildItem artifacts -Filter *.nupkg).FullName --clobber
