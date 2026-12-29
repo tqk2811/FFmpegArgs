@@ -10,8 +10,8 @@
 
 | Ưu tiên | Mục tiêu | Phiên bản đề xuất | Quy mô |
 |---------|----------|-------------------|--------|
-| P0 | Sửa bug `filter_complex_script` của FFplay | 2.2.x (patch) | Nhỏ |
-| P1 | Hoàn thiện Sinks, FilterStringInput, execute cho FFplay | 2.3 | Vừa |
+| P0 | ~~Sửa bug `filter_complex_script` của FFplay~~ (đã làm) | 2.2.x (patch) | Nhỏ |
+| P1 | Hoàn thiện Sinks, FilterStringInput (execute cho FFplay: đã làm) | 2.3 | Vừa |
 | P2 | Mở rộng codec audio, demuxer/muxer options, subtitle, làm giàu filter generated | 2.4 | Lớn |
 | P3 | Unit test không phụ thuộc ffmpeg, CI/CD, symbol package, tài liệu | 2.4–2.5 | Vừa |
 | P4 | ffprobe wrapper, hwupload/hwdownload, source-generator hóa autogen, AOT/trim | 3.0 | Lớn |
@@ -20,8 +20,8 @@
 
 ## P0 — Sửa lỗi gấp (patch 2.2.x)
 
-- [x] **Sửa bug FFplay** (đã làm): [FFplayArg.cs:152](../FFplayArgs/FFplayArg.cs#L152) sửa `"filter_complex_script"` → `"-filter_complex_script"` (đồng bộ [FFmpegArg.cs:226](../FFmpegArgs/FFmpegArg.cs#L226)); thêm test chống tái phát `TestFilterComplexScriptArgHasLeadingDash` trong [FFplayArgTest.cs](../FFmpegArgs.Test/FFplayArgTest.cs) (không cần ffmpeg, chạy trên CI).
-- [x] **Rà soát escaping** (đã làm): **giữ lại** stub `FiltergraphEscapingLv3` (mức process arg) cho tương lai — hiện chưa cần vì thực thi qua `ProcessStartInfo.ArgumentList` (`UseShellExecute=false`, [FFmpegRender.cs:54-61](../FFmpegArgs.Executes/FFmpegRender.cs#L54-L61)) nên không có "tầng shell" để escape; filtergraph chỉ cần Lv1 (token) + Lv2 (filter) như ffmpeg docs (dùng tại [BaseFilter.cs:83](../FFmpegArgs.Cores/Filters/BaseFilter.cs#L83)). Còn lại (tùy chọn): bổ sung test assert chuỗi escaped Lv1/Lv2 — hiện [TestStringEscape](../FFmpegArgs.Test/FFplayArgTest.cs) mới chỉ build chứ chưa assert.
+- [x] **Sửa bug FFplay** (đã làm): ffplay không có `-filter_complex`/`-filter_complex_script`, nên [FFplayArg.cs](../FFplayArgs/FFplayArg.cs) tách `FilterGraph` thành `-vf`/`-af` (đọc từ file: `-/vf`/`-/af`, cần ffplay 7.0 trở lên); test trong [FFplayArgTest.cs](../FFmpegArgs.Test/FFplayArgTest.cs) (không cần ffplay, chạy trên CI).
+- [x] **Rà soát escaping** (đã làm): **giữ lại** stub `FiltergraphEscapingLv3` (mức process arg) cho tương lai — hiện chưa cần vì thực thi qua `ProcessStartInfo.ArgumentList` (`UseShellExecute=false`, [FFmpegRender.cs:54-61](../FFmpegArgs.Executes/FFmpegRender.cs#L54-L61)) nên không có "tầng shell" để escape; filtergraph chỉ cần Lv1 (token) + Lv2 (filter) như ffmpeg docs (dùng tại [BaseFilter.cs:83](../FFmpegArgs.Cores/Filters/BaseFilter.cs#L83)). Test assert chuỗi escaped Lv1/Lv2: `FilterValues_AreEscaped` trong [FFplayArgTest.cs](../FFmpegArgs.Test/FFplayArgTest.cs) (chưa có ca chứa `\`).
 
 ---
 
@@ -29,7 +29,7 @@
 
 - [x] **Sink filters**: có [NullsinkFilter](../FFmpegArgs.Filters.VideoSinks/Filters/NullsinkFilter.cs) (`V->|`) và [AnullsinkFilter](../FFmpegArgs.Filters.AudioSinks/Filters/AnullsinkFilter.cs) (`A->|`). Không làm `buffersink`/`abuffersink`: chỉ dành cho API libavfilter, dùng trong ffmpeg CLI thì tiến trình treo.
 - [ ] **`FilterStringInput`** (lavfi): kích hoạt lại [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) cho phép dùng filtergraph làm input (`-f lavfi -i "..."`).
-- [ ] **Execute cho FFplay**: thêm `FFplayRender`/`FFplayRenderConfig` tương tự [FFmpegRender](../FFmpegArgs.Executes/FFmpegRender.cs) (hoặc tách phần chạy process dùng chung). Hiện [FFplayArgs/](../FFplayArgs/) chỉ sinh args, chưa chạy được.
+- [x] **Execute cho FFplay** (đã làm): [FFplayRender](../FFplayArgs/FFplayRender.cs)/[FFplayRenderConfig](../FFplayArgs/FFplayRenderConfig.cs); test chạy ffplay thật với SDL dummy driver ở [FFplayRenderTest.cs](../FFmpegArgs.Test.Render/FFplayRenderTest.cs). Phần chạy process chưa dùng chung với [FFmpegRender](../FFmpegArgs.Executes/FFmpegRender.cs).
 - [ ] **Hủy tiến trình**: kiểm tra `CancellationToken` trong [FFmpegRender](../FFmpegArgs.Executes/FFmpegRender.cs) có thực sự kill process ffmpeg (gửi `q`/Kill) khi hủy; thêm test timeout.
 
 ---

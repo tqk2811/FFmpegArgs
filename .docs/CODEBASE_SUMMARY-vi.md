@@ -48,7 +48,7 @@ File giải pháp: [FFmpegArgs.sln](../FFmpegArgs.sln)
 | | `.Filters.OpenCLVideoFilters` (17) | Filter tăng tốc OpenCL. |
 | | `.Filters.VAAPIVideoFilters` (1) | Filter VAAPI. |
 | | `.Filters.Generated` (470) | Filter **auto-generate** từ `ffmpeg -filters`/`-h full`. |
-| **ffplay** | `FFplayArgs` | Wrapper `ffplay` — **sơ khai** (chỉ sinh args, chưa có execute). |
+| **ffplay** | `FFplayArgs` | Wrapper `ffplay`: `FFplayArg` (đúng một input, tách `FilterGraph` thành `-vf`/`-af`), option typed theo `ffplay -h`, `FFplayRender` chạy ffplay (pipe stdin, huỷ bằng token, filter script tạm). |
 | **Công cụ** | `Autogens` | Console app (net8.0) sinh code: filter `.g.cs`, enum Codecs/Demuxer/Muxer. |
 | **Test** | `FFmpegArgs.Test` | MSTest (net8.0) — **không cần ffmpeg**, chỉ dựng & kiểm tra chuỗi argument. Chạy trên CI. |
 | | `FFmpegArgs.Test.Render` | MSTest (net8.0) — **cần ffmpeg + media** (FFmpegArg, Pipe, AVStreamOption, DrawText, slideshow). Không chạy CI; define `Render` ở Debug để thực thi ffmpeg. |
@@ -182,10 +182,10 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 
 | # | Hạng mục | Trạng thái | Vị trí |
 |---|----------|-----------|--------|
-| 1 | `FFplayArg.GetFullCommandlineWithFilterScript` dùng `"filter_complex_script"` **thiếu dấu `-`** | Bug | [FFplayArg.cs:152](../FFplayArgs/FFplayArg.cs#L152) (so với [FFmpegArg.cs:226](../FFmpegArgs/FFmpegArg.cs#L226)) |
+| 1 | ~~`FFplayArg` sinh `-filter_complex` mà ffplay không có~~ | **Đã xử lý**: tách thành `-vf`/`-af` (script: `-/vf`, `-/af`) | [FFplayFilters.cs](../FFplayArgs/FFplayFilters.cs) |
 | 2 | Không có `buffersink`/`abuffersink`: chỉ dành cho API libavfilter, dùng trong ffmpeg CLI thì tiến trình treo | Chủ đích | [NullsinkFilter.cs](../FFmpegArgs.Filters.VideoSinks/Filters/NullsinkFilter.cs) |
 | 3 | `FilterStringInput` (lavfi) comment toàn bộ | Chưa hoàn thiện | [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) |
-| 4 | `FFplayArgs` không có lớp execute (chỉ sinh args) | Sơ khai | [FFplayArgs/](../FFplayArgs/) |
+| 4 | ~~`FFplayArgs` không có lớp execute~~ | **Đã xử lý**: `FFplayRender`, `FFplayRenderConfig`, `FFplayRenderResult` | [FFplayRender.cs](../FFplayArgs/FFplayRender.cs) |
 | 5 | `Inputs.Demuxers` / `Outputs.Muxers` trống (chưa có option class đặc thù) | Khung rỗng | — |
 | 6 | Filter generated thiếu expression/timeline/validate; loại `N->N`, `|->N` bị bỏ qua | Hạn chế độ phủ | `.other/NotAutoGen_window.txt` |
 | 7 | Escaping Lv3 (mức argument) chưa làm | Bỏ ngỏ | [FilterExtensions.cs](../FFmpegArgs.Cores/Extensions/FilterExtensions.cs) |

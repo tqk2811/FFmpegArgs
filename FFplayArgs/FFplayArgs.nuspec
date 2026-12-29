@@ -4,22 +4,25 @@
 	<metadata>
 		<id>$id$</id>
 		<version>$version$</version>
-		<description>Generate arguments for ffmpeg executable</description>
+		<description>Generate arguments for ffplay executable and run it</description>
 		<authors>tqk2811</authors>
 		<projectUrl>https://github.com/tqk2811/FFmpegArgs</projectUrl>
-		<tags>ffmpeg ffmpeg-command ffmpeg-script</tags>
+		<tags>ffmpeg ffplay ffplay-command</tags>
 		<readme>docs\README.MD</readme>
 		<license type="expression">MIT</license>
 		<repository type="git" url="https://github.com/tqk2811/FFmpegArgs.git"/>
 		<dependencies>
 			<group targetFramework="netstandard2.0">
 				<dependency id="FFmpegArgs.Cores" version="$version$"/>
+				<dependency id="FFmpegArgs.Extensions" version="$version$"/>
 			</group>
 			<group targetFramework="net6.0">
 				<dependency id="FFmpegArgs.Cores" version="$version$"/>
+				<dependency id="FFmpegArgs.Extensions" version="$version$"/>
 			</group>
 			<group targetFramework="net8.0">
 				<dependency id="FFmpegArgs.Cores" version="$version$"/>
+				<dependency id="FFmpegArgs.Extensions" version="$version$"/>
 			</group>
 		</dependencies>
 	</metadata>

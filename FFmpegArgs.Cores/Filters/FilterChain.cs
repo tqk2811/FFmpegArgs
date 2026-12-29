@@ -8,14 +8,15 @@
             this.chain = chain ?? throw new ArgumentNullException(nameof(chain));
         }
         public override string ToString() => GetChainValue(true, true);
-        internal string GetChainValue(bool useMapIn = true, bool useMapOut = true)
+        internal string GetChainValue(bool useMapIn = true, bool useMapOut = true, Func<BaseMap, string>? getLabel = null)
         {
+            getLabel ??= x => x.MapName;
             var first = chain.First();
             var last = chain.Last();
             string inputs = useMapIn ? string.Join("", first.MapsIn
                 .Where(x => !string.IsNullOrWhiteSpace(x.MapName))
-                .Select(x => $"[{x.MapName}]")) : string.Empty;
-            string outputs = useMapOut ? string.Join("", last.MapsOut.Select(x => $"[{x.MapName}]")) : string.Empty;
+                .Select(x => $"[{getLabel(x)}]")) : string.Empty;
+            string outputs = useMapOut ? string.Join("", last.MapsOut.Select(x => $"[{getLabel(x)}]")) : string.Empty;
             string body = string.Join(",", chain.Select(x =>
             {
                 string options = x.GetFilterOptions();

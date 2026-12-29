@@ -62,6 +62,28 @@ namespace FFmpegArgs.Cores.Filters
                 return string.Join(joinValue, Filters.Select(x => x.GetFilterValue()));
             }
         }
+
+        /// <summary>
+        /// Build only the given <paramref name="filters"/> of this graph, with custom link labels
+        /// (ex: ffplay requires the open ends of a graph to be named [in] and [out]).<br></br>
+        /// Unlike <see cref="GetFiltersArgs(bool, bool)"/>, maps which are not bound are not checked.
+        /// </summary>
+        /// <param name="filters">Filters to write, in order</param>
+        /// <param name="getLabel">Label (without brackets) of a map</param>
+        /// <param name="withNewLine">if true, Join filter with <see cref="Environment.NewLine"/></param>
+        /// <param name="useChain">Make filter smaller by skipping map [map_name]</param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public string GetFiltersArgs(IEnumerable<IFilter> filters, Func<BaseMap, string> getLabel, bool withNewLine = false, bool useChain = true)
+        {
+            if (filters == null) throw new ArgumentNullException(nameof(filters));
+            if (getLabel == null) throw new ArgumentNullException(nameof(getLabel));
+            IEnumerable<FilterChain> chains = useChain
+                ? FilterChain.BuildChains(filters, true)
+                : filters.Select(x => new FilterChain(new List<IFilter>() { x }));
+            return string.Join(withNewLine ? $";{Environment.NewLine}" : ";", chains.Select(x => x.GetChainValue(true, true, getLabel)));
+        }
+
         /// <summary>
         /// 
         /// </summary>

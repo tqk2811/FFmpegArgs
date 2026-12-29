@@ -24,12 +24,6 @@
 - Vì sao: API khó dùng, lỗi khó hiểu.
 - Ngày: 2026-11-30
 
-### [Thấp] FFplayRender lặp lại cùng mẫu chạy tiến trình
-- Vấn đề: `FFplayArgs/FFplayRender.cs` chép lại logic của `FFmpegRender` (handler stderr, `token.Register(Kill)`, chép stdin rồi chờ exit) nên mang cùng các lỗi ở trên.
-- Vị trí: `FFplayArgs/FFplayRender.cs:127-174`.
-- Vì sao: sửa ở `FFmpegRender` phải nhớ sửa cả đây; cân nhắc gom phần chạy tiến trình dùng chung.
-- Ngày: 2026-11-30
-
 ### [Thấp] Thiếu test cho FFmpegRender
 - Vấn đề: chưa có test cho filter script (pipe stdin/stdout và huỷ bằng token đã có `FFmpegArgs.Test.Render/ProcessTest/FFmpegRenderPipeTest.cs`, RenderProgress dưới culture khác đã có `FFmpegArgs.Test/CultureIndependenceTest.cs`).
 - Vị trí: `FFmpegArgs.Test/`.
@@ -63,12 +57,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vấn đề: `if (safe) result.SetOption("-safe", "0");` mặc định `safe = true` lại TẮT chế độ safe của demuxer concat (`-safe 0` cho phép mọi đường dẫn), còn `safe=false` thì giữ mặc định safe=1 của ffmpeg.
 - Vị trí: `FFmpegArgs.Inputs/VideoFilesConcatInput.cs:26`.
 - Vì sao: ngược với tên tham số; người gọi đặt `safe:false` để dùng đường dẫn tuyệt đối lại bị ffmpeg từ chối "Unsafe file name". Sửa: `SetOption("-safe", safe ? "1" : "0")` hoặc đổi tên tham số.
-- Ngày ghi: 2026-11-30
-
-### [Vừa] FFplayArg sinh -filter_complex mà ffplay không hỗ trợ
-- Vấn đề: `GetFullCommandline`/`GetFullCommandlineWithFilterScript` của FFplay xuất `-filter_complex` / `-filter_complex_script`; ffplay chỉ có `-vf`/`-af` (và chỉ một input) nên báo "Unrecognized option". `AddVideoInput` cũng cho thêm nhiều input dù ffplay chỉ nhận một.
-- Vị trí: `FFplayArgs/FFplayArg.cs:120-127`, `FFplayArgs/FFplayArg.cs:152`.
-- Vì sao: mọi FFplayArg có filter đều không chạy được. Sửa: sinh `-vf`/`-af` (hoặc input `-f lavfi`), chặn >1 input.
 - Ngày ghi: 2026-11-30
 
 ### [Vừa] TimeSpan từ 1 ngày trở lên format thành "d.hh:mm:ss" mà ffmpeg không parse được, và range cấm giá trị âm
@@ -305,4 +293,16 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; mất progress khi speed từ 1000x; `IsForceUseScript` khi không có filter báo sai "argument too long"; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`; vài option ở `CodecOptionsExtension` không còn trong ffmpeg 8.
 - Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:308-311`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
 - Vì sao: Sai trong trường hợp ít gặp.
+- Ngày ghi: 2026-12-29
+
+### [Thấp] FFplayRender và FFmpegRender là hai phần chạy tiến trình riêng
+- Vấn đề: cùng việc chép stdin, đọc stderr, kill khi huỷ, escape tham số nhưng viết hai lần.
+- Vị trí: `FFplayArgs/FFplayProcess.cs`, `FFplayArgs/ProcessArgumentEscaper.cs`, `FFmpegArgs.Executes/ProcessPipeRunner.cs`, `FFmpegArgs.Executes/Helpers/CommandLineEscaper.cs`.
+- Vì sao: sửa một bên phải nhớ sửa bên kia; cân nhắc gom dùng chung.
+- Ngày ghi: 2026-12-29
+
+### [Thấp] Codec() đặt trên stream của input không dùng được với ffplay
+- Vấn đề: sinh `-c:v:0`, ffplay báo "Option not found". Phải dùng `Vcodec`/`Acodec`/`Codec` của `FFplayArg`.
+- Vị trí: `FFplayArgs/FFplayArg.cs` (`GetInputsArgs`).
+- Vì sao: nên báo lỗi rõ ngay khi dựng lệnh.
 - Ngày ghi: 2026-12-29

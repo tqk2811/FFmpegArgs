@@ -61,6 +61,30 @@ var renderResult = ffmpegArg
 ```
 For more example, see `FFmpegArgs.Test`  
 
+## ffplay
+Package `FFplayArgs`. ffplay takes exactly one input and has no `-filter_complex`: video filters become `-vf`, audio filters `-af`.
+Each graph starts from one stream of the input, and its open output is what ffplay plays.
+``` Csharp
+using FFplayArgs;
+using FFplayArgs.Enums;
+
+FFplayArg ffplayArg = new FFplayArg()
+    .AutoExit()
+    .Volume(50)
+    .Sync(SyncType.Audio);
+
+var input = ffplayArg.AddInput(new VideoFileInput("video.mp4"));
+input.ImageMaps.First().ScaleFilter().W("640").H("-2");//-vf
+input.AudioMaps.First().VolumeFilter("0.5");//-af
+
+var playResult = await ffplayArg
+    .Render(c => c.WithFFplayBinaryPath("path to ffplay"))//or default ffplay from PATH
+    .ExecuteAsync(cancellationToken);//until the window is closed, cancel kills ffplay
+```
+A graph mixing audio and video (ex: `showwaves`) must be the input itself:
+`new VideoFileInput("testsrc[out0];sine[out1]").Format(DemuxingFileFormat.lavfi)`  
+ffplay can exit with 0 even if a filter is wrong, check `playResult.LogDatas`.  
+
 ----------------------------------------
 + Option/Flag not found?  
 
