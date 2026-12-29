@@ -700,6 +700,11 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("hnm")]
         hnm,
         /// <summary>
+        /// HXVF/HXVS IP camera format
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("hxvs")]
+        hxvs,
+        /// <summary>
         /// Raw Immersive Audio Model and Formats
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("iamf")]
@@ -819,6 +824,11 @@
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("jpegxl_pipe")]
         jpegxl_pipe,
+        /// <summary>
+        /// piped jpegxs sequence
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("jpegxs_pipe")]
+        jpegxs_pipe,
         /// <summary>
         /// Bitmap Brothers JV
         /// </summary>
@@ -1774,6 +1784,11 @@
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("webm_dash_manifest")]
         webm_dash_manifest,
+        /// <summary>
+        /// Animated WebP
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("webp_anim")]
+        webp_anim,
         /// <summary>
         /// piped webp sequence
         /// </summary>

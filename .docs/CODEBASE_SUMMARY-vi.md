@@ -213,5 +213,5 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 - **Subtitle**: `-c:s` (`Scodec`/`CopySubtitle`) + `-sub_charenc` ([SubtitleAVStreamOptionsExtension.cs](../FFmpegArgs.Extensions/StreamSpecifiers/SubtitleAVStreamOptionsExtension.cs)); burn-in (`subtitles`/`ass`) đã có sẵn.
 - **Culture**: mọi thư viện format/parse số bằng `InvariantCulture`, analyzer culture là lỗi build; enum của filter dùng `[Name(...)]` + `GetEnumAttribute` (vd `FadeType.In`→`in` chứ không `ın`).
 - **Tài liệu**: [EXAMPLES.md](EXAMPLES.md) ví dụ theo nhóm tính năng.
-- **Đồng bộ ffmpeg version**: filter đã regen lên **ffmpeg n9.0**, dump `.other/` cập nhật theo; 3 enum codec/format còn theo n8.0.1 (xem [Backlog](../docs/Backlog-vi.md)).
+- **Đồng bộ ffmpeg version**: filter và 3 enum codec/format đã regen lên **ffmpeg n9.0**, dump `.other/` cập nhật theo.
 - **HOÃN** (rủi ro khi không giám sát): subtitle stream/map đầy đủ; `.snupkg` thật (cần migrate SDK-pack).

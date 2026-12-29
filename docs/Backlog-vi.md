@@ -276,12 +276,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Sửa: đọc `-h filter=<name>` cho từng filter.
 - Ngày ghi: 2026-12-29
 
-### [Vừa] Enum Codecs/DemuxingFileFormat/MuxingFileFormat còn theo ffmpeg 8.0.1
-- Vấn đề: đợt nâng lên ffmpeg 9.0 chỉ sinh lại `FFmpegArgs.Filters.Generated`. Ba enum này thiếu giá trị mới (`jpegxs`, `webp_anim`, `apple_apac`, `pdv`...) và còn `v308`/`v408`/`v410` mà 9.0 đã bỏ.
-- Vị trí: `FFmpegArgs.Cores/Enums/Codecs.g.cs`, `DemuxingFileFormat.g.cs`, `MuxingFileFormat.g.cs`; sinh bởi `Autogens/Codec/CodecGen.cs`, `Autogens/Format/FormatsGen.cs`.
-- Vì sao: chưa làm vì xoá thành viên enum là breaking change. Chạy lại Autogens là có.
-- Ngày ghi: 2026-12-29
-
 ### [Thấp] Range và enum cũ hơn ffmpeg 8.0.1
 - Vấn đề: Nhiều range rộng hoặc hẹp hơn, enum thiếu giá trị mới (Xfade, Afade, Transform, PixFmt, ChannelLayout, NVENC/AMF); class sinh tự động thiếu option framesync; H264_nvenc RateControl dùng hằng deprecated.
 - Vị trí: Chủ yếu ở `FFmpegArgs.Filters.VideoFilters/Filters/`, `FFmpegArgs.Filters.AudioFilters/Filters/`, `FFmpegArgs.Codec/Encoders/Images/`, `FFmpegArgs.Filters.Generated/Gen/`.

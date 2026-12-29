@@ -125,9 +125,9 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("aura2")]
         aura2,
         /// <summary>
-        /// Alliance for Open Media AV1 (decoders: libdav1d libaom-av1 av1 av1_cuvid av1_qsv av1_amf) (encoders: libaom-av1 librav1e libsvtav1 av1_nvenc av1_qsv av1_amf av1_mf av1_vaapi av1_vulkan)
+        /// Alliance for Open Media AV1 (decoders: libdav1d libaom-av1 av1 av1_cuvid av1_qsv av1_amf) (encoders: libaom-av1 librav1e libsvtav1 av1_d3d12va av1_nvenc av1_qsv av1_amf av1_mf av1_vaapi av1_vulkan)
         /// </summary>
-        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEV.L.")]
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEV.LS")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("av1")]
         av1,
         /// <summary>
@@ -515,7 +515,7 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("h263p")]
         h263p,
         /// <summary>
-        /// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (decoders: h264 h264_qsv libopenh264 h264_amf h264_cuvid) (encoders: libx264 libx264rgb libopenh264 h264_amf h264_mf h264_nvenc h264_qsv h264_vaapi h264_vulkan)
+        /// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (decoders: h264 h264_qsv libopenh264 h264_amf h264_cuvid) (encoders: libx264 libx264rgb libopenh264 h264_amf h264_d3d12va h264_mf h264_nvenc h264_qsv h264_vaapi h264_vulkan)
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEV.LS")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("h264")]
@@ -535,7 +535,7 @@
         /// <summary>
         /// H.265 / HEVC (High Efficiency Video Coding) (decoders: hevc hevc_qsv hevc_amf hevc_cuvid) (encoders: libx265 hevc_amf hevc_d3d12va hevc_mf hevc_nvenc hevc_qsv hevc_vaapi hevc_vulkan libkvazaar)
         /// </summary>
-        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEV.L.")]
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEV.LS")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("hevc")]
         hevc,
         /// <summary>
@@ -659,6 +659,12 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("jpegxl_anim")]
         jpegxl_anim,
         /// <summary>
+        /// JPEG XS
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("..VILS")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("jpegxs")]
+        jpegxs,
+        /// <summary>
         /// Bitmap Brothers JV video
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.V.L.")]
@@ -682,6 +688,12 @@
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.VI.S")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("lagarith")]
         lagarith,
+        /// <summary>
+        /// LCEVC (Low Complexity Enhancement Video Coding) / MPEG-5 LCEVC / MPEG-5 part 2
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("..V...")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("lcevc")]
+        lcevc,
         /// <summary>
         /// LEAD MCMP
         /// </summary>
@@ -943,7 +955,7 @@
         /// <summary>
         /// PDV (PlayDate Video)
         /// </summary>
-        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.V.L.")]
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEV.L.")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("pdv")]
         pdv,
         /// <summary>
@@ -1007,7 +1019,7 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("ppm")]
         ppm,
         /// <summary>
-        /// Apple ProRes (iCodec Pro) (encoders: prores prores_aw prores_ks)
+        /// Apple ProRes (iCodec Pro) (encoders: prores prores_aw prores_ks prores_ks_vulkan)
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEVIL.")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("prores")]
@@ -1385,24 +1397,6 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("v210x")]
         v210x,
         /// <summary>
-        /// Uncompressed packed 4:4:4
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEVI.S")]
-        [FFmpegArgs.Cores.Attributes.NameAttribute("v308")]
-        v308,
-        /// <summary>
-        /// Uncompressed packed QT 4:4:4:4
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEVI.S")]
-        [FFmpegArgs.Cores.Attributes.NameAttribute("v408")]
-        v408,
-        /// <summary>
-        /// Uncompressed 4:4:4 10-bit
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEVI.S")]
-        [FFmpegArgs.Cores.Attributes.NameAttribute("v410")]
-        v410,
-        /// <summary>
         /// Beam Software VB
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.V.L.")]
@@ -1552,6 +1546,12 @@
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEVILS")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("webp")]
         webp,
+        /// <summary>
+        /// Animated WebP
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.V.LS")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("webp_anim")]
+        webp_anim,
         /// <summary>
         /// Windows Media Video 7
         /// </summary>
@@ -1763,6 +1763,12 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_argo")]
         adpcm_argo,
         /// <summary>
+        /// ADPCM Circus
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_circus")]
+        adpcm_circus,
+        /// <summary>
         /// ADPCM Creative Technology
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
@@ -1895,11 +1901,35 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_ima_ea_sead")]
         adpcm_ima_ea_sead,
         /// <summary>
+        /// ADPCM IMA Acorn Escape
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_ima_escape")]
+        adpcm_ima_escape,
+        /// <summary>
+        /// ADPCM IMA HVQM2
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.A.L.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_ima_hvqm2")]
+        adpcm_ima_hvqm2,
+        /// <summary>
+        /// ADPCM IMA HVQM4
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_ima_hvqm4")]
+        adpcm_ima_hvqm4,
+        /// <summary>
         /// ADPCM IMA Funcom ISS
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_ima_iss")]
         adpcm_ima_iss,
+        /// <summary>
+        /// ADPCM IMA Magix
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_ima_magix")]
+        adpcm_ima_magix,
         /// <summary>
         /// ADPCM IMA MobiClip MOFLEX
         /// </summary>
@@ -1918,6 +1948,12 @@
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_ima_oki")]
         adpcm_ima_oki,
+        /// <summary>
+        /// ADPCM IMA PlayDate
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_ima_pda")]
+        adpcm_ima_pda,
         /// <summary>
         /// ADPCM IMA QuickTime
         /// </summary>
@@ -1973,11 +2009,23 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_mtaf")]
         adpcm_mtaf,
         /// <summary>
+        /// ADPCM Silicon Graphics N64
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_n64")]
+        adpcm_n64,
+        /// <summary>
         /// ADPCM Playstation
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_psx")]
         adpcm_psx,
+        /// <summary>
+        /// ADPCM Playstation C
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_psxc")]
+        adpcm_psxc,
         /// <summary>
         /// ADPCM Sanyo
         /// </summary>
@@ -2051,6 +2099,12 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("adpcm_zork")]
         adpcm_zork,
         /// <summary>
+        /// CRI AHX
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AIL.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("ahx")]
+        ahx,
+        /// <summary>
         /// ALAC (Apple Lossless Audio Codec)
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEAI.S")]
@@ -2086,6 +2140,12 @@
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AI.S")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("ape")]
         ape,
+        /// <summary>
+        /// Apple Positional Audio Codec
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("..A.L.")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("apple_apac")]
+        apple_apac,
         /// <summary>
         /// aptX (Audio Processing Technology for Bluetooth)
         /// </summary>
@@ -2815,7 +2875,7 @@
         /// <summary>
         /// Sonic
         /// </summary>
-        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("D.AI..")]
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("..AI..")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("sonic")]
         sonic,
         /// <summary>
@@ -2974,12 +3034,6 @@
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("..D...")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("klv")]
         klv,
-        /// <summary>
-        /// LCEVC (Low Complexity Enhancement Video Coding) / MPEG-5 LCEVC / MPEG-5 part 2
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("..D...")]
-        [FFmpegArgs.Cores.Attributes.NameAttribute("lcevc")]
-        lcevc,
         /// <summary>
         /// raw MPEG-TS stream
         /// </summary>
@@ -3183,6 +3237,27 @@
         /// </summary>
         [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DES...")]
         [FFmpegArgs.Cores.Attributes.NameAttribute("xsub")]
-        xsub
+        xsub,
+        /// <summary>
+        /// Uncompressed packed 4:4:4
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEVI.S")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("v308")]
+        [System.ObsoleteAttribute("Removed in ffmpeg 9.0.")]
+        v308,
+        /// <summary>
+        /// Uncompressed packed QT 4:4:4:4
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEVI.S")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("v408")]
+        [System.ObsoleteAttribute("Removed in ffmpeg 9.0.")]
+        v408,
+        /// <summary>
+        /// Uncompressed 4:4:4 10-bit
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.CodecFlagAttribute("DEVI.S")]
+        [FFmpegArgs.Cores.Attributes.NameAttribute("v410")]
+        [System.ObsoleteAttribute("Removed in ffmpeg 9.0.")]
+        v410
     }
 }

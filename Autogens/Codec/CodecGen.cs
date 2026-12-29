@@ -14,10 +14,17 @@ namespace Autogens.Codec
     internal static class CodecGen
     {
         static readonly Regex regex_parse = new Regex("^ ([.DEVASDTILS]{6}) (.*?) +(.*?)$");
+        // Codecs that ffmpeg no longer has, as last printed by "ffmpeg -codecs": kept as [Obsolete] so that existing code still builds.
+        static readonly IReadOnlyDictionary<string, string> _removedCodecs = new Dictionary<string, string>
+        {
+            [" DEVI.S v308                 Uncompressed packed 4:4:4"] = "Removed in ffmpeg 9.0.",
+            [" DEVI.S v408                 Uncompressed packed QT 4:4:4:4"] = "Removed in ffmpeg 9.0.",
+            [" DEVI.S v410                 Uncompressed 4:4:4 10-bit"] = "Removed in ffmpeg 9.0.",
+        };
         internal static void Gen(List<string> lines)
         {
             var enumMembers = new List<EnumMemberDeclarationSyntax>();
-            foreach (string line in lines.Skip(12))
+            foreach (string line in lines.Skip(12).Concat(_removedCodecs.Keys))
             {
                 Match match = regex_parse.Match(line);
                 if (!match.Success)
@@ -44,6 +51,15 @@ namespace Autogens.Codec
                             )))
                     ))
                 };
+                if (_removedCodecs.TryGetValue(line, out string? obsoleteMessage))
+                {
+                    attributes.Add(AttributeList(SingletonSeparatedList(
+                        Attribute(IdentifierName(typeof(System.ObsoleteAttribute).FullName!))
+                            .WithArgumentList(AttributeArgumentList(SingletonSeparatedList(
+                                AttributeArgument(LiteralExpression(SyntaxKind.StringLiteralExpression, Literal(obsoleteMessage)))
+                            )))
+                    )));
+                }
                 var trivia = TriviaList(
                     Comment("/// <summary>"),
                     Comment($"/// {description.XmlEscape()}"),

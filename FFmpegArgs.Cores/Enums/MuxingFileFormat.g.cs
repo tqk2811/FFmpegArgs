@@ -610,6 +610,11 @@
         [FFmpegArgs.Cores.Attributes.NameAttribute("opus")]
         opus,
         /// <summary>
+        /// PlayDate Video
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("pdv")]
+        pdv,
+        /// <summary>
         /// PSP MP4 (MPEG-4 Part 14)
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("psp")]
