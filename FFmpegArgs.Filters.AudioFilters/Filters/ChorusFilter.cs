@@ -44,10 +44,10 @@ namespace FFmpegArgs.Filters.AudioFilters
         public ChorusFilter Chorus(params ChorusFilterOption[] chorus)
         {
             if (chorus == null || chorus.Length == 0) throw new ArgumentNullException(nameof(chorus));
-            this.SetOption("delays", string.Join("|", chorus.Select(x => x.Delay)));
-            this.SetOption("decays", string.Join("|", chorus.Select(x => x.Decay)));
-            this.SetOption("speeds", string.Join("|", chorus.Select(x => x.Speed)));
-            this.SetOption("depths", string.Join("|", chorus.Select(x => x.Depth)));
+            this.SetOption("delays", string.Join("|", chorus.Select(x => x.Delay.ToString(CultureInfo.InvariantCulture))));
+            this.SetOption("decays", string.Join("|", chorus.Select(x => x.Decay.ToString(CultureInfo.InvariantCulture))));
+            this.SetOption("speeds", string.Join("|", chorus.Select(x => x.Speed.ToString(CultureInfo.InvariantCulture))));
+            this.SetOption("depths", string.Join("|", chorus.Select(x => x.Depth.ToString(CultureInfo.InvariantCulture))));
             return this;
         }
     }

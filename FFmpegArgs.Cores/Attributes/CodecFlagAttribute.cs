@@ -40,7 +40,7 @@
         {
             foreach (char c in flags)
             {
-                if(!Flag.Contains(c))
+                if(Flag.IndexOf(c.ToString(), StringComparison.Ordinal) < 0)
                 {
                     return false;
                 }

@@ -32,7 +32,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="r"></param>
         /// <returns></returns>
         public AformatFilter SampleRates(params int[] r)
-          => this.SetOption("r", string.Join("|", r));
+          => this.SetOption("r", string.Join("|", r.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// A ’|’-separated list of requested channel layouts.<br>
         /// </br>https://ffmpeg.org/ffmpeg-utils.html#channel-layout-syntax

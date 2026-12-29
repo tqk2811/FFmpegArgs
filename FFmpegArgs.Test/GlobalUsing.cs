@@ -1,5 +1,6 @@
 ﻿global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using System;
+global using System.Globalization;
 global using System.IO;
 global using System.Diagnostics;
 global using System.Drawing;

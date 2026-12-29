@@ -25,7 +25,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     {
         internal AcrossoverFilter(int[] hzSplit, AudioMap audioMap) : base("acrossover", audioMap)
         {
-            this.SetOption("split", string.Join(" ", hzSplit));
+            this.SetOption("split", string.Join(" ", hzSplit.Select(x => x.ToString(CultureInfo.InvariantCulture))));
             AddMultiMapOut(hzSplit.Length + 1);
         }
         /// <summary>

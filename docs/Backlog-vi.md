@@ -6,12 +6,6 @@
 - Vì sao: render pipe-in/pipe-out (luồng chuyển mã qua stream) treo với dữ liệu vượt vài chục KB. Cần chép stdin và stdout song song (2 task) rồi mới chờ exit.
 - Ngày: 2026-11-30
 
-### [Cao] RenderProgress parse số theo culture hiện tại
-- Vấn đề: `double.Parse`/`float.Parse` không truyền `CultureInfo.InvariantCulture`. Trên máy culture dùng dấu phẩy thập phân (vi-VN, de-DE, tr-TR…) "489.5" bị parse sai (4895) hoặc ném lỗi; lỗi bị `catch` nuốt nên progress trả `null`, dòng progress bị đẩy vào `ErrorDatas`.
-- Vị trí: `FFmpegArgs.Executes/RenderProgress.cs:27-35`.
-- Vì sao: sai dữ liệu tiến độ/tốc độ trên máy người dùng không phải en-US. Test `FFmpegArgs.Test/RenderProgressTest.cs` không chạy dưới culture khác nên không bắt được.
-- Ngày: 2026-11-30
-
 ### [Vừa] Setter FilterScriptName kiểm giá trị cũ thay vì value
 - Vấn đề: `if (string.IsNullOrWhiteSpace(FilterScriptName))` kiểm thuộc tính hiện tại (luôn là "FS.txt") chứ không kiểm `value`, nên gán null/rỗng vẫn lọt và sau đó `Path.Combine` lỗi.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:40` (setter `FilterScriptName`).
@@ -55,7 +49,7 @@
 - Ngày: 2026-11-30
 
 ### [Thấp] Thiếu test cho FFmpegRender
-- Vấn đề: chưa có test cho luồng pipe stdin/stdout, huỷ bằng token, filter script và RenderProgress dưới culture khác en-US.
+- Vấn đề: chưa có test cho luồng pipe stdin/stdout, huỷ bằng token và filter script (RenderProgress dưới culture khác đã có `FFmpegArgs.Test/CultureIndependenceTest.cs`).
 - Vị trí: `FFmpegArgs.Test/`.
 - Vì sao: các lỗi [Cao] ở trên không được test chặn.
 - Ngày: 2026-11-30
@@ -63,12 +57,6 @@
 ## Đợt rà sâu 2026-11-30 (theo nhánh dev2.4, commit 2b06b6e)
 
 Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
-
-### [Cao] Rational format/parse theo culture hiện tại
-- Vấn đề: `ToStringSlash`/`ToStringColon` nội suy `double` (`$"{Numerator}/{Denominator}"`) và `_Parse` dùng `double.TryParse` không truyền culture. `Rational` không phải `IFormattable` nên `SetOption(object)` rơi vào `ToString()` cũng theo culture. Trên vi-VN/de-DE `Rational 29.97` ra `-r 29,97/1`; `Rational.Parse("29.97/1")` ra 2997.
-- Vị trí: `FFmpegArgs.Cores/Utils/Rational.cs:113`, `FFmpegArgs.Cores/Utils/Rational.cs:119`, `FFmpegArgs.Cores/Utils/Rational.cs:88-89`; dùng ở `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:30,41,52,76` (`-r`, `-fpsmax`, `-aspect`) và các filter (`FpsFilter`, `ZoompanFilter`, `SetDarFilter`...).
-- Vì sao: ffmpeg nhận fps/aspect sai hoặc báo lỗi trên máy không phải en-US. Sửa: format bằng `ToString("R", CultureInfo.InvariantCulture)` (hoặc cho `Rational` implement `IFormattable`), parse bằng `NumberStyles.Float, CultureInfo.InvariantCulture`; thêm test dưới culture vi-VN.
-- Ngày ghi: 2026-11-30
 
 ### [Cao] Input()/Timestamp() tự bọc dấu ngoặc kép vào giá trị tham số
 - Vấn đề: `Input()` trả `"\"{input}\""` khi đường dẫn có dấu cách; `Timestamp()` luôn bọc `"..."`. Trên .NET 5+ tham số đi qua `ProcessStartInfo.ArgumentList` nên dấu `"` thành một phần giá trị: ffmpeg mở file tên `"C:\My Video.mp4"` (không tồn tại) và parse `-timestamp "2026-..."` lỗi. Trên netstandard, bộ ghép ở `FFmpegRender.cs:65` lại bọc thêm một lần nữa (chuỗi có dấu cách) thành `""..."" ` hỏng.
@@ -101,12 +89,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: mọi FFplayArg có filter đều không chạy được. Sửa: sinh `-vf`/`-af` (hoặc input `-f lavfi`), chặn >1 input.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] ToFFmpegDate phụ thuộc culture (dấu ':' là time separator)
-- Vấn đề: `dateTime.ToString("yyyy-MM-dd HH:mm:ss")` không truyền `CultureInfo.InvariantCulture`; trong custom format `:` được thay bằng `TimeSeparator` của culture và lịch có thể không phải Gregorian (th-TH ra năm Phật lịch 2569, ar-SA lịch Hijri).
-- Vị trí: `FFmpegArgs.Extensions/UtilsExtension.cs:96`.
-- Vì sao: `-timestamp` sai trên máy culture lịch khác. Sửa: thêm `CultureInfo.InvariantCulture`.
-- Ngày ghi: 2026-11-30
-
 ### [Vừa] TimeSpan từ 1 ngày trở lên format thành "d.hh:mm:ss" mà ffmpeg không parse được, và range cấm giá trị âm
 - Vấn đề: `SetOptionRange(TimeSpan)` -> `SetOption(object)` -> `TimeSpan.ToString(null, Invariant)` ("c") cho ra `1.02:00:00` khi từ 24h trở lên; ffmpeg (`av_parse_time`) cần `HH:MM:SS` (giờ được > 24) hoặc số giây. Range cho phép tới `TimeSpan.MaxValue`. Ở filter sinh tự động, option `<duration>` còn bị cứng range `TimeSpan.Zero..TimeSpan.MaxValue`, bỏ qua range thật và chặn duration âm hợp lệ (vd default -0.000001, trim start/end timestamp âm).
 - Vị trí: `FFmpegArgs.Cores/BaseOption.cs:136-138` và `FFmpegArgs.Cores/BaseOption.cs:299-314` (dùng bởi `-t`, `-ss`, `-to`, `-itsoffset`... ở `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`); bộ sinh `Autogens/Filter/FilterFunctionGen.cs:93-109`, 53 chỗ dùng, vd `FFmpegArgs.Filters.Generated/Gen/TrimFilterGen.g.cs:16`.
@@ -125,20 +107,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vấn đề: `SetOptionRange("-rc_mode", (int)rcMode, -1, 1)` trong khi enum `LibOpenH264_RcMode` có `buffer = 2`, `timestamp = 3`; gọi với 2 giá trị này ném `InvalidRangeException`.
 - Vị trí: `FFmpegArgs.Codec/Encoders/Images/H264_libopenh264_CodecEncoder.cs:85`
 - Vì sao: header ghi `-rc_mode (from -1 to 3)`; sửa max thành 3.
-- Ngày ghi: 2026-11-30
-
-### [Vừa] ExpressionValue format số theo culture hiện tại
-
-- Vấn đề: các constructor `ExpressionValue(float/double/decimal)` gọi `value.ToString()` không truyền culture, nên trên máy de-DE/vi-VN `0.5` ra thành `0,5`. Dấu phẩy là ký tự phân tách option của FFmpeg, nên filter graph sinh ra sai.
-- Vị trí: `FFmpegArgs.Filters/Expressions/ExpressionValue.cs:52-63`
-- Vì sao: mọi filter nhận `ExpressionValue` từ số thực (overlay x/y, eval, select…) đều bị ảnh hưởng. Sửa: `value.ToString(CultureInfo.InvariantCulture)` (số nguyên cũng nên dùng như vậy cho nhất quán).
-- Ngày ghi: 2026-11-30
-
-### [Vừa] Danh sách số thực ghép bằng string.Join theo culture hiện tại (aecho, chorus, adelay)
-
-- Vấn đề: `string.Join("|", double[]/float)` và `TotalMilliseconds.ToString()` dùng culture hiện tại, nên ra `0,5|0,3`.
-- Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/AechoFilter.cs:50`, `FFmpegArgs.Filters.AudioFilters/Filters/AechoFilter.cs:68`, `FFmpegArgs.Filters.AudioFilters/Filters/ChorusFilter.cs:47-50`, `FFmpegArgs.Filters.AudioFilters/Filters/AdelayFilter.cs:25`
-- Vì sao: dấu `,` làm vỡ cú pháp filtergraph hoặc FFmpeg đọc sai giá trị. Sửa: chuyển từng phần tử bằng `ToString(CultureInfo.InvariantCulture)` trước khi Join.
 - Ngày ghi: 2026-11-30
 
 ### [Vừa] BufferFilter.Height ghi vào option "width"

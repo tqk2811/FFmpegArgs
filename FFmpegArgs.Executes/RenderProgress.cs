@@ -24,15 +24,15 @@
                     {
                         RenderProgress renderProgress = new RenderProgress
                         {
-                            Size = match.Groups[4].Value.Equals("N/A") ? double.NaN : double.Parse(match.Groups[4].Value.Replace("kB", string.Empty).Replace("KiB", string.Empty)),
+                            Size = string.Equals(match.Groups[4].Value, "N/A", StringComparison.Ordinal) ? double.NaN : double.Parse(StripSuffix(match.Groups[4].Value, "KiB", "kB"), NumberStyles.Float, CultureInfo.InvariantCulture),
                             Time = ParseDuration(match.Groups[5].Value),
-                            Bitrate = match.Groups[6].Value.Equals("N/A") ? double.NaN : double.Parse(match.Groups[6].Value.Replace("kbits/s", string.Empty)),
-                            Speed = float.Parse(match.Groups[7].Value)
+                            Bitrate = string.Equals(match.Groups[6].Value, "N/A", StringComparison.Ordinal) ? double.NaN : double.Parse(StripSuffix(match.Groups[6].Value, "kbits/s"), NumberStyles.Float, CultureInfo.InvariantCulture),
+                            Speed = float.Parse(match.Groups[7].Value, NumberStyles.Float, CultureInfo.InvariantCulture)
                         };
                         if (match.Groups[2].Success && !string.IsNullOrWhiteSpace(match.Groups[2].Value))
-                            renderProgress.Frame = int.Parse(match.Groups[2].Value);
+                            renderProgress.Frame = int.Parse(match.Groups[2].Value, NumberStyles.Integer, CultureInfo.InvariantCulture);
                         if (match.Groups[3].Success && !string.IsNullOrWhiteSpace(match.Groups[3].Value))
-                            renderProgress.Fps = double.Parse(match.Groups[3].Value);
+                            renderProgress.Fps = double.Parse(match.Groups[3].Value, NumberStyles.Float, CultureInfo.InvariantCulture);
                         return renderProgress;
                     }
                     catch (Exception)
@@ -42,6 +42,15 @@
                 }
             }
             return null;
+        }
+        private static string StripSuffix(string value, params string[] suffixes)
+        {
+            foreach (string suffix in suffixes)
+            {
+                if (value.EndsWith(suffix, StringComparison.Ordinal))
+                    return value.Substring(0, value.Length - suffix.Length);
+            }
+            return value;
         }
         private static readonly Regex DurationRegex = new(@"^(\d+):(\d{1,2}):(\d{1,2})\.(\d{1,3})", RegexOptions.Compiled);
         //https://github.com/rosenbjerg/FFMpegCore/blob/943662aa15e8cf73dce0b1a8b93ffe8e8bae274b/FFMpegCore/FFProbe/MediaAnalysis.cs#L166
@@ -60,10 +69,10 @@
                         millisecondsPart = millisecondsPart.PadRight(3, '0');
                     }
 
-                    var hours = int.Parse(match.Groups[1].Value);
-                    var minutes = int.Parse(match.Groups[2].Value);
-                    var seconds = int.Parse(match.Groups[3].Value);
-                    var milliseconds = int.Parse(millisecondsPart);
+                    var hours = int.Parse(match.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture);
+                    var minutes = int.Parse(match.Groups[2].Value, NumberStyles.Integer, CultureInfo.InvariantCulture);
+                    var seconds = int.Parse(match.Groups[3].Value, NumberStyles.Integer, CultureInfo.InvariantCulture);
+                    var milliseconds = int.Parse(millisecondsPart, NumberStyles.Integer, CultureInfo.InvariantCulture);
                     return new TimeSpan(0, hours, minutes, seconds, milliseconds);
                 }
                 else

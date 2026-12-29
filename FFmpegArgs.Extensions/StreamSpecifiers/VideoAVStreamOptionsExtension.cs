@@ -16,7 +16,7 @@
         /// <returns></returns>
         [Obsolete("This is an obsolete alias for -frames:v, which you should use instead.")]
         public static T Vframes<T>(this T t, int vframes) where T : BaseOutput, IImage // (output)
-            => t.SetOption("-vframes", vframes.ToString());
+            => t.SetOption("-vframes", vframes.ToString(CultureInfo.InvariantCulture));
 
         /// <summary>
         /// As an input option, ignore any timestamps stored in the file and instead generate timestamps assuming constant frame rate fps. This is not the same as the -framerate option used for some input formats like image2 or v4l2 (it used to be the same in older versions of FFmpeg). If in doubt use -framerate instead of the input option -r.<br>
@@ -61,7 +61,7 @@
         /// <param name="size"></param>
         /// <returns></returns>
         public static T S<T>(this T t, Size size) where T : BaseAVStream, IImage // (input/output,per-stream)
-            => t.SetOption($"-s", $"{size.Width}x{size.Height}");
+            => t.SetOption($"-s", FormattableString.Invariant($"{size.Width}x{size.Height}"));
 
         /// <summary>
         /// Set the video display aspect ratio specified by aspect.<br>

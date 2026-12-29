@@ -19,7 +19,7 @@
         /// <param name="vals"></param>
         /// <returns></returns>
         public ConvolutionFilter Matrix(ConvolutionPlane plane, params int[] vals)
-            => this.SetOption($"{plane.ToString().Substring(1)}m", string.Join(" ", vals));
+            => this.SetOption($"{plane.ToString().Substring(1)}m", string.Join(" ", vals.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// Set multiplier for calculated value for each plane. If unset or 0, it will be sum of all matrix elements.
         /// </summary>

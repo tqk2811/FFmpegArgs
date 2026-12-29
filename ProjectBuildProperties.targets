@@ -12,4 +12,12 @@
 		<PathMap>$(MSBuildProjectDirectory)=$(MSBuildProjectName)</PathMap>
 		<AssemblyVersion>2.1</AssemblyVersion>
 	</PropertyGroup>
+	<!-- Culture-independent command building (CA1304/1305/1307/1309/1310/1311, severity in .editorconfig):
+	     library projects fail the build, tools/tests (IsPackable=false) only warn. Runs as a target because
+	     test projects set IsPackable after importing this file. -->
+	<Target Name="CultureAnalyzersAsErrors" BeforeTargets="CoreCompile" Condition="'$(IsPackable)' != 'false'">
+		<PropertyGroup>
+			<WarningsAsErrors>$(WarningsAsErrors);CA1304;CA1305;CA1307;CA1309;CA1310;CA1311</WarningsAsErrors>
+		</PropertyGroup>
+	</Target>
 </Project>

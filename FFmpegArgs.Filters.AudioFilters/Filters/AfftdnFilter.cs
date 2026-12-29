@@ -55,7 +55,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="bands"></param>
         /// <returns></returns>
         public AfftdnFilter BN(params int[] bands)
-          => this.SetOption("bn", string.Join(" ", bands));
+          => this.SetOption("bn", string.Join(" ", bands.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// Set the residual floor in dB, allowed range is -80 to -20. Default value is -38 dB.
         /// </summary>
