@@ -1,4 +1,5 @@
 ﻿global using FFmpegArgs.Executes.Exceptions;
+global using FFmpegArgs.Executes.Helpers;
 global using FFmpegArgs.Cores;
 global using FFmpegArgs.Cores.Interfaces;
 global using System;

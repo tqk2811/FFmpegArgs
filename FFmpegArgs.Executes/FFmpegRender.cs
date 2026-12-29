@@ -60,12 +60,7 @@
                 }
                 renderResult.ArgumentList = info.ArgumentList;
 #else
-                string arguments = string.Join(" ", ArgumentsList.Select(x =>
-                {
-                    if (x.Contains(" ")) return $"\"{x}\"";
-                    return x;
-                }));
-
+                string arguments = CommandLineEscaper.Join(ArgumentsList);
                 info.Arguments = arguments;
                 renderResult.Arguments = arguments;
 #endif
@@ -182,25 +177,7 @@
                 throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
                     "This could mean that the target executable doesn't exist or that execute permission is missing.");
             }
-            using var register = token.Register(() => { try { process.Kill(); } catch { } });
-            process.BeginErrorReadLine();
-            if (this.StdIn != null)
-            {
-                this.StdIn.CopyTo(process.StandardInput.BaseStream);
-                process.StandardInput.BaseStream.Close();
-            }
-            if (this.StdOut != null)
-            {
-                try
-                {
-                    process.StandardOutput.BaseStream.CopyTo(this.StdOut);
-                }
-                catch (Exception ex)
-                {
-                    Debug.WriteLine($"{ex.GetType().FullName}: {ex.Message}{Environment.NewLine}{ex.StackTrace}");
-                }
-            }
-            process.WaitForExit();
+            new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).Run();
             renderResult.ExitCode = process.ExitCode;
             return renderResult;
         }
@@ -230,41 +207,12 @@
         {
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
             using Process process = this.BuildProcess(renderResult);
-
-#if !NET5_0_OR_GREATER
-            //https://github.com/Tyrrrz/CliWrap/blob/8ff36a648d57b22497a7cb6feae14ef28bbb2be8/CliWrap/Utils/ProcessEx.cs#L41
-            var tcs = new TaskCompletionSource<object?>(TaskCreationOptions.RunContinuationsAsynchronously);
-            process.EnableRaisingEvents = true;
-            process.Exited += (sender, args) => tcs.TrySetResult(null);
-#endif
             if (!process.Start())
             {
                 throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
                     "This could mean that the target executable doesn't exist or that execute permission is missing.");
             }
-            using var register = token.Register(() => { try { process.Kill(); } catch { } });
-            process.BeginErrorReadLine();
-            if (this.StdIn != null)
-            {
-                await this.StdIn.CopyToAsync(process.StandardInput.BaseStream, 81920, token);
-                process.StandardInput.BaseStream.Close();
-            }
-            if (this.StdOut != null)
-            {
-                try
-                {
-                    await process.StandardOutput.BaseStream.CopyToAsync(this.StdOut, 81920, token);
-                }
-                catch(Exception ex)
-                {
-                    Debug.WriteLine($"{ex.GetType().FullName}: {ex.Message}{Environment.NewLine}{ex.StackTrace}");
-                }
-            }
-#if NET5_0_OR_GREATER
-            await process.WaitForExitAsync();
-#else
-            await tcs.Task.ConfigureAwait(false);
-#endif
+            await new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).RunAsync().ConfigureAwait(false);
             renderResult.ExitCode = process.ExitCode;
             return renderResult;
         }

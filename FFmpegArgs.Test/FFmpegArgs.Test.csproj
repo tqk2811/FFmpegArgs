@@ -45,4 +45,8 @@
 		<ProjectReference Include="..\FFplayArgs\FFplayArgs.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<Compile Include="..\FFmpegArgs.Executes\Helpers\CommandLineEscaper.cs" Link="Linked\CommandLineEscaper.cs" />
+	</ItemGroup>
+
 </Project>

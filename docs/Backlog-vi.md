@@ -1,11 +1,5 @@
 # Backlog FFmpegArgs
 
-### [Cao] Deadlock khi dùng đồng thời pipe stdin và stdout
-- Vấn đề: `Execute`/`ExecuteAsync` chép HẾT stdin vào tiến trình rồi mới bắt đầu đọc stdout. ffmpeg ghi ra stdout trong lúc còn đọc stdin; buffer pipe stdout đầy thì ffmpeg chặn ghi, ngừng đọc stdin, còn ta chặn ở bước chép stdin, hai bên chờ nhau mãi.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:187-202` (sync), `FFmpegArgs.Executes/FFmpegRender.cs:247-262` (async).
-- Vì sao: render pipe-in/pipe-out (luồng chuyển mã qua stream) treo với dữ liệu vượt vài chục KB. Cần chép stdin và stdout song song (2 task) rồi mới chờ exit.
-- Ngày: 2026-11-30
-
 ### [Vừa] Setter FilterScriptName kiểm giá trị cũ thay vì value
 - Vấn đề: `if (string.IsNullOrWhiteSpace(FilterScriptName))` kiểm thuộc tính hiện tại (luôn là "FS.txt") chứ không kiểm `value`, nên gán null/rỗng vẫn lọt và sau đó `Path.Combine` lỗi.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:40` (setter `FilterScriptName`).
@@ -14,31 +8,19 @@
 
 ### [Vừa] File filter script dùng tên cố định, render song song ghi đè nhau
 - Vấn đề: `FromArguments(IFFmpegArg, ...)` ghi script vào `WorkingDirectory/FilterScriptName` (mặc định `FS.txt` ở thư mục hiện tại) và không bao giờ xoá. Hai render cùng lúc dùng cấu hình mặc định ghi đè file của nhau trước khi ffmpeg đọc.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:308-316`.
+- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:256-264`.
 - Vì sao: render ra kết quả sai filter khi chạy song song; file rác tồn đọng. Nên dùng tên tạm duy nhất và xoá sau khi tiến trình thoát.
-- Ngày: 2026-11-30
-
-### [Vừa] ExecuteAsync (netstandard) có thể trả kết quả trước khi đọc xong stderr; lỗi stdout bị nuốt
-- Vấn đề: nhánh `!NET5_0_OR_GREATER` chờ sự kiện `Exited`, không chờ EOF của `ErrorDataReceived` (khác `WaitForExit()`), nên `ErrorDatas` có thể thiếu dòng cuối, và handler vẫn `Add` vào `List` không khoá sau khi đã trả kết quả. Ngoài ra lỗi chép stdout (kể cả `OperationCanceledException` khi huỷ) chỉ `Debug.WriteLine` rồi bỏ qua; `WaitForExitAsync()` không nhận token.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:234-268`, `FFmpegArgs.Executes/FFmpegRender.cs:79-90`.
-- Vì sao: `FFmpegRenderException` thiếu thông tin lỗi; người gọi không biết output bị cụt. Nên gọi thêm `WaitForExit()` sau `Exited` hoặc chờ `e.Data == null`, và ném lại lỗi stdout.
-- Ngày: 2026-11-30
-
-### [Vừa] Ghép tham số cho netstandard không escape đúng
-- Vấn đề: chỉ bọc ngoặc kép khi tham số chứa dấu cách; không xử lý tab, dấu `"` bên trong, backslash trước dấu `"`, hoặc chuỗi rỗng (bị mất tham số).
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:63-67`.
-- Vì sao: đường dẫn/filter chứa ký tự đặc biệt cho ra dòng lệnh sai trên .NET Framework/netstandard. Nên escape theo quy tắc `CommandLineToArgvW`.
 - Ngày: 2026-11-30
 
 ### [Thấp] Execute(onEncodingProgress) cộng dồn handler mỗi lần gọi
 - Vấn đề: overload nhận callback `+=` vào event và không bao giờ gỡ; gọi lại trên cùng `FFmpegRender` thì callback cũ vẫn chạy.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:165`, `FFmpegArgs.Executes/FFmpegRender.cs:218`.
+- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:160`, `FFmpegArgs.Executes/FFmpegRender.cs:195`.
 - Vì sao: callback chạy lặp, giữ tham chiếu ngoài ý muốn. Gỡ trong `finally`.
 - Ngày: 2026-11-30
 
 ### [Thấp] Kiểm tra cấu hình chưa nhất quán
 - Vấn đề: `FromArgumentsList(Action<FFmpegRenderConfig>, ...)` không kiểm `config` null (NRE thay vì `ArgumentNullException`); `ArgumentsMaxLength` không đặt lại được về -1 (không giới hạn); `FFmpegBinaryPath` mặc định `"ffmpeg"` (tra PATH) nhưng setter đòi `File.Exists` nên không gán lại được tên trong PATH.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:391-396`, `FFmpegArgs.Executes/FFmpegRenderConfig.cs` (setter `ArgumentsMaxLength`, `FFmpegBinaryPath`).
+- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:339-344`, `FFmpegArgs.Executes/FFmpegRenderConfig.cs` (setter `ArgumentsMaxLength`, `FFmpegBinaryPath`).
 - Vì sao: API khó dùng, lỗi khó hiểu.
 - Ngày: 2026-11-30
 
@@ -49,19 +31,19 @@
 - Ngày: 2026-11-30
 
 ### [Thấp] Thiếu test cho FFmpegRender
-- Vấn đề: chưa có test cho luồng pipe stdin/stdout, huỷ bằng token và filter script (RenderProgress dưới culture khác đã có `FFmpegArgs.Test/CultureIndependenceTest.cs`).
+- Vấn đề: chưa có test cho filter script (pipe stdin/stdout và huỷ bằng token đã có `FFmpegArgs.Test.Render/ProcessTest/FFmpegRenderPipeTest.cs`, RenderProgress dưới culture khác đã có `FFmpegArgs.Test/CultureIndependenceTest.cs`).
 - Vị trí: `FFmpegArgs.Test/`.
-- Vì sao: các lỗi [Cao] ở trên không được test chặn.
+- Vì sao: lỗi filter script ở trên không được test chặn.
 - Ngày: 2026-11-30
 
 ## Đợt rà sâu 2026-11-30 (theo nhánh dev2.4, commit 2b06b6e)
 
 Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 
-### [Cao] Input()/Timestamp() tự bọc dấu ngoặc kép vào giá trị tham số
-- Vấn đề: `Input()` trả `"\"{input}\""` khi đường dẫn có dấu cách; `Timestamp()` luôn bọc `"..."`. Trên .NET 5+ tham số đi qua `ProcessStartInfo.ArgumentList` nên dấu `"` thành một phần giá trị: ffmpeg mở file tên `"C:\My Video.mp4"` (không tồn tại) và parse `-timestamp "2026-..."` lỗi. Trên netstandard, bộ ghép ở `FFmpegRender.cs:65` lại bọc thêm một lần nữa (chuỗi có dấu cách) thành `""..."" ` hỏng.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:41`, `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:132`.
-- Vì sao: input đường dẫn có dấu cách và `-timestamp` luôn hỏng. Sửa: truyền giá trị thô, để tầng chạy tiến trình lo quoting (kèm mục backlog escape netstandard).
+### [Vừa] Input() sinh thêm một `-i` thứ hai
+- Vấn đề: `Input(path)` đặt option `-i`, trong khi mọi lớp input đã tự phát `-i` của mình, nên lệnh có HAI input: `-i path ... -i <input của lớp>`. Option đứng sau `path` dồn sang input thứ hai, và chỉ số input trong các map (`[0:v:0]`...) lệch.
+- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:41`; nơi dùng duy nhất trong repo là `FFmpegArgs.Test/BuildTest/BuildTestExtension.cs:44`.
+- Vì sao: extension này không có cách dùng đúng. Cần quyết định: bỏ hẳn (hoặc `[Obsolete]`), hay cho nó thay đường dẫn của input.
 - Ngày ghi: 2026-11-30
 
 ### [Cao] Filter nhiều input động (N->A, N->V) chỉ nhận được 1 input
@@ -253,46 +235,10 @@ Ghi chú đã kiểm, không phải lỗi: định dạng số qua `SetOption(ob
 
 Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.
 
-### [Cao] Stream đích của stdout ném lỗi thì render treo mãi
-- Vấn đề: Lỗi ghi vào `StdOut` bị nuốt (`Debug.WriteLine`), không ai đọc stdout nữa nên ffmpeg kẹt ghi và `WaitForExit` không trả về.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:194-203`, `:254-264`.
-- Vì sao: Treo cả bản sync lẫn async. Sửa: kill tiến trình rồi ném lại lỗi.
-- Ngày ghi: 2026-12-29
-
-### [Cao] ffmpeg đóng stdin sớm thì Execute ném IOException
-- Vấn đề: `-frames:v 1` hoặc option sai khi đang pipe-in: ném "pipe has been ended", mất ExitCode và stderr.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:189`, `:249`.
-- Vì sao: Người gọi không biết lỗi thật. Sửa: bỏ qua broken pipe khi chép stdin, vẫn chờ exit.
-- Ngày ghi: 2026-12-29
-
-### [Cao] DrawText ShadowX/ShadowY ghi vào option x/y
-- Vấn đề: `ShadowX` đặt `x`, `ShadowY` đặt `y`, nên chữ bị dời vị trí mà không có lỗi nào.
-- Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/DrawTextFilter.cs:235`, `:240`.
-- Vì sao: Kết quả sai âm thầm. Sửa: `shadowx`, `shadowy`.
-- Ngày ghi: 2026-12-29
-
-### [Cao] EqualizerFilter.Channels truyền số thay vì tên kênh
-- Vấn đề: `SetOption("c", (int)channels)`: FL ra `c=0` (không lọc gì), FR ra `c=1` (lọc nhầm FL).
-- Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/EqualizerFilter.cs:99`.
-- Vì sao: Kết quả sai âm thầm. Sửa: phát tên kênh như `BandpassFilter`.
-- Ngày ghi: 2026-12-29
-
-### [Vừa] Stream nguồn của stdin ném lỗi thì ffmpeg thành tiến trình mồ côi
-- Vấn đề: `using Process` không kill tiến trình.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:187-191`.
-- Vì sao: Rò tiến trình. Sửa: kill trong `catch`/`finally`.
-- Ngày ghi: 2026-12-29
-
 ### [Vừa] File output đã có mà quên Y() thì có thể treo
 - Vấn đề: ffmpeg chờ trả lời [y/N] trên stdin kế thừa từ tiến trình cha.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:50`.
 - Vì sao: Sửa: thêm `-nostdin` khi không pipe stdin.
-- Ngày ghi: 2026-12-29
-
-### [Vừa] buffersink/abuffersink làm lệnh ffmpeg treo
-- Vấn đề: Hai filter này dành cho API libavfilter; dùng trong ffmpeg CLI thì tiến trình không thoát (`nullsink`/`anullsink` thì chạy đúng).
-- Vị trí: `FFmpegArgs.Filters.VideoSinks/Filters/BuffersinkFilter.cs:18-24`, `FFmpegArgs.Filters.AudioSinks/Filters/AbuffersinkFilter.cs:18-24`.
-- Vì sao: Sửa: bỏ hai extension public này trước khi phát hành 2.3.
 - Ngày ghi: 2026-12-29
 
 ### [Vừa] ShortestBufDuration luôn bị ffmpeg từ chối
