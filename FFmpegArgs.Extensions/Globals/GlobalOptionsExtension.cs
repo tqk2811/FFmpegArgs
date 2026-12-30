@@ -47,6 +47,7 @@ namespace FFmpegArgs
             => ffmpegArg.SetOptionRange("-max_alloc", maxAlloc, 1, int.MaxValue);
 
         /// <summary>
+        /// Alias of <see cref="Y{T}(T)"/> (<c>-y</c>).<br></br>
         /// Overwrite output files without asking.
         /// </summary>
         /// <param name="ffmpegArg"></param>
@@ -55,6 +56,7 @@ namespace FFmpegArgs
           => ffmpegArg.SetFlag("-y");
 
         /// <summary>
+        /// -y<br></br>
         /// Overwrite output files without asking.
         /// </summary>
         /// <param name="ffmpegArg"></param>

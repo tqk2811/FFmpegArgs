@@ -19,6 +19,7 @@ namespace FFmpegArgs
         public static T F<T>(this T t, DemuxingFileFormat format) where T : BaseOption, IDemux
            => t.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        /// Alias of <see cref="F{T}(T, DemuxingFileFormat)"/> (<c>-f</c>).<br></br>
         /// -f<br>
         /// </br>Force input or output file format. The format is normally auto detected for input files and guessed from the file extension for output files, so this option is not needed in most cases.
         /// </summary>
@@ -151,6 +152,7 @@ namespace FFmpegArgs
             => t.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>
+        /// Alias of <see cref="F{T}(T, MuxingFileFormat)"/> (<c>-f</c>).<br></br>
         /// -f<br>
         /// </br>Force input or output file format. The format is normally auto detected for input files and guessed from the file extension for output files, so this option is not needed in most cases.
         /// </summary>
@@ -241,6 +243,7 @@ namespace FFmpegArgs
         public static T T<T>(this T t, TimeSpan duration) where T : BaseInputOutput
             => t.SetOptionRange("-t", duration, TimeSpan.Zero, TimeSpan.MaxValue);
         /// <summary>
+        /// Alias of <see cref="T{T}(T, TimeSpan)"/> (<c>-t</c>).<br></br>
         /// -t
         /// </summary>
         /// <typeparam name="T"></typeparam>
@@ -260,6 +263,7 @@ namespace FFmpegArgs
         public static T To<T>(this T t, TimeSpan position) where T : BaseInputOutput
             => t.SetOptionRange("-to", position, TimeSpan.Zero, TimeSpan.MaxValue);
         /// <summary>
+        /// Alias of <see cref="To{T}(T, TimeSpan)"/> (<c>-to</c>).<br></br>
         /// -to
         /// </summary>
         /// <typeparam name="T"></typeparam>
@@ -279,6 +283,7 @@ namespace FFmpegArgs
         public static T Ss<T>(this T t, TimeSpan position) where T : BaseInputOutput
             => t.SetOptionRange("-ss", position, TimeSpan.Zero, TimeSpan.MaxValue);
         /// <summary>
+        /// Alias of <see cref="Ss{T}(T, TimeSpan)"/> (<c>-ss</c>).<br></br>
         /// -ss
         /// </summary>
         /// <typeparam name="T"></typeparam>

@@ -461,12 +461,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: chủ dự án ưu tiên tên khớp option CLI.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Tên dài song song với tên CLI: giữ hay bỏ
-- Vấn đề: `Fps`/`R`, `OverWriteOutput`/`Y`, `Duration`/`T`, `ToPosition`/`To`, `SsPosition`/`Ss`, `Format`/`F`. Cả hai làm cùng một việc, doc giống hệt nhau. `Fps` còn dễ nhầm với `-fpsmax` và filter `fps`.
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:40`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:54`, `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:29`, `:161`, `:250`, `:269`, `:288`.
-- Vì sao: cần chủ dự án chọn: `[Obsolete]` tên dài, hoặc giữ làm bí danh và ghi rõ "alias of -r" trong doc.
-- Ngày ghi: 2026-12-30
-
 ### [Thấp] Tên kiểu dễ hiểu nhầm
 - Vấn đề: họ `Image*` thực ra là stream video (`ImageMap`, `ImageInput` = video không tiếng), `Video*` là video kèm audio; `VideoSizeUtils` là enum tên kích thước chứ không phải lớp tiện ích; `AVSampleFormat` dùng tên hằng C (`AV_SAMPLE_FMT_S16`) trong khi `PixFmt` dùng tên CLI; `FFmpegRenderException.OutputDatas` lệch `FFmpegRenderResult.ErrorDatas`.
 - Vị trí: `FFmpegArgs.Cores/Maps/`, `FFmpegArgs.Cores/Enums/VideoSizeUtils.cs:6`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`, `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:15`.

@@ -19,6 +19,7 @@
             => t.SetOption("-vframes", vframes.ToString(CultureInfo.InvariantCulture));
 
         /// <summary>
+        /// -r<br></br>
         /// As an input option, ignore any timestamps stored in the file and instead generate timestamps assuming constant frame rate fps. This is not the same as the -framerate option used for some input formats like image2 or v4l2 (it used to be the same in older versions of FFmpeg). If in doubt use -framerate instead of the input option -r.<br>
         /// </br>As an output option, duplicate or drop input frames to achieve constant output frame rate fps.
         /// </summary>
@@ -30,6 +31,7 @@
             => t.SetOption($"-r", fps.ToStringSlash());
 
         /// <summary>
+        /// Alias of <see cref="R{T}(T, Rational)"/> (<c>-r</c>).<br></br>
         /// As an input option, ignore any timestamps stored in the file and instead generate timestamps assuming constant frame rate fps. This is not the same as the -framerate option used for some input formats like image2 or v4l2 (it used to be the same in older versions of FFmpeg). If in doubt use -framerate instead of the input option -r.<br>
         /// </br>As an output option, duplicate or drop input frames to achieve constant output frame rate fps.
         /// </summary>
