@@ -322,34 +322,16 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: chặn đường làm `-metadata`, `-map` nhiều lần. Sửa: thêm kho option lặp giữ thứ tự (vd `AddOption(key, value)`), `InitHwDevice` dùng kho này.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] SwsFlags ghép bằng `|` ra cờ khác, không báo lỗi
-- Vấn đề: `SwsFlags` là enum thường, không phải `[Flags]`. Đã chạy thử: `SwsFlags.bicubic | SwsFlags.accurate_rnd` sinh `-sws_flags full_chroma_inp`. ffmpeg cần dạng `bicubic+accurate_rnd`.
-- Vị trí: `FFmpegArgs.Cores/Enums/SwsFlags.cs:6`, `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:146`.
-- Vì sao: sai âm thầm. Sửa: nhận `params SwsFlags[]` rồi nối bằng `+`. Cùng họ với mục "Option kiểu `<flags>`..." của bộ sinh filter.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] URL input/output bị đổi vì dùng Uri.ToString()
 - Vấn đề: `Uri.ToString()` bỏ escape. Đã chạy thử trên .NET 8: `http://h/a%20b/...` thành `http://h/a b/...`. Trên .NET Framework cả `%2B`, `%3D`, `%2F` cũng bị giải mã, làm hỏng URL có chữ ký.
 - Vị trí: `FFmpegArgs.Inputs/VideoUrlInput.cs:32`, `FFmpegArgs.Outputs/AudioUrlOutput.cs:56`, `FFmpegArgs.Outputs/ImageUrlOutput.cs:56`, `FFmpegArgs.Outputs/VideoUrlOutput.cs:61`.
 - Vì sao: ffmpeg nhận URL khác URL người dùng đưa. Sửa: dùng `AbsoluteUri`.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] Target() nhận MuxingFileFormat nên hầu hết giá trị đều sai
-- Vấn đề: `-target` chỉ nhận `vcd|svcd|dvd|dv|dv50`, có thể kèm tiền tố `pal-|ntsc-|film-`. Đã chạy thử: `-target mp4` bị từ chối. Không truyền được `dv50` hay tiền tố.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:193`.
-- Vì sao: kiểu tham số gợi ý giá trị không dùng được. Sửa: enum `TargetType` riêng hoặc overload `string type`; `[Obsolete]` overload cũ.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] ItsOffset() chặn giá trị âm
 - Vấn đề: range bắt đầu từ `TimeSpan.Zero`, đã chạy thử `-1s` ném `InvalidRangeException`; ffmpeg nhận `-itsoffset -00:00:01` bình thường. Thông báo lỗi còn in `TimeSpan.MaxValue` thành `02:48:05.477`.
 - Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:74`, `FFmpegArgs.Cores/BaseOption.cs:312`.
 - Vì sao: kéo sớm một input để khớp tiếng là cách dùng phổ biến. Sửa: min = `TimeSpan.MinValue`, thông báo in `TotalSeconds`.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] Aspect() gọi được trên stream input nhưng ffmpeg từ chối
-- Vấn đề: constraint là `BaseAVStream`, trong khi `-aspect` chỉ là option output. Đã chạy thử: `-aspect:v:0 4:3 -i in.mkv` báo "cannot be applied to input url".
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:75`.
-- Vì sao: compiler chặn được mà đang để lọt. Sửa: constraint `ImageOutputAVStream`.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] ErrorDatas của FFmpegRender hỏng chữ có dấu
@@ -449,8 +431,8 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Tên tham số chép nhầm hoặc vô nghĩa
-- Vấn đề: `Qblur(float qcomp)` → `qblur`; `Ar(int hz)` → `rate`; `StreamLoop(int number)` → `loop_count`; `Target(format)` → `type`; `FFmpegRenderException(int ExitCode, ...)` → `exitCode`; `IFFmpegArg.AddAudiosInput(sound)` lệch `FFmpegArg.AddAudiosInput(audio)`.
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/ImageCodecOptionsExtension.cs:85`, `AudioCodecOptionsExtension.cs:64`; `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:51`, `:193`; `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`; `FFmpegArgs.Cores/Interfaces/IFFmpegArg.cs:46`.
+- Vấn đề: `Qblur(float qcomp)` → `qblur`; `Ar(int hz)` → `rate`; `StreamLoop(int number)` → `loop_count`; `FFmpegRenderException(int ExitCode, ...)` → `exitCode`; `IFFmpegArg.AddAudiosInput(sound)` lệch `FFmpegArg.AddAudiosInput(audio)`.
+- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/ImageCodecOptionsExtension.cs:85`, `AudioCodecOptionsExtension.cs:64`; `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:51`; `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`; `FFmpegArgs.Cores/Interfaces/IFFmpegArg.cs:46`.
 - Vì sao: chỉ ảnh hưởng người gọi bằng tham số đặt tên.
 - Ngày ghi: 2026-12-30
 

@@ -72,10 +72,10 @@
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
-        /// <param name="rational"></param>
+        /// <param name="aspect"></param>
         /// <returns></returns>
-        public static T Aspect<T>(this T t, Rational rational) where T : BaseAVStream, IImage // (output,per-stream)
-            => t.SetOption($"-aspect", rational.ToStringColon());
+        public static T Aspect<T>(this T t, Rational aspect) where T : ImageOutputAVStream // (output,per-stream)
+            => t.SetOption($"-aspect", aspect.ToStringColon());
 
         /// <summary>
         /// As an input option, blocks all video streams of a file from being filtered or being automatically selected or mapped for any output. See -discard option to disable streams individually.<br>
@@ -146,7 +146,7 @@
         /// <param name="swsFlags"></param>
         /// <returns></returns>
         public static T SwsFlags<T>(this T t, SwsFlags swsFlags) where T : BaseInputOutput, IImage // (input/output)
-            => t.SetOption("-sws_flags", swsFlags);
+            => t.SetOption("-sws_flags", swsFlags.ToFFmpegFlags());
 
         /// <summary>
         /// Rate control override for specific intervals, formatted as "int,int,int" list separated with slashes. Two first values are the beginning and end frame numbers, last one is quantizer to use if positive, or quality factor if negative.

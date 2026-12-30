@@ -61,7 +61,6 @@ namespace FFmpegArgs.Test.BuildTest
                 .GuessLayoutMax(1)
                 ;
             videoFileInput.ImageStream
-               .Aspect(1)
                .Codec("copy")
                .Delay(1)
                .Fps(1)
@@ -90,7 +89,7 @@ namespace FFmpegArgs.Test.BuildTest
                 .Ss(TimeSpan.Zero).SsPosition(TimeSpan.Zero)
                 .SwsFlags(SwsFlags.print_info)
                 .T(TimeSpan.Zero)
-                .Target(MuxingFileFormat.mp3)
+                .Target(TargetType.dvd, TargetNorm.pal)
                 .Timestamp(DateTime.Now)
                 .To(TimeSpan.Zero).ToPosition(TimeSpan.Zero)
                 .Vcodec("abc")

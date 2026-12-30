@@ -136,7 +136,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <param name="flag"></param>
         /// <returns></returns>
         public ScaleFilter Flags(SwsFlags flag)
-          => this.SetOption("flags", flag.ToString());
+          => this.SetOption("flags", flag.ToFFmpegFlags());
         /// <summary>
         /// Set scaling algorithm parameters. The specified values are specific of some scaling algorithms and ignored by others. The specified values are floating point number values.
         /// </summary>

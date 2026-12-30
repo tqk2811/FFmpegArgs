@@ -186,14 +186,16 @@ namespace FFmpegArgs
             => t.SetOption("-timestamp", date.ToFFmpegDate());
 
         /// <summary>
-        /// Specify target file type (vcd, svcd, dvd, dv, dv50, .....). type may be prefixed with pal-, ntsc- or film- to use the corresponding standard. All the format options (bitrate, codecs, buffer sizes) are then set automatically.
+        /// Specify target file type (vcd, svcd, dvd, dv, dv50). All the format options (bitrate, codecs, buffer sizes) are then set automatically.<br>
+        /// </br>The norm (pal, ntsc or film) selects the corresponding standard. Without it ffmpeg guesses the norm from the frame rate and may fail with an error.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
-        /// <param name="format"></param>
+        /// <param name="type"></param>
+        /// <param name="norm"></param>
         /// <returns></returns>
-        public static T Target<T>(this T t, MuxingFileFormat format) where T : BaseOutput
-            => t.SetOption("-target", format.GetEnumAttribute<NameAttribute>().Name);
+        public static T Target<T>(this T t, TargetType type, TargetNorm? norm = null) where T : BaseOutput
+            => t.SetOption("-target", norm is null ? type.ToString() : $"{norm}-{type}");
 
         /// <summary>
         /// Set the number of data frames to output. This is an obsolete alias for -frames:d, which you should use instead.
