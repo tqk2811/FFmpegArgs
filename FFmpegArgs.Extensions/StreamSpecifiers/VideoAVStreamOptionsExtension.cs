@@ -28,7 +28,7 @@
         /// <param name="fps"></param>
         /// <returns></returns>
         public static T R<T>(this T t, Rational fps) where T : BaseAVStream, IImage // (input/output,per-stream)
-            => t.SetOption($"-r", fps.ToStringSlash());
+            => t.SetOption($"-r", fps.CheckPositive().ToStringSlash());
 
         /// <summary>
         /// Alias of <see cref="R{T}(T, Rational)"/> (<c>-r</c>).<br></br>
@@ -40,7 +40,7 @@
         /// <param name="fps"></param>
         /// <returns></returns>
         public static T Fps<T>(this T t, Rational fps) where T : BaseAVStream, IImage // (input/output,per-stream)
-            => t.SetOption($"-r", fps.ToStringSlash());
+            => t.SetOption($"-r", fps.CheckPositive().ToStringSlash());
 
         /// <summary>
         /// Set maximum frame rate (Hz value, fraction or abbreviation).<br>
@@ -51,7 +51,7 @@
         /// <param name="fps"></param>
         /// <returns></returns>
         public static T FpsMax<T>(this T t, Rational fps) where T : ImageOutputAVStream, IImage // (output,per-stream)
-            => t.SetOption($"-fpsmax", fps.ToStringSlash());
+            => t.SetOption($"-fpsmax", fps.CheckPositive().ToStringSlash());
 
         /// <summary>
         /// As an input option, this is a shortcut for the video_size private option, recognized by some demuxers for which the frame size is either not stored in the file or is configurable – e.g. raw video or video grabbers.<br>
@@ -75,7 +75,7 @@
         /// <param name="aspect"></param>
         /// <returns></returns>
         public static T Aspect<T>(this T t, Rational aspect) where T : ImageOutputAVStream // (output,per-stream)
-            => t.SetOption($"-aspect", aspect.ToStringColon());
+            => t.SetOption($"-aspect", aspect.CheckPositive().ToStringColon());
 
         /// <summary>
         /// As an input option, blocks all video streams of a file from being filtered or being automatically selected or mapped for any output. See -discard option to disable streams individually.<br>
@@ -218,5 +218,11 @@
 
         // -hwaccels
         #endregion
+
+        /// <summary>
+        /// ffmpeg refuses a frame rate or an aspect ratio which is zero, negative or has a zero denominator.
+        /// </summary>
+        static Rational CheckPositive(this Rational rational)
+            => rational.Check(double.Epsilon, double.MaxValue);
     }
 }

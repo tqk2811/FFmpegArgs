@@ -26,11 +26,6 @@ namespace FFmpegArgs.Cores.Utils
         /// <summary>
         /// 
         /// </summary>
-        public Rational() { }
-
-        /// <summary>
-        /// 
-        /// </summary>
         /// <param name="num"></param>
         /// <param name="den"></param>
         public Rational(double num, double den)

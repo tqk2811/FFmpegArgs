@@ -102,12 +102,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: không đặt được tổ hợp cờ (vd ft_load_flags, flags của nhiều filter). Sửa: sinh `[Flags]` với giá trị lũy thừa 2 và render bằng cách nối tên các bit đã bật bằng `+`, hoặc nhận `params TEnum[]`.
 - Ngày ghi: 2026-11-30
 
-### [Thấp] Rational() mặc định là 0/0, Value = NaN
-- Vấn đề: ctor không tham số để `Numerator = Denominator = 0`; `ToString()` ra `0/0` truyền thẳng cho `-r`/`-aspect` không kiểm (chỉ filter gọi `Check`).
-- Vị trí: `FFmpegArgs.Cores/Utils/Rational.cs:29`, `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:30`.
-- Vì sao: giá trị vô nghĩa lọt xuống ffmpeg. Sửa: bỏ ctor rỗng hoặc chặn mẫu số 0 trong ctor.
-- Ngày ghi: 2026-11-30
-
 ### [Thấp] NVENC Gpu() chặn giá trị -1 (any) và -2 (list) mà ffmpeg cho phép
 
 - Vấn đề: cả ba encoder nvenc dùng range 0..INT_MAX; không đặt lại được `any` (-1) hay `list` (-2). Summary XML cũng ghi sai "from 0".
