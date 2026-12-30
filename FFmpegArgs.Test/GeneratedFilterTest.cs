@@ -9,6 +9,18 @@ namespace FFmpegArgs.Test
     [TestClass]
     public class GeneratedFilterTest
     {
+        /// <summary>
+        /// ffmpeg 9.0 cannot read a number for this option: "const_values array too small for transition".
+        /// </summary>
+        [TestMethod]
+        public void XfadeTransition_TakesOnlyNames()
+        {
+            Type[] types = typeof(XfadeFilterGen).GetMethods().Where(x => x.Name == nameof(XfadeFilterGen.transition))
+                .Select(x => x.GetParameters().Single().ParameterType).ToArray();
+
+            CollectionAssert.AreEqual(new[] { typeof(XfadeFilterGenTransition) }, types);
+        }
+
         static ImageMap CreateImage() => new ImageMap(new FilterGraph(), "v");
         static AudioMap CreateAudio() => new AudioMap(new FilterGraph(), "a");
 

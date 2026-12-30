@@ -138,7 +138,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="d">total seconds</param>
         /// <returns></returns>
         public AcrossfadeFilter Duration(TimeSpan d)
-          => this.SetOptionRange("d", d, TimeSpan.Zero, TimeSpan.MaxValue);
+          => this.SetOptionRange("d", d, TimeSpan.Zero, TimeSpan.FromMinutes(1));
         /// <summary>
         /// Should first stream end overlap with second stream start. Default is enabled.
         /// </summary>

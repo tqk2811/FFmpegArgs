@@ -58,7 +58,7 @@
         /// <param name="r"></param>
         /// <returns></returns>
         public MandelbrotFilter Rate(int r)
-          => this.SetOptionRange("r", r, 0, int.MaxValue);
+          => this.SetOptionRange("r", r, 1, int.MaxValue);
         /// <summary>
         /// Set frame size. <br></br>
         /// Default value is "640x480".

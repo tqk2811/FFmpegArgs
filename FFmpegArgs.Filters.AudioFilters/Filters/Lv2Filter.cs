@@ -62,7 +62,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="duration"></param>
         /// <returns></returns>
         public Lv2Filter Duration(TimeSpan duration)
-            => this.SetOptionRange("d", duration, TimeSpan.MinValue, TimeSpan.MaxValue);
+            => this.SetOptionRange("d", duration, TimeSpan.Zero, TimeSpan.MaxValue);
     }
 
     /// <summary>

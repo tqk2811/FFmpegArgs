@@ -26,7 +26,7 @@ namespace FFmpegArgs.Filters.VideoSources
         /// <param name="r"></param>
         /// <returns></returns>
         public LifeFilter Rate(int r)
-          => this.SetOptionRange("r", r, 0, int.MaxValue);
+          => this.SetOptionRange("r", r, 1, int.MaxValue);
         /// <summary>
         /// Set the random fill ratio for the initial random grid. It is a floating point number value ranging from 0 to 1, defaults to 1/PHI.<br>
         /// </br> It is ignored when a file is specified.

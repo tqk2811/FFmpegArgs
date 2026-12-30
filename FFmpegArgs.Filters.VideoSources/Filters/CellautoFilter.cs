@@ -32,7 +32,7 @@
         /// <param name="r"></param>
         /// <returns></returns>
         public CellautoFilter Rate(float r)
-          => this.SetOptionRange("r", r, 0, float.MaxValue);
+          => this.SetOptionRange("r", r, FLT_MIN, float.MaxValue);
         /// <summary>
         /// Set the random fill ratio for the initial cellular automaton row. It is a floating point number value ranging from 0 to 1, defaults to 1/PHI.
         /// This option is ignored when a file or a pattern is specified.

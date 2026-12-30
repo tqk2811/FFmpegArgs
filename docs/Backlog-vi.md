@@ -44,6 +44,18 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: giá trị mới không chọn được bằng enum.
 - Ngày ghi: 2026-12-29
 
+### [Thấp] Giá trị `ffmpeg -h` có liệt kê nhưng ffmpeg vẫn từ chối
+- Vấn đề: review đã chạy thử với 9.0: `out_color_matrix=auto` (scale, scale2ref) luôn báo out of range; biên `float.MaxValue` (idet), ±DBL_MAX (`param0`/`param1` của scale), ±6.28319 (deband, biên thật là 2π), 2147483648 (`dither_scale`) bị từ chối vì làm tròn lên; `PixFmt.xvmc` không còn.
+- Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/ScaleFilter.cs:261`, `FFmpegArgs.Filters.VideoFilters/Filters/DebandFilter.cs:35`, `FFmpegArgs.Filters.Generated/Gen/`, `FFmpegArgs.Cores/Enums/`.
+- Vì sao: test đối chiếu bảng `-h` không bắt được. Nên thêm test render cho ffmpeg đọc từng cặp option=giá trị (lượt quét của review mất khoảng 1,5 phút, chia song song được).
+- Ngày ghi: 2026-12-30
+
+### [Thấp] Filter sinh tự động nhiều input không tự đặt số input
+- Vấn đề: `HstackFilterGen(a, b, c)` không ghi `inputs=3`; `amix`, `xstack`, `afir` (`nbirs`), `bm3d` (`ref`), `decimate` (`ppsrc`) cũng vậy, người dùng phải tự gọi. Filter viết tay thì tự đặt.
+- Vị trí: `Autogens/Filter/FiltersGen.cs`, `FFmpegArgs.Filters.Generated/Gen/`.
+- Vì sao: hai họ filter lệch nhau. Sửa: cho bộ sinh một bảng "option đếm input".
+- Ngày ghi: 2026-12-30
+
 ### [Thấp] Khoảng trắng đầu/cuối giá trị filter bị ffmpeg cắt
 - Vấn đề: review đã chạy thử, giá trị `  ab  ` tới filter chỉ còn `ab` (vd `drawtext` cố ý đệm khoảng trắng).
 - Vị trí: `FFmpegArgs.Cores/Extensions/FilterExtensions.cs:23`.

@@ -1,4 +1,5 @@
 using FFmpegArgs.Filters.AudioSources;
+using FFmpegArgs.Filters.OpenCLVideoFilters;
 
 namespace FFmpegArgs.Test.FilterOptions
 {
@@ -12,6 +13,37 @@ namespace FFmpegArgs.Test.FilterOptions
 
         private ImageMap Image() => _graph.ColorFilter().MapOut;
         private AudioMap Audio() => _graph.AnullsrcFilter().MapOut;
+
+        [TestMethod]
+        public void NegativeTime_IsAccepted()
+        {
+            TimeSpan time = TimeSpan.FromSeconds(-1);
+
+            Assert.IsNotNull(Image().TrimFilter().Start(time).End(time));
+            Assert.IsNotNull(Audio().AtrimFilter().Start(time).End(time));
+            Assert.IsNotNull(Image().XfadeFilter(Image()).Offset(time));
+            Assert.IsNotNull(Image().XfadeOpenclFilter(Image()).Offset(time));
+        }
+
+        [TestMethod]
+        public void Duration_OutOfRange_Throws()
+        {
+            TimeSpan negative = TimeSpan.FromSeconds(-1), tooLong = TimeSpan.FromSeconds(61);
+
+            Assert.ThrowsException<InvalidRangeException>(() => _graph.SineFilter().Duration(negative));
+            Assert.ThrowsException<InvalidRangeException>(() => _graph.AnullsrcFilter().Duration(negative));
+            Assert.ThrowsException<InvalidRangeException>(() => Audio().AcrossfadeFilter(Audio()).Duration(tooLong));
+            Assert.ThrowsException<InvalidRangeException>(() => Image().XfadeOpenclFilter(Image()).Duration(tooLong));
+        }
+
+        [TestMethod]
+        public void ZeroRate_Throws()
+        {
+            Assert.ThrowsException<InvalidRangeException>(() => _graph.CellautoFilter().Rate(0));
+            Assert.ThrowsException<InvalidRangeException>(() => _graph.GradientsFilter().Rate(0));
+            Assert.ThrowsException<InvalidRangeException>(() => _graph.LifeFilter().Rate(0));
+            Assert.ThrowsException<InvalidRangeException>(() => _graph.MandelbrotFilter().Rate(0));
+        }
 
         [TestMethod]
         public void Buffer_HeightDoesNotReplaceWidth()

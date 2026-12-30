@@ -16,14 +16,14 @@
         /// <param name="val"></param>
         /// <returns></returns>
         public TrimFilter Start(TimeSpan val)
-          => this.SetOptionRange("start", val, TimeSpan.Zero, TimeSpan.MaxValue);
+          => this.SetOptionRange("start", val, TimeSpan.MinValue, TimeSpan.MaxValue);
         /// <summary>
         /// Specify the time of the first frame that will be dropped, i.e. the frame immediately preceding the one with the timestamp end will be the last frame in the output.(default INT64_MAX)
         /// </summary>
         /// <param name="val"></param>
         /// <returns></returns>
         public TrimFilter End(TimeSpan val)
-          => this.SetOptionRange("end", val, TimeSpan.Zero, TimeSpan.MaxValue);
+          => this.SetOptionRange("end", val, TimeSpan.MinValue, TimeSpan.MaxValue);
         /// <summary>
         /// This is the same as start, except this option sets the start timestamp in timebase units instead of seconds.(from I64_MIN to I64_MAX) (default I64_MIN)
         /// </summary>

@@ -102,6 +102,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// </summary>
         /// <param name="flag"></param>
         /// <returns></returns>
+        [Obsolete("Has no effect since ffmpeg 9.0.")]
         public AfirFilter Response(bool flag)
           => this.SetOption("response", flag.ToFFmpegFlag());
         /// <summary>

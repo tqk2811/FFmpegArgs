@@ -15,10 +15,6 @@
         /// </summary>
         public XfadeFilterGen transition(XfadeFilterGenTransition transition) => this.SetOption("transition", transition.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
-        ///  set cross fade transition (from -1 to 57) (default fade)
-        /// </summary>
-        public XfadeFilterGen transition(int transition) => this.SetOptionRange("transition", transition, -1, 57);
-        /// <summary>
         ///  set cross fade duration (default 1)
         /// </summary>
         public XfadeFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.FromSeconds(60));

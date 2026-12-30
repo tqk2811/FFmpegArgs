@@ -19,6 +19,12 @@ namespace Autogens.Filter
 {
     internal static class FilterFunctionGen
     {
+        /// <summary>
+        /// ffmpeg cannot read a number for an option with that many constants ("const_values array too small"), only their names.
+        /// Seen with the transition of xfade.
+        /// </summary>
+        const int TooManyConsts = 50;
+
         //public <returnTypeName> <functionName>(<paramType> <paramName>) => this.SetOptionRange("<filterData.Name>",<paramName>, filterData.Min, filterData.Max);
         static MethodDeclarationSyntax GenMethodSetOptionRange(this MethodDeclarationSyntax method, string paramName, string paramType, FilterData filterData)
         {
@@ -307,6 +313,11 @@ namespace Autogens.Filter
                     {
                         // The constants name some of the values, any other value of the range is valid too.
                         (string? enumTypeName, enumDeclarationSyntax) = GenEnum(filterData, returnTypeName);
+                        if (enumTypeName is not null && filterData.Consts.Count >= TooManyConsts)
+                        {
+                            method = method.GenMethodSetOption_EnumNameAttribute(enumTypeName, paramName, filterData);
+                            break;
+                        }
                         if (enumTypeName is not null)
                             overloads.Add(method.GenMethodSetOption_EnumNameAttribute(enumTypeName, paramName, filterData));
                         method = method.GenMethodSetOptionRange(paramName, "int", filterData);

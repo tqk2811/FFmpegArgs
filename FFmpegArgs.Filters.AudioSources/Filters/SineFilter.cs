@@ -55,7 +55,7 @@ namespace FFmpegArgs.Filters.AudioSources
         /// <param name="d"></param>
         /// <returns></returns>
         public SineFilter Duration(TimeSpan d)
-          => this.SetOptionRange("d", d, TimeSpan.MinValue, TimeSpan.MaxValue);
+          => this.SetOptionRange("d", d, TimeSpan.Zero, TimeSpan.MaxValue);
         /// <summary>
         /// Set the number of samples per output frame.<br>
         /// </br>Default: 1024

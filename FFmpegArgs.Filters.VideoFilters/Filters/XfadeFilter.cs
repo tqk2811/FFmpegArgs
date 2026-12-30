@@ -115,7 +115,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <param name="offset"></param>
         /// <returns></returns>
         public XfadeFilter Offset(TimeSpan offset)
-            => this.SetOptionRange("offset", offset, TimeSpan.Zero, TimeSpan.MaxValue);
+            => this.SetOptionRange("offset", offset, TimeSpan.MinValue, TimeSpan.MaxValue);
 
         /// <summary>
         /// Set expression for custom transition effect.
@@ -128,25 +128,35 @@ namespace FFmpegArgs.Filters.VideoFilters
     /// <summary>
     /// 
     /// </summary>
-    public static class XfadeFilderExtensions
+    public static class XfadeFilterExtensions
     {
         /// <summary>
         /// Apply cross fade from one input video stream to another input video stream. The cross fade is applied for specified duration.<br>
         /// </br>Both inputs must be constant frame-rate and have the same resolution, pixel format, frame rate and timebase.
         /// </summary>
-        public static XfadeFilter XfadeFilder(this ImageMap imageMap, ImageMap imageMap1)
+        public static XfadeFilter XfadeFilter(this ImageMap imageMap, ImageMap imageMap1)
           => new XfadeFilter(imageMap, imageMap1);
         
         /// <summary>
         /// Apply cross fade from one input video stream to another input video stream. The cross fade is applied for specified duration.<br>
         /// </br>Both inputs must be constant frame-rate and have the same resolution, pixel format, frame rate and timebase.
         /// </summary>
-        public static XfadeFilter XfadeFilder(this IEnumerable<ImageMap> imageMaps)
+        public static XfadeFilter XfadeFilter(this IEnumerable<ImageMap> imageMaps)
         {
             var arr = imageMaps.ToArray();
-            if (arr.Length != 2) throw new ArgumentException("XfadeFilder must have 2 inputs");
+            if (arr.Length != 2) throw new ArgumentException("XfadeFilter must have 2 inputs");
             return new XfadeFilter(arr);
         }
+
+        /// <inheritdoc cref="XfadeFilter(ImageMap, ImageMap)"/>
+        [Obsolete("Use XfadeFilter.")]
+        public static XfadeFilter XfadeFilder(this ImageMap imageMap, ImageMap imageMap1)
+          => imageMap.XfadeFilter(imageMap1);
+
+        /// <inheritdoc cref="XfadeFilter(IEnumerable{ImageMap})"/>
+        [Obsolete("Use XfadeFilter.")]
+        public static XfadeFilter XfadeFilder(this IEnumerable<ImageMap> imageMaps)
+          => imageMaps.XfadeFilter();
     }
 
 

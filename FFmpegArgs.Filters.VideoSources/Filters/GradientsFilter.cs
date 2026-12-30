@@ -32,7 +32,7 @@
         /// <param name="r"></param>
         /// <returns></returns>
         public GradientsFilter Rate(int r)
-          => this.SetOptionRange("r", r, 0, int.MaxValue);
+          => this.SetOptionRange("r", r, 1, int.MaxValue);
         /// <summary>
         /// Set 8 colors. Default values for colors is to pick random one.
         /// </summary>

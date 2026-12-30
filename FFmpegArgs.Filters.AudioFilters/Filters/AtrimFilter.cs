@@ -29,14 +29,14 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="start">..F.A...... Timestamp of the first frame that should be passed (default INT64_MAX)</param>
         /// <returns></returns>
         public AtrimFilter Start(TimeSpan start)
-            => this.SetOptionRange("start", start, TimeSpan.Zero, TimeSpan.MaxValue);
+            => this.SetOptionRange("start", start, TimeSpan.MinValue, TimeSpan.MaxValue);
         /// <summary>
         /// Specify time of the first audio sample that will be dropped, i.e. the audio sample immediately preceding the one with the timestamp end will be the last sample in the output.
         /// </summary>
         /// <param name="end">..F.A...... Timestamp of the first frame that should be dropped again (default INT64_MAX)</param>
         /// <returns></returns>
         public AtrimFilter End(TimeSpan end)
-            => this.SetOptionRange("end", end, TimeSpan.Zero, TimeSpan.MaxValue);
+            => this.SetOptionRange("end", end, TimeSpan.MinValue, TimeSpan.MaxValue);
         /// <summary>
         /// Same as start, except this option sets the start timestamp in samples instead of seconds.
         /// </summary>

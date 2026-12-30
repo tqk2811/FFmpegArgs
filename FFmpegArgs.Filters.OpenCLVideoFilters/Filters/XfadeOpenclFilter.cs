@@ -56,14 +56,14 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
         /// <param name="duration"></param>
         /// <returns></returns>
         public XfadeOpenclFilter Duration(TimeSpan duration)
-           => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+           => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.FromMinutes(1));
         /// <summary>
         /// Set time of start of transition relative to first video.
         /// </summary>
         /// <param name="offset"></param>
         /// <returns></returns>
         public XfadeOpenclFilter Offset(TimeSpan offset)
-           => this.SetOptionRange("offset", offset, TimeSpan.Zero, TimeSpan.MaxValue);
+           => this.SetOptionRange("offset", offset, TimeSpan.MinValue, TimeSpan.MaxValue);
     }
     /// <summary>
     /// 

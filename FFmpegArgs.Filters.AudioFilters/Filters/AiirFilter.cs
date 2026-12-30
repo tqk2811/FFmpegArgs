@@ -148,6 +148,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// </summary>
         /// <param name="flag"></param>
         /// <returns></returns>
+        [Obsolete("The video stream has no map in this class, use AiirFilterGen(response: true) of FFmpegArgs.Filters.Generated.")]
         public AiirFilter Response(bool flag)
             => this.SetOption("response", flag.ToFFmpegFlag());
 
