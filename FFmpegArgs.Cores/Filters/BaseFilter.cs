@@ -97,8 +97,8 @@
         }
 
         /// <summary>
-        /// Sink filter (vd nullsink/anullsink) khong co map out. Override tra ve true
-        /// de cho phep filter co 0 map out (khong nem loi "empty output").
+        /// A sink filter (nullsink, anullsink) has no map out: override with true to allow it
+        /// instead of throwing "empty output".
         /// </summary>
         protected virtual bool AllowNoMapOut => false;
 

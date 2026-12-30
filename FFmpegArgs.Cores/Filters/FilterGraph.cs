@@ -19,13 +19,12 @@ namespace FFmpegArgs.Cores.Filters
         readonly List<IFilter> _filters = new List<IFilter>();
 
         /// <summary>
-        /// Mac dinh false. Khi true: <see cref="GetFiltersArgs"/> tu gan sink
-        /// (nullsink/anullsink theo kieu map) vao moi map out chua dung, thay vi nem loi "not bind".
-        /// Output that (da map ra stream) co IsMapped == true nen KHONG bao gio bi sink.
-        /// Viec dam bao command co >=1 output la o muc command (FFmpegArg.GetOutputsArgs nem
-        /// "Output is empty" neu khong co output nao).<br></br>
-        /// Sink duoc gan THAT vao graph ngay lan goi <see cref="GetFiltersArgs(bool, bool)"/> dau tien: map het output truoc khi goi.<br></br>
-        /// Khong dung cho FFplayArg: dau ra con mo cua graph chinh la thu ffplay phat.
+        /// Default false. When true, <see cref="GetFiltersArgs(bool, bool)"/> ends every unused map out with a sink
+        /// (nullsink or anullsink, by the type of the map) instead of throwing "not bind".
+        /// A map which goes to an output is used, so it never gets a sink.
+        /// The command still needs at least one output: FFmpegArg.GetOutputsArgs throws "Output is empty" without one.<br></br>
+        /// The sinks are really added to the graph by the first call of <see cref="GetFiltersArgs(bool, bool)"/>: map all the outputs before it.<br></br>
+        /// Do not use it with FFplayArg: the open ends of its graph are what ffplay plays.
         /// </summary>
         public bool AutoSinkUnusedMapOut { get; set; } = false;
 
@@ -109,8 +108,8 @@ namespace FFmpegArgs.Cores.Filters
         }
 
         /// <summary>
-        /// Gan sink vao moi map out chua dung (!IsMapped). Idempotent: sau khi gan, map out do
-        /// thanh "da dung" nen lan goi sau khong gan lai. Output that khong bi dung toi.
+        /// Add a sink to every unused map out (!IsMapped). Idempotent: a map out with a sink is used,
+        /// so the next call skips it.
         /// </summary>
         void AddSinkToUnusedMapOut()
         {

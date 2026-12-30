@@ -267,18 +267,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 
 Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy thật và bản dump 9.0 trong `docs/dump/`. Không quét `FFmpegArgs.Filters.*`. Mục ghi "đã chạy thử" là đã kiểm bằng API thật hoặc lệnh ffmpeg thật. Chưa quét kỹ: từng member enum và XML doc của `FFmpegArgs.Codec`, encoder phần cứng, phần chạy tiến trình của `FFplayArgs`, target `netstandard2.0`/`net6.0`, Linux, ffmpeg 9.0 thật.
 
-### [Vừa] SwsFlags() trên input/output không có tác dụng với filter_complex
-- Vấn đề: review chạy thử ffmpeg 8.0.1, so MD5 ảnh ra: `-sws_flags neighbor` đặt ở input, hoặc ở output kèm `-filter_complex`, đều không đổi kết quả; chỉ có tác dụng với `-vf`, mà thư viện chưa có hàm `-vf`.
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:148`.
-- Vì sao: gọi đúng cú pháp nhưng vô dụng, không báo lỗi. Sửa: XML doc chỉ sang `ScaleFilter.Flags`, hoặc bỏ hàm.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] Scodec()/CopySubtitle() không có tác dụng, phụ đề mất mà không báo lỗi
-- Vấn đề: mọi output luôn phát `-map` cho từng stream video/audio nên ffmpeg tắt tự chọn stream, còn thư viện không có cách map phụ đề. Đã chạy thử: `-map 0:v:0 -map 0:a:0 -c:s copy` trả exit 0, output chỉ có video và audio.
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/SubtitleAVStreamOptionsExtension.cs:20`, `:27`; nguyên nhân ở `FFmpegArgs.Cores/Streams/Outputs/OutputAVStream.cs:35`. Test `FFmpegArgs.Test/SubtitleOptionsTest.cs` chỉ kiểm chuỗi tham số.
-- Vì sao: hai hàm hiện không có cách dùng đúng nếu không tự thêm `SetOption("-map", "0:s:0")`. Sửa tận gốc ở mục "Không map được subtitle/data/attachment"; trước mắt ghi rõ trong XML doc.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] Không map được subtitle/data/attachment, và `-map` chỉ có một dạng
 - Vấn đề: chỉ có `ImageMap`/`AudioMap`, sinh `n:v:i`/`n:a:i`. Thiếu `n:s:i`, `n:d`, `n:t`, map cả file (`0`), map tuỳ chọn (`0:a:0?`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
 - Vị trí: `FFmpegArgs.Cores/Maps/ImageMap.cs:33`, `FFmpegArgs.Cores/Maps/AudioMap.cs:31`, `FFmpegArgs.Cores/Outputs/BaseOutput.cs:34`.
@@ -289,12 +277,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: không đặt `StandardErrorEncoding`, nên .NET giải mã theo code page console trong khi ffmpeg ghi UTF-8. Đã chạy thử với code page 437: tên file `không có.mkv` bị hỏng; với 65001 thì đúng. `FFplayArgs/FFplayRender.cs:66` đã đặt đúng.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:45`.
 - Vì sao: thông báo lỗi khó đọc trên máy không dùng UTF-8. Sửa: `StandardErrorEncoding = Encoding.UTF8`.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] Timestamp() ghi sai giờ
-- Vấn đề: bỏ qua `DateTime.Kind`, và bản thân `-timestamp` của ffmpeg 8.0.1 trừ thêm một lần múi giờ máy. Đã chạy thử trên máy UTC+7: `2025-01-01 00:00:00` kiểu Utc ghi thành `2024-12-31T10:00:00Z`, lệch 14 giờ. Thêm hậu tố `Z` vẫn lệch 7 giờ.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:183`, `FFmpegArgs.Extensions/UtilsExtension.cs:95`.
-- Vì sao: metadata sai âm thầm; ffmpeg cũng đã đánh dấu `-timestamp` deprecated. Sửa: `[Obsolete]`, thay bằng `-metadata creation_time=<UTC có Z>` (đã chạy thử, ra đúng giờ).
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Lệnh quá dài không tự chuyển sang filter script
@@ -358,8 +340,8 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] XML doc sai hoặc thiếu
-- Vấn đề: `SetOption(key, Size)` ghi `throwIfDuplicate` mặc định true, thật là false; `Acodec` ghi "et the audio codec"; `DitherScale` chép nhầm doc số kênh; `InChannelLayout`/`OutChannelLayout` dùng chung doc; `VSyncMethod.auto` ghi "between 1 and 2"; `LogLevel` và phần lớn lớp ở Cores/Inputs/Outputs có summary rỗng; nhiều hàm video không ghi tên option CLI; vài doc công khai là tiếng Việt không dấu.
-- Vị trí: `FFmpegArgs.Cores/BaseOption.cs:91`, `FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:43`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:57-64`, `:95`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:165`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:22`, `FFmpegArgs.Cores/Filters/FilterGraph.cs:22`.
+- Vấn đề: `DitherScale` chép nhầm doc số kênh; `InChannelLayout`/`OutChannelLayout` dùng chung doc; phần lớn lớp ở Cores/Inputs/Outputs có summary rỗng; nhiều hàm video không ghi tên option CLI.
+- Vị trí: `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:57-64`, `:95`; `FFmpegArgs.Cores/`, `FFmpegArgs.Inputs/`, `FFmpegArgs.Outputs/`; `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs`.
 - Vì sao: doc này hiện trong IntelliSense của người dùng package.
 - Ngày ghi: 2026-12-30
 

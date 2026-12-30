@@ -40,7 +40,7 @@
             => t.SetFlag("-an");
 
         /// <summary>
-        /// et the audio codec. This is an alias for -codec:a.
+        /// Set the audio codec. This is an alias for -codec:a.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>

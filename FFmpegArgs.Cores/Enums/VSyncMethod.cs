@@ -22,7 +22,7 @@ namespace FFmpegArgs.Cores.Enums
         /// </summary>
         drop,
         /// <summary>
-        /// Chooses between 1 and 2 depending on muxer capabilities. This is the default method.
+        /// Chooses between <see cref="cfr"/> and <see cref="vfr"/> depending on muxer capabilities. This is the default method.
         /// </summary>
         auto
     }

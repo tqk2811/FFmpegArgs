@@ -139,7 +139,11 @@
             => t.SetOption("-pix_fmt", pixFmt);
 
         /// <summary>
-        /// Set SwScaler flags.
+        /// -sws_flags<br></br>
+        /// Set SwScaler flags.<br></br>
+        /// Only has an effect on an output whose stream is mapped straight from an input, for example with
+        /// <see cref="S{T}(T, Size)"/>. ffmpeg ignores it, without any message, on an input and for a stream which comes
+        /// from a filter: set the flags of the scale filter there (<c>ScaleFilter.Flags</c>).
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>

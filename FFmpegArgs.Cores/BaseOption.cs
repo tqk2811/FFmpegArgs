@@ -89,7 +89,7 @@ namespace FFmpegArgs.Cores
         /// <param name="key">The key that identifies the option. Cannot be null or empty.</param>
         /// <param name="size">The <see cref="Size"/> value to associate with the specified key.</param>
         /// <param name="throwIfDuplicate">If <see langword="true"/>, throws an exception if the key already exists; otherwise, overwrites the existing
-        /// value. The default is <see langword="true"/>.</param>
+        /// value. The default is <see langword="false"/>.</param>
         /// <returns>The updated option set with the specified size option added or updated.</returns>
         /// <exception cref="ArgumentNullException">Thrown if <paramref name="key"/> is null or empty.</exception>
         /// <exception cref="InvalidOperationException">Thrown if <paramref name="throwIfDuplicate"/> is <see langword="true"/> and the specified key already exists

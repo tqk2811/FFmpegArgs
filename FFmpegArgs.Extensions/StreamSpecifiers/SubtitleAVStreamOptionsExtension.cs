@@ -15,14 +15,18 @@ namespace FFmpegArgs
         /// <summary>
         /// -c:s &lt;codec&gt;<br></br>
         /// Select the subtitle encoder for the output (e.g. <c>mov_text</c>, <c>srt</c>, <c>ass</c>,
-        /// <c>webvtt</c>, <c>dvdsub</c>). Applies to the output's subtitle streams.
+        /// <c>webvtt</c>, <c>dvdsub</c>). Applies to the output's subtitle streams.<br></br>
+        /// Does not add any subtitle stream: every output maps its image and audio streams, which turns off the automatic
+        /// stream selection of ffmpeg, so the subtitles are dropped without an error. Map them too, for example with
+        /// <c>output.AddOption("-map", "0:s:0")</c>.
         /// </summary>
         public static T Scodec<T>(this T t, string codec) where T : BaseOutput
             => t.SetOption("-c:s", codec);
 
         /// <summary>
         /// -c:s copy<br></br>
-        /// Copy subtitle streams to the output without re-encoding.
+        /// Copy subtitle streams to the output without re-encoding.<br></br>
+        /// The subtitle streams must be mapped, see <see cref="Scodec{T}(T, string)"/>.
         /// </summary>
         public static T CopySubtitle<T>(this T t) where T : BaseOutput
             => t.SetOption("-c:s", "copy");
