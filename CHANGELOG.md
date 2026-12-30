@@ -8,6 +8,44 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(docs)* Add the guide for upgrading from 2.2 to 3.0
+- *(fix)* **(filters)** Accept the times and rates that ffmpeg accepts
+- *(fix)* **(options)** Keep the urls of ffmpeg protocols and the stream indexes
+- *(fix)* **(executes)** Kill the whole process tree on cancellation
+- *(fix)* **(ffplay)** Write the level and repeat flags of LogLevel
+- *(fix)* **(executes)** Throw OperationCanceledException whenever a render is canceled [**breaking**]
+- *(fix)* **(executes)** Wait until a killed ffmpeg has really exited in ExecuteAsync
+- *(fix)* **(executes)** Describe the failure in FFmpegRenderException [**breaking**]
+- *(fix)* **(executes)** Parse progress lines with N/A, negative time or high speed
+- *(fix)* **(executes)** Decode the stderr of ffmpeg as UTF-8
+- *(fix)* **(executes)** Load long filter graphs from a file by default on Windows [**breaking**]
+- *(fix)* **(executes)** Do not wait for an overwrite answer on the inherited stdin
+- *(fix)* **(executes)** Make the FFmpegRenderConfig checks consistent
+- *(fix)* **(executes)** Use the progress callback only for its own run
+- *(fix)* **(executes)** Give each render its own temporary filter script [**breaking**]
+- *(fix)* **(codec)** Reject a null action in the codec extension methods
+- *(fix)* **(codec)** Escape the values of -x264-params and similar options
+- *(fix)* **(codec)** Match encoder options with ffmpeg 9.0 [**breaking**]
+- *(fix)* **(codec)** Write operating_point of the AV1 decoder as an option
+- *(fix)* **(filters)** Match the ranges, enums and features of ffmpeg 9.0 [**breaking**]
+- *(fix)* **(filters)** Write the option names and values that ffmpeg accepts [**breaking**]
+- *(fix)* **(filters)** Connect every input that ffmpeg requires [**breaking**]
+- *(fix)* **(expression)** Read names with digits and reject unknown tokens [**breaking**]
+- *(feat)* **(autogen)** Regenerate the filters from "ffmpeg -h filter=" [**breaking**]
+- *(fix)* **(autogen)** Read filter options from "-h filter=" instead of "-h full"
+- *(docs)* **(api)** Correct wrong XML docs of options
+- *(fix)* **(options)** Mark Timestamp as obsolete
+- *(fix)* **(errors)** Name the real cause in graph input and enum errors
+- *(fix)* **(options)** Take option ranges and names from ffmpeg 9.0 [**breaking**]
+- *(feat)* **(options)** Add AddOption for options which can be repeated
+- *(fix)* **(url)** Pass urls with their percent escapes
+- *(test)* Use a positive StatsPeriod in the build test
+- *(fix)* **(maps)** Bind lazy maps once and refuse the same map twice
+- *(fix)* **(rational)** Refuse rates and aspects ffmpeg cannot use [**breaking**]
+- *(fix)* **(options)** Write durations and float limits the way ffmpeg reads them
+- *(fix)* **(inputs)** Give ConcatDemuxer safe its real meaning [**breaking**]
+- *(fix)* **(filters)** Escape backslashes in filter options for two levels [**breaking**]
+- *(docs)* Update changelog
 - *(refactor)* **(codec)** Name encoder enums after their encoder classes [**breaking**]
 - *(docs)* Update changelog
 - *(docs)* **(readme)** Use the current ImageStream and RcLookahead names
