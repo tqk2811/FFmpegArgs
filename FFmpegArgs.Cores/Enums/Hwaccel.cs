@@ -58,5 +58,9 @@ namespace FFmpegArgs.Cores.Enums
         /// Use Vulkan hardware acceleration.
         /// </summary>
         vulkan,
+        /// <summary>
+        /// Use AMD AMF (Advanced Media Framework) hardware acceleration.
+        /// </summary>
+        amf,
     }
 }

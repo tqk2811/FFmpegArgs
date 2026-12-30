@@ -21,13 +21,14 @@ namespace FFmpegArgs
     public static class GlobalOptionsExtension
     {
         /// <summary>
-        /// 
+        /// -v<br></br>
+        /// Set the logging level. <see cref="Cores.Enums.LogLevel.repeat"/> and <see cref="Cores.Enums.LogLevel.level"/> can be combined with a level, for example <c>LogLevel.level | LogLevel.info</c>.
         /// </summary>
         /// <param name="ffmpegArg"></param>
         /// <param name="logLevel"></param>
         /// <returns></returns>
         public static T LogLevel<T>(this T ffmpegArg, LogLevel logLevel) where T : BaseOption, IFFmpegArg
-            => ffmpegArg.SetOption("-v", (int)logLevel);
+            => ffmpegArg.SetOption("-v", logLevel.ToFFmpegLogLevel());
 
         /// <summary>
         /// Generate a report
@@ -79,7 +80,7 @@ namespace FFmpegArgs
         /// <param name="filter_threads"></param>
         /// <returns></returns>
         public static T FilterThreads<T>(this T ffmpegArg, int filter_threads) where T : BaseOption, IFFmpegArg
-            => ffmpegArg.SetOptionRange("-filter_threads", filter_threads, -1, int.MaxValue);
+            => ffmpegArg.SetOptionRange("-filter_threads", filter_threads, 0, int.MaxValue);
 
         /// <summary>
         /// Defines how many threads are used to process a filter_complex graph. Similar to filter_threads but used for -filter_complex graphs only. The default is the number of available CPUs.
@@ -88,7 +89,7 @@ namespace FFmpegArgs
         /// <param name="filter_complex_threads"></param>
         /// <returns></returns>
         public static T FilterComplexThreads<T>(this T ffmpegArg, int filter_complex_threads) where T : BaseOption, IFFmpegArg
-           => ffmpegArg.SetOptionRange("-filter_complex_threads", filter_complex_threads, -1, int.MaxValue);
+           => ffmpegArg.SetOptionRange("-filter_complex_threads", filter_complex_threads, 0, int.MaxValue);
 
         /// <summary>
         /// Print encoding progress/statistics. It is on by default, to explicitly disable it you need to specify -nostats.

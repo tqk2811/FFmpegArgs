@@ -59,10 +59,10 @@
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
-        /// <param name="hz"></param>
+        /// <param name="rate"></param>
         /// <returns></returns>
-        public static T Ar<T>(this T t, int hz) where T : BaseAVStream, ICodec, IAudio//decoding/encoding,audio
-            => t.SetOptionRange("-ar", hz, -1, int.MaxValue);
+        public static T Ar<T>(this T t, int rate) where T : BaseAVStream, ICodec, IAudio//decoding/encoding,audio
+            => t.SetOptionRange("-ar", rate, 0, int.MaxValue);
 
         /// <summary>
         /// -ac<br></br>Set number of audio channels.
@@ -94,6 +94,6 @@
         /// <param name="frame_size"></param>
         /// <returns></returns>
         public static T FrameSize<T>(this T t, int frame_size) where T : OutputAVStream, ICodec, ICodecEncoder, IAudio//encoding,audio
-            => t.SetOptionRange("-frame_size", frame_size, -1, int.MaxValue);
+            => t.SetOptionRange("-frame_size", frame_size, 0, int.MaxValue);
     }
 }

@@ -46,11 +46,11 @@ namespace FFmpegArgs
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
-        /// <param name="number"></param>
+        /// <param name="loop_count"></param>
         /// <returns></returns>
         /// <exception cref="InvalidRangeException"></exception>
-        public static T StreamLoop<T>(this T t, int number) where T : BaseInput
-            => t.SetOptionRange("-stream_loop", number, -1, int.MaxValue);
+        public static T StreamLoop<T>(this T t, int loop_count) where T : BaseInput
+            => t.SetOptionRange("-stream_loop", loop_count, -1, int.MaxValue);
 
         /// <summary>
         /// -sseof<br>

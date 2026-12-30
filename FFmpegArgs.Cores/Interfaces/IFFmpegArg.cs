@@ -41,9 +41,9 @@
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="sound"></param>
+        /// <param name="audio"></param>
         /// <returns></returns>
-        IEnumerable<AudioMap> AddAudiosInput(AudioInput sound);
+        IEnumerable<AudioMap> AddAudiosInput(AudioInput audio);
 
         /// <summary>
         /// 

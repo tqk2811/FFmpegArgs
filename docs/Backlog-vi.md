@@ -240,8 +240,8 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] Lỗi nhỏ ở phần lõi và phần chạy
-- Vấn đề: Mất progress khi speed từ 1000x; `IsForceUseScript` khi không có filter báo sai "argument too long"; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
-- Vị trí: `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:308-311`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
+- Vấn đề: Mất progress khi speed từ 1000x; `IsForceUseScript` khi không có filter báo sai "argument too long"; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
+- Vị trí: `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:308-311`.
 - Vì sao: Sai trong trường hợp ít gặp.
 - Ngày ghi: 2026-12-29
 
@@ -297,12 +297,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: metadata sai âm thầm; ffmpeg cũng đã đánh dấu `-timestamp` deprecated. Sửa: `[Obsolete]`, thay bằng `-metadata creation_time=<UTC có Z>` (đã chạy thử, ra đúng giờ).
 - Ngày ghi: 2026-12-30
 
-### [Vừa] BQfactor/BQoffset chặn cả giá trị mặc định của ffmpeg
-- Vấn đề: range 0..1 trong khi ffmpeg mặc định 1.25; đã chạy thử `BQfactor(1.25f)` ném lỗi, ffmpeg thì nhận. Cùng nhóm: `Bf` tối đa 16 (ffmpeg INT_MAX), `Qblur` 0..1 (ffmpeg -1..FLT_MAX), `Qcomp` 0..1 (chỉ là khuyến nghị).
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/ImageCodecOptionsExtension.cs:142`, `:158`, `:131`, `:85`, `:74`.
-- Vì sao: giá trị hợp lệ bị chặn. Sửa: lấy range theo `ffmpeg -h full`, giữ khuyến nghị trong doc.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] Lệnh quá dài không tự chuyển sang filter script
 - Vấn đề: doc ghi "Window default: 32766" nhưng mặc định luôn là -1. Đã chạy thử 8000 filter với cấu hình mặc định: `Win32Exception: The filename or extension is too long`. Khi có đặt giới hạn thì phép đếm bỏ qua dấu cách và dấu nháy nên đếm thiếu.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:51-64`, `FFmpegArgs.Executes/FFmpegRender.cs:256`; cùng doc ở `FFplayArgs/FFplayRenderConfig.cs:60-73`.
@@ -351,12 +345,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: có đường né là `Codec("libsvtav1")` cộng `SetOption`. Danh sách option so bằng script, cần kiểm lại từng encoder khi làm.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Enum Hwaccel thiếu giá trị amf
-- Vấn đề: `ffmpeg -hwaccels` 8.0.1 có `amf`, enum chưa có.
-- Vị trí: `FFmpegArgs.Cores/Enums/Hwaccel.cs:11`.
-- Vì sao: có đường né là overload `Hwaccel(string)`.
-- Ngày ghi: 2026-12-30
-
 ### [Thấp] Tên kiểu dễ hiểu nhầm
 - Vấn đề: họ `Image*` thực ra là stream video (`ImageMap`, `ImageInput` = video không tiếng), `Video*` là video kèm audio; `VideoSizeUtils` là enum tên kích thước chứ không phải lớp tiện ích; `AVSampleFormat` dùng tên hằng C (`AV_SAMPLE_FMT_S16`) trong khi `PixFmt` dùng tên CLI; `FFmpegRenderException.OutputDatas` lệch `FFmpegRenderResult.ErrorDatas`.
 - Vị trí: `FFmpegArgs.Cores/Maps/`, `FFmpegArgs.Cores/Enums/VideoSizeUtils.cs:6`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`, `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:15`.
@@ -364,8 +352,8 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Tên tham số chép nhầm hoặc vô nghĩa
-- Vấn đề: `Qblur(float qcomp)` → `qblur`; `Ar(int hz)` → `rate`; `StreamLoop(int number)` → `loop_count`; `FFmpegRenderException(int ExitCode, ...)` → `exitCode`; `IFFmpegArg.AddAudiosInput(sound)` lệch `FFmpegArg.AddAudiosInput(audio)`.
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/ImageCodecOptionsExtension.cs:85`, `AudioCodecOptionsExtension.cs:64`; `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:51`; `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`; `FFmpegArgs.Cores/Interfaces/IFFmpegArg.cs:46`.
+- Vấn đề: `FFmpegRenderException(int ExitCode, ...)` → `exitCode`.
+- Vị trí: `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`.
 - Vì sao: chỉ ảnh hưởng người gọi bằng tham số đặt tên.
 - Ngày ghi: 2026-12-30
 
@@ -382,8 +370,8 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Range và kiểu lệch ffmpeg ở phần viết tay
-- Vấn đề: để lọt giá trị ffmpeg từ chối: `FilterThreads(-1)`, `Ar(-1)`, `FrameSize(-1)`, `StatsPeriod(0)`, `B(-5)`, `Bufsize` trên INT_MAX, `Threads(-1)` của filter; `AVSampleFormat.AV_SAMPLE_FMT_NB`/`_NONE` không phải format dùng được. Resampler: `CenterMixLevel`/`SurroundMixLevel`/`LfeMixLevel` nhận `int` và `DitherScale` nhận `bool` trong khi ffmpeg dùng float; `PhaseShift` 0..30 (thật 0..24); `FirstPts` cấm số âm.
-- Vị trí: `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:79`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:83`, `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/AudioCodecOptionsExtension.cs:64`, `:96`, `CodecOptionsExtension.cs:45-52`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`, `:64`, `FFmpegArgs.Filters/Interfaces/ISliceThreading.cs:22`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:68-153`.
+- Vấn đề: để lọt giá trị ffmpeg từ chối: `Threads(-1)` của filter. Resampler: `CenterMixLevel`/`SurroundMixLevel`/`LfeMixLevel` nhận `int` và `DitherScale` nhận `bool` trong khi ffmpeg dùng float; `PhaseShift` 0..30 (thật 0..24); `FirstPts` cấm số âm.
+- Vị trí: `FFmpegArgs.Filters/Interfaces/ISliceThreading.cs:22`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:68-153`.
 - Vì sao: lỗi chỉ lộ khi chạy ffmpeg. Lấy range theo `ffmpeg -h full`.
 - Ngày ghi: 2026-12-30
 
@@ -403,4 +391,10 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: `FFmpegRenderException` không có message (nên ghi exit code và vài dòng stderr cuối); `AudioFilterGraphInput` ném `NullReferenceException` ghi nhầm tên `ImageFilterGraphInput`; `GetEnumAttribute` với giá trị enum không khai báo ném `ArgumentNullException: name`; `FFmpegExpression.Check("1,2")` ném "Sequence contains no elements"; các hàm `XxxCodec(stream, Action)` không kiểm `action` null.
 - Vị trí: `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`, `FFmpegArgs.Inputs/AudioFilterGraphInput.cs:45`, `FFmpegArgs.Cores/Attributes/AttributeExtensions.cs:17-19`, `FFmpegArgs.Filters/Expressions/FFmpegExpression.cs:279`, `FFmpegArgs.Codec/Decoders/Images/Av1_CodecDecoder.cs:37`.
 - Vì sao: người dùng không biết sai ở đâu.
+- Ngày ghi: 2026-12-30
+
+### [Thấp] LogLevel() của FFplayArg bỏ qua cờ level/repeat
+- Vấn đề: ghi số `(int)logLevel`, nên `LogLevel.level | LogLevel.info` thành `-v 36`, ffplay không thêm tiền tố `[info]`. `FFmpegArg.LogLevel` đã sửa bằng `ToFFmpegLogLevel()` (ghi `level+32`).
+- Vị trí: hàm `LogLevel` của `FFplayArgs` (`FFplayMainOptionsExtension`).
+- Vì sao: sửa bằng cách gọi `LogLevelExtensions.ToFFmpegLogLevel`.
 - Ngày ghi: 2026-12-30

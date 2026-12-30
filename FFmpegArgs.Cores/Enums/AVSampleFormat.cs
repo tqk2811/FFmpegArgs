@@ -7,13 +7,9 @@
     public enum AVSampleFormat
     {
         /// <summary>
-        /// 
-        /// </summary>
-        [Name("none")] AV_SAMPLE_FMT_NONE = -1,
-        /// <summary>
         /// unsigned 8 bits
         /// </summary>
-        [Name("u8")] AV_SAMPLE_FMT_U8,
+        [Name("u8")] AV_SAMPLE_FMT_U8 = 0,
         /// <summary>
         /// signed 16 bits
         /// </summary>
@@ -58,9 +54,5 @@
         /// signed 64 bits, planar
         /// </summary>
         [Name("s64p")] AV_SAMPLE_FMT_S64P,
-        /// <summary>
-        /// Number of sample formats. DO NOT USE if linking dynamically
-        /// </summary>
-        [Name("nb")] AV_SAMPLE_FMT_NB
     };
 }

@@ -72,18 +72,18 @@
         /// <param name="qcomp"></param>
         /// <returns></returns>
         public static T Qcomp<T>(this T t, float qcomp) where T : OutputAVStream, ICodec, ICodecEncoder, IImage//encoding,video
-           => t.SetOptionRange("-qcomp", qcomp, 0.0f, 1.0f);
+           => t.SetOptionRange("-qcomp", qcomp, float.MinValue, float.MaxValue);
 
         /// <summary>
         /// -qblur<br>
-        /// </br>Set video quantizer scale blur (VBR).
+        /// </br>Set video quantizer scale blur (VBR), from -1.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
-        /// <param name="qcomp"></param>
+        /// <param name="qblur"></param>
         /// <returns></returns>
-        public static T Qblur<T>(this T t, float qcomp) where T : OutputAVStream, ICodec, ICodecEncoder, IImage//encoding,video
-           => t.SetOptionRange("-qblur", qcomp, 0.0f, 1.0f);
+        public static T Qblur<T>(this T t, float qblur) where T : OutputAVStream, ICodec, ICodecEncoder, IImage//encoding,video
+           => t.SetOptionRange("-qblur", qblur, -1.0f, float.MaxValue);
 
         /// <summary>
         /// -qmin<br>
@@ -121,7 +121,7 @@
         /// <summary>
         /// -bf<br>
         /// </br>Set max number of B frames between non-B-frames.<br>
-        /// </br>Must be an integer between -1 and 16. 0 means that B-frames are disabled.If a value of -1 is used, it will choose an automatic value depending on the encoder.<br>
+        /// </br>Must be -1 or more, most encoders accept at most 16. 0 means that B-frames are disabled.If a value of -1 is used, it will choose an automatic value depending on the encoder.<br>
         /// </br>Default value is 0.
         /// </summary>
         /// <typeparam name="T"></typeparam>
@@ -129,18 +129,18 @@
         /// <param name="bf"></param>
         /// <returns></returns>
         public static T Bf<T>(this T t, int bf) where T : OutputAVStream, ICodec, ICodecEncoder, IImage//encoding,video
-           => t.SetOptionRange("-bf", bf, -1, 16);
+           => t.SetOptionRange("-bf", bf, -1, int.MaxValue);
 
         /// <summary>
         /// -b_qfactor<br>
-        /// </br>Set qp factor between P and B frames.
+        /// </br>Set qp factor between P and B frames. Default value is 1.25.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="b_qfactor"></param>
         /// <returns></returns>
         public static T BQfactor<T>(this T t, float b_qfactor) where T : OutputAVStream, ICodec, ICodecEncoder, IImage//encoding,video
-            => t.SetOptionRange("-b_qfactor", b_qfactor, 0.0f, 1.0f);
+            => t.SetOptionRange("-b_qfactor", b_qfactor, float.MinValue, float.MaxValue);
 
         // bug flags (decoding,video)
 
@@ -149,14 +149,14 @@
 
         /// <summary>
         /// -b_qoffset<br>
-        /// </br>Set QP offset between P and B frames.
+        /// </br>Set QP offset between P and B frames. Default value is 1.25.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="b_qoffset"></param>
         /// <returns></returns>
         public static T BQoffset<T>(this T t, float b_qoffset) where T : OutputAVStream, ICodec, ICodecEncoder, IImage//encoding,video
-            => t.SetOptionRange("-b_qoffset", b_qoffset, 0.0f, 1.0f);
+            => t.SetOptionRange("-b_qoffset", b_qoffset, float.MinValue, float.MaxValue);
 
         //err_detect flags (decoding,audio,video)
     }
