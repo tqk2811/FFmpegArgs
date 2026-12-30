@@ -5,6 +5,9 @@
     /// </summary>
     public class FFmpegRender
     {
+        const string NoStdInFlag = "-nostdin";
+        const string StdInFlag = "-stdin";
+
         /// <summary>
         /// 
         /// </summary>
@@ -54,22 +57,24 @@
             };
             if (ArgumentsList.Any())
             {
+                IEnumerable<string> argumentsList = this.StdIn is null ? WithNoStdIn(this.ArgumentsList) : this.ArgumentsList;
 #if NET5_0_OR_GREATER
-                foreach (var item in this.ArgumentsList)
+                foreach (var item in argumentsList)
                 {
                     info.ArgumentList.Add(item);
                 }
                 renderResult.ArgumentList = info.ArgumentList;
 #else
-                string arguments = CommandLineEscaper.Join(ArgumentsList);
+                string arguments = CommandLineEscaper.Join(argumentsList);
                 info.Arguments = arguments;
                 renderResult.Arguments = arguments;
 #endif
             }
             else
             {
-                info.Arguments = this.Arguments;
-                renderResult.Arguments = this.Arguments;
+                string arguments = this.StdIn is null ? WithNoStdIn(this.Arguments) : this.Arguments;
+                info.Arguments = arguments;
+                renderResult.Arguments = arguments;
             }
             Process process = new Process();
             process.ErrorDataReceived += (s, e) =>
@@ -88,6 +93,20 @@
             process.StartInfo = info;
             return process;
         }
+
+        /// <summary>
+        /// Without a stream for stdin ffmpeg inherits the stdin of this process, and would wait there for an answer
+        /// when the output file exists and -y is missing. First, so that a -stdin of the user still wins.
+        /// </summary>
+        private static IEnumerable<string> WithNoStdIn(IEnumerable<string> arguments)
+            => arguments.Any(IsStdInFlag) ? arguments : arguments.Prepend(NoStdInFlag);
+
+        /// <inheritdoc cref="WithNoStdIn(IEnumerable{string})"/>
+        private static string WithNoStdIn(string arguments)
+            => arguments.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Any(IsStdInFlag) ? arguments : $"{NoStdInFlag} {arguments}";
+
+        private static bool IsStdInFlag(string argument)
+            => string.Equals(argument, NoStdInFlag, StringComparison.Ordinal) || string.Equals(argument, StdInFlag, StringComparison.Ordinal);
 
 
 
@@ -164,7 +183,9 @@
         }
 
         /// <summary>
-        /// 
+        /// Run ffmpeg until it exits.<br></br>
+        /// -nostdin is added when no stream is set for stdin: ffmpeg does not overwrite an existing output file without -y,
+        /// and exits with code 0 in that case.
         /// </summary>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
@@ -209,7 +230,9 @@
         }
 
         /// <summary>
-        /// 
+        /// Run ffmpeg until it exits.<br></br>
+        /// -nostdin is added when no stream is set for stdin: ffmpeg does not overwrite an existing output file without -y,
+        /// and exits with code 0 in that case.
         /// </summary>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>

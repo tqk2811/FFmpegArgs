@@ -180,11 +180,11 @@ Ghi chú đã kiểm, không phải lỗi: định dạng số qua `SetOption(ob
 
 Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.
 
-### [Vừa] File output đã có mà quên Y() thì có thể treo
-- Vấn đề: ffmpeg chờ trả lời [y/N] trên stdin kế thừa từ tiến trình cha.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:50`.
-- Vì sao: Sửa: thêm `-nostdin` khi không pipe stdin.
-- Ngày ghi: 2026-12-29
+### [Thấp] File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0
+- Vấn đề: ffmpeg in "File '...' already exists. Exiting." rồi thoát với mã 0 (đã chạy thử với ffmpeg 9.0), nên `EnsureSuccess()` không ném lỗi dù không render gì.
+- Vị trí: `FFmpegArgs.Executes/FFmpegRenderResult.cs` (`EnsureSuccess`).
+- Vì sao: render bị bỏ qua mà code gọi tưởng là xong. Cần quyết định có dò dòng thông báo đó trong stderr không; hiện chỉ ghi trong doc của `Execute`.
+- Ngày ghi: 2026-12-30
 
 ### [Vừa] ShortestBufDuration luôn bị ffmpeg từ chối
 - Vấn đề: Sinh `00:00:01`, option này chỉ nhận số giây.
@@ -361,7 +361,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 ### [Vừa] Thiếu option global
 - Vấn đề: chưa có `-n` (chỉ có `Y`), `-nostdin`, `-nostats` (`Stats()` chỉ bật được, bản FFplay nhận bool), `-progress`, `-copyts`, `-start_at_zero`, `-xerror`, `-abort_on`, `-copy_unknown`, `-cpuflags`, `-benchmark`, `-vaapi_device`/`-qsv_device`, `-print_graphs*`. `MaxAlloc` nhận `int` nên giới hạn 2 GiB.
 - Vị trí: `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs`.
-- Vì sao: `-n` và `-nostdin` liên quan trực tiếp mục "File output đã có mà quên Y() thì có thể treo".
+- Vì sao: `-n` liên quan trực tiếp mục "File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0". `FFmpegRender` đã tự thêm `-nostdin` khi không pipe stdin.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option input

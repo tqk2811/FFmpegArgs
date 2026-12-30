@@ -1,3 +1,7 @@
+using System.IO.Pipes;
+using System.Runtime.InteropServices;
+using System.Threading;
+
 namespace FFmpegArgs.Test.ProcessTest
 {
     [TestClass]
@@ -29,6 +33,66 @@ namespace FFmpegArgs.Test.ProcessTest
                 AssertSuccess(result);
             }
         }
+
+        /// <summary>
+        /// The stdin of this process is open but silent, like the one of a service or of a program started by another one.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "list")]
+        [DataRow(true, DisplayName = "raw")]
+        public void OutputExists_WithoutOverwrite_DoesNotWaitForAnswer(bool isRaw)
+        {
+            string file = Path.GetFullPath($"{nameof(FFmpegRenderRunTest)}_{Guid.NewGuid():N}.mkv");
+            File.WriteAllText(file, "existing");
+            using AnonymousPipeServerStream pipe = new AnonymousPipeServerStream(PipeDirection.Out, HandleInheritability.Inheritable);
+            IntPtr stdIn = GetStdHandle(StdInputHandle);
+            using CancellationTokenSource cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            try
+            {
+                Assert.IsTrue(SetStdHandle(StdInputHandle, pipe.ClientSafePipeHandle.DangerousGetHandle()));
+                FFmpegRender render = isRaw
+                    ? FFmpegRender.FromArguments($"-f lavfi -i color=d=0.1 \"{file}\"", new FFmpegRenderConfig())
+                    : CreateRender("-f", "lavfi", "-i", "color=d=0.1", file);
+
+                FFmpegRenderResult result = HardTimeout.Execute(render, false, cancellation.Token);
+
+                Assert.IsFalse(cancellation.IsCancellationRequested, "ffmpeg waited for an answer");
+                Assert.IsTrue(result.ErrorDatas.Any(x => x.Contains("already exists", StringComparison.Ordinal)));
+                Assert.AreEqual("existing", File.ReadAllText(file));
+            }
+            finally
+            {
+                SetStdHandle(StdInputHandle, stdIn);
+                File.Delete(file);
+            }
+        }
+
+        [TestMethod]
+        public void NoStdIn_IsAddedOnce_AndOnlyWithoutStdInStream()
+        {
+            string[] arguments = { "-f", "rawvideo", "-video_size", "16x16", "-i", "pipe:0", "-f", "null", "-" };
+
+            Assert.AreEqual(1, CountNoStdIn(CreateRender("-version")));
+            Assert.AreEqual(1, CountNoStdIn(CreateRender("-nostdin", "-version")));
+            Assert.AreEqual(0, CountNoStdIn(CreateRender("-stdin", "-version")));
+            Assert.AreEqual(0, CountNoStdIn(CreateRender(arguments).WithStdInStream(new MemoryStream(new byte[16 * 16 * 3 / 2]))));
+
+            static int CountNoStdIn(FFmpegRender render)
+            {
+                FFmpegRenderResult result = HardTimeout.Execute(render, false);
+                AssertSuccess(result);
+                return result.ArgumentList.Count(x => x == "-nostdin");
+            }
+        }
+
+        const int StdInputHandle = -10;
+
+        [DllImport("kernel32.dll")]
+        static extern IntPtr GetStdHandle(int handle);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool SetStdHandle(int handle, IntPtr value);
 
         static FFmpegRender CreateRender(params string[] arguments)
             => FFmpegRender.FromArgumentsList(new FFmpegRenderConfig(), arguments.Prepend("-hide_banner"));
