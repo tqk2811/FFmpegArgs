@@ -44,16 +44,16 @@ var overlay_map = image_maps.First()
 VideoFileOutput videoFileOutput = new VideoFileOutput(@"out.mp4", overlay_map, background_videoMap.AudioMaps.First())
     .T(TimeSpan.FromSeconds(5))//output extension ( -t )
     ;
-videoFileOutput.ImageOutputAVStream
+videoFileOutput.ImageStream
     .R(24)//output, video, per-stream extension ( -r )
     .G(0)//output, video, per-stream extension
-    .H264_libx264_Codec(x => x.RCLookahead(0));//codec
+    .H264_libx264_Codec(x => x.RcLookahead(0));//codec
 
 ffmpegArg.AddOutput(videoFileOutput);
 
 ffmpegArg.AddOutput(
     new VideoFileOutput(@"out2.mp4", image_maps.Last(), background_videoMap.AudioMaps.First())
-    .AndSet(x => x.ImageOutputAVStream.R(30)));
+    .AndSet(x => x.ImageStream.R(30)));
 
 var renderResult = ffmpegArg
     .Render(c => c
