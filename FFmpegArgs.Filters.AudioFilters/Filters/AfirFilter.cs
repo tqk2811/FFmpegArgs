@@ -30,8 +30,9 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// </summary>
     public class AfirFilter : AudioToAudioFilter, ISliceThreading, ICommandSupport
     {
-        internal AfirFilter(AudioMap audioMap) : base("afir", audioMap)
+        internal AfirFilter(params AudioMap[] audioMaps) : base("afir", audioMaps)
         {
+            this.SetOptionRange("nbirs", audioMaps.Length - 1, 1, 32);
             AddMapOut();
         }
         /// <summary>
@@ -131,15 +132,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         public AfirFilter Maxp(int maxp)
          => this.SetOptionRange("maxp", maxp, 8, 32768);
         /// <summary>
-        /// Set number of input impulse responses streams which will be switchable at runtime.<br>
-        /// </br> Allowed range is from 1 to 32. Default is 1.
-        /// </summary>
-        /// <param name="nbirs"></param>
-        /// <returns></returns>
-        public AfirFilter Nbirs(int nbirs)
-         => this.SetOptionRange("nbirs", nbirs, 1, 32);
-        /// <summary>
-        /// Set IR stream which will be used for convolution, starting from 0, should always be lower than supplied value by nbirs option.<br>
+        /// Set IR stream which will be used for convolution, starting from 0, should always be lower than the number of impulse streams.<br>
         /// </br> Default is 0. This option can be changed at runtime via commands.
         /// <br></br>select IR (from 0 to 31) (default 0)
         /// </summary>
@@ -161,8 +154,8 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// </summary>
         /// <param name="audioMap"></param>
         /// <returns></returns>
-        public static AfirFilter AfirFilter(this AudioMap audioMap)
-          => new AfirFilter(audioMap);
+        public static AfirFilter AfirFilter(this AudioMap audioMap, AudioMap impulse, params AudioMap[] impulses)
+          => new AfirFilter(new[] { audioMap, impulse }.Concat(impulses).ToArray());
     }
     /// <summary>
     /// 

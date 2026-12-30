@@ -13,7 +13,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// </summary>
     public class AxcorrelateFilter : AudioToAudioFilter
     {
-        internal AxcorrelateFilter(AudioMap audioMap) : base("axcorrelate", audioMap)
+        internal AxcorrelateFilter(AudioMap audioMap, AudioMap second) : base("axcorrelate", audioMap, second)
         {
             AddMapOut();
         }
@@ -43,8 +43,8 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// Calculate normalized windowed cross-correlation between two input audio streams.<br>
         /// </br>Resulted samples are always between -1 and 1 inclusive.If result is 1 it means two input samples are highly correlated in that selected segment.Result 0 means they are not correlated at all.If result is -1 it means two input samples are out of phase, which means they cancel each other.
         /// </summary>
-        public static AxcorrelateFilter AxcorrelateFilter(this AudioMap audioMap)
-          => new AxcorrelateFilter(audioMap);
+        public static AxcorrelateFilter AxcorrelateFilter(this AudioMap audioMap, AudioMap second)
+          => new AxcorrelateFilter(audioMap, second);
     }
 
 

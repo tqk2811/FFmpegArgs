@@ -3,7 +3,7 @@
     /// <summary>
     /// 
     /// </summary>
-    public class BaseSubtitlesFilter : ImageToImageFilter
+    public abstract class BaseSubtitlesFilter : ImageToImageFilter
     {
         /// <summary>
         /// for <see cref="SubtitlesFilter"/> and <see cref="AssFilter"/>

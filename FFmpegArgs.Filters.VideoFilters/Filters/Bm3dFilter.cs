@@ -10,6 +10,11 @@
         {
             AddMapOut();
         }
+        internal Bm3dFilter(ImageMap imageMap, ImageMap reference) : base("bm3d", imageMap, reference)
+        {
+            AddMapOut();
+            this.SetOption("ref", true.ToFFmpegFlag());
+        }
         /// <summary>
         /// Set denoising strength. Default value is 1. Allowed range is from 0 to 999.9.<br>
         /// </br> The denoising algorithm is very sensitive to sigma, so adjust it according to the source.
@@ -72,20 +77,13 @@
         public Bm3dFilter HdThr(float hdthr)
           => this.SetOptionRange("hdthr", hdthr, 0, int.MaxValue);
         /// <summary>
-        /// Set filtering estimation mode. Can be basic or final. Default is basic.
+        /// Set filtering estimation mode. Can be basic or final. Default is basic.<br>
+        /// </br> <see cref="Bm3dEstim.final"/> needs the reference stream.
         /// </summary>
         /// <param name="estim"></param>
         /// <returns></returns>
         public Bm3dFilter Estim(Bm3dEstim estim)
           => this.SetOption("estim", estim);
-        /// <summary>
-        /// If enabled, filter will use 2nd stream for block matching.<br>
-        /// </br> Default is disabled for basic value of estim option, and always enabled if value of estim is final.
-        /// </summary>
-        /// <param name="flag"></param>
-        /// <returns></returns>
-        public Bm3dFilter Ref(bool flag)
-          => this.SetOption("ref", flag.ToFFmpegFlag());
         /// <summary>
         /// Set planes to filter. Default is all available except alpha.<br>
         /// </br>..FV....... set planes to filter (from 0 to 15) (default 7)
@@ -102,6 +100,14 @@
         /// </summary>
         public static Bm3dFilter Bm3dFilter(this ImageMap imageMap)
           => new Bm3dFilter(imageMap);
+        /// <summary>
+        /// Denoise frames using Block-Matching 3D algorithm.
+        /// </summary>
+        /// <param name="imageMap"></param>
+        /// <param name="reference">The stream used for block matching, usually the output of a first pass with <see cref="Bm3dEstim.basic"/></param>
+        /// <returns></returns>
+        public static Bm3dFilter Bm3dFilter(this ImageMap imageMap, ImageMap reference)
+          => new Bm3dFilter(imageMap, reference);
     }
     public enum Bm3dEstim
     {

@@ -14,7 +14,7 @@ namespace FFmpegArgs.Filters.VideoFilters
     /// </summary>
     public class ConvolveFilter : ImageToImageFilter, ITimelineSupport, ISliceThreading, IFramesync
     {
-        internal ConvolveFilter(ImageMap imageMap) : base("convolve", imageMap)
+        internal ConvolveFilter(ImageMap imageMap, ImageMap impulse) : base("convolve", imageMap, impulse)
         {
             AddMapOut();
         }
@@ -44,7 +44,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <summary>
         /// Apply 2D convolution of video stream in frequency domain using second stream as impulse.
         /// </summary>
-        public static ConvolveFilter ConvolveFilter(this ImageMap imageMap) => new ConvolveFilter(imageMap);
+        public static ConvolveFilter ConvolveFilter(this ImageMap imageMap, ImageMap impulse) => new ConvolveFilter(imageMap, impulse);
     }
     public enum ConvolveImpulse
     {

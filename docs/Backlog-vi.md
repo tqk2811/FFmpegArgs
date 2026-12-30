@@ -240,12 +240,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Sửa: `ToArray()` một lần.
 - Ngày ghi: 2026-12-29
 
-### [Vừa] Filter viết tay thiếu input nên không dùng được
-- Vấn đề: `arnndn` khai tên rỗng (luôn ném lỗi). `axcorrelate`, `afir`, `convolve`, `deconvolve`, `xfade_opencl` nhận 1 input trong khi ffmpeg cần 2. `Bm3d.Ref(true)`, `Decimate.Ppsrc(true)`, `ProgramOpencl.Inputs(>1)` không có cách truyền input thứ hai.
-- Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/ArnndnFilter.cs:15`, `FFmpegArgs.Filters.AudioFilters/Filters/AxcorrelateFilter.cs:16`, `FFmpegArgs.Filters.AudioFilters/Filters/AfirFilter.cs:33`, `FFmpegArgs.Filters.VideoFilters/Filters/ConvolveFilter.cs:17`, `FFmpegArgs.Filters.VideoFilters/Filters/DeconvolveFilter.cs:17`, `FFmpegArgs.Filters.OpenCLVideoFilters/Filters/XfadeOpenclFilter.cs:27`, `ProgramOpenclFilter.cs:42`, `FFmpegArgs.Filters.VideoFilters/Filters/Bm3dFilter.cs:88`, `FFmpegArgs.Filters.VideoFilters/Filters/DecimateFilter.cs:54`.
-- Vì sao: Các filter này luôn lỗi.
-- Ngày ghi: 2026-12-29
-
 ### [Vừa] Filter viết tay sai tên option hoặc giá trị
 - Vấn đề: Codecview `mf`→`mv`, `_if/_pf/_bf`→`if/pf/bf`; Chromashift `_warp`→`_wrap`; Acrossfade `nofad`→`nofade`; Adynamicequalizer mode `cut/boost`→`cutbelow/cutabove/boostbelow/boostabove`, `knee`/`slew` đã bị bỏ; Blackdetect `d` phải là số giây; Bm3d `block` 4..6→8..64; Buffer `sws_param` đã bị bỏ; `ForceStyle` không có ở `ass`; resampler `icl/ocl`→`ichl/ochl`, `ich/och/uch` đã bị bỏ, `cheby` là boolean.
 - Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/CodecviewFilter.cs:19`, `:40`, `FFmpegArgs.Filters.VideoFilters/Filters/ChromashiftFilter.cs:65`, `FFmpegArgs.Filters.AudioFilters/Filters/AcrossfadeFilter.cs:167`, `FFmpegArgs.Filters.AudioFilters/Filters/AdynamicequalizerFilter.cs:94`, `:126`, `:134`, `FFmpegArgs.Filters.VideoFilters/Filters/BlackdetectFilter.cs:20`, `FFmpegArgs.Filters.VideoFilters/Filters/Bm3dFilter.cs:28`, `FFmpegArgs.Filters.VideoSources/Filters/BufferFilter.cs:75`, `FFmpegArgs.Filters.VideoFilters/Filters/Shares/BaseSubtitlesFilter.cs:80`, `:90`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:19-29`, `:59-64`, `:144`.
