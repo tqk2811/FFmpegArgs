@@ -58,13 +58,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: `-t`/`-ss` và duration filter dài hơn 1 ngày sinh lệnh ffmpeg lỗi; không đặt được giá trị âm. Sửa: format TimeSpan riêng `TotalSeconds.ToString("0.######", Invariant)` hoặc `{(int)TotalHours}:mm:ss.ffffff`, bỏ chặn âm.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] Av1_CodecDecoder.OperatingPoint thiếu dấu `-` ở tên option
-
-- Vấn đề: key là `"operating_point"` thay vì `"-operating_point"`; mọi option khác trong project đều có `-`, nên dòng lệnh sinh ra có token `operating_point 3` mà ffmpeg hiểu thành tên file (lỗi hoặc ghi ra file lạ).
-- Vị trí: `FFmpegArgs.Codec/Decoders/Images/Av1_CodecDecoder.cs:25`
-- Vì sao: comment AVOptions ở đầu file ghi `-operating_point`; sửa thành `"-operating_point"` và thêm test dựng args.
-- Ngày ghi: 2026-11-30
-
 ### [Vừa] libopenh264 RcMode chặn range -1..1, enum có buffer=2/timestamp=3 nên luôn ném lỗi
 
 - Vấn đề: `SetOptionRange("-rc_mode", (int)rcMode, -1, 1)` trong khi enum `H264_libopenh264_RcMode` có `buffer = 2`, `timestamp = 3`; gọi với 2 giá trị này ném `InvalidRangeException`.

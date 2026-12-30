@@ -22,7 +22,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
         /// </summary>
         /// <returns></returns>
         public Av1_CodecDecoder OperatingPoint(int operating_point)
-            => this.SetOptionRange("operating_point", operating_point, 0, 31);
+            => this.SetOptionRange("-operating_point", operating_point, 0, 31);
     }
 
     public static partial class ImageDecoderExtensions
