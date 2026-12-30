@@ -90,7 +90,7 @@ Mark a breaking change either way (the changelog tags it `[breaking]`):
 
 Every release is a tag **`vMAJOR.MINOR.PATCH`** (see "Release" in [README.MD](../README.MD)). The changelog reflects that:
 
-- One section per release, e.g. `## [2.3.0]`; commits without a tag yet are `[Unreleased]`.
+- One section per release, e.g. `## [3.0.0]`; commits without a tag yet are `[Unreleased]`.
 - Inside a section, commits are a **timeline** — newest on top, oldest at the bottom.
 
 So a clean commit history *is* the release notes. Write each message as the line you want your
@@ -119,7 +119,7 @@ Fixed the bug.               # no type, past tense, trailing period
 ## 9. Regenerating the changelog
 
 ```powershell
-.\Changelog.ps1              # rebuild CHANGELOG.md (releases after 2.1.0), add -Tag v2.3.0 to name the next one
+.\Changelog.ps1              # rebuild CHANGELOG.md (releases after 2.1.0), add -Tag v3.0.0 to name the next one
 .\Changelog.ps1 -Unreleased  # preview only the commits since the last tag
 ```
 

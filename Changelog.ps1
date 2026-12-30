@@ -14,7 +14,7 @@ param(
     # Floor for the full changelog: only releases after this tag are listed.
     # Pass '' to include the full history.
     [string]$Since = 'v2.1.0',
-    # Version of the release being prepared (e.g. v2.3.0): names the section of the untagged commits.
+    # Version of the release being prepared (e.g. v3.0.0): names the section of the untagged commits.
     [string]$Tag = ''
 )
 

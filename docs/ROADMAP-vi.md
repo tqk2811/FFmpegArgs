@@ -10,10 +10,10 @@
 
 | Ưu tiên | Mục tiêu | Phiên bản đề xuất | Quy mô |
 |---------|----------|-------------------|--------|
-| P0 | Sửa bug FFplay (xong) + **chất lượng & hạ tầng gộp từ P3**: symbol package (ưu tiên 1), tài liệu, ép InvariantCulture | 2.3 | Vừa |
-| P1 | Hoàn thiện Sinks, FilterStringInput, execute cho FFplay (đã làm) | 2.3 | Vừa |
-| P2 | Mở rộng codec audio, demuxer/muxer options, subtitle, làm giàu filter generated (đã làm) | 2.3 | Lớn |
-| P4 | hwdownload/hwmap, source-generator hóa autogen, AOT/trim | 3.0 | Lớn |
+| P0 | Sửa bug FFplay (xong) + **chất lượng & hạ tầng gộp từ P3**: symbol package (ưu tiên 1), tài liệu, ép InvariantCulture | 3.0 | Vừa |
+| P1 | Hoàn thiện Sinks, FilterStringInput, execute cho FFplay (đã làm) | 3.0 | Vừa |
+| P2 | Mở rộng codec audio, demuxer/muxer options, subtitle, làm giàu filter generated (đã làm) | 3.0 | Lớn |
+| P4 | hwdownload/hwmap, source-generator hóa autogen, AOT/trim | 3.x | Lớn |
 
 ---
 
@@ -32,7 +32,7 @@
 
 ---
 
-## P1 — Hoàn thiện tính năng còn dở (2.3)
+## P1 — Hoàn thiện tính năng còn dở (3.0)
 
 - [x] **Sink filters**: có [NullsinkFilter](../FFmpegArgs.Filters.VideoSinks/Filters/NullsinkFilter.cs) (`V->|`) và [AnullsinkFilter](../FFmpegArgs.Filters.AudioSinks/Filters/AnullsinkFilter.cs) (`A->|`). Không làm `buffersink`/`abuffersink`: chỉ dành cho API libavfilter, dùng trong ffmpeg CLI thì tiến trình treo.
 - [x] **`FilterStringInput`** (lavfi, đã làm): kích hoạt lại [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) theo pattern `GetAllArgs()` token-list của sibling — truyền filter RAW, KHÔNG tự bọc `"` (để `ProcessStartInfo.ArgumentList` / renderer tự quote). Test [FilterStringInputTest.cs](../FFmpegArgs.Test/FilterStringInputTest.cs).
@@ -41,7 +41,7 @@
 
 ---
 
-## P2 — Mở rộng độ phủ (2.3)
+## P2 — Mở rộng độ phủ (3.0)
 
 - [x] **Audio encoder wrappers** (đã làm): 8 lớp encoder trong [FFmpegArgs.Codec/Encoders/Audios/](../FFmpegArgs.Codec/Encoders/Audios/) — aac, libmp3lame, ac3, eac3, flac, alac, libopus, libvorbis (option lấy từ `ffmpeg -h encoder=<name>` thật, dump kèm comment). `libfdk_aac` không có trong build chuẩn (non-free) nên bỏ. 14 test arg-build trong [AudioEncoderTest.cs](../FFmpegArgs.Test/AudioEncoderTest.cs).
 - [x] **Demuxer/Muxer options** (đã làm — **đã hợp nhất về typed API**): sau merge `features/mux-demux`, 2 hướng (extension generic + typed) đã được gom về một kiểu typed dùng closure `input.XxxDemux(d => …)` / `output.XxxMux(m => …)`. Chi tiết ở mục **[Hợp nhất Demuxer/Muxer](#hợp-nhất-demuxermuxer-typed--extension)** bên dưới. concat/hls/dash sâu hơn: chưa.
@@ -55,11 +55,11 @@
 
 ---
 
-## P4 — Tính năng nâng cao (3.0)
+## P4 — Tính năng nâng cao (3.x)
 
 - [x] ~~**ffprobe wrapper**~~: bỏ, dùng [FFMpegCore](https://github.com/rosenbjerg/FFMpegCore) (`FFProbe.Analyse`).
-- [ ] **Chuỗi tăng tốc phần cứng** (đã làm một phần, 2.3): có `-hwaccel`, `-hwaccel_device`, `-hwaccel_output_format`, `-init_hw_device`, `-filter_hw_device`, enum [Hwaccel](../FFmpegArgs.Cores/Enums/Hwaccel.cs). Còn lại: `hwdownload`/`hwmap`, format trung gian GPU cho [OpenCLVideoFilters](../FFmpegArgs.Filters.OpenCLVideoFilters/) / [VAAPIVideoFilters](../FFmpegArgs.Filters.VAAPIVideoFilters/).
-- [x] **Validate đồ thị** (đã làm, 2.3): [Validate()](../FFmpegArgs.Extensions/Validation/GraphValidationExtension.cs) chỉ đọc, gọi khi cần; báo đầu ra filter bị treo, thiếu input/output.
+- [ ] **Chuỗi tăng tốc phần cứng** (đã làm một phần, 3.0): có `-hwaccel`, `-hwaccel_device`, `-hwaccel_output_format`, `-init_hw_device`, `-filter_hw_device`, enum [Hwaccel](../FFmpegArgs.Cores/Enums/Hwaccel.cs). Còn lại: `hwdownload`/`hwmap`, format trung gian GPU cho [OpenCLVideoFilters](../FFmpegArgs.Filters.OpenCLVideoFilters/) / [VAAPIVideoFilters](../FFmpegArgs.Filters.VAAPIVideoFilters/).
+- [x] **Validate đồ thị** (đã làm, 3.0): [Validate()](../FFmpegArgs.Extensions/Validation/GraphValidationExtension.cs) chỉ đọc, gọi khi cần; báo đầu ra filter bị treo, thiếu input/output.
 - [ ] **Autogen bằng Roslyn Source Generator**: chuyển [Autogens](../Autogens/) (console app sinh file `.g.cs`) sang incremental source generator để filter generated luôn đồng bộ khi build (giảm rủi ro lệch nguồn).
 - [ ] **AOT / trimming friendly**: kiểm tra tương thích NativeAOT/trimming (tránh reflection runtime), gắn annotation phù hợp.
 - [ ] **API streaming nâng cao**: helper cho realtime/streaming output (RTMP/SRT/HLS), và pipe đồng thời nhiều stream.

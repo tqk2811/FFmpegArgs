@@ -181,8 +181,8 @@ ________________________________________
 # Release
 All packages share one version, taken from the tag (except hotfixes, see below). On a commit of `master`:
 ```
-git tag v2.3.0
-git push origin v2.3.0
+git tag v3.0.0
+git push origin v3.0.0
 ```
 [release.yml](.github/workflows/release.yml) runs the tests, packs, creates the GitHub Release and publishes to nuget.org
 with Trusted Publishing (no API key). Builds without a tag have version `0.0.0-dev`.
