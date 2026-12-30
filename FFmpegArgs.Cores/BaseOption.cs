@@ -28,7 +28,7 @@ namespace FFmpegArgs.Cores
         internal readonly Dictionary<string, string> _options;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        protected const float FLT_MIN = 0;
+        protected const float FLT_MIN = 1.17549435E-38f;// as in C: the smallest positive normalized value
         protected const float FLT_MAX = float.MaxValue;
         protected const int INT_MAX = int.MaxValue;
         protected const int INT_MIN = int.MinValue;
@@ -36,7 +36,7 @@ namespace FFmpegArgs.Cores
         protected const long I64_MIN = long.MinValue;
         protected const uint UINT32_MAX = uint.MaxValue;
         protected const double DBL_MAX = double.MaxValue;
-        protected const double DBL_MIN = double.MinValue;
+        protected const double DBL_MIN = 2.2250738585072014E-308;// as in C: the smallest positive normalized value
 
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
 
@@ -133,11 +133,24 @@ namespace FFmpegArgs.Cores
                 throw new ArgumentNullException(nameof(val));
             // Format numbers/IFormattable values with InvariantCulture so ffmpeg never receives a
             // localized decimal separator (e.g. "0,5") on cultures like vi-VN/de-DE.
-            string? text = val is IFormattable formattable
-                ? formattable.ToString(null, CultureInfo.InvariantCulture)
-                : val.ToString();
+            string? text = val switch
+            {
+                TimeSpan timeSpan => timeSpan.ToFFmpegDuration(),
+                IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
+                _ => val.ToString(),
+            };
             return baseOption.SetOption(key, text!, throwIfDuplicate);
         }
+
+        /// <summary>
+        /// ffmpeg cannot read the "d.hh:mm:ss" that .NET writes from one day on, and accepts at most 4 digits of hours,
+        /// so these durations are written in seconds.<br></br>
+        /// https://ffmpeg.org/ffmpeg-utils.html#Time-duration
+        /// </summary>
+        static string ToFFmpegDuration(this TimeSpan timeSpan)
+            => timeSpan.Days == 0
+                ? timeSpan.ToString("c", CultureInfo.InvariantCulture)
+                : ((decimal)timeSpan.Ticks / TimeSpan.TicksPerSecond).ToString("0.#######", CultureInfo.InvariantCulture);
         /// <summary>
         /// 
         /// </summary>
@@ -309,7 +322,7 @@ namespace FFmpegArgs.Cores
             if (string.IsNullOrEmpty(key))
                 throw new ArgumentNullException(nameof(key));
             if (val < min || val > max)
-                throw new InvalidRangeException($"Range Required: {min:hh\\:mm\\:ss\\.fff} <= {key:hh\\:mm\\:ss\\.fff} <= {max:hh\\:mm\\:ss\\.fff}");
+                throw new InvalidRangeException($"Range Required: {min.ToFFmpegDuration()} <= {key} <= {max.ToFFmpegDuration()}");
             return baseOption.SetOption(key, (object)val, throwIfDuplicate);
         }
     }

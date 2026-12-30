@@ -78,10 +78,10 @@ namespace FFmpegArgs
         /// Set period at which encoding progress/statistics are updated. Default is 0.5 seconds.
         /// </summary>
         /// <param name="ffmpegArg"></param>
-        /// <param name="time">Set period at which encoding progress/statistics are updated. Default is 0.5 seconds.</param>
+        /// <param name="time">Set period at which encoding progress/statistics are updated, must be positive. Default is 0.5 seconds.</param>
         /// <returns></returns>
         public static T StatsPeriod<T>(this T ffmpegArg, TimeSpan time) where T : BaseOption, IFFmpegArg
-          => ffmpegArg.SetOptionRange("-stats_period", time, TimeSpan.Zero, TimeSpan.MaxValue);
+          => ffmpegArg.SetOptionRange("-stats_period", time, TimeSpan.FromTicks(10), TimeSpan.MaxValue);
 
         /// <summary>
         /// Enable automatically inserting format conversion filters in all filter graphs, including those defined by -vf, -af, -filter_complex and -lavfi. If filter format negotiation requires a conversion, the initialization of the filters will fail. Conversions can still be performed by inserting the relevant conversion filter (scale, aresample) in the graph. On by default, to explicitly disable it you need to specify -noauto_conversion_filters.

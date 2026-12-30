@@ -65,14 +65,14 @@ namespace FFmpegArgs
 
         /// <summary>
         /// -itsoffset<br>
-        /// </br>The offset is added to the timestamps of the input files. Specifying a positive offset means that the corresponding streams are delayed by the time duration specified in offset.
+        /// </br>The offset is added to the timestamps of the input files. Specifying a positive offset means that the corresponding streams are delayed by the time duration specified in offset, a negative offset makes them start earlier.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="offset"></param>
         /// <returns></returns>
         public static T ItsOffset<T>(this T t, TimeSpan offset) where T : BaseInput
-           => t.SetOptionRange("-itsoffset", offset, TimeSpan.Zero, TimeSpan.MaxValue);
+           => t.SetOptionRange("-itsoffset", offset, TimeSpan.MinValue, TimeSpan.MaxValue);
 
         /// <summary>
         /// -re<br></br>
@@ -229,7 +229,7 @@ namespace FFmpegArgs
         /// <param name="duration"></param>
         /// <returns></returns>
         public static T ShortestBufDuration<T>(this T t, TimeSpan duration) where T : BaseOutput
-            => t.SetOptionRange("-shortest_buf_duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+            => t.SetOptionRange("-shortest_buf_duration", duration.TotalSeconds, 0, TimeSpan.MaxValue.TotalSeconds);// a number, not a duration
         #endregion
 
 

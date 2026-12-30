@@ -40,10 +40,10 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: extension này không có cách dùng đúng. Cần quyết định: bỏ hẳn (hoặc `[Obsolete]`), hay cho nó thay đường dẫn của input.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] TimeSpan từ 1 ngày trở lên format thành "d.hh:mm:ss" mà ffmpeg không parse được, và range cấm giá trị âm
-- Vấn đề: `SetOptionRange(TimeSpan)` -> `SetOption(object)` -> `TimeSpan.ToString(null, Invariant)` ("c") cho ra `1.02:00:00` khi từ 24h trở lên; ffmpeg (`av_parse_time`) cần `HH:MM:SS` (giờ được > 24) hoặc số giây. Range cho phép tới `TimeSpan.MaxValue`. Ở filter sinh tự động, option `<duration>` còn bị cứng range `TimeSpan.Zero..TimeSpan.MaxValue`, bỏ qua range thật và chặn duration âm hợp lệ (vd default -0.000001, trim start/end timestamp âm).
-- Vị trí: `FFmpegArgs.Cores/BaseOption.cs:136-138` và `FFmpegArgs.Cores/BaseOption.cs:299-314` (dùng bởi `-t`, `-ss`, `-to`, `-itsoffset`... ở `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`); bộ sinh `Autogens/Filter/FilterFunctionGen.cs:93-109`, 53 chỗ dùng, vd `FFmpegArgs.Filters.Generated/Gen/TrimFilterGen.g.cs:16`.
-- Vì sao: `-t`/`-ss` và duration filter dài hơn 1 ngày sinh lệnh ffmpeg lỗi; không đặt được giá trị âm. Sửa: format TimeSpan riêng `TotalSeconds.ToString("0.######", Invariant)` hoặc `{(int)TotalHours}:mm:ss.ffffff`, bỏ chặn âm.
+### [Vừa] Range duration của filter sinh tự động cấm giá trị âm
+- Vấn đề: ở filter sinh tự động, option `<duration>` bị cứng range `TimeSpan.Zero..TimeSpan.MaxValue`, bỏ qua range thật và chặn duration âm hợp lệ (vd default -0.000001, trim start/end timestamp âm).
+- Vị trí: bộ sinh `Autogens/Filter/FilterFunctionGen.cs:93-109`, 53 chỗ dùng, vd `FFmpegArgs.Filters.Generated/Gen/TrimFilterGen.g.cs:16`.
+- Vì sao: không đặt được giá trị âm.
 - Ngày ghi: 2026-11-30
 
 ### [Vừa] Av1_CodecDecoder.OperatingPoint thiếu dấu `-` ở tên option
@@ -100,13 +100,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vấn đề: `<flags>` được sinh thành enum thường (không `[Flags]`, giá trị ngầm 0,1,2,... vì dòng con của flags không có cột số), method nhận đúng một giá trị và render `GetEnumAttribute<NameAttribute>().Name`. Ghép `A | B` cho ra giá trị không có member, `GetEnumAttribute` trả null nên NRE; ffmpeg cần dạng `a+b`.
 - Vị trí: `Autogens/Filter/FilterFunctionGen.cs:275-287`, `Autogens/Filter/FilterFunctionGen.cs:387-390`; mẫu `FFmpegArgs.Filters.Generated/Gen/DrawtextFilterGen.g.cs:160` (`ft_load_flags`).
 - Vì sao: không đặt được tổ hợp cờ (vd ft_load_flags, flags của nhiều filter). Sửa: sinh `[Flags]` với giá trị lũy thừa 2 và render bằng cách nối tên các bit đã bật bằng `+`, hoặc nhận `params TEnum[]`.
-- Ngày ghi: 2026-11-30
-
-### [Vừa] Hằng `DBL_MIN` định nghĩa sai (= double.MinValue) nên range check bị nới
-
-- Vấn đề: ffmpeg in `DBL_MIN` theo nghĩa C (số dương nhỏ nhất ~2.2e-308), nhưng `BaseOption.DBL_MIN = double.MinValue` (-1.79e308). Range "from DBL_MIN to DBL_MAX" vì thế chấp nhận cả số âm. `FLT_MIN = 0` cũng lệch nhẹ (nhận 0).
-- Vị trí: `FFmpegArgs.Cores/BaseOption.cs:39` (và `:31`); dùng ở `FFmpegArgs.Filters.Generated/Gen/TonemapFilterGen.g.cs:20`, `Gen/Tonemap_openclFilterGen.g.cs`, `Gen/ShowfreqsFilterGen.g.cs:60`.
-- Vì sao: giá trị âm lọt qua kiểm tra rồi ffmpeg mới báo lỗi. Sửa: `DBL_MIN = double.Epsilon`/`2.2250738585072014E-308`, `FLT_MIN = 1.17549435E-38f`.
 - Ngày ghi: 2026-11-30
 
 ### [Thấp] Rational() mặc định là 0/0, Value = NaN
@@ -202,12 +195,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vấn đề: ffmpeg chờ trả lời [y/N] trên stdin kế thừa từ tiến trình cha.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:50`.
 - Vì sao: Sửa: thêm `-nostdin` khi không pipe stdin.
-- Ngày ghi: 2026-12-29
-
-### [Vừa] ShortestBufDuration luôn bị ffmpeg từ chối
-- Vấn đề: Sinh `00:00:01`, option này chỉ nhận số giây.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:227`.
-- Vì sao: Sửa: truyền số giây.
 - Ngày ghi: 2026-12-29
 
 ### [Vừa] Threads() trên FFmpegArg không tới encoder
@@ -320,12 +307,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: `Uri.ToString()` bỏ escape. Đã chạy thử trên .NET 8: `http://h/a%20b/...` thành `http://h/a b/...`. Trên .NET Framework cả `%2B`, `%3D`, `%2F` cũng bị giải mã, làm hỏng URL có chữ ký.
 - Vị trí: `FFmpegArgs.Inputs/VideoUrlInput.cs:32`, `FFmpegArgs.Outputs/AudioUrlOutput.cs:56`, `FFmpegArgs.Outputs/ImageUrlOutput.cs:56`, `FFmpegArgs.Outputs/VideoUrlOutput.cs:61`.
 - Vì sao: ffmpeg nhận URL khác URL người dùng đưa. Sửa: dùng `AbsoluteUri`.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] ItsOffset() chặn giá trị âm
-- Vấn đề: range bắt đầu từ `TimeSpan.Zero`, đã chạy thử `-1s` ném `InvalidRangeException`; ffmpeg nhận `-itsoffset -00:00:01` bình thường. Thông báo lỗi còn in `TimeSpan.MaxValue` thành `02:48:05.477`.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:74`, `FFmpegArgs.Cores/BaseOption.cs:312`.
-- Vì sao: kéo sớm một input để khớp tiếng là cách dùng phổ biến. Sửa: min = `TimeSpan.MinValue`, thông báo in `TotalSeconds`.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] ErrorDatas của FFmpegRender hỏng chữ có dấu
