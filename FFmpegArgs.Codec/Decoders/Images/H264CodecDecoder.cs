@@ -43,7 +43,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
         /// </summary>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public H264CodecDecoder EnableErrorResilience(bool flag)
+        public H264CodecDecoder EnableEr(bool flag)
             => this.SetOption("-enable_er", flag.ToFFmpegFlag());
 
         /// <summary>

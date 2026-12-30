@@ -85,13 +85,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Set rate control mode (from 0 to 6) (default auto)
         /// </summary>
-        public Av1_vaapi_CodecEncoder RCMode(Av1_vaapi_RCMode mode)
+        public Av1_vaapi_CodecEncoder RcMode(Av1_vaapi_RCMode mode)
             => this.SetOptionRange("-rc_mode", (int)mode, 0, 6);
 
         /// <summary>
         /// Block level based bitrate control (default false)
         /// </summary>
-        public Av1_vaapi_CodecEncoder BLBRC(bool flag)
+        public Av1_vaapi_CodecEncoder Blbrc(bool flag)
             => this.SetOption("-blbrc", flag.ToFFmpegFlag());
 
         /// <summary>

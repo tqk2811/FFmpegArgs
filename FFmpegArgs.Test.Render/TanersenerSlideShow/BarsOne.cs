@@ -36,7 +36,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
                 //.Fps(config.Fps)
                 .G(0)
                 .H264_libx264_Codec()
-                    .RCLookahead(0)
+                    .RcLookahead(0)
                 ;
             ffmpegArg.AddOutput(imageFileOutput);
             ffmpegArg.TestRender(filterFileName, outputFileName);
@@ -68,7 +68,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
                 .ImageStreams.First().FpsMode(FpsMode.vfr)
                 .G(0)
                 .H264_libx264_Codec()
-                    .RCLookahead(0)
+                    .RcLookahead(0)
                     ;
             ffmpegArg.AddOutput(imageFileOutput);
             ffmpegArg.TestRender(filterFileName, outputFileName);

@@ -118,13 +118,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Set the rate control mode (from -1 to 6) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder RateControl(Hevc_amf_RateControl rateControl)
+        public Hevc_amf_CodecEncoder Rc(Hevc_amf_RateControl rateControl)
             => this.SetOptionRange("-rc", (int)rateControl, -1, 6);
 
         /// <summary>
         /// Sets the QVBR quality level (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder QVBRQualityLevel(int quality)
+        public Hevc_amf_CodecEncoder QvbrQualityLevel(int quality)
             => this.SetOptionRange("-qvbr_quality_level", quality, -1, 51);
 
         /// <summary>
@@ -154,13 +154,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Enable VBAQ (default false)
         /// </summary>
-        public Hevc_amf_CodecEncoder VBAQ(bool flag)
+        public Hevc_amf_CodecEncoder Vbaq(bool flag)
             => this.SetOption("-vbaq", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Enforce HRD (default false)
         /// </summary>
-        public Hevc_amf_CodecEncoder EnforceHRD(bool flag)
+        public Hevc_amf_CodecEncoder EnforceHrd(bool flag)
             => this.SetOption("-enforce_hrd", flag.ToFFmpegFlag());
 
         /// <summary>
@@ -172,43 +172,43 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Maximum Access Unit Size for rate control (in bits) (from 0 to INT_MAX) (default 0)
         /// </summary>
-        public Hevc_amf_CodecEncoder MaxAUSize(int size)
+        public Hevc_amf_CodecEncoder MaxAuSize(int size)
             => this.SetOptionRange("-max_au_size", size, 0, INT_MAX);
 
         /// <summary>
         /// min quantization parameter for I-frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder MinQPI(int qp)
+        public Hevc_amf_CodecEncoder MinQpI(int qp)
             => this.SetOptionRange("-min_qp_i", qp, -1, 51);
 
         /// <summary>
         /// max quantization parameter for I-frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder MaxQPI(int qp)
+        public Hevc_amf_CodecEncoder MaxQpI(int qp)
             => this.SetOptionRange("-max_qp_i", qp, -1, 51);
 
         /// <summary>
         /// min quantization parameter for P-frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder MinQPP(int qp)
+        public Hevc_amf_CodecEncoder MinQpP(int qp)
             => this.SetOptionRange("-min_qp_p", qp, -1, 51);
 
         /// <summary>
         /// max quantization parameter for P-frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder MaxQPP(int qp)
+        public Hevc_amf_CodecEncoder MaxQpP(int qp)
             => this.SetOptionRange("-max_qp_p", qp, -1, 51);
 
         /// <summary>
         /// quantization parameter for P-frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder QPP(int qp)
+        public Hevc_amf_CodecEncoder QpP(int qp)
             => this.SetOptionRange("-qp_p", qp, -1, 51);
 
         /// <summary>
         /// quantization parameter for I-frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder QPI(int qp)
+        public Hevc_amf_CodecEncoder QpI(int qp)
             => this.SetOptionRange("-qp_i", qp, -1, 51);
 
         /// <summary>
@@ -220,19 +220,19 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Enable ME Half Pixel (default true)
         /// </summary>
-        public Hevc_amf_CodecEncoder MEHalfPel(bool flag)
+        public Hevc_amf_CodecEncoder MeHalfPel(bool flag)
             => this.SetOption("-me_half_pel", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Enable ME Quarter Pixel (default true)
         /// </summary>
-        public Hevc_amf_CodecEncoder MEQuarterPel(bool flag)
+        public Hevc_amf_CodecEncoder MeQuarterPel(bool flag)
             => this.SetOption("-me_quarter_pel", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Inserts AU Delimiter NAL unit (default false)
         /// </summary>
-        public Hevc_amf_CodecEncoder AUD(bool flag)
+        public Hevc_amf_CodecEncoder Aud(bool flag)
             => this.SetOption("-aud", flag.ToFFmpegFlag());
 
         /// <summary>
@@ -250,85 +250,85 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Set the type of activity analysis (from -1 to 1) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PAActivityType(Hevc_amf_PaActivityType type)
+        public Hevc_amf_CodecEncoder PaActivityType(Hevc_amf_PaActivityType type)
             => this.SetOptionRange("-pa_activity_type", (int)type, -1, 1);
 
         /// <summary>
         /// Enable scene change detection (default auto)
         /// </summary>
-        public Hevc_amf_CodecEncoder PASceneChangeDetectionEnable(bool flag)
+        public Hevc_amf_CodecEncoder PaSceneChangeDetectionEnable(bool flag)
             => this.SetOption("-pa_scene_change_detection_enable", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Set the sensitivity of scene change detection (from -1 to 2) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PASceneChangeDetectionSensitivity(Hevc_amf_Sensitivity sensitivity)
+        public Hevc_amf_CodecEncoder PaSceneChangeDetectionSensitivity(Hevc_amf_Sensitivity sensitivity)
             => this.SetOptionRange("-pa_scene_change_detection_sensitivity", (int)sensitivity, -1, 2);
 
         /// <summary>
         /// Enable static scene detection (default auto)
         /// </summary>
-        public Hevc_amf_CodecEncoder PAStaticSceneDetectionEnable(bool flag)
+        public Hevc_amf_CodecEncoder PaStaticSceneDetectionEnable(bool flag)
             => this.SetOption("-pa_static_scene_detection_enable", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Set the sensitivity of static scene detection (from -1 to 2) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PAStaticSceneDetectionSensitivity(Hevc_amf_Sensitivity sensitivity)
+        public Hevc_amf_CodecEncoder PaStaticSceneDetectionSensitivity(Hevc_amf_Sensitivity sensitivity)
             => this.SetOptionRange("-pa_static_scene_detection_sensitivity", (int)sensitivity, -1, 2);
 
         /// <summary>
         /// The QP value that is used immediately after a scene change (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PAInitialQPAfterSceneChange(int qp)
+        public Hevc_amf_CodecEncoder PaInitialQpAfterSceneChange(int qp)
             => this.SetOptionRange("-pa_initial_qp_after_scene_change", qp, -1, 51);
 
         /// <summary>
         /// The QP threshold to allow a skip frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PAMaxQPBeforeForceSkip(int qp)
+        public Hevc_amf_CodecEncoder PaMaxQpBeforeForceSkip(int qp)
             => this.SetOptionRange("-pa_max_qp_before_force_skip", qp, -1, 51);
 
         /// <summary>
         /// Content Adaptive Quantization strength (from -1 to 2) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PACaqStrength(Hevc_amf_Sensitivity strength)
+        public Hevc_amf_CodecEncoder PaCaqStrength(Hevc_amf_Sensitivity strength)
             => this.SetOptionRange("-pa_caq_strength", (int)strength, -1, 2);
 
         /// <summary>
         /// Enable Frame SAD algorithm (default auto)
         /// </summary>
-        public Hevc_amf_CodecEncoder PAFrameSADEnable(bool flag)
+        public Hevc_amf_CodecEncoder PaFrameSadEnable(bool flag)
             => this.SetOption("-pa_frame_sad_enable", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Enable long term reference frame management (default auto)
         /// </summary>
-        public Hevc_amf_CodecEncoder PALTREnable(bool flag)
+        public Hevc_amf_CodecEncoder PaLtrEnable(bool flag)
             => this.SetOption("-pa_ltr_enable", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Sets the PA lookahead buffer size (from -1 to 41) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PALookaheadBufferDepth(int depth)
+        public Hevc_amf_CodecEncoder PaLookaheadBufferDepth(int depth)
             => this.SetOptionRange("-pa_lookahead_buffer_depth", depth, -1, 41);
 
         /// <summary>
         /// Sets the perceptual adaptive quantization mode (from -1 to 1) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PAPaqMode(Hevc_amf_PaqMode mode)
+        public Hevc_amf_CodecEncoder PaPaqMode(Hevc_amf_PaqMode mode)
             => this.SetOptionRange("-pa_paq_mode", (int)mode, -1, 1);
 
         /// <summary>
         /// Sets the temporal adaptive quantization mode (from -1 to 2) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PATaqMode(Hevc_amf_TaqMode mode)
+        public Hevc_amf_CodecEncoder PaTaqMode(Hevc_amf_TaqMode mode)
             => this.SetOptionRange("-pa_taq_mode", (int)mode, -1, 2);
 
         /// <summary>
         /// Sets the PA high motion quality boost mode (from -1 to 1) (default -1)
         /// </summary>
-        public Hevc_amf_CodecEncoder PAHighMotionQualityBoostMode(Hevc_amf_HighMotionQualityBoostMode mode)
+        public Hevc_amf_CodecEncoder PaHighMotionQualityBoostMode(Hevc_amf_HighMotionQualityBoostMode mode)
             => this.SetOptionRange("-pa_high_motion_quality_boost_mode", (int)mode, -1, 1);
     }
 

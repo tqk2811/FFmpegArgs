@@ -229,7 +229,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         public H264_qsv_CodecEncoder Profile(H264_qsv_Profile profile) => this.SetOptionRange("-profile", (int)profile, 0, int.MaxValue);
 
         /// <summary>Use A53 Closed Captions (if available) (default true)</summary>
-        public H264_qsv_CodecEncoder A53CC(bool value) => this.SetOption("-a53cc", value.ToFFmpegFlag());
+        public H264_qsv_CodecEncoder A53cc(bool value) => this.SetOption("-a53cc", value.ToFFmpegFlag());
 
         /// <summary>Insert the Access Unit Delimiter NAL (default false)</summary>
         public H264_qsv_CodecEncoder Aud(bool value) => this.SetOption("-aud", value.ToFFmpegFlag());

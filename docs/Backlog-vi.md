@@ -448,17 +448,10 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: có đường né là overload `Hwaccel(string)`.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Tên hàm lệch CLI
-- Vấn đề: đổi là breaking change, nên thêm tên mới và `[Obsolete]` tên cũ.
-  - `RateControl` → `Rc` (`-rc`), `RateControlLookahead` → `RcLookahead` (`-rc-lookahead`): các encoder nvenc và amf. `RateControl` của `*_mf` đã khớp `-rate_control`, giữ nguyên.
-  - `RCLookahead` → `RcLookahead`, `EightByEightDCT` → `_8x8dct` (`-8x8dct`): libx264.
-  - `TwoPass` → `_2pass` (`-2pass`): h264/hevc nvenc.
-  - `EnableErrorResilience` → `EnableEr` (`-enable_er`): decoder h264.
-  - `CutOff` → `Cutoff` (`-cutoff`).
-  - Một option viết nhiều kiểu: `Crf`/`CRF`, `ForcedIdr`/`ForcedIDR`, `UDU_SEI`/`UduSEI`, `QpI`/`QPI`. Thống nhất PascalCase theo từng từ của CLI.
-  - Tên lớp: `H264_libx264_CodecEncoder` nhưng `Libx265_CodecEncoder`, `H264CodecDecoder`.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/H264_nvenc_CodecEncoder.cs:181`, `:189`, `:212`; `Hevc_nvenc_CodecEncoder.cs:164`, `:170`, `:188`; `Av1_nvenc_CodecEncoder.cs:135`, `:189`; `H264_amf_CodecEncoder.cs:161`; `Hevc_amf_CodecEncoder.cs:121`; `IH264_libx264_Encoder.cs:431`, `:503`, `:615`, `:663`; `IHevc_libx265_Encoder.cs:78`, `:102`; `FFmpegArgs.Codec/Decoders/Images/H264CodecDecoder.cs:46`; `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/AudioCodecOptionsExtension.cs:84`.
-- Vì sao: chủ dự án ưu tiên tên khớp option CLI.
+### [Thấp] Tên lớp encoder/decoder không thống nhất
+- Vấn đề: `Libx265_CodecEncoder`, `H264CodecDecoder` đặt tên khác kiểu so với `H264_libx264_CodecEncoder`. Đổi là breaking change.
+- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IHevc_libx265_Encoder.cs:68`, `FFmpegArgs.Codec/Decoders/Images/H264CodecDecoder.cs`.
+- Vì sao: khó đoán tên lớp từ tên codec của CLI.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Tên kiểu dễ hiểu nhầm

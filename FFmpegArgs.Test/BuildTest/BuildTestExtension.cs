@@ -121,7 +121,7 @@ namespace FFmpegArgs.Test.BuildTest
                 .Bufsize(2)
                 .Codec(Codecs.mlp).Codec("abc")
                 .CodecTag(1)
-                .CutOff(1)
+                .Cutoff(1)
                 .Delay(1)
                 .FrameNumber(1)
                 .FrameSize(1)

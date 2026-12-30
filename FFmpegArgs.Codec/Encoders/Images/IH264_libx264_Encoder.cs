@@ -348,7 +348,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public static T A53CC<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T A53cc<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-a53cc", flag.ToFFmpegFlag());
         /// <summary>
         /// x264 options
@@ -388,7 +388,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="qp"></param>
         /// <returns></returns>
-        public static T QP<T>(this T t, int qp) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T Qp<T>(this T t, int qp) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-qp", qp, -1, int.MaxValue);
         /// <summary>
         /// AQ method (from -1 to INT_MAX) (default -1)
@@ -396,7 +396,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="aqMode"></param>
         /// <returns></returns>
-        public static T AQMode<T>(this T t, Libx264_AqMode aqMode) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T AqMode<T>(this T t, Libx264_AqMode aqMode) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-aq-mode", (int)aqMode, -1, int.MaxValue);
         /// <summary>
         /// AQ strength. Reduces blocking and blurring in flat and textured areas. (from -1 to FLT_MAX) (default -1)
@@ -404,7 +404,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="aqStrength"></param>
         /// <returns></returns>
-        public static T AQStrength<T>(this T t, float aqStrength) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T AqStrength<T>(this T t, float aqStrength) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-aq-strength", aqStrength, -1, float.MaxValue);
         /// <summary>
         /// Use psychovisual optimizations. (default auto)
@@ -420,7 +420,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="psyRD"></param>
         /// <returns></returns>
-        public static T PsyRD<T>(this T t, string psyRD) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T PsyRd<T>(this T t, string psyRD) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-psy-rd", psyRD);
         /// <summary>
         /// Number of frames to look ahead for frametype and ratecontrol (from -1 to INT_MAX) (default -1)
@@ -428,7 +428,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="rcLookahead"></param>
         /// <returns></returns>
-        public static T RCLookahead<T>(this T t, int rcLookahead) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T RcLookahead<T>(this T t, int rcLookahead) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-rc-lookahead", rcLookahead, -1, int.MaxValue);
         /// <summary>
         /// Weighted prediction for B-frames. (default auto)
@@ -452,7 +452,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public static T SSIM<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T Ssim<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-ssim", flag.ToFFmpegFlag());
         /// <summary>
         /// Use Periodic Intra Refresh instead of IDR frames. (default auto)
@@ -500,7 +500,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public static T EightByEightDCT<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T _8x8dct<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-8x8dct", flag.ToFFmpegFlag());
         /// <summary>
         /// (default auto)
@@ -516,7 +516,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public static T AUD<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T Aud<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-aud", flag.ToFFmpegFlag());
         /// <summary>
         /// Use macroblock tree ratecontrol. (default auto)
@@ -524,7 +524,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public static T MBTree<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T MbTree<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-mbtree", flag.ToFFmpegFlag());
         /// <summary>
         /// Loop filter parameters, in &lt;alpha:beta&gt; form.
@@ -540,7 +540,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="cplxBlur"></param>
         /// <returns></returns>
-        public static T CPLXBlur<T>(this T t, float cplxBlur) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T CplxBlur<T>(this T t, float cplxBlur) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-cplxblur", cplxBlur, -1, float.MaxValue);
         /// <summary>
         /// A comma-separated list of partitions to consider. Possible values: p8x8, p4x4, b8x8, i8x8, i4x4, none, all
@@ -580,7 +580,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="nalHrd"></param>
         /// <returns></returns>
-        public static T NALHRD<T>(this T t, Libx264_NALHRD nalHrd) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T NalHrd<T>(this T t, Libx264_NALHRD nalHrd) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-nal-hrd", (int)nalHrd, -1, int.MaxValue);
         /// <summary>
         /// AVC-Intra class 50/100/200/300/480 (from -1 to 480) (default -1)
@@ -588,7 +588,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="avcIntraClass"></param>
         /// <returns></returns>
-        public static T AVCIntraClass<T>(this T t, int avcIntraClass) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T AvcIntraClass<T>(this T t, int avcIntraClass) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-avcintra-class", avcIntraClass, -1, 480);
         /// <summary>
         /// Set motion estimation method (from -1 to 4) (default -1)
@@ -596,7 +596,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="meMethod"></param>
         /// <returns></returns>
-        public static T ME_Method<T>(this T t, Libx264_MotionEstimationMethod meMethod) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T MeMethod<T>(this T t, Libx264_MotionEstimationMethod meMethod) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-me_method", (int)meMethod, -1, 4);
         /// <summary>
         /// Set motion estimation method (from -1 to 4) (default -1)
@@ -612,7 +612,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public static T ForcedIDR<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T ForcedIdr<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-forced-idr", flag.ToFFmpegFlag());
         /// <summary>
         /// Coder type (from -1 to 1) (default default)
@@ -644,7 +644,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="scThreshold"></param>
         /// <returns></returns>
-        public static T SCThreshold<T>(this T t, int scThreshold) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T ScThreshold<T>(this T t, int scThreshold) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-sc_threshold", scThreshold, int.MinValue, int.MaxValue);
         /// <summary>
         /// Noise reduction (from INT_MIN to INT_MAX) (default -1)
@@ -660,7 +660,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public static T UDU_SEI<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T UduSei<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-udu_sei", flag.ToFFmpegFlag());
         /// <summary>
         /// Override the x264 configuration using a :-separated list of key=value parameters
@@ -684,7 +684,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="t"></param>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public static T MBInfo<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
+        public static T MbInfo<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-mb_info", flag.ToFFmpegFlag());
     }
 }

@@ -88,25 +88,25 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Set rate control mode (from 0 to 6) (default auto)
         /// </summary>
-        public Hevc_vaapi_CodecEncoder RCMode(Hevc_vaapi_RCMode mode)
+        public Hevc_vaapi_CodecEncoder RcMode(Hevc_vaapi_RCMode mode)
             => this.SetOptionRange("-rc_mode", (int)mode, 0, 6);
 
         /// <summary>
         /// Block level based bitrate control (default false)
         /// </summary>
-        public Hevc_vaapi_CodecEncoder BLBRC(bool flag)
+        public Hevc_vaapi_CodecEncoder Blbrc(bool flag)
             => this.SetOption("-blbrc", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Constant QP for P-frames (from 0 to 52) (default 0)
         /// </summary>
-        public Hevc_vaapi_CodecEncoder QP(int qp)
+        public Hevc_vaapi_CodecEncoder Qp(int qp)
             => this.SetOptionRange("-qp", qp, 0, 52);
 
         /// <summary>
         /// Include AUD (default false)
         /// </summary>
-        public Hevc_vaapi_CodecEncoder AUD(bool flag)
+        public Hevc_vaapi_CodecEncoder Aud(bool flag)
             => this.SetOption("-aud", flag.ToFFmpegFlag());
 
         /// <summary>

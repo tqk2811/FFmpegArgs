@@ -23,7 +23,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Use constant quantizer mode (from -1 to 255) (default -1)
         /// </summary>
-        public Librav1e_CodecEncoder QP(int qp)
+        public Librav1e_CodecEncoder Qp(int qp)
             => this.SetOptionRange("-qp", qp, -1, 255);
 
         /// <summary>

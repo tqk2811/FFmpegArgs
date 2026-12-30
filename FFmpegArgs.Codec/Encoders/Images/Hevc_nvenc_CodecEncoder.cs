@@ -161,13 +161,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Override the preset rate-control (from -1 to INT_MAX) (default -1)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder RateControl(Hevc_nvenc_RateControl rateControl)
+        public Hevc_nvenc_CodecEncoder Rc(Hevc_nvenc_RateControl rateControl)
             => this.SetOptionRange("-rc", (int)rateControl, -1, INT_MAX);
 
         /// <summary>
         /// Number of frames to look ahead for rate-control (from 0 to INT_MAX) (default 0)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder RateControlLookahead(int rc_lookahead)
+        public Hevc_nvenc_CodecEncoder RcLookahead(int rc_lookahead)
             => this.SetOptionRange("-rc-lookahead", rc_lookahead, 0, INT_MAX);
 
         /// <summary>
@@ -185,7 +185,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Use 2pass encoding mode (default auto)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder TwoPass()
+        public Hevc_nvenc_CodecEncoder _2pass()
             => this.SetOption("-2pass", true.ToFFmpegFlag());
 
         /// <summary>
@@ -221,13 +221,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// set to 1 to enable Spatial AQ (default false)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder SpatialAQ(bool spatialAQ)
+        public Hevc_nvenc_CodecEncoder SpatialAq(bool spatialAQ)
             => this.SetOption("-spatial_aq", spatialAQ.ToFFmpegFlag());
 
         /// <summary>
         /// set to 1 to enable Temporal AQ (default false)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder TemporalAQ(bool temporalAQ)
+        public Hevc_nvenc_CodecEncoder TemporalAq(bool temporalAQ)
             => this.SetOption("-temporal_aq", temporalAQ.ToFFmpegFlag());
 
         /// <summary>
@@ -251,13 +251,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// When Spatial AQ is enabled, this field is used to specify AQ strength. AQ strength scale is from 1 (low) - 15 (aggressive) (from 1 to 15) (default 8)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder AQStrength(int aqStrength)
+        public Hevc_nvenc_CodecEncoder AqStrength(int aqStrength)
             => this.SetOptionRange("-aq-strength", aqStrength, 1, 15);
 
         /// <summary>
         /// Set target quality level (0 to 51, 0 means automatic) for constant quality mode in VBR rate control (from 0 to 51) (default 0)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder CQ(float cq)
+        public Hevc_nvenc_CodecEncoder Cq(float cq)
             => this.SetOptionRange("-cq", cq, 0, 51);
 
         /// <summary>
@@ -275,37 +275,37 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Initial QP value for P frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder InitQP_P(int init_qpP)
+        public Hevc_nvenc_CodecEncoder InitQpP(int init_qpP)
             => this.SetOptionRange("-init_qpP", init_qpP, -1, 51);
 
         /// <summary>
         /// Initial QP value for B frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder InitQP_B(int init_qpB)
+        public Hevc_nvenc_CodecEncoder InitQpB(int init_qpB)
             => this.SetOptionRange("-init_qpB", init_qpB, -1, 51);
 
         /// <summary>
         /// Initial QP value for I frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder InitQP_I(int init_qpI)
+        public Hevc_nvenc_CodecEncoder InitQpI(int init_qpI)
             => this.SetOptionRange("-init_qpI", init_qpI, -1, 51);
 
         /// <summary>
         /// Constant quantization parameter rate control method (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder QP(int qp)
+        public Hevc_nvenc_CodecEncoder Qp(int qp)
             => this.SetOptionRange("-qp", qp, -1, 51);
 
         /// <summary>
         /// Quantization parameter offset for cb channel (from -12 to 12) (default 0)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder QP_Cb_Offset(int qp_cb_offset)
+        public Hevc_nvenc_CodecEncoder QpCbOffset(int qp_cb_offset)
             => this.SetOptionRange("-qp_cb_offset", qp_cb_offset, -12, 12);
 
         /// <summary>
         /// Quantization parameter offset for cr channel (from -12 to 12) (default 0)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder QP_Cr_Offset(int qp_cr_offset)
+        public Hevc_nvenc_CodecEncoder QpCrOffset(int qp_cr_offset)
             => this.SetOptionRange("-qp_cr_offset", qp_cr_offset, -12, 12);
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Use A53 Closed Captions (if available) (default true)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder A53CC(bool a53cc)
+        public Hevc_nvenc_CodecEncoder A53cc(bool a53cc)
             => this.SetOption("-a53cc", a53cc.ToFFmpegFlag());
 
         /// <summary>
@@ -353,13 +353,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Pass on extra SEI data (e.g. a53 cc) to be included in the bitstream (default true)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder ExtraSEI(bool extraSEI)
+        public Hevc_nvenc_CodecEncoder ExtraSei(bool extraSEI)
             => this.SetOption("-extra_sei", extraSEI.ToFFmpegFlag());
 
         /// <summary>
         /// Pass on user data unregistered SEI if available (default false)
         /// </summary>
-        public Hevc_nvenc_CodecEncoder UDU_SEI(bool udu_sei)
+        public Hevc_nvenc_CodecEncoder UduSei(bool udu_sei)
             => this.SetOption("-udu_sei", udu_sei.ToFFmpegFlag());
 
         /// <summary>

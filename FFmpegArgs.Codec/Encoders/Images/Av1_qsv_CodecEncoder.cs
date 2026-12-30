@@ -84,13 +84,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Extended bitrate control (from -1 to 1) (default -1)
         /// </summary>
-        public Av1_qsv_CodecEncoder ExtBRC(int value)
+        public Av1_qsv_CodecEncoder ExtBrc(int value)
             => this.SetOptionRange("-extbrc", value, -1, 1);
 
         /// <summary>
         /// Allow to strictly obey avg frame size (default auto)
         /// </summary>
-        public Av1_qsv_CodecEncoder LowDelayBRC(bool flag)
+        public Av1_qsv_CodecEncoder LowDelayBrc(bool flag)
             => this.SetOption("-low_delay_brc", flag.ToFFmpegFlag());
 
         /// <summary>

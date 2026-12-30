@@ -19,12 +19,12 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Set the x265 crf (from -1 to FLT_MAX) (default -1)
         /// </summary>
-        IHevc_libx265_Encoder CRF(float crf);
+        IHevc_libx265_Encoder Crf(float crf);
 
         /// <summary>
         /// Set the x265 qp (from -1 to INT_MAX) (default -1)
         /// </summary>
-        IHevc_libx265_Encoder QP(int qp);
+        IHevc_libx265_Encoder Qp(int qp);
 
         /// <summary>
         /// If forcing keyframes, force them as IDR frames (default false)
@@ -49,12 +49,12 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Use user data unregistered SEI if available (default false)
         /// </summary>
-        IHevc_libx265_Encoder UduSEI(bool flag);
+        IHevc_libx265_Encoder UduSei(bool flag);
 
         /// <summary>
         /// Use A53 Closed Captions (if available) (default true)
         /// </summary>
-        IHevc_libx265_Encoder A53CC(bool flag);
+        IHevc_libx265_Encoder A53cc(bool flag);
 
         /// <summary>
         /// Set the x265 configuration using a :-separated list of key=value parameters
@@ -75,11 +75,11 @@ namespace FFmpegArgs.Codec.Encoders.Images
         }
 
         /// <inheritdoc/>
-        public IHevc_libx265_Encoder CRF(float crf)
+        public IHevc_libx265_Encoder Crf(float crf)
             => this.SetOption("-crf", crf);
 
         /// <inheritdoc/>
-        public IHevc_libx265_Encoder QP(int qp)
+        public IHevc_libx265_Encoder Qp(int qp)
             => this.SetOptionRange("-qp", qp, -1, INT_MAX);
 
         /// <inheritdoc/>
@@ -99,11 +99,11 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOption("-profile", profile);
 
         /// <inheritdoc/>
-        public IHevc_libx265_Encoder UduSEI(bool flag)
+        public IHevc_libx265_Encoder UduSei(bool flag)
             => this.SetOption("-udu_sei", flag.ToFFmpegFlag());
 
         /// <inheritdoc/>
-        public IHevc_libx265_Encoder A53CC(bool flag)
+        public IHevc_libx265_Encoder A53cc(bool flag)
             => this.SetOption("-a53cc", flag.ToFFmpegFlag());
 
         /// <inheritdoc/>

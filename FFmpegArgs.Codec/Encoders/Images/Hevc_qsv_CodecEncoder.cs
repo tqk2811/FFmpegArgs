@@ -101,7 +101,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Enable rate distortion optimization (from -1 to 1) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder RDO(int rdo)
+        public Hevc_qsv_CodecEncoder Rdo(int rdo)
             => this.SetOptionRange("-rdo", rdo, -1, 1);
 
         /// <summary>
@@ -131,13 +131,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// MB level bitrate control (from -1 to 1) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder MBBRC(int mbbrc)
+        public Hevc_qsv_CodecEncoder Mbbrc(int mbbrc)
             => this.SetOptionRange("-mbbrc", mbbrc, -1, 1);
 
         /// <summary>
         /// Extended bitrate control (from -1 to 1) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder ExtBRC(int extbrc)
+        public Hevc_qsv_CodecEncoder ExtBrc(int extbrc)
             => this.SetOptionRange("-extbrc", extbrc, -1, 1);
 
         /// <summary>
@@ -161,43 +161,43 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Allow to strictly obey avg frame size (default auto)
         /// </summary>
-        public Hevc_qsv_CodecEncoder LowDelayBRC(bool flag)
+        public Hevc_qsv_CodecEncoder LowDelayBrc(bool flag)
             => this.SetOption("-low_delay_brc", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Maximum video quantizer scale for I frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder MaxQPI(int qp)
+        public Hevc_qsv_CodecEncoder MaxQpI(int qp)
             => this.SetOptionRange("-max_qp_i", qp, -1, 51);
 
         /// <summary>
         /// Minimum video quantizer scale for I frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder MinQPI(int qp)
+        public Hevc_qsv_CodecEncoder MinQpI(int qp)
             => this.SetOptionRange("-min_qp_i", qp, -1, 51);
 
         /// <summary>
         /// Maximum video quantizer scale for P frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder MaxQPP(int qp)
+        public Hevc_qsv_CodecEncoder MaxQpP(int qp)
             => this.SetOptionRange("-max_qp_p", qp, -1, 51);
 
         /// <summary>
         /// Minimum video quantizer scale for P frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder MinQPP(int qp)
+        public Hevc_qsv_CodecEncoder MinQpP(int qp)
             => this.SetOptionRange("-min_qp_p", qp, -1, 51);
 
         /// <summary>
         /// Maximum video quantizer scale for B frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder MaxQPB(int qp)
+        public Hevc_qsv_CodecEncoder MaxQpB(int qp)
             => this.SetOptionRange("-max_qp_b", qp, -1, 51);
 
         /// <summary>
         /// Minimum video quantizer scale for B frame (from -1 to 51) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder MinQPB(int qp)
+        public Hevc_qsv_CodecEncoder MinQpB(int qp)
             => this.SetOptionRange("-min_qp_b", qp, -1, 51);
 
         /// <summary>
@@ -221,13 +221,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Accuracy of the AVBR ratecontrol (unit of tenth of percent) (from 0 to 65535) (default 0)
         /// </summary>
-        public Hevc_qsv_CodecEncoder AVBRAccuracy(int accuracy)
+        public Hevc_qsv_CodecEncoder AvbrAccuracy(int accuracy)
             => this.SetOptionRange("-avbr_accuracy", accuracy, 0, 65535);
 
         /// <summary>
         /// Convergence of the AVBR ratecontrol (unit of 100 frames) (from 0 to 65535) (default 0)
         /// </summary>
-        public Hevc_qsv_CodecEncoder AVBRConvergence(int convergence)
+        public Hevc_qsv_CodecEncoder AvbrConvergence(int convergence)
             => this.SetOptionRange("-avbr_convergence", convergence, 0, 65535);
 
         /// <summary>
@@ -281,7 +281,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// 1: GPB (generalized P/B frame); 0: regular P frame (default true)
         /// </summary>
-        public Hevc_qsv_CodecEncoder GPB(bool flag)
+        public Hevc_qsv_CodecEncoder Gpb(bool flag)
             => this.SetOption("-gpb", flag.ToFFmpegFlag());
 
         /// <summary>
@@ -299,19 +299,19 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Insert recovery point SEI messages (from -1 to 1) (default -1)
         /// </summary>
-        public Hevc_qsv_CodecEncoder RecoveryPointSEI(int value)
+        public Hevc_qsv_CodecEncoder RecoveryPointSei(int value)
             => this.SetOptionRange("-recovery_point_sei", value, -1, 1);
 
         /// <summary>
         /// Insert the Access Unit Delimiter NAL (default false)
         /// </summary>
-        public Hevc_qsv_CodecEncoder AUD(bool flag)
+        public Hevc_qsv_CodecEncoder Aud(bool flag)
             => this.SetOption("-aud", flag.ToFFmpegFlag());
 
         /// <summary>
         /// Insert picture timing SEI with pic_struct_syntax element (default true)
         /// </summary>
-        public Hevc_qsv_CodecEncoder PicTimingSEI(bool flag)
+        public Hevc_qsv_CodecEncoder PicTimingSei(bool flag)
             => this.SetOption("-pic_timing_sei", flag.ToFFmpegFlag());
 
         /// <summary>
@@ -335,7 +335,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// QP difference for the refresh MBs (from -32768 to 32767) (default -32768)
         /// </summary>
-        public Hevc_qsv_CodecEncoder IntRefQPDelta(int delta)
+        public Hevc_qsv_CodecEncoder IntRefQpDelta(int delta)
             => this.SetOptionRange("-int_ref_qp_delta", delta, -32768, 32767);
 
         /// <summary>

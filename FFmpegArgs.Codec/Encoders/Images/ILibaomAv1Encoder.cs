@@ -120,7 +120,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Select the quality for constant quality mode (from -1 to 63) (default -1)
         /// </summary>
-        public Libaom_av1_CodecEncoder CRF(int crf)
+        public Libaom_av1_CodecEncoder Crf(int crf)
             => this.SetOptionRange("-crf", crf, -1, 63);
 
         /// <summary>
@@ -198,7 +198,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Enable row based multi-threading (default auto)
         /// </summary>
-        public Libaom_av1_CodecEncoder RowMT(bool flag)
+        public Libaom_av1_CodecEncoder RowMt(bool flag)
             => this.SetOption("-row-mt", flag.ToFFmpegFlag());
 
         /// <summary>
@@ -216,7 +216,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Enable intra block copy prediction mode (default auto)
         /// </summary>
-        public Libaom_av1_CodecEncoder EnableIntraBC(bool flag)
+        public Libaom_av1_CodecEncoder EnableIntraBc(bool flag)
             => this.SetOption("-enable-intrabc", flag.ToFFmpegFlag());
 
         /// <summary>

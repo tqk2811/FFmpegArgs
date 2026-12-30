@@ -117,7 +117,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Set the rate control mode (from -1 to 6) (default -1)
         /// </summary>
-        public Av1_amf_CodecEncoder RC(Av1_amf_RateControl rc)
+        public Av1_amf_CodecEncoder Rc(Av1_amf_RateControl rc)
             => this.SetOptionRange("-rc", (int)rc, -1, 6);
 
         /// <summary>
@@ -141,7 +141,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Enforce HRD (default false)
         /// </summary>
-        public Av1_amf_CodecEncoder EnforceHRD(bool flag)
+        public Av1_amf_CodecEncoder EnforceHrd(bool flag)
             => this.SetOption("-enforce_hrd", flag.ToFFmpegFlag());
 
         /// <summary>

@@ -64,7 +64,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public H264_mf_CodecEncoder HWEncoding(bool flag)
+        public H264_mf_CodecEncoder HwEncoding(bool flag)
             => this.SetOption("-hw_encoding", flag.ToFFmpegFlag());
     }
 

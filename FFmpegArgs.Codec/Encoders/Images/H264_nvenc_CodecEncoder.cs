@@ -178,7 +178,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="rateControl"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder RateControl(H264_nvenc_RateControl rateControl)
+        public H264_nvenc_CodecEncoder Rc(H264_nvenc_RateControl rateControl)
             => this.SetOptionRange("-rc", (int)rateControl, -1, int.MaxValue);
 
         /// <summary>
@@ -186,7 +186,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="rc_lookahead"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder RateControlLookahead(int rc_lookahead)
+        public H264_nvenc_CodecEncoder RcLookahead(int rc_lookahead)
             => this.SetOptionRange("-rc-lookahead", rc_lookahead, 0, INT_MAX);
 
         /// <summary>
@@ -209,7 +209,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// Use 2pass encoding mode (default auto)
         /// </summary>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder TwoPass()
+        public H264_nvenc_CodecEncoder _2pass()
             => this.SetOption("-2pass", true.ToFFmpegFlag());
 
         /// <summary>
@@ -265,7 +265,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="spatialAQ"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder SpatialAQ(bool spatialAQ)
+        public H264_nvenc_CodecEncoder SpatialAq(bool spatialAQ)
             => this.SetOption("-spatial_aq", spatialAQ.ToFFmpegFlag());
 
         /// <summary>
@@ -273,7 +273,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="temporalAQ"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder TemporalAQ(bool temporalAQ)
+        public H264_nvenc_CodecEncoder TemporalAq(bool temporalAQ)
             => this.SetOption("-temporal_aq", temporalAQ.ToFFmpegFlag());
 
         /// <summary>
@@ -305,7 +305,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="aqStrength"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder AQStrength(int aqStrength)
+        public H264_nvenc_CodecEncoder AqStrength(int aqStrength)
             => this.SetOptionRange("-aq-strength", aqStrength, 1, 15);
 
         /// <summary>
@@ -313,7 +313,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="cq"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder CQ(float cq)
+        public H264_nvenc_CodecEncoder Cq(float cq)
             => this.SetOptionRange("-cq", cq, 0, 51);
 
         /// <summary>
@@ -337,7 +337,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="init_qpP"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder InitQP_P(int init_qpP)
+        public H264_nvenc_CodecEncoder InitQpP(int init_qpP)
             => this.SetOptionRange("-init_qpP", init_qpP, -1, 51);
 
         /// <summary>
@@ -345,7 +345,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="init_qpB"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder InitQP_B(int init_qpB)
+        public H264_nvenc_CodecEncoder InitQpB(int init_qpB)
             => this.SetOptionRange("-init_qpB", init_qpB, -1, 51);
 
         /// <summary>
@@ -353,7 +353,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="init_qpI"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder InitQP_I(int init_qpI)
+        public H264_nvenc_CodecEncoder InitQpI(int init_qpI)
             => this.SetOptionRange("-init_qpI", init_qpI, -1, 51);
 
         /// <summary>
@@ -361,7 +361,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="qp"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder QP(int qp)
+        public H264_nvenc_CodecEncoder Qp(int qp)
             => this.SetOptionRange("-qp", qp, -1, 51);
 
         /// <summary>
@@ -369,7 +369,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="qp_cb_offset"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder QP_Cb_Offset(int qp_cb_offset)
+        public H264_nvenc_CodecEncoder QpCbOffset(int qp_cb_offset)
             => this.SetOptionRange("-qp_cb_offset", qp_cb_offset, -12, 12);
 
         /// <summary>
@@ -377,7 +377,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="qp_cr_offset"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder QP_Cr_Offset(int qp_cr_offset)
+        public H264_nvenc_CodecEncoder QpCrOffset(int qp_cr_offset)
             => this.SetOptionRange("-qp_cr_offset", qp_cr_offset, -12, 12);
 
         /// <summary>
@@ -409,7 +409,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="a53cc"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder A53CC(bool a53cc)
+        public H264_nvenc_CodecEncoder A53cc(bool a53cc)
             => this.SetOption("-a53cc", a53cc.ToFFmpegFlag());
 
         /// <summary>
@@ -441,7 +441,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="extraSEI"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder ExtraSEI(bool extraSEI)
+        public H264_nvenc_CodecEncoder ExtraSei(bool extraSEI)
             => this.SetOption("-extra_sei", extraSEI.ToFFmpegFlag());
 
         /// <summary>
@@ -449,7 +449,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="udu_sei"></param>
         /// <returns></returns>
-        public H264_nvenc_CodecEncoder UDU_SEI(bool udu_sei)
+        public H264_nvenc_CodecEncoder UduSei(bool udu_sei)
             => this.SetOption("-udu_sei", udu_sei.ToFFmpegFlag());
 
         /// <summary>

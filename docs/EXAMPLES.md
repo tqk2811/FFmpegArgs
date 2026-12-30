@@ -103,7 +103,7 @@ using FFmpegArgs.Codec.Encoders.Images;
 imageOutputStream.Hevc_nvenc_Codec(e => e
     .Preset(Hevc_nvenc_Preset.p5)
     .Tune(Hevc_nvenc_Tune.hq)
-    .RateControl(Hevc_nvenc_RateControl.vbr));
+    .Rc(Hevc_nvenc_RateControl.vbr));
 // -> -c:v:0 hevc_nvenc -preset p5 -tune hq -rc vbr
 ```
 Also available: `Av1_nvenc/amf/qsv/vaapi`, `Hevc_amf/mf/qsv/vaapi`, `H264_*`, software `IH264_libx264`,

@@ -81,7 +81,7 @@
         /// <param name="t"></param>
         /// <param name="cutoff"></param>
         /// <returns></returns>
-        public static T CutOff<T>(this T t, int cutoff) where T : OutputAVStream, ICodec, ICodecEncoder, IAudio//encoding,audio
+        public static T Cutoff<T>(this T t, int cutoff) where T : OutputAVStream, ICodec, ICodecEncoder, IAudio//encoding,audio
             => t.SetOptionRange("-cutoff", cutoff, -1, int.MaxValue);
 
         /// <summary>

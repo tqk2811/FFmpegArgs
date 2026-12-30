@@ -54,7 +54,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Force hardware encoding (default false)
         /// </summary>
-        public Hevc_mf_CodecEncoder HWEncoding(bool flag)
+        public Hevc_mf_CodecEncoder HwEncoding(bool flag)
             => this.SetOption("-hw_encoding", flag.ToFFmpegFlag());
     }
 
