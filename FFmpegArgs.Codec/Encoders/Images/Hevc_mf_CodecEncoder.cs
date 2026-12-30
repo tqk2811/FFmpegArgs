@@ -34,16 +34,16 @@ namespace FFmpegArgs.Codec.Encoders.Images
         }
 
         /// <summary>
-        /// Select rate control mode (from -1 to INT_MAX) (default default)
+        /// Select rate control mode (default default)
         /// </summary>
         public Hevc_mf_CodecEncoder RateControl(Hevc_mf_RateControl rateControl)
-            => this.SetOptionRange("-rate_control", (int)rateControl, -1, INT_MAX);
+            => this.SetOptionEnum("-rate_control", rateControl);
 
         /// <summary>
-        /// Select usage scenario (from -1 to INT_MAX) (default default)
+        /// Select usage scenario (default default)
         /// </summary>
         public Hevc_mf_CodecEncoder Scenario(Hevc_mf_Scenario scenario)
-            => this.SetOptionRange("-scenario", (int)scenario, -1, INT_MAX);
+            => this.SetOptionEnum("-scenario", scenario);
 
         /// <summary>
         /// Quality (from -1 to 100) (default -1)
@@ -62,37 +62,52 @@ namespace FFmpegArgs.Codec.Encoders.Images
     public enum Hevc_mf_RateControl
     {
         /// <summary>Default mode</summary>
+        [Name("default")]
         Default = -1,
         /// <summary>CBR mode</summary>
+        [Name("cbr")]
         CBR = 0,
         /// <summary>Peak constrained VBR mode</summary>
+        [Name("pc_vbr")]
         PC_VBR = 1,
         /// <summary>Unconstrained VBR mode</summary>
+        [Name("u_vbr")]
         U_VBR = 2,
         /// <summary>Quality mode</summary>
+        [Name("quality")]
         Quality = 3,
         /// <summary>Low delay VBR mode</summary>
+        [Name("ld_vbr")]
         LD_VBR = 4,
         /// <summary>Global VBR mode</summary>
+        [Name("g_vbr")]
         G_VBR = 5,
         /// <summary>Global low delay VBR mode</summary>
+        [Name("gld_vbr")]
         GLD_VBR = 6,
     }
     public enum Hevc_mf_Scenario
     {
         /// <summary>Default scenario</summary>
+        [Name("default")]
         Default = -1,
         /// <summary>Display remoting</summary>
+        [Name("display_remoting")]
         DisplayRemoting = 1,
         /// <summary>Video conference</summary>
+        [Name("video_conference")]
         VideoConference = 2,
         /// <summary>Archive</summary>
+        [Name("archive")]
         Archive = 3,
         /// <summary>Live streaming</summary>
+        [Name("live_streaming")]
         LiveStreaming = 4,
         /// <summary>Camera record</summary>
+        [Name("camera_record")]
         CameraRecord = 5,
         /// <summary>Display remoting with feature map</summary>
+        [Name("display_remoting_with_feature_map")]
         DisplayRemotingWithFeatureMap = 6,
     }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
@@ -106,6 +121,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Hevc_mf_CodecEncoder(stream);
         public static T Hevc_mf_Codec<T>(this T stream, Action<Hevc_mf_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Hevc_mf_Codec());
             return stream;
         }

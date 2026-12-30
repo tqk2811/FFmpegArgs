@@ -66,6 +66,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
             => new H264_CodecDecoder(stream);
         public static T H264_Codec<T>(this T stream, Action<H264_CodecDecoder> action) where T : ImageInputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.H264_Codec());
             return stream;
         }

@@ -1,10 +1,4 @@
-/*Encoder libmp3lame [libmp3lame MP3 (MPEG audio layer 3)]:
-    General capabilities: dr1 delay small
-    Threading capabilities: none
-    Supported sample rates: 44100 48000 32000 22050 24000 16000 11025 12000 8000
-    Supported sample formats: s32p fltp s16p
-    Supported channel layouts: mono stereo
-libmp3lame encoder AVOptions:
+/*libmp3lame encoder AVOptions:
   -reservoir         <boolean>    E...A...... use bit reservoir (default true)
   -joint_stereo      <boolean>    E...A...... use joint stereo (default true)
   -abr               <boolean>    E...A...... use ABR (default false)
@@ -69,6 +63,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Mp3_libmp3lame_Codec<T>(this T stream, Action<Mp3_libmp3lame_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Mp3_libmp3lame_Codec());
             return stream;
         }

@@ -40,6 +40,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
             => new Hevc_CodecDecoder(stream);
         public static T Hevc_Codec<T>(this T stream, Action<Hevc_CodecDecoder> action) where T : ImageInputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Hevc_Codec());
             return stream;
         }

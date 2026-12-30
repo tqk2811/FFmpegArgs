@@ -49,6 +49,7 @@
 
 	<ItemGroup>
 		<EmbeddedResource Include="FilterOptions\FilterOptions.txt" LogicalName="FilterOptions.txt" />
+		<EmbeddedResource Include="CodecTest\Fixtures\*.txt" LogicalName="CodecHelp/%(Filename)" WithCulture="false" />
 	</ItemGroup>
 
 	<ItemGroup>

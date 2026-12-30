@@ -1,9 +1,9 @@
 /*h265_vaapi AVOptions:
-  -low_power         <boolean>    E..V....... Use low-power encoding mode (default false)
-  -idr_interval      <int>        E..V....... Distance (in I-frames) between IDR frames (from 0 to INT_MAX) (default 0)
+  -idr_interval      <int>        E..V....... Distance (in I-frames) between key frames (from 0 to INT_MAX) (default 0)
   -b_depth           <int>        E..V....... Maximum B-frame reference depth (from 1 to INT_MAX) (default 1)
-  -async_depth       <int>        E..V....... Maximum processing parallelism (from 1 to 64) (default 2)
-  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+  -async_depth       <int>        E..V....... Maximum processing parallelism. Increase this to improve single channel performance. (from 1 to 64) (default 2)
+  -low_power         <boolean>    E..V....... Use low-power encoding mode (only available on some platforms; may not support all encoding features) (default false)
+  -max_frame_size    <int>        E..V....... Maximum frame size (in bytes) (from 0 to 2.68435e+08) (default 0)
   -rc_mode           <int>        E..V....... Set rate control mode (from 0 to 6) (default auto)
      auto            0            E..V....... Choose mode automatically based on other parameters
      CQP             1            E..V....... Constant-quality
@@ -37,7 +37,7 @@
      6.1             183          E..V.......
      6.2             186          E..V.......
   -sei               <flags>      E..V....... Set SEI to include (default hdr+a53_cc)
-     hdr                          E..V....... Include HDR metadata
+     hdr                          E..V....... Include HDR metadata for mastering display colour volume and content light level information
      a53_cc                       E..V....... Include A/53 caption data
   -tiles             <image_size> E..V....... Tile columns x rows
 */
@@ -80,16 +80,16 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOptionRange("-async_depth", depth, 1, 64);
 
         /// <summary>
-        /// Maximum frame size (in bytes) (from 0 to INT_MAX) (default 0)
+        /// Maximum frame size (in bytes) (from 0 to 268435455) (default 0)
         /// </summary>
         public Hevc_vaapi_CodecEncoder MaxFrameSize(int size)
-            => this.SetOptionRange("-max_frame_size", size, 0, INT_MAX);
+            => this.SetOptionRange("-max_frame_size", size, 0, INT_MAX / 8);
 
         /// <summary>
-        /// Set rate control mode (from 0 to 6) (default auto)
+        /// Set rate control mode (default auto)
         /// </summary>
         public Hevc_vaapi_CodecEncoder RcMode(Hevc_vaapi_RcMode mode)
-            => this.SetOptionRange("-rc_mode", (int)mode, 0, 6);
+            => this.SetOptionEnum("-rc_mode", mode);
 
         /// <summary>
         /// Block level based bitrate control (default false)
@@ -113,19 +113,19 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// Set profile (general_profile_idc) (default -99)
         /// </summary>
         public Hevc_vaapi_CodecEncoder Profile(Hevc_vaapi_Profile profile)
-            => this.SetOptionRange("-profile", (int)profile, -99, 255);
+            => this.SetOptionEnum("-profile", profile);
 
         /// <summary>
-        /// Set tier (general_tier_flag) (from 0 to 1) (default main)
+        /// Set tier (general_tier_flag) (default main)
         /// </summary>
         public Hevc_vaapi_CodecEncoder Tier(Hevc_vaapi_Tier tier)
-            => this.SetOptionRange("-tier", (int)tier, 0, 1);
+            => this.SetOptionEnum("-tier", tier);
 
         /// <summary>
         /// Set level (general_level_idc) (default -99)
         /// </summary>
         public Hevc_vaapi_CodecEncoder Level(Hevc_vaapi_Level level)
-            => this.SetOptionRange("-level", (int)level, -99, 255);
+            => this.SetOptionEnum("-level", level);
 
         /// <summary>
         /// Tile columns x rows (e.g. "2x2")
@@ -165,18 +165,31 @@ namespace FFmpegArgs.Codec.Encoders.Images
     }
     public enum Hevc_vaapi_Level
     {
+        [Name("1")]
         Level_1 = 30,
+        [Name("2")]
         Level_2 = 60,
+        [Name("2.1")]
         Level_2_1 = 63,
+        [Name("3")]
         Level_3 = 90,
+        [Name("3.1")]
         Level_3_1 = 93,
+        [Name("4")]
         Level_4 = 120,
+        [Name("4.1")]
         Level_4_1 = 123,
+        [Name("5")]
         Level_5 = 150,
+        [Name("5.1")]
         Level_5_1 = 153,
+        [Name("5.2")]
         Level_5_2 = 156,
+        [Name("6")]
         Level_6 = 180,
+        [Name("6.1")]
         Level_6_1 = 183,
+        [Name("6.2")]
         Level_6_2 = 186,
     }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
@@ -190,6 +203,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Hevc_vaapi_CodecEncoder(stream);
         public static T Hevc_vaapi_Codec<T>(this T stream, Action<Hevc_vaapi_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Hevc_vaapi_Codec());
             return stream;
         }

@@ -46,57 +46,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: không đặt được giá trị âm.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] Av1_CodecDecoder.OperatingPoint thiếu dấu `-` ở tên option
-
-- Vấn đề: key là `"operating_point"` thay vì `"-operating_point"`; mọi option khác trong project đều có `-`, nên dòng lệnh sinh ra có token `operating_point 3` mà ffmpeg hiểu thành tên file (lỗi hoặc ghi ra file lạ).
-- Vị trí: `FFmpegArgs.Codec/Decoders/Images/Av1_CodecDecoder.cs:25`
-- Vì sao: comment AVOptions ở đầu file ghi `-operating_point`; sửa thành `"-operating_point"` và thêm test dựng args.
-- Ngày ghi: 2026-11-30
-
-### [Vừa] libopenh264 RcMode chặn range -1..1, enum có buffer=2/timestamp=3 nên luôn ném lỗi
-
-- Vấn đề: `SetOptionRange("-rc_mode", (int)rcMode, -1, 1)` trong khi enum `H264_libopenh264_RcMode` có `buffer = 2`, `timestamp = 3`; gọi với 2 giá trị này ném `InvalidRangeException`.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/H264_libopenh264_CodecEncoder.cs:85`
-- Vì sao: header ghi `-rc_mode (from -1 to 3)`; sửa max thành 3.
-- Ngày ghi: 2026-11-30
-
-### [Thấp] NVENC Gpu() chặn giá trị -1 (any) và -2 (list) mà ffmpeg cho phép
-
-- Vấn đề: cả ba encoder nvenc dùng range 0..INT_MAX; không đặt lại được `any` (-1) hay `list` (-2). Summary XML cũng ghi sai "from 0".
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/H264_nvenc_CodecEncoder.cs:221`, `FFmpegArgs.Codec/Encoders/Images/Hevc_nvenc_CodecEncoder.cs:195`, `FFmpegArgs.Codec/Encoders/Images/Av1_nvenc_CodecEncoder.cs:172`
-- Vì sao: header ghi `(from -2 to INT_MAX)` kèm hằng any=-1/list=-2; đổi min thành -2, hoặc thêm overload/enum cho any/list.
-- Ngày ghi: 2026-11-30
-
-### [Thấp] Hevc_nvenc Profile range/summary 0..2 lệch với ffmpeg 0..3
-
-- Vấn đề: code và summary ghi 0..2, comment đầu file ghi 0..4, còn ffmpeg 8.0.1 (`-h encoder=hevc_nvenc`) ghi 0..3 với `mv` = 3. Enum hiện chỉ có 3 giá trị nên chưa gây lỗi, nhưng nếu thêm profile mới (vd mv) vào enum thì bị chặn nhầm.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/Hevc_nvenc_CodecEncoder.cs:147`
-- Vì sao: giữ range khớp ffmpeg; đổi max thành 3, hoặc kiểm bằng `Enum.IsDefined`.
-- Ngày ghi: 2026-11-30
-
-### [Thấp] Librav1e tiles/tile-rows/tile-columns chặn ở INT_MAX trong khi option là int64
-
-- Vấn đề: tham số kiểu `int`, max INT_MAX; header ghi `(from -1 to I64_MAX)`. Thực tế không ai cần hơn INT_MAX, nên chỉ lệch về tài liệu.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/Av1_librav1e_CodecEncoder.cs:39`, `:45`, `:51`
-- Vì sao: ghi rõ trong summary, hoặc bỏ qua.
-- Ngày ghi: 2026-11-30
-
-### [Thấp] Ghép dictionary key=value cho -x264opts/-x264-params/-x265-params/-aom-params/-rav1e-params không escape
-
-- Vấn đề: `string.Join(":", ...$"{Key}={Value}")` không escape `:`/`=`/`,` có trong value (vd đường dẫn `C:\...` của `stats`/`zones`), nên ffmpeg/encoder tách sai cặp.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:369`, `:673`; `FFmpegArgs.Codec/Encoders/Images/IHevc_libx265_Encoder.cs:111`; `FFmpegArgs.Codec/Encoders/Images/Av1_libaom_CodecEncoder.cs:418`; `FFmpegArgs.Codec/Encoders/Images/Av1_librav1e_CodecEncoder.cs:57`
-- Vì sao: av_dict_parse_string hỗ trợ escape bằng `\`; escape `:`,`=`,`\` trong key/value (hoặc ném lỗi khi gặp ký tự cấm).
-- Ngày ghi: 2026-11-30
-
-### [Thấp] Thiếu test dựng args cho FFmpegArgs.Codec
-
-- Vấn đề: không có test nào so tên/range option với header AVOptions, nên lỗi như thiếu `-` và range rc_mode lọt qua.
-- Vị trí: `FFmpegArgs.Codec/` (toàn project)
-- Vì sao: thêm test kiểu bảng: gọi từng setter với giá trị biên, rồi assert chuỗi args; có thể sinh test tự động từ comment header.
-- Ngày ghi: 2026-11-30
-
-Ghi chú đã kiểm, không phải lỗi: định dạng số qua `SetOption(object)` đã dùng InvariantCulture (FFmpegArgs.Cores/BaseOption.cs); mọi enum đều ép `(int)` trước khi set, trừ Preset/Tune/Profile của libx264 (tên enum khớp chuỗi ffmpeg) và Sei của vaapi (dùng `[Name]`, không có member 0); giá trị enum khớp các hằng trong header (đã so tự động).
-
 ## Đợt rà toàn bộ code 2026-12-29 (master sau khi merge dev2.3)
 
 Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.
@@ -117,12 +66,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vấn đề: Trên vi-VN `$"if(gt(t,1),{0.5})"` thành `if(gt(t,1),0,5)` vì C# chọn toán tử nhận `string`, không chọn `FormattableString`.
 - Vị trí: `FFmpegArgs.Filters/Expressions/ExpressionValue.cs:73-74`; mẫu dùng ở `FFmpegArgs.Test.Render/TanersenerSlideShow/PushFilm.cs:112`.
 - Vì sao: Sai âm thầm. Sửa: interpolated string handler, hoặc bắt dùng `Invariant`.
-- Ngày ghi: 2026-12-29
-
-### [Vừa] Encoder phát giá trị không còn đúng với ffmpeg 8
-- Vấn đề: H264_nvenc `high444p` = 3, nay là 5 (3 là high10) nên encoder không mở được; `log_to_dbg` của 3 encoder AMF đã bị bỏ; Av1_amf `Level.auto` = 0, nay là -1 (0 là level 2.0).
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/H264_nvenc_CodecEncoder.cs:167`, `:574`; `FFmpegArgs.Codec/Encoders/Images/Av1_amf_CodecEncoder.cs:211`, `:109`, `:312`; `FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:346`; `FFmpegArgs.Codec/Encoders/Images/Hevc_amf_CodecEncoder.cs:242`.
-- Vì sao: Sửa: phát tên thay cho số để không phụ thuộc phiên bản.
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] 7 filter sinh tự động không có trong ffmpeg của gói NuGet

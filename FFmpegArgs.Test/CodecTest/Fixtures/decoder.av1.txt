@@ -1,0 +1,9 @@
+Decoder av1 [Alliance for Open Media AV1]:
+    General capabilities: dr1 
+    Threading capabilities: none
+    Supported hardware devices: dxva2 d3d11va d3d12va cuda vaapi vulkan 
+AV1 decoder AVOptions:
+  -operating_point   <int>        .D.V....... Select an operating point of the scalable bitstream (from 0 to 31) (default 0)
+
+
+Exiting with exit code 0

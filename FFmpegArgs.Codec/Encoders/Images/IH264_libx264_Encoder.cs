@@ -228,6 +228,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Auto-variance AQ with bias to dark scenes
         /// </summary>
+        [Name("autovariance-biased")]
         autovariance_biased = 3
     }
     public enum H264_libx264_WeightP
@@ -293,7 +294,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="preset"></param>
         /// <returns></returns>
         public static T Preset<T>(this T t, H264_libx264_Preset preset) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOption("-preset", preset);
+            => t.SetOptionEnum("-preset", preset);
         /// <summary>
         /// Tune the encoding params
         /// </summary>
@@ -301,7 +302,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="tune"></param>
         /// <returns></returns>
         public static T Tune<T>(this T t, H264_libx264_Tune tune) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOption("-tune", tune);
+            => t.SetOptionEnum("-tune", tune);
         /// <summary>
         /// Set profile restrictions
         /// </summary>
@@ -309,7 +310,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="profile"></param>
         /// <returns></returns>
         public static T Profile<T>(this T t, H264_libx264_Profile profile) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOption("-profile", profile);
+            => t.SetOptionEnum("-profile", profile);
         /// <summary>
         /// Use fast settings when encoding first pass (default true)
         /// </summary>
@@ -366,7 +367,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="x264opts"></param>
         /// <returns></returns>
         public static T X264Opts<T>(this T t, IReadOnlyDictionary<string, string> x264opts) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOption("-x264opts", string.Join(":", x264opts.Select(pair => $"{pair.Key}={pair.Value}")));
+            => t.SetOption("-x264opts", CodecParams.ToX264OptsText(x264opts));
         /// <summary>
         /// Select the quality for constant quality mode (from -1 to FLT_MAX) (default -1)
         /// </summary>
@@ -392,13 +393,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         public static T Qp<T>(this T t, int qp) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-qp", qp, -1, int.MaxValue);
         /// <summary>
-        /// AQ method (from -1 to INT_MAX) (default -1)
+        /// AQ method (default -1)
         /// </summary>
         /// <param name="t"></param>
         /// <param name="aqMode"></param>
         /// <returns></returns>
         public static T AqMode<T>(this T t, H264_libx264_AqMode aqMode) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOptionRange("-aq-mode", (int)aqMode, -1, int.MaxValue);
+            => t.SetOptionEnum("-aq-mode", aqMode);
         /// <summary>
         /// AQ strength. Reduces blocking and blurring in flat and textured areas. (from -1 to FLT_MAX) (default -1)
         /// </summary>
@@ -440,13 +441,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         public static T WeightB<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-weightb", flag.ToFFmpegFlag());
         /// <summary>
-        /// Weighted prediction analysis method. (from -1 to INT_MAX) (default -1)
+        /// Weighted prediction analysis method. (default -1)
         /// </summary>
         /// <param name="t"></param>
         /// <param name="weightP"></param>
         /// <returns></returns>
         public static T WeightP<T>(this T t, H264_libx264_WeightP weightP) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOptionRange("-weightp", (int)weightP, -1, int.MaxValue);
+            => t.SetOptionEnum("-weightp", weightP);
         /// <summary>
         /// Calculate and print SSIM stats. (default auto)
         /// </summary>
@@ -480,13 +481,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         public static T BBias<T>(this T t, int bBias) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-b-bias", bBias, int.MinValue, int.MaxValue);
         /// <summary>
-        /// Keep some B-frames as references. (from -1 to INT_MAX) (default -1)
+        /// Keep some B-frames as references. (default -1)
         /// </summary>
         /// <param name="t"></param>
         /// <param name="bPyramid"></param>
         /// <returns></returns>
         public static T BPyramid<T>(this T t, H264_libx264_BPyramid bPyramid) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOptionRange("-b-pyramid", (int)bPyramid, -1, int.MaxValue);
+            => t.SetOptionEnum("-b-pyramid", bPyramid);
         /// <summary>
         /// One reference per partition, as opposed to one reference per macroblock (default auto)
         /// </summary>
@@ -550,15 +551,15 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="partitions"></param>
         /// <returns></returns>
         public static T Partitions<T>(this T t, params H264_libx264_Partitions[] partitions) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOption("-partitions", string.Join(",", partitions.Select(x => x.ToString())));
+            => t.SetOption("-partitions", string.Join(",", partitions.Select(x => CodecEnumNames.GetName("-partitions", x))));
         /// <summary>
-        /// Direct MV prediction mode (from -1 to INT_MAX) (default -1)
+        /// Direct MV prediction mode (default -1)
         /// </summary>
         /// <param name="t"></param>
         /// <param name="directPred"></param>
         /// <returns></returns>
         public static T DirectPred<T>(this T t, H264_libx264_DirectPred directPred) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOptionRange("-direct-pred", (int)directPred, -1, int.MaxValue);
+            => t.SetOptionEnum("-direct-pred", directPred);
         /// <summary>
         /// Limit the size of each slice in bytes (from -1 to INT_MAX) (default -1)
         /// </summary>
@@ -568,13 +569,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         public static T SliceMaxSize<T>(this T t, int sliceMaxSize) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-slice-max-size", sliceMaxSize, -1, int.MaxValue);
         /// <summary>
-        /// Signal HRD information (requires vbv-bufsize; cbr not allowed in .mp4) (from -1 to INT_MAX) (default -1)
+        /// Signal HRD information (requires vbv-bufsize; cbr not allowed in .mp4) (default -1)
         /// </summary>
         /// <param name="t"></param>
         /// <param name="nalHrd"></param>
         /// <returns></returns>
         public static T NalHrd<T>(this T t, H264_libx264_NALHRD nalHrd) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOptionRange("-nal-hrd", (int)nalHrd, -1, int.MaxValue);
+            => t.SetOptionEnum("-nal-hrd", nalHrd);
         /// <summary>
         /// AVC-Intra class 50/100/200/300/480 (from -1 to 480) (default -1)
         /// </summary>
@@ -584,21 +585,21 @@ namespace FFmpegArgs.Codec.Encoders.Images
         public static T AvcIntraClass<T>(this T t, int avcIntraClass) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-avcintra-class", avcIntraClass, -1, 480);
         /// <summary>
-        /// Set motion estimation method (from -1 to 4) (default -1)
+        /// Set motion estimation method (default -1)
         /// </summary>
         /// <param name="t"></param>
         /// <param name="meMethod"></param>
         /// <returns></returns>
         public static T MeMethod<T>(this T t, H264_libx264_MotionEstimationMethod meMethod) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOptionRange("-me_method", (int)meMethod, -1, 4);
+            => t.SetOptionEnum("-me_method", meMethod);
         /// <summary>
-        /// Set motion estimation method (from -1 to 4) (default -1)
+        /// Set motion estimation method (default -1)
         /// </summary>
         /// <param name="t"></param>
         /// <param name="motionEst"></param>
         /// <returns></returns>
         public static T MotionEst<T>(this T t, H264_libx264_MotionEstimationMethod motionEst) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOptionRange("-motion-est", (int)motionEst, -1, 4);
+            => t.SetOptionEnum("-motion-est", motionEst);
         /// <summary>
         /// If forcing keyframes, force them as IDR frames. (default false)
         /// </summary>
@@ -608,13 +609,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         public static T ForcedIdr<T>(this T t, bool flag) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-forced-idr", flag.ToFFmpegFlag());
         /// <summary>
-        /// Coder type (from -1 to 1) (default default)
+        /// Coder type (default default)
         /// </summary>
         /// <param name="t"></param>
         /// <param name="coder"></param>
         /// <returns></returns>
         public static T Coder<T>(this T t, H264_libx264_Coder coder) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOptionRange("-coder", (int)coder, -1, 1);
+            => t.SetOptionEnum("-coder", coder);
         /// <summary>
         /// Strategy to choose between I/P/B-frames (from -1 to 2) (default -1)
         /// </summary>
@@ -670,7 +671,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <param name="x264Params"></param>
         /// <returns></returns>
         public static T X264Params<T>(this T t, IReadOnlyDictionary<string, string> x264Params) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOption("-x264-params", string.Join(":", x264Params.Select(pair => $"{pair.Key}={pair.Value}")));
+            => t.SetOption("-x264-params", CodecParams.ToDictionaryText(x264Params));
         /// <summary>
         /// Set mb_info data through AVSideData, only useful when used from the API (default false)
         /// </summary>

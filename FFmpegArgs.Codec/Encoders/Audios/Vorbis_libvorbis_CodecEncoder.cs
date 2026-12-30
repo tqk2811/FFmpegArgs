@@ -1,8 +1,4 @@
-/*Encoder libvorbis [libvorbis]:
-    General capabilities: dr1 delay small
-    Threading capabilities: none
-    Supported sample formats: fltp
-libvorbis AVOptions:
+/*libvorbis AVOptions:
   -iblock            <double>     E...A...... Sets the impulse block bias (from -15 to 0) (default 0)
 */
 namespace FFmpegArgs.Codec.Encoders.Audios
@@ -39,6 +35,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Vorbis_libvorbis_Codec<T>(this T stream, Action<Vorbis_libvorbis_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Vorbis_libvorbis_Codec());
             return stream;
         }

@@ -33,19 +33,19 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOptionRange("-speed", speed, -1, 10);
 
         /// <summary>
-        /// Number of tiles to encode with (from -1 to INT_MAX) (default 0)
+        /// Number of tiles to encode with (from -1, default 0). ffmpeg reads an int64 but nothing needs more than an int
         /// </summary>
         public Av1_librav1e_CodecEncoder Tiles(int tiles)
             => this.SetOptionRange("-tiles", tiles, -1, INT_MAX);
 
         /// <summary>
-        /// Number of tile rows to encode with (from -1 to INT_MAX) (default 0)
+        /// Number of tile rows to encode with (from -1, default 0). ffmpeg reads an int64 but nothing needs more than an int
         /// </summary>
         public Av1_librav1e_CodecEncoder TileRows(int rows)
             => this.SetOptionRange("-tile-rows", rows, -1, INT_MAX);
 
         /// <summary>
-        /// Number of tile columns to encode with (from -1 to INT_MAX) (default 0)
+        /// Number of tile columns to encode with (from -1, default 0). ffmpeg reads an int64 but nothing needs more than an int
         /// </summary>
         public Av1_librav1e_CodecEncoder TileColumns(int cols)
             => this.SetOptionRange("-tile-columns", cols, -1, INT_MAX);
@@ -54,7 +54,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// Set the rav1e configuration using a :-separated list of key=value parameters
         /// </summary>
         public Av1_librav1e_CodecEncoder Rav1eParams(IReadOnlyDictionary<string, string> rav1eParams)
-            => this.SetOption("-rav1e-params", string.Join(":", rav1eParams.Select(x => $"{x.Key}={x.Value}")));
+            => this.SetOption("-rav1e-params", CodecParams.ToDictionaryText(rav1eParams));
     }
 
     public static partial class ImageEncoderExtensions
@@ -66,6 +66,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Av1_librav1e_CodecEncoder(stream);
         public static T Av1_librav1e_Codec<T>(this T stream, Action<Av1_librav1e_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Av1_librav1e_Codec());
             return stream;
         }

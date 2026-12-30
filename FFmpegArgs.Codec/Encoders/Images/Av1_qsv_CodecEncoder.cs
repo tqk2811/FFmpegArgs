@@ -9,7 +9,8 @@
      slower          2            E..V.......
      veryslow        1            E..V.......
   -forced_idr        <boolean>    E..V....... Forcing I frames as IDR frames (default false)
-  -low_power         <boolean>    E..V....... enable low power mode (default auto)
+  -low_power         <boolean>    E..V....... enable low power mode(experimental: many limitations by mfx version, BRC modes, etc.) (default auto)
+  -qsv_params        <dictionary> E..V....... Set QSV encoder parameters as key1=value1:key2=value2:...
   -b_strategy        <int>        E..V....... Strategy to choose between I/P/B-frames (from -1 to 1) (default -1)
   -adaptive_i        <int>        E..V....... Adaptive I-frame placement (from -1 to 1) (default -1)
   -adaptive_b        <int>        E..V....... Adaptive B-frame placement (from -1 to 1) (default -1)
@@ -23,7 +24,7 @@
      main            1            E..V.......
   -tile_cols         <int>        E..V....... Number of columns for tiled encoding (from 0 to 65535) (default 0)
   -tile_rows         <int>        E..V....... Number of rows for tiled encoding (from 0 to 65535) (default 0)
-  -look_ahead_depth  <int>        E..V....... Depth of look ahead in number frames (from 0 to 100) (default 0)
+  -look_ahead_depth  <int>        E..V....... Depth of look ahead in number frames, available when extbrc option is enabled (from 0 to 100) (default 0)
 */
 namespace FFmpegArgs.Codec.Encoders.Images
 {
@@ -46,10 +47,10 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOptionRange("-async_depth", depth, 1, INT_MAX);
 
         /// <summary>
-        /// Encoding preset (from 0 to 7) (default 0)
+        /// Encoding preset (default 0)
         /// </summary>
         public Av1_qsv_CodecEncoder Preset(Av1_qsv_Preset preset)
-            => this.SetOptionRange("-preset", (int)preset, 0, 7);
+            => this.SetOptionEnum("-preset", preset);
 
         /// <summary>
         /// Forcing I frames as IDR frames (default false)
@@ -115,7 +116,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// Set encoding profile (default unknown)
         /// </summary>
         public Av1_qsv_CodecEncoder Profile(Av1_qsv_Profile profile)
-            => this.SetOptionRange("-profile", (int)profile, 0, INT_MAX);
+            => this.SetOptionEnum("-profile", profile);
 
         /// <summary>
         /// Number of columns for tiled encoding (from 0 to 65535) (default 0)
@@ -163,6 +164,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Av1_qsv_CodecEncoder(stream);
         public static T Av1_qsv_Codec<T>(this T stream, Action<Av1_qsv_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Av1_qsv_Codec());
             return stream;
         }

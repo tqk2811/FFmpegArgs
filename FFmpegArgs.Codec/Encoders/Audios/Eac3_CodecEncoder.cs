@@ -1,10 +1,4 @@
-/*Encoder eac3 [ATSC A/52 E-AC-3]:
-    General capabilities: dr1
-    Threading capabilities: none
-    Supported sample rates: 48000 44100 32000
-    Supported sample formats: fltp
-    Supported channel layouts: mono stereo 3.0(back) 3.0 quad(side) quad 4.0 5.0(side) 5.0 2 channels (FC+LFE) 2.1 4 channels (FL+FR+LFE+BC) 3.1 4.1 5.1(side) 5.1
-E-AC-3 Encoder AVOptions:
+/*E-AC-3 Encoder AVOptions:
   -mixing_level      <int>        E...A...... Mixing Level (from -1 to 111) (default -1)
   -room_type         <int>        E...A...... Room Type (from -1 to 2) (default -1)
      notindicated    0            E...A...... Not Indicated (default)
@@ -68,10 +62,10 @@ namespace FFmpegArgs.Codec.Encoders.Audios
             => this.SetOptionRange("-mixing_level", mixing_level, -1, 111);
 
         /// <summary>
-        /// Room Type (from -1 to 2) (default -1)
+        /// Room Type (default -1)
         /// </summary>
         public Eac3_CodecEncoder RoomType(Ac3_RoomType room_type)
-            => this.SetOptionRange("-room_type", (int)room_type, -1, 2);
+            => this.SetOptionEnum("-room_type", room_type);
 
         /// <summary>
         /// Allow Changing Metadata Per-Frame (default false)
@@ -92,10 +86,10 @@ namespace FFmpegArgs.Codec.Encoders.Audios
             => this.SetOptionRange("-dialnorm", dialnorm, -31, -1);
 
         /// <summary>
-        /// Dolby Surround Mode (from -1 to 2) (default -1)
+        /// Dolby Surround Mode (default -1)
         /// </summary>
         public Eac3_CodecEncoder DsurMode(Ac3_DsurMode dsur_mode)
-            => this.SetOptionRange("-dsur_mode", (int)dsur_mode, -1, 2);
+            => this.SetOptionEnum("-dsur_mode", dsur_mode);
 
         /// <summary>
         /// Original Bit Stream (from -1 to 1) (default -1)
@@ -104,10 +98,10 @@ namespace FFmpegArgs.Codec.Encoders.Audios
             => this.SetOptionRange("-original", original, -1, 1);
 
         /// <summary>
-        /// Preferred Stereo Downmix Mode (from -1 to 3) (default -1)
+        /// Preferred Stereo Downmix Mode (default -1)
         /// </summary>
         public Eac3_CodecEncoder DmixMode(Ac3_DmixMode dmix_mode)
-            => this.SetOptionRange("-dmix_mode", (int)dmix_mode, -1, 3);
+            => this.SetOptionEnum("-dmix_mode", dmix_mode);
 
         /// <summary>
         /// Lt/Rt Center Mix Level (from -1 to 2) (default -1)
@@ -134,22 +128,22 @@ namespace FFmpegArgs.Codec.Encoders.Audios
             => this.SetOptionRange("-loro_surmixlev", loro_surmixlev, -1, 2);
 
         /// <summary>
-        /// Dolby Surround EX Mode (from -1 to 3) (default -1)
+        /// Dolby Surround EX Mode (default -1)
         /// </summary>
         public Eac3_CodecEncoder DsurexMode(Ac3_DsurexMode dsurex_mode)
-            => this.SetOptionRange("-dsurex_mode", (int)dsurex_mode, -1, 3);
+            => this.SetOptionEnum("-dsurex_mode", dsurex_mode);
 
         /// <summary>
-        /// Dolby Headphone Mode (from -1 to 2) (default -1)
+        /// Dolby Headphone Mode (default -1)
         /// </summary>
         public Eac3_CodecEncoder DheadphoneMode(Ac3_DheadphoneMode dheadphone_mode)
-            => this.SetOptionRange("-dheadphone_mode", (int)dheadphone_mode, -1, 2);
+            => this.SetOptionEnum("-dheadphone_mode", dheadphone_mode);
 
         /// <summary>
-        /// A/D Converter Type (from -1 to 1) (default -1)
+        /// A/D Converter Type (default -1)
         /// </summary>
         public Eac3_CodecEncoder AdConvType(Ac3_AdConvType ad_conv_type)
-            => this.SetOptionRange("-ad_conv_type", (int)ad_conv_type, -1, 1);
+            => this.SetOptionEnum("-ad_conv_type", ad_conv_type);
 
         /// <summary>
         /// Stereo Rematrixing (default true)
@@ -182,6 +176,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Eac3_Codec<T>(this T stream, Action<Eac3_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Eac3_Codec());
             return stream;
         }

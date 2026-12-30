@@ -1,0 +1,14 @@
+Decoder h264 [H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10]:
+    General capabilities: dr1 delay threads 
+    Threading capabilities: frame and slice
+    Supported hardware devices: dxva2 d3d11va d3d12va cuda vaapi vulkan 
+H264 Decoder AVOptions:
+  -is_avc            <boolean>    .D.V..X.... is avc (default false)
+  -nal_length_size   <int>        .D.V..X.... nal_length_size (from 0 to 4) (default 0)
+  -enable_er         <boolean>    .D.V....... Enable error resilience on damaged frames (unsafe) (default auto)
+  -x264_build        <int>        .D.V....... Assume this x264 version if no x264 version found in any SEI (from -1 to INT_MAX) (default -1)
+  -skip_gray         <boolean>    .D.V....... Do not return gray gap frames (default false)
+  -noref_gray        <boolean>    .D.V....... Avoid using gray gap frames as references (default true)
+
+
+Exiting with exit code 0

@@ -1,9 +1,4 @@
-/*Encoder libopus [libopus Opus]:
-    General capabilities: dr1 delay small
-    Threading capabilities: none
-    Supported sample rates: 48000 24000 16000 12000 8000
-    Supported sample formats: s16 flt
-libopus AVOptions:
+/*libopus AVOptions:
   -application       <int>        E...A...... Intended application type (from 2048 to 2051) (default audio)
      voip            2048         E...A...... Favor improved speech intelligibility
      audio           2049         E...A...... Favor faithfulness to the input
@@ -16,6 +11,7 @@ libopus AVOptions:
      on              1            E...A...... Use variable bit rate
      constrained     2            E...A...... Use constrained VBR
   -mapping_family    <int>        E...A...... Channel Mapping Family (from -1 to 255) (default -1)
+  -dtx               <boolean>    E...A...... Enable DTX (Discontinuous transmission) (default false)
   -apply_phase_inv   <boolean>    E...A...... Apply intensity stereo phase inversion (default true)
 */
 namespace FFmpegArgs.Codec.Encoders.Audios
@@ -34,10 +30,10 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         }
 
         /// <summary>
-        /// Intended application type (from 2048 to 2051) (default audio)
+        /// Intended application type (default audio)
         /// </summary>
         public Opus_libopus_CodecEncoder Application(Opus_libopus_Application application)
-            => this.SetOptionRange("-application", (int)application, 2048, 2051);
+            => this.SetOptionEnum("-application", application);
 
         /// <summary>
         /// Duration of a frame in milliseconds (from 2.5 to 120) (default 20)
@@ -58,10 +54,10 @@ namespace FFmpegArgs.Codec.Encoders.Audios
             => this.SetOption("-fec", fec.ToFFmpegFlag());
 
         /// <summary>
-        /// Variable bit rate mode (from 0 to 2) (default on)
+        /// Variable bit rate mode (default on)
         /// </summary>
         public Opus_libopus_CodecEncoder Vbr(Opus_libopus_Vbr vbr)
-            => this.SetOptionRange("-vbr", (int)vbr, 0, 2);
+            => this.SetOptionEnum("-vbr", vbr);
 
         /// <summary>
         /// Channel Mapping Family (from -1 to 255) (default -1)
@@ -109,6 +105,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Opus_libopus_Codec<T>(this T stream, Action<Opus_libopus_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Opus_libopus_Codec());
             return stream;
         }
