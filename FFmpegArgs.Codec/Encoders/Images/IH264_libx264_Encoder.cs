@@ -328,6 +328,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => t.SetOption("-level", level);
         /// <summary>
         /// Filename for 2 pass stats
+        /// Use this or X264Params("stats=...") for the 2 pass log file: -stats is a global ffmpeg option, so it has no method of its own.
         /// </summary>
         /// <param name="t"></param>
         /// <param name="filename"></param>
@@ -566,14 +567,6 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <returns></returns>
         public static T SliceMaxSize<T>(this T t, int sliceMaxSize) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOptionRange("-slice-max-size", sliceMaxSize, -1, int.MaxValue);
-        /// <summary>
-        /// Filename for 2 pass stats
-        /// </summary>
-        /// <param name="t"></param>
-        /// <param name="filename"></param>
-        /// <returns></returns>
-        public static T Stats<T>(this T t, string filename) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
-            => t.SetOption("-stats", filename);
         /// <summary>
         /// Signal HRD information (requires vbv-bufsize; cbr not allowed in .mp4) (from -1 to INT_MAX) (default -1)
         /// </summary>

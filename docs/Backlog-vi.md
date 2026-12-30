@@ -1,11 +1,5 @@
 # Backlog FFmpegArgs
 
-### [Cao] Stats(filename) của libx264 làm ffmpeg ghi đè file được truyền vào
-- Vấn đề: `-stats` trùng option global bật/tắt của ffmpeg, nên tên file theo sau bị hiểu là một file output. Đã chạy thử với `-y`: `-c:v:0 libx264 -stats:v:0 victim.mkv o3.mp4` trả exit 0 và ghi đè `victim.mkv` có sẵn (18074 còn 8037 byte). Đuôi file ffmpeg không nhận ra (`x.log`) thì cả lệnh lỗi.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:575`.
-- Vì sao: mất dữ liệu người dùng mà không báo lỗi; hàm không có cách dùng đúng. Sửa: `[Obsolete(error: true)]` hoặc bỏ, chỉ sang `PassLogFile` hoặc `X264Params("stats=...")`.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] Setter FilterScriptName kiểm giá trị cũ thay vì value
 - Vấn đề: `if (string.IsNullOrWhiteSpace(FilterScriptName))` kiểm thuộc tính hiện tại (luôn là "FS.txt") chứ không kiểm `value`, nên gán null/rỗng vẫn lọt và sau đó `Path.Combine` lỗi.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:40` (setter `FilterScriptName`).
@@ -376,12 +370,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: giá trị hợp lệ bị chặn. Sửa: lấy range theo `ffmpeg -h full`, giữ khuyến nghị trong doc.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] Bảy hàm ở CodecOptionsExtension phát option không tồn tại
-- Vấn đề: `FrameNumber`, `CodecTag`, `HasBFrames`, `BlockAlign`, `RcOverrideCount`, `SliceCount`, `BitsPerCodedSample`: đã chạy thử cả bảy, ffmpeg 8.0.1 báo "Option not found". Dump 9.0 cũng không có.
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/CodecOptionsExtension.cs:70-143`.
-- Vì sao: gọi là lệnh hỏng. Sửa: `[Obsolete]` hoặc bỏ. Với codec tag thì thay bằng `-tag`.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] Lệnh quá dài không tự chuyển sang filter script
 - Vấn đề: doc ghi "Window default: 32766" nhưng mặc định luôn là -1. Đã chạy thử 8000 filter với cấu hình mặc định: `Win32Exception: The filename or extension is too long`. Khi có đặt giới hạn thì phép đếm bỏ qua dấu cách và dấu nháy nên đếm thiếu.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:51-64`, `FFmpegArgs.Executes/FFmpegRender.cs:256`; cùng doc ở `FFplayArgs/FFplayRenderConfig.cs:60-73`.
@@ -461,8 +449,8 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Tên tham số chép nhầm hoặc vô nghĩa
-- Vấn đề: `Qblur(float qcomp)` → `qblur`; `BlockAlign(int has_b_frames)` → `block_align`; `Ar(int hz)` → `rate`; `StreamLoop(int number)` → `loop_count`; `Target(format)` → `type`; `FFmpegRenderException(int ExitCode, ...)` → `exitCode`; `IFFmpegArg.AddAudiosInput(sound)` lệch `FFmpegArg.AddAudiosInput(audio)`.
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/ImageCodecOptionsExtension.cs:85`, `CodecOptionsExtension.cs:112`, `AudioCodecOptionsExtension.cs:64`; `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:51`, `:193`; `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`; `FFmpegArgs.Cores/Interfaces/IFFmpegArg.cs:46`.
+- Vấn đề: `Qblur(float qcomp)` → `qblur`; `Ar(int hz)` → `rate`; `StreamLoop(int number)` → `loop_count`; `Target(format)` → `type`; `FFmpegRenderException(int ExitCode, ...)` → `exitCode`; `IFFmpegArg.AddAudiosInput(sound)` lệch `FFmpegArg.AddAudiosInput(audio)`.
+- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/ImageCodecOptionsExtension.cs:85`, `AudioCodecOptionsExtension.cs:64`; `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:51`, `:193`; `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`; `FFmpegArgs.Cores/Interfaces/IFFmpegArg.cs:46`.
 - Vì sao: chỉ ảnh hưởng người gọi bằng tham số đặt tên.
 - Ngày ghi: 2026-12-30
 
