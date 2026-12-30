@@ -310,12 +310,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: kéo sớm một input để khớp tiếng là cách dùng phổ biến. Sửa: min = `TimeSpan.MinValue`, thông báo in `TotalSeconds`.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] ErrorDatas của FFmpegRender hỏng chữ có dấu
-- Vấn đề: không đặt `StandardErrorEncoding`, nên .NET giải mã theo code page console trong khi ffmpeg ghi UTF-8. Đã chạy thử với code page 437: tên file `không có.mkv` bị hỏng; với 65001 thì đúng. `FFplayArgs/FFplayRender.cs:66` đã đặt đúng.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:45`.
-- Vì sao: thông báo lỗi khó đọc trên máy không dùng UTF-8. Sửa: `StandardErrorEncoding = Encoding.UTF8`.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] Timestamp() ghi sai giờ
 - Vấn đề: bỏ qua `DateTime.Kind`, và bản thân `-timestamp` của ffmpeg 8.0.1 trừ thêm một lần múi giờ máy. Đã chạy thử trên máy UTC+7: `2025-01-01 00:00:00` kiểu Utc ghi thành `2024-12-31T10:00:00Z`, lệch 14 giờ. Thêm hậu tố `Z` vẫn lệch 7 giờ.
 - Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:183`, `FFmpegArgs.Extensions/UtilsExtension.cs:95`.

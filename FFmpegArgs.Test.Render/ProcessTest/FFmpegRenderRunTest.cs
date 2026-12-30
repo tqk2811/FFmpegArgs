@@ -85,6 +85,32 @@ namespace FFmpegArgs.Test.ProcessTest
             }
         }
 
+        [TestMethod]
+        public void ErrorDatas_AreDecodedAsUtf8()
+        {
+            const string file = "không có.mkv";
+            uint codePage = GetConsoleOutputCP();
+            // Without a console the code page can not be changed: .NET then uses the one of the system.
+            bool isChanged = SetConsoleOutputCP(437);
+            try
+            {
+                FFmpegRenderResult result = HardTimeout.Execute(CreateRender("-i", file), false);
+                Assert.AreNotEqual(0, result.ExitCode);
+                Assert.IsTrue(result.ErrorDatas.Any(x => x.Contains(file, StringComparison.Ordinal)), string.Join(Environment.NewLine, result.ErrorDatas));
+            }
+            finally
+            {
+                if (isChanged) SetConsoleOutputCP(codePage);
+            }
+        }
+
+        [DllImport("kernel32.dll")]
+        static extern uint GetConsoleOutputCP();
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool SetConsoleOutputCP(uint codePage);
+
         const int StdInputHandle = -10;
 
         [DllImport("kernel32.dll")]

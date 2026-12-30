@@ -53,6 +53,7 @@
                 RedirectStandardOutput = this.StdOut != null,
                 RedirectStandardInput = this.StdIn != null,
                 RedirectStandardError = true,
+                StandardErrorEncoding = Encoding.UTF8,
                 WorkingDirectory = this.Config.WorkingDirectory
             };
             if (ArgumentsList.Any())
