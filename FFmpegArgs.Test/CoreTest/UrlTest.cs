@@ -10,6 +10,15 @@ namespace FFmpegArgs.Test.CoreTest
         [DataRow("srt://h:9000/?streamid=%23%21%3A%3Ar%3Dlive")]
         public void AbsoluteUrl_KeepsEscapes(string url) => AssertUrl(new Uri(url), url);
 
+        [DataTestMethod]
+        [DataRow("concat:a.ts|b.ts")]
+        [DataRow("async:file:a{b}.mp4")]
+        [DataRow("rtmp://h/app/x live=1")]
+        public void FFmpegProtocol_IsPassedAsIs(string url) => AssertUrl(new Uri(url), url);
+
+        [TestMethod]
+        public void HttpUrl_IsEscaped() => AssertUrl(new Uri("http://h/a b.mp4"), "http://h/a%20b.mp4");
+
         [TestMethod]
         public void FileUrl_IsPassedAsPath()
         {

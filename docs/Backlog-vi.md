@@ -44,6 +44,12 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: giá trị mới không chọn được bằng enum.
 - Ngày ghi: 2026-12-29
 
+### [Thấp] Khoảng trắng đầu/cuối giá trị filter bị ffmpeg cắt
+- Vấn đề: review đã chạy thử, giá trị `  ab  ` tới filter chỉ còn `ab` (vd `drawtext` cố ý đệm khoảng trắng).
+- Vị trí: `FFmpegArgs.Cores/Extensions/FilterExtensions.cs:23`.
+- Vì sao: mất ký tự mà không báo lỗi. Sửa: escape khoảng trắng ở đầu và cuối.
+- Ngày ghi: 2026-12-30
+
 ### [Thấp] FFplayRender và FFmpegRender là hai phần chạy tiến trình riêng
 - Vấn đề: cùng việc chép stdin, đọc stderr, kill khi huỷ, escape tham số nhưng viết hai lần.
 - Vị trí: `FFplayArgs/FFplayProcess.cs`, `FFplayArgs/ProcessArgumentEscaper.cs`, `FFmpegArgs.Executes/ProcessPipeRunner.cs`, `FFmpegArgs.Executes/Helpers/CommandLineEscaper.cs`.

@@ -20,9 +20,27 @@
         /// </summary>
         public abstract IEnumerable<OutputAVStream> Streams { get; }
 
+        /// <summary>
+        /// Without <see cref="BaseArgsOption.RepeatedOptions"/>: <see cref="GetAVStreamArgs"/> writes them.
+        /// </summary>
+        /// <returns></returns>
+        public override IEnumerable<string> GetOptionArgs()
+        {
+            foreach (var item in Options)
+            {
+                yield return item.Key;
+                yield return item.Value;
+            }
+        }
+
+        /// <summary>
+        /// The streams, then <see cref="BaseArgsOption.RepeatedOptions"/>: a -map added there must come after the maps of
+        /// <see cref="Streams"/>, whose options count on being the first streams of the output (-c:v:0).
+        /// </summary>
+        /// <returns></returns>
         public override IEnumerable<string> GetAVStreamArgs()
         {
-            return Streams.SelectMany(x => x.GetAllArgs());
+            return Streams.SelectMany(x => x.GetAllArgs()).Concat(RepeatedOptions.SelectMany(x => new[] { x.Key, x.Value }));
         }
 
         /// <summary>

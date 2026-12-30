@@ -23,7 +23,18 @@ namespace FFmpegArgs.Test.CoreTest
                 .SetOption("-fs", "2");
 
             CollectionAssert.AreEqual(
-                new[] { "-fs", "2", "-metadata", "title=a", "-metadata", "artist=b", "-map", "[v]", "a.mp4" },
+                new[] { "-fs", "2", "-map", "[v]", "-metadata", "title=a", "-metadata", "artist=b", "a.mp4" },
+                output.GetAllArgs().ToArray());
+        }
+
+        [TestMethod]
+        public void AddedMap_ComesAfterTheStreams()
+        {
+            ImageFileOutput output = CreateOutput().AddOption("-map", "1:v");
+            output.ImageStream.SetOption("-c", "mpeg4");
+
+            CollectionAssert.AreEqual(
+                new[] { "-c:v:0", "mpeg4", "-map", "[v]", "-map", "1:v", "a.mp4" },
                 output.GetAllArgs().ToArray());
         }
 
