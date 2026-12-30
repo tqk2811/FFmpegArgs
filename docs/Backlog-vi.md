@@ -10,12 +10,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: render bị bỏ qua mà code gọi tưởng là xong. Cần quyết định có dò dòng thông báo đó trong stderr không; hiện chỉ ghi trong doc của `Execute`.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] Threads() trên FFmpegArg không tới encoder
-- Vấn đề: `-threads` đứng trước `-i` nên áp cho input đầu tiên.
-- Vị trí: `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:101`.
-- Vì sao: Không có tác dụng như tên gọi. Sửa: chuyển sang option output/stream.
-- Ngày ghi: 2026-12-29
-
 ### [Vừa] Chuỗi nội suy vào ExpressionValue vẫn theo culture
 - Vấn đề: Trên vi-VN `$"if(gt(t,1),{0.5})"` thành `if(gt(t,1),0,5)` vì C# chọn toán tử nhận `string`, không chọn `FormattableString`.
 - Vị trí: `FFmpegArgs.Filters/Expressions/ExpressionValue.cs:73-74`; mẫu dùng ở `FFmpegArgs.Test.Render/TanersenerSlideShow/PushFilm.cs:112`.
@@ -80,10 +74,10 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
   - filter đơn: `-vf`, `-af` (FFplay đã có);
   - metadata: `-metadata`, `-map_metadata`, `-map_chapters`, `-disposition`, `-attach`, `-timecode`;
   - stream: `-force_key_frames`, `-tag`, `-bsf`, `-ch_layout`, `-enc_time_base`, `-autoscale`, `-max_muxing_queue_size`, `-sn` (đã có `An`/`Vn`/`Dn`);
-  - codec dùng chung: màu (`-color_primaries`, `-color_trc`, `-colorspace`, `-color_range`), `-strict`, `-flags`, `-threads`, `-profile`, `-level`, `-keyint_min`, `-sc_threshold`;
+  - codec dùng chung: màu (`-color_primaries`, `-color_trc`, `-colorspace`, `-color_range`), `-strict`, `-flags`, `-profile`, `-level`, `-keyint_min`, `-sc_threshold`;
   - chỉ có ở 9.0: `-mastering_display`, `-content_light`.
 - Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`, `FFmpegArgs.Extensions/StreamSpecifiers/`.
-- Vì sao: đây là nhóm dùng hằng ngày. `-metadata` dùng kho option lặp `AddOption` đã có; làm `-threads` theo stream sẽ đóng luôn mục "Threads() trên FFmpegArg không tới encoder".
+- Vì sao: đây là nhóm dùng hằng ngày. `-metadata` dùng kho option lặp `AddOption` đã có.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option global

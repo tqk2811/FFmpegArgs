@@ -36,6 +36,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 - `SwsFlags` is a `[Flags]` enum: combine values with `|`.
 - Generated filters: `Ebur128FilterGen`, `AphasemeterFilterGen`, `AiirFilterGen`, `AnequalizerFilterGen`, `AvsynctestFilterGen` have `AudioMapOut` and `ImageMapOut`. Options that take flags use `[Flags]` enums.
 - Resampler: mix levels and `DitherScale` take a `float`, `Cheby` a `bool`. `AfirsrcFilter` `Frequency`/`Magnitude`/`Phase` take a `double[]`.
+- `Threads` moved from `FFmpegArg` to the streams, because it only limited the decoders of the first input. Use `output.ImageStream.Threads(4)` for the encoder, `input.ImageStream.Threads(4)` for the decoder.
 - `new Rational()` is gone, use `Rational(num, den)`.
 
 ## Removed

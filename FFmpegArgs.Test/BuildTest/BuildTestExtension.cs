@@ -29,7 +29,6 @@ namespace FFmpegArgs.Test.BuildTest
                 .RecastMedia()
                 .StatsPeriod(TimeSpan.FromSeconds(1))
                 .NoautoConversionFilters()
-                .Threads(1)
                 .VSync(VSyncMethod.auto)
                 ;
 
@@ -57,6 +56,7 @@ namespace FFmpegArgs.Test.BuildTest
                 .Ar(1)
                 .Codec("copy")
                 .GuessLayoutMax(1)
+                .Threads(1)
                 ;
             videoFileInput.ImageStream
                .Codec("copy")
@@ -64,6 +64,7 @@ namespace FFmpegArgs.Test.BuildTest
                .PixFmt(PixFmt.abgr)
                .R(1)
                .S(Size.Empty)
+               .Threads(1)
                ;
             VideoMap videoMap = ffmpegArg.AddVideoInput(videoFileInput);
 
@@ -106,6 +107,7 @@ namespace FFmpegArgs.Test.BuildTest
                 .Maxrate(1)
                 .Minrate(1)
                 .SampleFmt(AVSampleFormat.AV_SAMPLE_FMT_DBL)
+                .Threads(1)
                 ;
 
             videoFileOutput.ImageStream
@@ -123,6 +125,7 @@ namespace FFmpegArgs.Test.BuildTest
                 .Maxrate(1)
                 .Minrate(1)
                 .Pass(1)
+                .Threads(1)
                 .PassLogFile("a")
                 .PixFmt(PixFmt.abgr)
                 .Qblur(1)

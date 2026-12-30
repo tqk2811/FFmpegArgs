@@ -70,6 +70,18 @@
         public static T Delay<T>(this T t, int delay) where T : OutputAVStream, ICodec // (output,per-stream)
             => t.SetOptionRange("-delay", delay, int.MinValue, int.MaxValue);
 
+        /// <summary>
+        /// -threads<br></br>
+        /// Set the number of threads of the encoder (output stream) or the decoder (input stream). 0 lets the codec choose. Codecs without multithreading ignore it.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="t"></param>
+        /// <param name="threads"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidRangeException"></exception>
+        public static T Threads<T>(this T t, int threads) where T : BaseAVStream, ICodec // (input/output,per-stream)
+            => t.SetOptionRange("-threads", threads, 0, int.MaxValue);
+
         //log_level_offset 
 
         //pkt_timebase 

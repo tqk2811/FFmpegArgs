@@ -92,15 +92,6 @@ namespace FFmpegArgs
             => ffmpegArg.SetFlag("-noauto_conversion_filters");
 
         /// <summary>
-        /// Set threads using, default: 0 (auto detect cpu core)
-        /// </summary>
-        /// <param name="ffmpegArg"></param>
-        /// <param name="threads"></param>
-        /// <returns></returns>
-        public static T Threads<T>(this T ffmpegArg, int threads) where T : BaseOption, IFFmpegArg
-            => ffmpegArg.SetOptionRange("-threads", threads, 0, int.MaxValue);
-
-        /// <summary>
         /// Video sync method. For compatibility reasons old values can be specified as numbers. Newly added values will have to be specified as strings always.
         /// </summary>
         /// <typeparam name="T"></typeparam>
