@@ -103,6 +103,9 @@ namespace FFmpegArgs.Executes
                 await exited.Task.ConfigureAwait(false);
                 await stdErrClosed.Task.ConfigureAwait(false);
 #endif
+                // On Windows a killed process already has an exit code, which is all that WaitForExitAsync looks at, while the system
+                // still closes its files. This waits for the process itself: a few ms at most.
+                _process.WaitForExit();
                 _isProcessExited = true;
                 if (stdInTask != null)
                 {
