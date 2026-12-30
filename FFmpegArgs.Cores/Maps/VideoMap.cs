@@ -27,15 +27,15 @@
         /// <exception cref="InvalidOperationException"></exception>
         public VideoMap(IEnumerable<ImageMap> imageMaps, IEnumerable<AudioMap> audioMaps)
         {
-            if (imageMaps == null || imageMaps.Any(x => x == null)) throw new ArgumentNullException(nameof(imageMaps));
-            if (audioMaps == null || audioMaps.Any(x => x == null)) throw new ArgumentNullException(nameof(audioMaps));
-            if (imageMaps.Select(x => x.FilterGraph).Concat(audioMaps.Select(x => x.FilterGraph)).Distinct().Count() != 1)
+            // enumerate once: a lazy sequence may create new filters each time
+            _imageMaps.AddRange(imageMaps ?? throw new ArgumentNullException(nameof(imageMaps)));
+            _audioMaps.AddRange(audioMaps ?? throw new ArgumentNullException(nameof(audioMaps)));
+            if (_imageMaps.Any(x => x == null)) throw new ArgumentNullException(nameof(imageMaps));
+            if (_audioMaps.Any(x => x == null)) throw new ArgumentNullException(nameof(audioMaps));
+            if (_imageMaps.Select(x => x.FilterGraph).Concat(_audioMaps.Select(x => x.FilterGraph)).Distinct().Count() != 1)
             {
                 throw new InvalidOperationException("Map input are not same FilterGraph");
             }
-
-            _imageMaps.AddRange(imageMaps);
-            _audioMaps.AddRange(audioMaps);
         }
     }
 }

@@ -35,6 +35,7 @@
         {
             if (baseMaps.Any(x => x == null)) throw new ArgumentNullException(nameof(baseMaps));
             if (baseMaps.Any(x => !x.IsInput && x.IsMapped)) throw new InvalidOperationException($"Some map to Output was Mapped, map only one-to-one except map from input");
+            if (baseMaps.HasRepeatedMap()) throw new InvalidOperationException("The same map is given twice to Output, map only one-to-one except map from input");
             var filterGraphs = baseMaps.Select(x => x.FilterGraph).Distinct().ToList();
             if (filterGraphs.Count != 1) throw new InvalidOperationException($"Map to Output are not same FilterGraph");
             this.FilterGraph = filterGraphs.First();

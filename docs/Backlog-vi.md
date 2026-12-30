@@ -209,12 +209,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Sửa: `[A-Za-z_][A-Za-z0-9_]*`. Siết token lạ thì phải sửa trước danh sách biến ở `ASelectFilter.cs:22`, `DrawTextFilter.cs:70`, PadOpencl.
 - Ngày ghi: 2026-12-29
 
-### [Vừa] IEnumerable lazy truyền vào VideoOutput bị duyệt 2 lần
-- Vấn đề: `maps.Select(m => m.AvgblurFilter().MapOut)` tạo filter 2 lần rồi ném "are not bind".
-- Vị trí: `FFmpegArgs.Cores/Outputs/VideoOutput.cs:71-74`; cùng mẫu ở `VideoMap.cs:28-38`.
-- Vì sao: Sửa: `ToArray()` một lần.
-- Ngày ghi: 2026-12-29
-
 ### [Vừa] Filter viết tay thiếu input nên không dùng được
 - Vấn đề: `arnndn` khai tên rỗng (luôn ném lỗi). `axcorrelate`, `afir`, `convolve`, `deconvolve`, `xfade_opencl` nhận 1 input trong khi ffmpeg cần 2. `Bm3d.Ref(true)`, `Decimate.Ppsrc(true)`, `ProgramOpencl.Inputs(>1)` không có cách truyền input thứ hai.
 - Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/ArnndnFilter.cs:15`, `FFmpegArgs.Filters.AudioFilters/Filters/AxcorrelateFilter.cs:16`, `FFmpegArgs.Filters.AudioFilters/Filters/AfirFilter.cs:33`, `FFmpegArgs.Filters.VideoFilters/Filters/ConvolveFilter.cs:17`, `FFmpegArgs.Filters.VideoFilters/Filters/DeconvolveFilter.cs:17`, `FFmpegArgs.Filters.OpenCLVideoFilters/Filters/XfadeOpenclFilter.cs:27`, `ProgramOpenclFilter.cs:42`, `FFmpegArgs.Filters.VideoFilters/Filters/Bm3dFilter.cs:88`, `FFmpegArgs.Filters.VideoFilters/Filters/DecimateFilter.cs:54`.
@@ -246,8 +240,8 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] Lỗi nhỏ ở phần lõi và phần chạy
-- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; mất progress khi speed từ 1000x; `IsForceUseScript` khi không có filter báo sai "argument too long"; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
-- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:308-311`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
+- Vấn đề: Mất progress khi speed từ 1000x; `IsForceUseScript` khi không có filter báo sai "argument too long"; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
+- Vị trí: `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:308-311`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
 - Vì sao: Sai trong trường hợp ít gặp.
 - Ngày ghi: 2026-12-29
 

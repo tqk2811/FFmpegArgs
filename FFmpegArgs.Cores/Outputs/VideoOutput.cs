@@ -68,7 +68,17 @@
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
         protected VideoOutput(IEnumerable<ImageMap> imageMaps, IEnumerable<AudioMap> audioMaps)
-            : base(imageMaps.Cast<BaseMap>().Concat(audioMaps).ToArray())
+            : this(
+                  (imageMaps ?? throw new ArgumentNullException(nameof(imageMaps))).ToArray(),
+                  (audioMaps ?? throw new ArgumentNullException(nameof(audioMaps))).ToArray())
+        {
+        }
+
+        /// <summary>
+        /// Takes arrays, because a lazy sequence may create new filters each time it is enumerated.
+        /// </summary>
+        private VideoOutput(ImageMap[] imageMaps, AudioMap[] audioMaps)
+            : base(imageMaps.Concat<BaseMap>(audioMaps).ToArray())
         {
             _imageMaps.AddRange(imageMaps);
             _audioMaps.AddRange(audioMaps);

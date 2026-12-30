@@ -47,6 +47,8 @@
 
             if (mapsIn.Any(x => !x.IsInput && x.IsMapped))
                 throw new InvalidOperationException("Map is only \"one to one\", except input");
+            if (mapsIn.HasRepeatedMap())
+                throw new InvalidOperationException($"The same map is given twice to filter \"{filterName}\", map is only \"one to one\", except input");
 
             this.FilterGraph = filterGraphs.First();
             this.FilterName = filterName;
