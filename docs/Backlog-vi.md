@@ -1,15 +1,5 @@
 # Backlog FFmpegArgs
 
-## Đợt rà sâu 2026-11-30 (theo nhánh dev2.4, commit 2b06b6e)
-
-Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
-
-### [Vừa] Input() sinh thêm một `-i` thứ hai
-- Vấn đề: `Input(path)` đặt option `-i`, trong khi mọi lớp input đã tự phát `-i` của mình, nên lệnh có HAI input: `-i path ... -i <input của lớp>`. Option đứng sau `path` dồn sang input thứ hai, và chỉ số input trong các map (`[0:v:0]`...) lệch.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:41`; nơi dùng duy nhất trong repo là `FFmpegArgs.Test/BuildTest/BuildTestExtension.cs:44`.
-- Vì sao: extension này không có cách dùng đúng. Cần quyết định: bỏ hẳn (hoặc `[Obsolete]`), hay cho nó thay đường dẫn của input.
-- Ngày ghi: 2026-11-30
-
 ## Đợt rà toàn bộ code 2026-12-29 (master sau khi merge dev2.3)
 
 Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.

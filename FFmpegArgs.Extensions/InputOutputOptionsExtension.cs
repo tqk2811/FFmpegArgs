@@ -31,17 +31,6 @@ namespace FFmpegArgs
             => t.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>
-        /// -i<br>
-        /// </br>input file url
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="t"></param>
-        /// <param name="input"></param>
-        /// <returns></returns>
-        public static T Input<T>(this T t, string input) where T : BaseInput
-            => t.SetOption("-i", input);
-
-        /// <summary>
         /// Set number of times input stream shall be looped. Loop 0 means no loop, loop -1 means infinite loop.
         /// </summary>
         /// <typeparam name="T"></typeparam>

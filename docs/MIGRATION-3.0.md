@@ -42,6 +42,8 @@ Rebuild your project first: the compiler reports the renamed and removed members
 
 Options that ffmpeg does not have: `LogToDbg` (AMF), `FrameNumber`, `CodecTag`, `HasBFrames`, `BlockAlign`, `RcOverrideCount`, `SliceCount`, `BitsPerCodedSample`, `AdynamicequalizerFilter.Knee`/`Slew`, `BufferFilter.SwsParam`, the resampler channel counts (use the channel layout setters), `AV_SAMPLE_FMT_NONE`, `AV_SAMPLE_FMT_NB`.
 
+`Input(path)` on inputs: it wrote a second `-i` before the one of the input itself, which shifted the stream indexes. Pass the path to the constructor, such as `new VideoFileInput(path)`.
+
 ## Obsolete
 
 - `VSync` and `Top`: removed in ffmpeg 9.0. Use `FpsMode` and the `setfield` filter.

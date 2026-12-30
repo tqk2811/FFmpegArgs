@@ -3,16 +3,6 @@
     [TestClass]
     public class InputOutputOptionsTest
     {
-        [DataTestMethod]
-        [DataRow("video.mp4")]
-        [DataRow("C:\\My Videos\\a b.mp4")]
-        public void Input_KeepsRawValue(string path)
-        {
-            VideoFileInput input = new VideoFileInput("main.mp4").Input(path);
-
-            Assert.AreEqual(path, input.Options["-i"]);
-        }
-
         [TestMethod]
         public void Timestamp_KeepsRawValue()
         {

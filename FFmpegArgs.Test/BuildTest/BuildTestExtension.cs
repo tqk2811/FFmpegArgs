@@ -41,7 +41,6 @@ namespace FFmpegArgs.Test.BuildTest
                 .Dn()
                 .Duration(TimeSpan.Zero)
                 .Format(DemuxingFileFormat.aac).F(DemuxingFileFormat.aac)
-                .Input("abc")
                 .ItsOffset(TimeSpan.Zero)
                 .Ss(TimeSpan.Zero)
                 .SsEof(TimeSpan.Zero)
