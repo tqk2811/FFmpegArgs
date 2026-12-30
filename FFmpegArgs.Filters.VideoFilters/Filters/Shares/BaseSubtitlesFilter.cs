@@ -69,24 +69,24 @@
         public static T Alpha<T>(this T t, bool alpha) where T : BaseSubtitlesFilter
           => t.SetOption("alpha", alpha.ToFFmpegFlag());
         /// <summary>
-        /// Override default style or script info parameters of the subtitles.<br>
+        /// Override default style or script info parameters of the subtitles. Only the subtitles filter has this option.<br>
         /// </br> It accepts a string containing ASS style format KEY=VALUE couples separated by ",".
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="force_style"></param>
         /// <returns></returns>
-        public static T ForceStyle<T>(this T t, string force_style) where T : BaseSubtitlesFilter
+        public static T ForceStyle<T>(this T t, string force_style) where T : SubtitlesFilter
           => t.SetOption("force_style", force_style);
         /// <summary>
-        /// Override default style or script info parameters of the subtitles.<br>
+        /// Override default style or script info parameters of the subtitles. Only the subtitles filter has this option.<br>
         /// </br> It accepts a string containing ASS style format KEY=VALUE couples separated by ",".
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="force_style"></param>
         /// <returns></returns>
-        public static T ForceStyle<T>(this T t, SubtitleStyleConfig force_style) where T : BaseSubtitlesFilter
+        public static T ForceStyle<T>(this T t, SubtitleStyleConfig force_style) where T : SubtitlesFilter
           => t.SetOption("force_style", force_style);
         /// <summary>
         /// 

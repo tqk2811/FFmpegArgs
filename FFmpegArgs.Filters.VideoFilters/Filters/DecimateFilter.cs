@@ -37,19 +37,19 @@
         public DecimateFilter Scthresh(double scthresh)
             => this.SetOptionRange("scthresh", scthresh, 0, 100);
         /// <summary>
-        /// Set the size of the x and y-axis blocks used during metric calculations. Larger blocks give better noise suppression, but also give worse detection of small movements. Must be a power of two. Default is 32.
+        /// Set the size of the x and y-axis blocks used during metric calculations. Larger blocks give better noise suppression, but also give worse detection of small movements. Must be a power of two from 4 to 512. Default is 32.
         /// </summary>
         /// <param name="blockx"></param>
         /// <returns></returns>
         public DecimateFilter Blockx(int blockx)
-            => this.SetOptionRange("blockx", blockx.EnsureEven(), 0, int.MaxValue);
+            => this.SetOptionRange("blockx", blockx.EnsureEven(), 4, 512);
         /// <summary>
-        /// Set the size of the x and y-axis blocks used during metric calculations. Larger blocks give better noise suppression, but also give worse detection of small movements. Must be a power of two. Default is 32.
+        /// Set the size of the x and y-axis blocks used during metric calculations. Larger blocks give better noise suppression, but also give worse detection of small movements. Must be a power of two from 4 to 512. Default is 32.
         /// </summary>
         /// <param name="blocky"></param>
         /// <returns></returns>
         public DecimateFilter Blocky(int blocky)
-            => this.SetOptionRange("blocky", blocky.EnsureEven(), 0, int.MaxValue);
+            => this.SetOptionRange("blocky", blocky.EnsureEven(), 4, 512);
         /// <summary>
         /// Set whether or not chroma is considered in the metric calculations. Default is 1.
         /// </summary>

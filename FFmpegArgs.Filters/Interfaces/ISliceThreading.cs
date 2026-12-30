@@ -20,6 +20,6 @@
         /// <param name="threads"></param>
         /// <returns></returns>
         public static T Threads<T>(this T t, int threads) where T : BaseOption, IFilter<BaseMap, BaseMap>, ISliceThreading
-            => t.SetOptionRange("threads", threads, -1, int.MaxValue);
+            => t.SetOptionRange("threads", threads, 0, int.MaxValue);
     }
 }

@@ -125,7 +125,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="precision"></param>
         /// <returns></returns>
         public AiirFilter Precision(AiirPrecision precision)
-            => this.SetOption("e", precision.ToString());
+            => this.SetOption("precision", precision.ToString());
 
         /// <summary>
         /// Normalize filter coefficients, by default is enabled. Enabling it will normalize magnitude response at DC to 0dB.

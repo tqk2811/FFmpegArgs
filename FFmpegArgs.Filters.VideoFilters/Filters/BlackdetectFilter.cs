@@ -17,7 +17,7 @@
         /// <param name="duration"></param>
         /// <returns></returns>
         public BlackdetectFilter BlackMinDuration(TimeSpan duration)
-          => this.SetOptionRange("d", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+          => this.SetOptionRange("d", duration.TotalSeconds, 0, DBL_MAX);//the option is a number, "00:00:02" is rejected
         /// <summary>
         /// Set the threshold for considering a picture "black". Express the minimum value for the ratio: nb_black_pixels / nb_pixels <br></br>
         /// for which a picture is considered black. Default value is 0.98.

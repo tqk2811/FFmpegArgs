@@ -30,7 +30,7 @@
         /// <param name="trc"></param>
         /// <returns></returns>
         public ColorspaceFilter Trc(ColorspaceTrc trc)
-          => this.SetOption("str", trc.GetEnumAttribute<NameAttribute>().Name);
+          => this.SetOption("trc", trc.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Specify output color primaries.
         /// </summary>

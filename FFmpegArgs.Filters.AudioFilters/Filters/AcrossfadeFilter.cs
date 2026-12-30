@@ -164,7 +164,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <summary>
         /// no fade; keep audio as-is
         /// </summary>
-        nofad = -1,
+        nofade = -1,
         /// <summary>
         /// linear slope
         /// </summary>

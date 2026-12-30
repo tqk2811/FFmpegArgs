@@ -24,13 +24,12 @@
         public Bm3dFilter Sigma(float sigma)
           => this.SetOptionRange("sigma", sigma, 0, 999.9f);
         /// <summary>
-        /// Set local patch size. This sets dimensions in 2D.<br>
-        /// </br>..FV....... set log2(size) of local patch (from 4 to 6) (default 4)
+        /// Set local patch size. This sets dimensions in 2D. (from 8 to 64) (default 16)
         /// </summary>
         /// <param name="block"></param>
         /// <returns></returns>
         public Bm3dFilter Block(int block)
-          => this.SetOptionRange("block", block, 4, 6);
+          => this.SetOptionRange("block", block, 8, 64);
         /// <summary>
         /// Set sliding step for processing blocks. Default value is 4. Allowed range is from 1 to 64.<br>
         /// </br> Smaller values allows processing more reference blocks and is slower.

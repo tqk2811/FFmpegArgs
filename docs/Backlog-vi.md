@@ -72,34 +72,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: header ghi `-rc_mode (from -1 to 3)`; sửa max thành 3.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] BufferFilter.Height ghi vào option "width"
-
-- Vấn đề: `Height(int height)` gọi `SetOptionRange("width", height, ...)`, nên giá trị height ghi đè lên width và option height không bao giờ được đặt.
-- Vị trí: `FFmpegArgs.Filters.VideoSources/Filters/BufferFilter.cs:39`
-- Vì sao: lỗi chép-dán, khiến buffer source nhận sai kích thước. Sửa: đổi thành `"height"`.
-- Ngày ghi: 2026-11-30
-
-### [Vừa] DilationOpenclFilter.Threshold2 ghi vào "threshold0"
-
-- Vấn đề: `Threshold2` gọi `SetOptionRange("threshold0", threshold2, ...)`, nên đè lên threshold0 còn threshold2 không được đặt. ErosionOpenclFilter cùng chỗ thì đúng.
-- Vị trí: `FFmpegArgs.Filters.OpenCLVideoFilters/Filters/DilationOpenclFilter.cs:40`
-- Vì sao: lỗi chép-dán. Sửa: đổi thành `"threshold2"`.
-- Ngày ghi: 2026-11-30
-
-### [Vừa] AdynamicequalizerFilter.Range ghi vào option "attack"
-
-- Vấn đề: `Range(double attack)` gọi `SetOptionRange("attack", attack, 0, 200)`. Doc comment là "max allowed cut/boost" tức option `range` của FFmpeg, vậy mà code lại đặt attack (giá trị tới 200 ms) và không bao giờ đặt range.
-- Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/AdynamicequalizerFilter.cs:117-118`
-- Vì sao: lỗi chép-dán từ hàm Attack. Sửa: đổi option và tên tham số thành `"range"`.
-- Ngày ghi: 2026-11-30
-
-### [Vừa] ColorspaceFilter.Trc ghi vào option "str"
-
-- Vấn đề: `Trc(...)` đặt option `"str"`, trong khi option output transfer của filter colorspace tên là `trc`. Option `str` không tồn tại nên FFmpeg báo lỗi "Option not found".
-- Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/ColorspaceFilter.cs:33`
-- Vì sao: gõ nhầm tên. Sửa: đổi thành `"trc"`.
-- Ngày ghi: 2026-11-30
-
 ### [Vừa] AiirFilter.Channel chặn khoảng 0..1 thay vì 0..1024
 
 - Vấn đề: doc ghi "(from 0 to 1024)", còn code gọi `SetOptionRange("channel", channel, 0, 1)`, nên mọi kênh lớn hơn 1 bị ném exception.
@@ -171,13 +143,6 @@ Ghi chú đã kiểm, không phải lỗi: định dạng số qua `SetOption(ob
 - Vì sao: bước kiểm tra phía C# không chặn được giá trị sai. Sửa: chỉnh min theo doc (1 và 0.1).
 - Ngày ghi: 2026-11-30
 
-### [Thấp] Thiếu test chặn lỗi tên option chép-dán
-
-- Vấn đề: không có test nào đối chiếu tên option mà các setter sinh ra, nên các lỗi chép-dán ở trên lọt qua.
-- Vị trí: `FFmpegArgs.Test`
-- Vì sao: thêm test đơn giản cho từng setter (gọi setter rồi assert chuỗi `name=value` sinh ra), hoặc test reflection so tên method với key option.
-- Ngày ghi: 2026-11-30
-
 ### [Thấp] `<int>` có hằng con bị ép sang enum, mất khả năng truyền số
 
 - Vấn đề: hễ `<int>` có dòng con là sinh enum và method chỉ nhận enum; với option mà hằng chỉ là giá trị đặc biệt (vd `-1 auto`) thì không truyền được số khác trong range. Range `from..to` cũng bị bỏ.
@@ -238,12 +203,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vấn đề: `maps.Select(m => m.AvgblurFilter().MapOut)` tạo filter 2 lần rồi ném "are not bind".
 - Vị trí: `FFmpegArgs.Cores/Outputs/VideoOutput.cs:71-74`; cùng mẫu ở `VideoMap.cs:28-38`.
 - Vì sao: Sửa: `ToArray()` một lần.
-- Ngày ghi: 2026-12-29
-
-### [Vừa] Filter viết tay sai tên option hoặc giá trị
-- Vấn đề: Codecview `mf`→`mv`, `_if/_pf/_bf`→`if/pf/bf`; Chromashift `_warp`→`_wrap`; Acrossfade `nofad`→`nofade`; Adynamicequalizer mode `cut/boost`→`cutbelow/cutabove/boostbelow/boostabove`, `knee`/`slew` đã bị bỏ; Blackdetect `d` phải là số giây; Bm3d `block` 4..6→8..64; Buffer `sws_param` đã bị bỏ; `ForceStyle` không có ở `ass`; resampler `icl/ocl`→`ichl/ochl`, `ich/och/uch` đã bị bỏ, `cheby` là boolean.
-- Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/CodecviewFilter.cs:19`, `:40`, `FFmpegArgs.Filters.VideoFilters/Filters/ChromashiftFilter.cs:65`, `FFmpegArgs.Filters.AudioFilters/Filters/AcrossfadeFilter.cs:167`, `FFmpegArgs.Filters.AudioFilters/Filters/AdynamicequalizerFilter.cs:94`, `:126`, `:134`, `FFmpegArgs.Filters.VideoFilters/Filters/BlackdetectFilter.cs:20`, `FFmpegArgs.Filters.VideoFilters/Filters/Bm3dFilter.cs:28`, `FFmpegArgs.Filters.VideoSources/Filters/BufferFilter.cs:75`, `FFmpegArgs.Filters.VideoFilters/Filters/Shares/BaseSubtitlesFilter.cs:80`, `:90`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:19-29`, `:59-64`, `:144`.
-- Vì sao: ffmpeg 8.0.1 từ chối lệnh.
 - Ngày ghi: 2026-12-29
 
 ### [Vừa] Encoder phát giá trị không còn đúng với ffmpeg 8
@@ -425,8 +384,8 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] XML doc sai hoặc thiếu
-- Vấn đề: `SetOption(key, Size)` ghi `throwIfDuplicate` mặc định true, thật là false; `Acodec` ghi "et the audio codec"; `DitherScale` chép nhầm doc số kênh; `InChannelLayout`/`OutChannelLayout` dùng chung doc; `VSyncMethod.auto` ghi "between 1 and 2"; `LogLevel` và phần lớn lớp ở Cores/Inputs/Outputs có summary rỗng; nhiều hàm video không ghi tên option CLI; vài doc công khai là tiếng Việt không dấu.
-- Vị trí: `FFmpegArgs.Cores/BaseOption.cs:91`, `FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:43`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:57-64`, `:95`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:165`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:22`, `FFmpegArgs.Cores/Filters/FilterGraph.cs:22`.
+- Vấn đề: `SetOption(key, Size)` ghi `throwIfDuplicate` mặc định true, thật là false; `Acodec` ghi "et the audio codec"; `VSyncMethod.auto` ghi "between 1 and 2"; `LogLevel` và phần lớn lớp ở Cores/Inputs/Outputs có summary rỗng; nhiều hàm video không ghi tên option CLI; vài doc công khai là tiếng Việt không dấu.
+- Vị trí: `FFmpegArgs.Cores/BaseOption.cs:91`, `FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:43`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:165`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:22`, `FFmpegArgs.Cores/Filters/FilterGraph.cs:22`.
 - Vì sao: doc này hiện trong IntelliSense của người dùng package.
 - Ngày ghi: 2026-12-30
 
@@ -437,8 +396,8 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Range và kiểu lệch ffmpeg ở phần viết tay
-- Vấn đề: để lọt giá trị ffmpeg từ chối: `FilterThreads(-1)`, `Ar(-1)`, `FrameSize(-1)`, `StatsPeriod(0)`, `B(-5)`, `Bufsize` trên INT_MAX, `Threads(-1)` của filter; `AVSampleFormat.AV_SAMPLE_FMT_NB`/`_NONE` không phải format dùng được. Resampler: `CenterMixLevel`/`SurroundMixLevel`/`LfeMixLevel` nhận `int` và `DitherScale` nhận `bool` trong khi ffmpeg dùng float; `PhaseShift` 0..30 (thật 0..24); `FirstPts` cấm số âm.
-- Vị trí: `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:79`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:83`, `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/AudioCodecOptionsExtension.cs:64`, `:96`, `CodecOptionsExtension.cs:45-52`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`, `:64`, `FFmpegArgs.Filters/Interfaces/ISliceThreading.cs:22`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:68-153`.
+- Vấn đề: để lọt giá trị ffmpeg từ chối: `FilterThreads(-1)`, `Ar(-1)`, `FrameSize(-1)`, `StatsPeriod(0)`, `B(-5)`, `Bufsize` trên INT_MAX; `AVSampleFormat.AV_SAMPLE_FMT_NB`/`_NONE` không phải format dùng được.
+- Vị trí: `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:79`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:83`, `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/AudioCodecOptionsExtension.cs:64`, `:96`, `CodecOptionsExtension.cs:45-52`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`, `:64`.
 - Vì sao: lỗi chỉ lộ khi chạy ffmpeg. Lấy range theo `ffmpeg -h full`.
 - Ngày ghi: 2026-12-30
 

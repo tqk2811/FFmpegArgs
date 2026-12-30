@@ -85,13 +85,6 @@ namespace FFmpegArgs.Filters.AudioFilters
         public AdynamicequalizerFilter Release(double release)
           => this.SetOptionRange("release", release, 1, 2000);
 
-        /// <summary>
-        /// Curve the sharp knee around the detection threshold to calculate equalization gain more softly. Default is 1. Allowed range is between 0 and 8.
-        /// </summary>
-        /// <param name="knee"></param>
-        /// <returns></returns>
-        public AdynamicequalizerFilter Knee(double knee)
-          => this.SetOptionRange("knee", knee, 0, 8);
 
         /// <summary>
         /// Set the ratio by which the equalization gain is raised. Default is 1. Allowed range is between 1 and 20.
@@ -110,20 +103,13 @@ namespace FFmpegArgs.Filters.AudioFilters
           => this.SetOptionRange("makeup", makeup, 0, 30);
 
         /// <summary>
-        /// Set the max allowed cut/boost amount in dB. Default is 0. Allowed range is from 0 to 200.
+        /// Set the max allowed cut/boost amount in dB. Default is 50. Allowed range is from 1 to 2000.
         /// </summary>
-        /// <param name="attack"></param>
+        /// <param name="range"></param>
         /// <returns></returns>
-        public AdynamicequalizerFilter Range(double attack)
-          => this.SetOptionRange("attack", attack, 0, 200);
+        public AdynamicequalizerFilter Range(double range)
+          => this.SetOptionRange("range", range, 1, 2000);
 
-        /// <summary>
-        /// Set the slew factor. Default is 1. Allowed range is from 1 to 200.
-        /// </summary>
-        /// <param name="slew"></param>
-        /// <returns></returns>
-        public AdynamicequalizerFilter Slew(double slew)
-          => this.SetOptionRange("slew", slew, 1, 200);
 
         /// <summary>
         /// Set the mode of filter operation
@@ -148,9 +134,26 @@ namespace FFmpegArgs.Filters.AudioFilters
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public enum AdynamicequalizerMode
     {
+        /// <summary>
+        /// Output only isolated bandpass signal.
+        /// </summary>
         [Name("listen")] Listen,
-        [Name("cut")] Cut,
-        [Name("boost")] Boost,
+        /// <summary>
+        /// Cut frequencies below detection threshold.
+        /// </summary>
+        [Name("cutbelow")] CutBelow,
+        /// <summary>
+        /// Cut frequencies above detection threshold.
+        /// </summary>
+        [Name("cutabove")] CutAbove,
+        /// <summary>
+        /// Boost frequencies below detection threshold.
+        /// </summary>
+        [Name("boostbelow")] BoostBelow,
+        /// <summary>
+        /// Boost frequencies above detection threshold.
+        /// </summary>
+        [Name("boostabove")] BoostAbove,
     }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
 }

@@ -38,7 +38,7 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
         /// <param name="threshold2"></param>
         /// <returns></returns>
         public DilationOpenclFilter Threshold2(float threshold2)
-            => this.SetOptionRange("threshold0", threshold2, 0, 65535);
+            => this.SetOptionRange("threshold2", threshold2, 0, 65535);
         /// <summary>
         /// Limit the maximum change for each plane. Range is [0, 65535] and default value is 65535. If 0, plane will remain unchanged.
         /// </summary>

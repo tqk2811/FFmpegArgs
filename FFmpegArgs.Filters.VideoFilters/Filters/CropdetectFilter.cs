@@ -49,7 +49,7 @@
         /// <param name="reset"></param>
         /// <returns></returns>
         public CropdetectFilter ResetCount(int reset)
-            => this.SetOptionRange("reset", reset, 0, int.MaxValue);
+            => this.SetOptionRange("reset_count", reset, 0, int.MaxValue);
     }
     public static class CropdetectFilterExtensions
     {

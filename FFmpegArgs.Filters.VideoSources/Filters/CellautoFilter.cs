@@ -90,7 +90,7 @@
         /// <param name="flag"></param>
         /// <returns></returns>
         public CellautoFilter StartFull(bool flag)
-          => this.SetOption("full", flag.ToFFmpegFlag());
+          => this.SetOption("start_full", flag.ToFFmpegFlag());
         /// <summary>
         /// If set to 1, stitch the left and right row edges together. This is the default behavior, for disabling set the value to 0.
         /// </summary>

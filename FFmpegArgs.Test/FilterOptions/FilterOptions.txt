@@ -874,7 +874,8 @@ F	convolution	video	video	timeline,slice
 	2mode	int	0	2	square=0,row=1,column=2
 	3mode	int	0	2	square=0,row=1,column=2
 F	convolution_opencl	video	video	-
-	0m|1m	string
+	0m	string
+	1m	string
 	2m	string
 	3m	string
 	0rdiv	float	0	INT_MAX

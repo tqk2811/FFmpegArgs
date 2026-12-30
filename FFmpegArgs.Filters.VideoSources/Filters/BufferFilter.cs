@@ -37,7 +37,7 @@
         /// <param name="height"></param>
         /// <returns></returns>
         public BufferFilter Height(int height)
-          => this.SetOptionRange("width", height, 0, int.MaxValue);
+          => this.SetOptionRange("height", height, 0, int.MaxValue);
         /// <summary>
         /// A string representing the pixel format of the buffered video frames. It may be a number corresponding to a pixel format, or a pixel format name.
         /// </summary>
@@ -67,12 +67,6 @@
         /// <returns></returns>
         public BufferFilter Sar(Rational sar)
           => this.SetOption("sar", sar.Check(0, DBL_MAX));
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public BufferFilter SwsParam(string sws_param)
-          => this.SetOption("sws_param", sws_param);
     }
     /// <summary>
     /// 
