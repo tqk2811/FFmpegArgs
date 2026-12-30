@@ -8,6 +8,8 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [2.3.0]
 
+- *(refactor)* **(options)** Move FpsMode and OutputVStreamTop to their own files
+- *(docs)* Update changelog
 - *(docs)* Move .docs and .other into docs
 - *(docs)* **(options)** Mark long option names as aliases of the CLI names
 - *(refactor)* **(options)** Rename FrameRateMode to FpsMode and HardwareAccel to Hwaccel
