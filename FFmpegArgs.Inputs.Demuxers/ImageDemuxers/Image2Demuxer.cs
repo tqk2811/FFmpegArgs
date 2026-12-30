@@ -51,10 +51,8 @@ namespace FFmpegArgs.Inputs.Demuxers
     {
         /// <summary>Select a sequence of files numbered by a printf-style pattern (e.g. img-%03d.png).</summary>
         sequence,
-        /// <summary>Select all files matching a glob pattern (e.g. *.png).</summary>
+        /// <summary>Select all files matching a glob pattern (e.g. *.png). Not supported by the Windows builds of ffmpeg.</summary>
         glob,
-        /// <summary>Try glob first, then fall back to sequence (deprecated in newer ffmpeg).</summary>
-        glob_sequence,
         /// <summary>The pattern is treated as a single literal file name.</summary>
         none,
     }

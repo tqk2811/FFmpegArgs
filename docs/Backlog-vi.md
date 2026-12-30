@@ -40,12 +40,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: extension này không có cách dùng đúng. Cần quyết định: bỏ hẳn (hoặc `[Obsolete]`), hay cho nó thay đường dẫn của input.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] ConcatDemuxer: tham số safe bị đảo nghĩa
-- Vấn đề: `if (safe) result.SetOption("-safe", "0");` mặc định `safe = true` lại TẮT chế độ safe của demuxer concat (`-safe 0` cho phép mọi đường dẫn), còn `safe=false` thì giữ mặc định safe=1 của ffmpeg.
-- Vị trí: `FFmpegArgs.Inputs/VideoFilesConcatInput.cs:26`, `FFmpegArgs.Inputs/ImageFilesConcatInput.cs:31`.
-- Vì sao: ngược với tên tham số; người gọi đặt `safe:false` để dùng đường dẫn tuyệt đối lại bị ffmpeg từ chối "Unsafe file name". Sửa: `SetOption("-safe", safe ? "1" : "0")` hoặc đổi tên tham số.
-- Ngày ghi: 2026-11-30
-
 ### [Vừa] TimeSpan từ 1 ngày trở lên format thành "d.hh:mm:ss" mà ffmpeg không parse được, và range cấm giá trị âm
 - Vấn đề: `SetOptionRange(TimeSpan)` -> `SetOption(object)` -> `TimeSpan.ToString(null, Invariant)` ("c") cho ra `1.02:00:00` khi từ 24h trở lên; ffmpeg (`av_parse_time`) cần `HH:MM:SS` (giờ được > 24) hoặc số giây. Range cho phép tới `TimeSpan.MaxValue`. Ở filter sinh tự động, option `<duration>` còn bị cứng range `TimeSpan.Zero..TimeSpan.MaxValue`, bỏ qua range thật và chặn duration âm hợp lệ (vd default -0.000001, trim start/end timestamp âm).
 - Vị trí: `FFmpegArgs.Cores/BaseOption.cs:136-138` và `FFmpegArgs.Cores/BaseOption.cs:299-314` (dùng bởi `-t`, `-ss`, `-to`, `-itsoffset`... ở `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`); bộ sinh `Autogens/Filter/FilterFunctionGen.cs:93-109`, 53 chỗ dùng, vd `FFmpegArgs.Filters.Generated/Gen/TrimFilterGen.g.cs:16`.
@@ -356,18 +350,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: doc ghi "Window default: 32766" nhưng mặc định luôn là -1. Đã chạy thử 8000 filter với cấu hình mặc định: `Win32Exception: The filename or extension is too long`. Khi có đặt giới hạn thì phép đếm bỏ qua dấu cách và dấu nháy nên đếm thiếu.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:51-64`, `FFmpegArgs.Executes/FFmpegRender.cs:256`; cùng doc ở `FFplayArgs/FFplayRenderConfig.cs:60-73`.
 - Vì sao: code không làm như doc. Sửa: mặc định 32766 trên Windows, đo độ dài sau khi escape.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] Image2PatternType.glob_sequence không còn trong ffmpeg 9.0
-- Vấn đề: dump 9.0 chỉ còn `glob`, `sequence`, `none`; enum chưa `[Obsolete]`.
-- Vị trí: `FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs:57`.
-- Vì sao: enum chưa có trong tag phát hành nào (mới nhất v2.2.0), nên bỏ hẳn trước bản phát hành kế tiếp thì chưa phải breaking change.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] FromFilesSearch("*.png") không chạy như doc
-- Vấn đề: doc lấy ví dụ `*.png` nhưng dòng đặt `-pattern_type glob` bị comment, nên hàm chỉ truyền thẳng chuỗi như một tên file. Trên Windows ffmpeg không hỗ trợ glob; Linux chưa chạy thử.
-- Vị trí: `FFmpegArgs.Inputs/ImageFilesConcatInput.cs:43`, `FFmpegArgs.Inputs/VideoFilesConcatInput.cs:39`.
-- Vì sao: ví dụ trong doc không dùng được. Sửa: tự đặt `-f image2 -pattern_type glob` khi mẫu có `*`/`?`, hoặc bỏ ví dụ. Tên cũng gây hiểu nhầm vì không liên quan concat, đề xuất `FromPattern`.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option output và per-stream hay dùng
