@@ -91,7 +91,7 @@ using FFmpegArgs.Codec.Encoders.Audios;
 audioOutputStream.Aac_Codec(e => e.AacCoder(Aac_Coder.fast).AacTns(true));
 // -> -c:a:0 aac -aac_coder:a:0 1 ...
 
-audioOutputStream.Libopus_Codec(e => e.Fec(true).PacketLoss(10));
+audioOutputStream.Opus_libopus_Codec(e => e.Fec(true).PacketLoss(10));
 audioOutputStream.Flac_Codec(e => e.MinPartitionOrder(0).MaxPartitionOrder(8));
 ```
 
@@ -106,8 +106,8 @@ imageOutputStream.Hevc_nvenc_Codec(e => e
     .Rc(Hevc_nvenc_RateControl.vbr));
 // -> -c:v:0 hevc_nvenc -preset p5 -tune hq -rc vbr
 ```
-Also available: `Av1_nvenc/amf/qsv/vaapi`, `Hevc_amf/mf/qsv/vaapi`, `H264_*`, software `IH264_libx264`,
-`IHevc_libx265`, `ILibaomAv1`, `Librav1e`.
+Also available: `Av1_nvenc/amf/qsv/vaapi`, `Hevc_amf/mf/qsv/vaapi`, `H264_*`, software `H264_libx264`,
+`Hevc_libx265`, `Av1_libaom`, `Av1_librav1e`.
 
 ## Muxer / demuxer options
 

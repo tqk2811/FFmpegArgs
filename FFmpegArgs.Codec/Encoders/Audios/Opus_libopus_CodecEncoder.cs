@@ -23,61 +23,61 @@ namespace FFmpegArgs.Codec.Encoders.Audios
     /// <summary>
     /// libopus Opus
     /// </summary>
-    public class Libopus_CodecEncoder : BaseAudioCodecEncoder
+    public class Opus_libopus_CodecEncoder : BaseAudioCodecEncoder
     {
         /// <summary>
         ///
         /// </summary>
         /// <param name="stream"></param>
-        public Libopus_CodecEncoder(AudioOutputAVStream stream) : base("libopus", stream)
+        public Opus_libopus_CodecEncoder(AudioOutputAVStream stream) : base("libopus", stream)
         {
         }
 
         /// <summary>
         /// Intended application type (from 2048 to 2051) (default audio)
         /// </summary>
-        public Libopus_CodecEncoder Application(Libopus_Application application)
+        public Opus_libopus_CodecEncoder Application(Opus_libopus_Application application)
             => this.SetOptionRange("-application", (int)application, 2048, 2051);
 
         /// <summary>
         /// Duration of a frame in milliseconds (from 2.5 to 120) (default 20)
         /// </summary>
-        public Libopus_CodecEncoder FrameDuration(float frame_duration)
+        public Opus_libopus_CodecEncoder FrameDuration(float frame_duration)
             => this.SetOptionRange("-frame_duration", frame_duration, 2.5f, 120);
 
         /// <summary>
         /// Expected packet loss percentage (from 0 to 100) (default 0)
         /// </summary>
-        public Libopus_CodecEncoder PacketLoss(int packet_loss)
+        public Opus_libopus_CodecEncoder PacketLoss(int packet_loss)
             => this.SetOptionRange("-packet_loss", packet_loss, 0, 100);
 
         /// <summary>
         /// Enable inband FEC. Expected packet loss must be non-zero (default false)
         /// </summary>
-        public Libopus_CodecEncoder Fec(bool fec)
+        public Opus_libopus_CodecEncoder Fec(bool fec)
             => this.SetOption("-fec", fec.ToFFmpegFlag());
 
         /// <summary>
         /// Variable bit rate mode (from 0 to 2) (default on)
         /// </summary>
-        public Libopus_CodecEncoder Vbr(Libopus_Vbr vbr)
+        public Opus_libopus_CodecEncoder Vbr(Opus_libopus_Vbr vbr)
             => this.SetOptionRange("-vbr", (int)vbr, 0, 2);
 
         /// <summary>
         /// Channel Mapping Family (from -1 to 255) (default -1)
         /// </summary>
-        public Libopus_CodecEncoder MappingFamily(int mapping_family)
+        public Opus_libopus_CodecEncoder MappingFamily(int mapping_family)
             => this.SetOptionRange("-mapping_family", mapping_family, -1, 255);
 
         /// <summary>
         /// Apply intensity stereo phase inversion (default true)
         /// </summary>
-        public Libopus_CodecEncoder ApplyPhaseInv(bool apply_phase_inv)
+        public Opus_libopus_CodecEncoder ApplyPhaseInv(bool apply_phase_inv)
             => this.SetOption("-apply_phase_inv", apply_phase_inv.ToFFmpegFlag());
     }
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-    public enum Libopus_Application
+    public enum Opus_libopus_Application
     {
         /// <summary>Favor improved speech intelligibility</summary>
         voip = 2048,
@@ -86,7 +86,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// <summary>Restrict to only the lowest delay modes, disable voice-optimized modes</summary>
         lowdelay = 2051,
     }
-    public enum Libopus_Vbr
+    public enum Opus_libopus_Vbr
     {
         /// <summary>Use constant bit rate</summary>
         off = 0,
@@ -102,14 +102,14 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// <summary>
         /// libopus Opus encoder.
         /// </summary>
-        public static Libopus_CodecEncoder Libopus_Codec(this AudioOutputAVStream stream)
-            => new Libopus_CodecEncoder(stream);
+        public static Opus_libopus_CodecEncoder Opus_libopus_Codec(this AudioOutputAVStream stream)
+            => new Opus_libopus_CodecEncoder(stream);
         /// <summary>
         /// libopus Opus encoder.
         /// </summary>
-        public static T Libopus_Codec<T>(this T stream, Action<Libopus_CodecEncoder> action) where T : AudioOutputAVStream
+        public static T Opus_libopus_Codec<T>(this T stream, Action<Opus_libopus_CodecEncoder> action) where T : AudioOutputAVStream
         {
-            action.Invoke(stream.Libopus_Codec());
+            action.Invoke(stream.Opus_libopus_Codec());
             return stream;
         }
     }

@@ -16,44 +16,44 @@ namespace FFmpegArgs.Codec.Encoders.Audios
     /// <summary>
     /// libmp3lame MP3 (MPEG audio layer 3)
     /// </summary>
-    public class Libmp3lame_CodecEncoder : BaseAudioCodecEncoder
+    public class Mp3_libmp3lame_CodecEncoder : BaseAudioCodecEncoder
     {
         /// <summary>
         ///
         /// </summary>
         /// <param name="stream"></param>
-        public Libmp3lame_CodecEncoder(AudioOutputAVStream stream) : base("libmp3lame", stream)
+        public Mp3_libmp3lame_CodecEncoder(AudioOutputAVStream stream) : base("libmp3lame", stream)
         {
         }
 
         /// <summary>
         /// use bit reservoir (default true)
         /// </summary>
-        public Libmp3lame_CodecEncoder Reservoir(bool reservoir)
+        public Mp3_libmp3lame_CodecEncoder Reservoir(bool reservoir)
             => this.SetOption("-reservoir", reservoir.ToFFmpegFlag());
 
         /// <summary>
         /// use joint stereo (default true)
         /// </summary>
-        public Libmp3lame_CodecEncoder JointStereo(bool joint_stereo)
+        public Mp3_libmp3lame_CodecEncoder JointStereo(bool joint_stereo)
             => this.SetOption("-joint_stereo", joint_stereo.ToFFmpegFlag());
 
         /// <summary>
         /// use ABR (default false)
         /// </summary>
-        public Libmp3lame_CodecEncoder Abr(bool abr)
+        public Mp3_libmp3lame_CodecEncoder Abr(bool abr)
             => this.SetOption("-abr", abr.ToFFmpegFlag());
 
         /// <summary>
         /// set copyright flag (default false)
         /// </summary>
-        public Libmp3lame_CodecEncoder Copyright(bool copyright)
+        public Mp3_libmp3lame_CodecEncoder Copyright(bool copyright)
             => this.SetOption("-copyright", copyright.ToFFmpegFlag());
 
         /// <summary>
         /// set original flag (default true)
         /// </summary>
-        public Libmp3lame_CodecEncoder Original(bool original)
+        public Mp3_libmp3lame_CodecEncoder Original(bool original)
             => this.SetOption("-original", original.ToFFmpegFlag());
     }
 
@@ -62,14 +62,14 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// <summary>
         /// libmp3lame MP3 (MPEG audio layer 3) encoder.
         /// </summary>
-        public static Libmp3lame_CodecEncoder Libmp3lame_Codec(this AudioOutputAVStream stream)
-            => new Libmp3lame_CodecEncoder(stream);
+        public static Mp3_libmp3lame_CodecEncoder Mp3_libmp3lame_Codec(this AudioOutputAVStream stream)
+            => new Mp3_libmp3lame_CodecEncoder(stream);
         /// <summary>
         /// libmp3lame MP3 (MPEG audio layer 3) encoder.
         /// </summary>
-        public static T Libmp3lame_Codec<T>(this T stream, Action<Libmp3lame_CodecEncoder> action) where T : AudioOutputAVStream
+        public static T Mp3_libmp3lame_Codec<T>(this T stream, Action<Mp3_libmp3lame_CodecEncoder> action) where T : AudioOutputAVStream
         {
-            action.Invoke(stream.Libmp3lame_Codec());
+            action.Invoke(stream.Mp3_libmp3lame_Codec());
             return stream;
         }
     }

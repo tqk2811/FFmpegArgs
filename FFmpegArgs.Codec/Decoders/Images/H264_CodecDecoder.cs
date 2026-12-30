@@ -12,13 +12,13 @@ namespace FFmpegArgs.Codec.Decoders.Images
     /// (decoders: h264 h264_qsv libopenh264 h264_cuvid)<br/>
     /// (encoders: libx264 libx264rgb libopenh264 h264_amf h264_mf h264_nvenc h264_qsv h264_vaapi)
     /// </summary>
-    public class H264CodecDecoder : BaseImageCodecDecoder
+    public class H264_CodecDecoder : BaseImageCodecDecoder
     {
         /// <summary>
         /// 
         /// </summary>
         /// <param name="stream"></param>
-        public H264CodecDecoder(ImageInputAVStream stream) : base(Codecs.h264, stream)
+        public H264_CodecDecoder(ImageInputAVStream stream) : base(Codecs.h264, stream)
         {
         }
 
@@ -27,7 +27,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
         /// </summary>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public H264CodecDecoder IsAvc(bool flag)
+        public H264_CodecDecoder IsAvc(bool flag)
             => this.SetOption("-is_avc", flag.ToFFmpegFlag());
 
         /// <summary>
@@ -35,7 +35,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
         /// </summary>
         /// <param name="size"></param>
         /// <returns></returns>
-        public H264CodecDecoder NalLengthSize(int size)
+        public H264_CodecDecoder NalLengthSize(int size)
             => this.SetOptionRange("-nal_length_size", size, 0, 4);
 
         /// <summary>
@@ -43,7 +43,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
         /// </summary>
         /// <param name="flag"></param>
         /// <returns></returns>
-        public H264CodecDecoder EnableEr(bool flag)
+        public H264_CodecDecoder EnableEr(bool flag)
             => this.SetOption("-enable_er", flag.ToFFmpegFlag());
 
         /// <summary>
@@ -51,7 +51,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
         /// </summary>
         /// <param name="build"></param>
         /// <returns></returns>
-        public H264CodecDecoder X264Build(int build)
+        public H264_CodecDecoder X264Build(int build)
             => this.SetOptionRange("-x264_build", build, -1, int.MaxValue);
     }
 
@@ -62,11 +62,11 @@ namespace FFmpegArgs.Codec.Decoders.Images
         /// </summary>
         /// <param name="stream"></param>
         /// <returns></returns>
-        public static H264CodecDecoder H264Codec(this ImageInputAVStream stream)
-            => new H264CodecDecoder(stream);
-        public static T H264Codec<T>(this T stream, Action<H264CodecDecoder> action) where T : ImageInputAVStream
+        public static H264_CodecDecoder H264_Codec(this ImageInputAVStream stream)
+            => new H264_CodecDecoder(stream);
+        public static T H264_Codec<T>(this T stream, Action<H264_CodecDecoder> action) where T : ImageInputAVStream
         {
-            action.Invoke(stream.H264Codec());
+            action.Invoke(stream.H264_Codec());
             return stream;
         }
     }

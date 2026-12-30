@@ -65,12 +65,12 @@ namespace FFmpegArgs.Codec.Encoders.Images
     /// <summary>
     /// libx265 H.265/HEVC encoder.
     /// </summary>
-    public class Libx265_CodecEncoder : BaseImageCodecEncoder, IHevc_libx265_Encoder
+    public class Hevc_libx265_CodecEncoder : BaseImageCodecEncoder, IHevc_libx265_Encoder
     {
         /// <summary>
         ///
         /// </summary>
-        public Libx265_CodecEncoder(ImageOutputAVStream stream) : base("libx265", stream)
+        public Hevc_libx265_CodecEncoder(ImageOutputAVStream stream) : base("libx265", stream)
         {
         }
 
@@ -116,11 +116,11 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// libx265 H.265/HEVC encoder.
         /// </summary>
-        public static Libx265_CodecEncoder Libx265_Codec(this ImageOutputAVStream stream)
-            => new Libx265_CodecEncoder(stream);
-        public static T Libx265_Codec<T>(this T stream, Action<Libx265_CodecEncoder> action) where T : ImageOutputAVStream
+        public static Hevc_libx265_CodecEncoder Hevc_libx265_Codec(this ImageOutputAVStream stream)
+            => new Hevc_libx265_CodecEncoder(stream);
+        public static T Hevc_libx265_Codec<T>(this T stream, Action<Hevc_libx265_CodecEncoder> action) where T : ImageOutputAVStream
         {
-            action.Invoke(stream.Libx265_Codec());
+            action.Invoke(stream.Hevc_libx265_Codec());
             return stream;
         }
     }

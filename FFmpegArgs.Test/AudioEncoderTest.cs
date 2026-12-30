@@ -24,7 +24,7 @@ namespace FFmpegArgs.Test
         [TestMethod]
         public void Libmp3lame_SelectsCodec()
         {
-            string args = RenderStreamArgs(s => s.Libmp3lame_Codec());
+            string args = RenderStreamArgs(s => s.Mp3_libmp3lame_Codec());
             StringAssert.Contains(args, "-c:a:0 libmp3lame");
         }
 
@@ -59,14 +59,14 @@ namespace FFmpegArgs.Test
         [TestMethod]
         public void Libopus_SelectsCodec()
         {
-            string args = RenderStreamArgs(s => s.Libopus_Codec());
+            string args = RenderStreamArgs(s => s.Opus_libopus_Codec());
             StringAssert.Contains(args, "-c:a:0 libopus");
         }
 
         [TestMethod]
         public void Libvorbis_SelectsCodec()
         {
-            string args = RenderStreamArgs(s => s.Libvorbis_Codec());
+            string args = RenderStreamArgs(s => s.Vorbis_libvorbis_Codec());
             StringAssert.Contains(args, "-c:a:0 libvorbis");
         }
 
@@ -118,7 +118,7 @@ namespace FFmpegArgs.Test
         public void Libopus_EnumOption_Application()
         {
             // enum with non-zero base value -> -application 2048 (voip)
-            string args = RenderStreamArgs(s => s.Libopus_Codec(c => c.Application(Libopus_Application.voip)));
+            string args = RenderStreamArgs(s => s.Opus_libopus_Codec(c => c.Application(Opus_libopus_Application.voip)));
             StringAssert.Contains(args, "-c:a:0 libopus");
             StringAssert.Contains(args, "-application:a:0 2048");
         }

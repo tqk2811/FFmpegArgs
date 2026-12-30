@@ -58,10 +58,10 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: `-t`/`-ss` và duration filter dài hơn 1 ngày sinh lệnh ffmpeg lỗi; không đặt được giá trị âm. Sửa: format TimeSpan riêng `TotalSeconds.ToString("0.######", Invariant)` hoặc `{(int)TotalHours}:mm:ss.ffffff`, bỏ chặn âm.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] Av1CodecDecoder.OperatingPoint thiếu dấu `-` ở tên option
+### [Vừa] Av1_CodecDecoder.OperatingPoint thiếu dấu `-` ở tên option
 
 - Vấn đề: key là `"operating_point"` thay vì `"-operating_point"`; mọi option khác trong project đều có `-`, nên dòng lệnh sinh ra có token `operating_point 3` mà ffmpeg hiểu thành tên file (lỗi hoặc ghi ra file lạ).
-- Vị trí: `FFmpegArgs.Codec/Decoders/Images/Av1CodecDecoder.cs:25`
+- Vị trí: `FFmpegArgs.Codec/Decoders/Images/Av1_CodecDecoder.cs:25`
 - Vì sao: comment AVOptions ở đầu file ghi `-operating_point`; sửa thành `"-operating_point"` và thêm test dựng args.
 - Ngày ghi: 2026-11-30
 
@@ -144,14 +144,14 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 ### [Thấp] Librav1e tiles/tile-rows/tile-columns chặn ở INT_MAX trong khi option là int64
 
 - Vấn đề: tham số kiểu `int`, max INT_MAX; header ghi `(from -1 to I64_MAX)`. Thực tế không ai cần hơn INT_MAX, nên chỉ lệch về tài liệu.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/Librav1e_CodecEncoder.cs:39`, `:45`, `:51`
+- Vị trí: `FFmpegArgs.Codec/Encoders/Images/Av1_librav1e_CodecEncoder.cs:39`, `:45`, `:51`
 - Vì sao: ghi rõ trong summary, hoặc bỏ qua.
 - Ngày ghi: 2026-11-30
 
 ### [Thấp] Ghép dictionary key=value cho -x264opts/-x264-params/-x265-params/-aom-params/-rav1e-params không escape
 
 - Vấn đề: `string.Join(":", ...$"{Key}={Value}")` không escape `:`/`=`/`,` có trong value (vd đường dẫn `C:\...` của `stats`/`zones`), nên ffmpeg/encoder tách sai cặp.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:368`, `:680`; `FFmpegArgs.Codec/Encoders/Images/IHevc_libx265_Encoder.cs:111`; `FFmpegArgs.Codec/Encoders/Images/ILibaomAv1Encoder.cs:418`; `FFmpegArgs.Codec/Encoders/Images/Librav1e_CodecEncoder.cs:57`
+- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:368`, `:680`; `FFmpegArgs.Codec/Encoders/Images/IHevc_libx265_Encoder.cs:111`; `FFmpegArgs.Codec/Encoders/Images/Av1_libaom_CodecEncoder.cs:418`; `FFmpegArgs.Codec/Encoders/Images/Av1_librav1e_CodecEncoder.cs:57`
 - Vì sao: av_dict_parse_string hỗ trợ escape bằng `\`; escape `:`,`=`,`\` trong key/value (hoặc ném lỗi khi gặp ký tự cấm).
 - Ngày ghi: 2026-11-30
 
@@ -418,12 +418,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: có đường né là overload `Hwaccel(string)`.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Tên lớp encoder/decoder không thống nhất
-- Vấn đề: `Libx265_CodecEncoder`, `H264CodecDecoder` đặt tên khác kiểu so với `H264_libx264_CodecEncoder`. Đổi là breaking change.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IHevc_libx265_Encoder.cs:68`, `FFmpegArgs.Codec/Decoders/Images/H264CodecDecoder.cs`.
-- Vì sao: khó đoán tên lớp từ tên codec của CLI.
-- Ngày ghi: 2026-12-30
-
 ### [Thấp] Tên kiểu dễ hiểu nhầm
 - Vấn đề: họ `Image*` thực ra là stream video (`ImageMap`, `ImageInput` = video không tiếng), `Video*` là video kèm audio; `VideoSizeUtils` là enum tên kích thước chứ không phải lớp tiện ích; `AVSampleFormat` dùng tên hằng C (`AV_SAMPLE_FMT_S16`) trong khi `PixFmt` dùng tên CLI; `FFmpegRenderException.OutputDatas` lệch `FFmpegRenderResult.ErrorDatas`.
 - Vị trí: `FFmpegArgs.Cores/Maps/`, `FFmpegArgs.Cores/Enums/VideoSizeUtils.cs:6`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`, `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:15`.
@@ -443,7 +437,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] API bất đối xứng
-- Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; hàm của `Libx265_CodecEncoder` trả interface nên không nối tiếp `SetOption` được; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
+- Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; hàm của `Hevc_libx265_CodecEncoder` trả interface nên không nối tiếp `SetOption` được; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
 - Vị trí: `FFmpegArgs.Inputs/`, `FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:17`, `:49`, `:74`, `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:95`, `:107`, `FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:649`, `IHevc_libx265_Encoder.cs:78-111`, `FFmpegArgs.Cores/Inputs/VideoInput.cs:17`, `FFmpegArgs.Cores/BaseOption.cs:75`.
 - Vì sao: có ở chỗ này thì người dùng chờ có ở chỗ song song.
 - Ngày ghi: 2026-12-30
@@ -474,6 +468,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 
 ### [Thấp] Thông báo lỗi khó hiểu
 - Vấn đề: `FFmpegRenderException` không có message (nên ghi exit code và vài dòng stderr cuối); `AudioFilterGraphInput` ném `NullReferenceException` ghi nhầm tên `ImageFilterGraphInput`; `GetEnumAttribute` với giá trị enum không khai báo ném `ArgumentNullException: name`; `FFmpegExpression.Check("1,2")` ném "Sequence contains no elements"; các hàm `XxxCodec(stream, Action)` không kiểm `action` null.
-- Vị trí: `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`, `FFmpegArgs.Inputs/AudioFilterGraphInput.cs:45`, `FFmpegArgs.Cores/Attributes/AttributeExtensions.cs:17-19`, `FFmpegArgs.Filters/Expressions/FFmpegExpression.cs:279`, `FFmpegArgs.Codec/Decoders/Images/Av1CodecDecoder.cs:37`.
+- Vị trí: `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`, `FFmpegArgs.Inputs/AudioFilterGraphInput.cs:45`, `FFmpegArgs.Cores/Attributes/AttributeExtensions.cs:17-19`, `FFmpegArgs.Filters/Expressions/FFmpegExpression.cs:279`, `FFmpegArgs.Codec/Decoders/Images/Av1_CodecDecoder.cs:37`.
 - Vì sao: người dùng không biết sai ở đâu.
 - Ngày ghi: 2026-12-30
