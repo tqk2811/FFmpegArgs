@@ -247,8 +247,8 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] Lỗi nhỏ ở phần lõi và phần chạy
-- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; mất progress khi speed từ 1000x; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
-- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/ProcessPipeRunner.cs`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
+- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
+- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Executes/ProcessPipeRunner.cs`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
 - Vì sao: Sai trong trường hợp ít gặp.
 - Ngày ghi: 2026-12-29
 
@@ -416,12 +416,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: đã chạy thử `ImageStreams.First().SetFlag("-copyinkf")` sinh `-copyinkf` thay vì `-copyinkf:v:0`, nên áp cho mọi stream.
 - Vị trí: `FFmpegArgs.Cores/Streams/Outputs/OutputAVStream.cs:31-34`, `FFmpegArgs.Cores/Streams/Inputs/InputAVStream.cs:30-33`.
 - Vì sao: thư viện chưa tự gọi, nhưng sẽ vướng khi thêm `Autorotate`, `Copyinkf`.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] Dòng tiến độ có N/A hoặc thời gian âm bị coi là lỗi
-- Vấn đề: ffmpeg 8 in `time=N/A bitrate=N/A speed=N/A` ở các dòng đầu; `FromProgressString` trả null (đã chạy thử) nên dòng rơi vào `ErrorDatas` và mất cả `Frame`.
-- Vị trí: `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:81-84`.
-- Vì sao: `ErrorDatas` lẫn dòng không phải lỗi. Sửa: nhận `N/A` và dấu âm; về lâu dài đọc `-progress`.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Thông báo lỗi khó hiểu
