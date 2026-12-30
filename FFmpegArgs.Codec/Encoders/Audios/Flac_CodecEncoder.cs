@@ -1,8 +1,4 @@
-/*Encoder flac [FLAC (Free Lossless Audio Codec)]:
-    General capabilities: dr1 delay small
-    Threading capabilities: none
-    Supported sample formats: s16 s32
-FLAC encoder AVOptions:
+/*FLAC encoder AVOptions:
   -lpc_coeff_precision <int>        E...A...... LPC coefficient precision (from 0 to 15) (default 15)
   -lpc_type          <int>        E...A...... LPC algorithm (from -1 to 3) (default -1)
      none            0            E...A......
@@ -52,10 +48,10 @@ namespace FFmpegArgs.Codec.Encoders.Audios
             => this.SetOptionRange("-lpc_coeff_precision", lpc_coeff_precision, 0, 15);
 
         /// <summary>
-        /// LPC algorithm (from -1 to 3) (default -1)
+        /// LPC algorithm (default -1)
         /// </summary>
         public Flac_CodecEncoder LpcType(Flac_LpcType lpc_type)
-            => this.SetOptionRange("-lpc_type", (int)lpc_type, -1, 3);
+            => this.SetOptionEnum("-lpc_type", lpc_type);
 
         /// <summary>
         /// Number of passes to use for Cholesky factorization during LPC analysis (from 1 to INT_MAX) (default 2)
@@ -76,16 +72,16 @@ namespace FFmpegArgs.Codec.Encoders.Audios
             => this.SetOptionRange("-max_partition_order", max_partition_order, -1, 8);
 
         /// <summary>
-        /// Search method for selecting prediction order (from -1 to 5) (default -1)
+        /// Search method for selecting prediction order (default -1)
         /// </summary>
         public Flac_CodecEncoder PredictionOrderMethod(Flac_PredictionOrderMethod prediction_order_method)
-            => this.SetOptionRange("-prediction_order_method", (int)prediction_order_method, -1, 5);
+            => this.SetOptionEnum("-prediction_order_method", prediction_order_method);
 
         /// <summary>
-        /// Stereo decorrelation mode (from -1 to 3) (default auto)
+        /// Stereo decorrelation mode (default auto)
         /// </summary>
         public Flac_CodecEncoder ChMode(Flac_ChMode ch_mode)
-            => this.SetOptionRange("-ch_mode", (int)ch_mode, -1, 3);
+            => this.SetOptionEnum("-ch_mode", ch_mode);
 
         /// <summary>
         /// Calculate rice parameters exactly (default false)
@@ -123,8 +119,11 @@ namespace FFmpegArgs.Codec.Encoders.Audios
     public enum Flac_PredictionOrderMethod
     {
         estimation = 0,
+        [Name("2level")]
         _2level = 1,
+        [Name("4level")]
         _4level = 2,
+        [Name("8level")]
         _8level = 3,
         search = 4,
         log = 5,

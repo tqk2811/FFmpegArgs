@@ -1,8 +1,4 @@
-/*Encoder libvorbis [libvorbis]:
-    General capabilities: dr1 delay small
-    Threading capabilities: none
-    Supported sample formats: fltp
-libvorbis AVOptions:
+/*libvorbis AVOptions:
   -iblock            <double>     E...A...... Sets the impulse block bias (from -15 to 0) (default 0)
 */
 namespace FFmpegArgs.Codec.Encoders.Audios

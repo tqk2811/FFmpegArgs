@@ -1,9 +1,4 @@
-/*Encoder aac [AAC (Advanced Audio Coding)]:
-    General capabilities: dr1 delay small
-    Threading capabilities: none
-    Supported sample rates: 96000 88200 64000 48000 44100 32000 24000 22050 16000 12000 11025 8000 7350
-    Supported sample formats: fltp
-AAC encoder AVOptions:
+/*AAC encoder AVOptions:
   -aac_coder         <int>        E...A...... Coding algorithm (from 0 to 1) (default twoloop)
      twoloop         0            E...A...... Two loop searching method
      fast            1            E...A...... Fast search
@@ -29,10 +24,10 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         }
 
         /// <summary>
-        /// Coding algorithm (from 0 to 1) (default twoloop)
+        /// Coding algorithm (default twoloop)
         /// </summary>
         public Aac_CodecEncoder AacCoder(Aac_Coder aac_coder)
-            => this.SetOptionRange("-aac_coder", (int)aac_coder, 0, 1);
+            => this.SetOptionEnum("-aac_coder", aac_coder);
 
         /// <summary>
         /// Force M/S stereo coding (default auto)

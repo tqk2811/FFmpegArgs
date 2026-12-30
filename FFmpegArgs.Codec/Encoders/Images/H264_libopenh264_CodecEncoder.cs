@@ -45,12 +45,12 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOption("-loopfilter", flag.ToFFmpegFlag());
 
         /// <summary>
-        /// set profile restrictions (from -99 to 65535) (default -99)
+        /// set profile restrictions (default -99)
         /// </summary>
         /// <param name="profile"></param>
         /// <returns></returns>
         public H264_libopenh264_CodecEncoder Profile(H264_libopenh264_Profile profile)
-            => this.SetOption("-profile", (int)profile);
+            => this.SetOptionEnum("-profile", profile);
 
         /// <summary>
         /// set maximum NAL size in bytes (from 0 to INT_MAX) (default 0)
@@ -69,20 +69,20 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOption("-allow_skip_frames", flag.ToFFmpegFlag());
 
         /// <summary>
-        /// Coder type (from -1 to 1) (default default)
+        /// Coder type (default default)
         /// </summary>
         /// <param name="coder"></param>
         /// <returns></returns>
         public H264_libopenh264_CodecEncoder Coder(H264_libopenh264_Coder coder)
-            => this.SetOptionRange("-coder", (int)coder, -1, 1);
+            => this.SetOptionEnum("-coder", coder);
 
         /// <summary>
-        /// Select rate control mode (from -1 to 3) (default quality)
+        /// Select rate control mode (default quality)
         /// </summary>
         /// <param name="rcMode"></param>
         /// <returns></returns>
         public H264_libopenh264_CodecEncoder RcMode(H264_libopenh264_RcMode rcMode)
-            => this.SetOptionRange("-rc_mode", (int)rcMode, -1, 1);
+            => this.SetOptionEnum("-rc_mode", rcMode);
     }
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member

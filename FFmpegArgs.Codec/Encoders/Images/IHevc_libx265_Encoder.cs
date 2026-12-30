@@ -5,9 +5,12 @@
   -preset            <string>     E..V....... set the x265 preset
   -tune              <string>     E..V....... set the x265 tune parameter
   -profile           <string>     E..V....... set the x265 profile
+  -x265-stats        <string>     E..V....... Filename for 2 pass stats
   -udu_sei           <boolean>    E..V....... Use user data unregistered SEI if available (default false)
-  -a53cc             <boolean>    E..V....... Use A53 Closed Captions (if available) (default true)
+  -a53cc             <boolean>    E..V....... Use A53 Closed Captions (if available) (default false)
   -x265-params       <dictionary> E..V....... set the x265 configuration using a :-separated list of key=value parameters
+  -dolbyvision       <boolean>    E..V....... Enable Dolby Vision RPU coding (default auto)
+     auto                         E..V.......
 */
 namespace FFmpegArgs.Codec.Encoders.Images
 {
@@ -76,7 +79,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
 
         /// <inheritdoc/>
         public IHevc_libx265_Encoder Crf(float crf)
-            => this.SetOption("-crf", crf);
+            => this.SetOptionRange("-crf", crf, -1, FLT_MAX);
 
         /// <inheritdoc/>
         public IHevc_libx265_Encoder Qp(int qp)

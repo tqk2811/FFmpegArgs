@@ -9,7 +9,8 @@
      slower          2            E..V.......
      veryslow        1            E..V.......
   -forced_idr        <boolean>    E..V....... Forcing I frames as IDR frames (default false)
-  -low_power         <boolean>    E..V....... enable low power mode (default auto)
+  -low_power         <boolean>    E..V....... enable low power mode(experimental: many limitations by mfx version, BRC modes, etc.) (default auto)
+  -qsv_params        <dictionary> E..V....... Set QSV encoder parameters as key1=value1:key2=value2:...
   -rdo               <int>        E..V....... Enable rate distortion optimization (from -1 to 1) (default -1)
   -max_frame_size    <int>        E..V....... Maximum encoded frame size in bytes (from -1 to INT_MAX) (default -1)
   -max_frame_size_i  <int>        E..V....... Maximum encoded I frame size in bytes (from -1 to INT_MAX) (default -1)
@@ -17,7 +18,7 @@
   -max_slice_size    <int>        E..V....... Maximum encoded slice size in bytes (from -1 to INT_MAX) (default -1)
   -mbbrc             <int>        E..V....... MB level bitrate control (from -1 to 1) (default -1)
   -extbrc            <int>        E..V....... Extended bitrate control (from -1 to 1) (default -1)
-  -p_strategy        <int>        E..V....... Enable P-pyramid: 0-default 1-simple 2-pyramid (from 0 to 2) (default 0)
+  -p_strategy        <int>        E..V....... Enable P-pyramid: 0-default 1-simple 2-pyramid(bf need to be set to 0). (from 0 to 2) (default 0)
   -b_strategy        <int>        E..V....... Strategy to choose between I/P/B-frames (from -1 to 1) (default -1)
   -dblk_idc          <int>        E..V....... This option disable deblocking. It has value in range 0~2. (from 0 to 2) (default 0)
   -low_delay_brc     <boolean>    E..V....... Allow to strictly obey avg frame size (default auto)
@@ -30,14 +31,34 @@
   -adaptive_i        <int>        E..V....... Adaptive I-frame placement (from -1 to 1) (default -1)
   -adaptive_b        <int>        E..V....... Adaptive B-frame placement (from -1 to 1) (default -1)
   -scenario          <int>        E..V....... A hint to encoder about the scenario for the encoding session (from 0 to 8) (default unknown)
+     unknown         0            E..V.......
+     displayremoting 1            E..V.......
+     videoconference 2            E..V.......
+     archive         3            E..V.......
+     livestreaming   4            E..V.......
+     cameracapture   5            E..V.......
+     videosurveillance 6            E..V.......
+     gamestreaming   7            E..V.......
+     remotegaming    8            E..V.......
   -avbr_accuracy     <int>        E..V....... Accuracy of the AVBR ratecontrol (unit of tenth of percent) (from 0 to 65535) (default 0)
   -avbr_convergence  <int>        E..V....... Convergence of the AVBR ratecontrol (unit of 100 frames) (from 0 to 65535) (default 0)
   -skip_frame        <int>        E..V....... Allow frame skipping (from 0 to 3) (default no_skip)
+     no_skip         0            E..V....... Frame skipping is disabled
+     insert_dummy    1            E..V....... Encoder inserts into bitstream frame where all macroblocks are encoded as skipped
+     insert_nothing  2            E..V....... Encoder inserts nothing into bitstream
+     brc_only        3            E..V....... skip_frame metadata indicates the number of missed frames before the current frame
   -dual_gfx          <int>        E..V....... Prefer processing on both iGfx and dGfx simultaneously (from 0 to 2) (default off)
+     off             0            E..V....... Disable HyperEncode mode
+     on              1            E..V....... Enable HyperEncode mode and return error if incompatible parameters during initialization
+     adaptive        2            E..V....... Enable HyperEncode mode or fallback to single GPU if incompatible parameters during initialization
   -idr_interval      <int>        E..V....... Distance (in I-frames) between IDR frames (from -1 to INT_MAX) (default 0)
+     begin_only      -1           E..V....... Output an IDR-frame only at the beginning of the stream
   -load_plugin       <int>        E..V....... A user plugin to load in an internal session (from 0 to 2) (default hevc_hw)
-  -load_plugins      <string>     E..V....... A :-separate list of hexadecimal plugin UIDs to load in an internal session
-  -look_ahead_depth  <int>        E..V....... Depth of look ahead in number frames (from 0 to 100) (default 0)
+     none            0            E..V.......
+     hevc_sw         1            E..V.......
+     hevc_hw         2            E..V.......
+  -load_plugins      <string>     E..V....... A :-separate list of hexadecimal plugin UIDs to load in an internal session (default "")
+  -look_ahead_depth  <int>        E..V....... Depth of look ahead in number frames, available when extbrc option is enabled (from 0 to 100) (default 0)
   -profile           <int>        E..V....... (from 0 to INT_MAX) (default unknown)
      unknown         0            E..V.......
      main            1            E..V.......
@@ -45,20 +66,24 @@
      mainsp          3            E..V.......
      rext            4            E..V.......
      scc             9            E..V.......
-  -tier              <int>        E..V....... Set the encoding tier (from 0 to 256) (default high)
+  -tier              <int>        E..V....... Set the encoding tier (only level >= 4 can support high tier) (from 0 to 256) (default high)
      main            0            E..V.......
      high            256          E..V.......
   -gpb               <boolean>    E..V....... 1: GPB (generalized P/B frame); 0: regular P frame (default true)
   -tile_cols         <int>        E..V....... Number of columns for tiled encoding (from 0 to 65535) (default 0)
   -tile_rows         <int>        E..V....... Number of rows for tiled encoding (from 0 to 65535) (default 0)
-  -recovery_point_sei <int>       E..V....... Insert recovery point SEI messages (from -1 to 1) (default -1)
+  -recovery_point_sei <int>        E..V....... Insert recovery point SEI messages (from -1 to 1) (default -1)
   -aud               <boolean>    E..V....... Insert the Access Unit Delimiter NAL (default false)
   -pic_timing_sei    <boolean>    E..V....... Insert picture timing SEI with pic_struct_syntax element (default true)
   -transform_skip    <int>        E..V....... Turn this option ON to enable transformskip (from -1 to 1) (default -1)
-  -int_ref_type      <int>        E..V....... Intra refresh type (from -1 to 65535) (default -1)
-  -int_ref_cycle_size <int>       E..V....... Number of frames in the intra refresh cycle (from -1 to 65535) (default -1)
+  -int_ref_type      <int>        E..V....... Intra refresh type. B frames should be set to 0 (from -1 to 65535) (default -1)
+     none            0            E..V.......
+     vertical        1            E..V.......
+     horizontal      2            E..V.......
+     slice           3            E..V.......
+  -int_ref_cycle_size <int>        E..V....... Number of frames in the intra refresh cycle (from -1 to 65535) (default -1)
   -int_ref_qp_delta  <int>        E..V....... QP difference for the refresh MBs (from -32768 to 32767) (default -32768)
-  -int_ref_cycle_dist <int>       E..V....... Distance between the beginnings of the intra-refresh cycles in frames (from -1 to 32767) (default -1)
+  -int_ref_cycle_dist <int>        E..V....... Distance between the beginnings of the intra-refresh cycles in frames (from -1 to 32767) (default -1)
 */
 namespace FFmpegArgs.Codec.Encoders.Images
 {
@@ -81,10 +106,10 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOptionRange("-async_depth", depth, 1, INT_MAX);
 
         /// <summary>
-        /// Encoding preset (from 0 to 7) (default 0)
+        /// Encoding preset (default 0)
         /// </summary>
         public Hevc_qsv_CodecEncoder Preset(Hevc_qsv_Preset preset)
-            => this.SetOptionRange("-preset", (int)preset, 0, 7);
+            => this.SetOptionEnum("-preset", preset);
 
         /// <summary>
         /// Forcing I frames as IDR frames (default false)
@@ -213,10 +238,10 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOptionRange("-adaptive_b", value, -1, 1);
 
         /// <summary>
-        /// A hint to encoder about the scenario for the encoding session (from 0 to 8) (default unknown)
+        /// A hint to encoder about the scenario for the encoding session (default unknown)
         /// </summary>
         public Hevc_qsv_CodecEncoder Scenario(Hevc_qsv_Scenario scenario)
-            => this.SetOptionRange("-scenario", (int)scenario, 0, 8);
+            => this.SetOptionEnum("-scenario", scenario);
 
         /// <summary>
         /// Accuracy of the AVBR ratecontrol (unit of tenth of percent) (from 0 to 65535) (default 0)
@@ -231,16 +256,16 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOptionRange("-avbr_convergence", convergence, 0, 65535);
 
         /// <summary>
-        /// Allow frame skipping (from 0 to 3) (default no_skip)
+        /// Allow frame skipping (default no_skip)
         /// </summary>
         public Hevc_qsv_CodecEncoder SkipFrame(Hevc_qsv_SkipFrame skipFrame)
-            => this.SetOptionRange("-skip_frame", (int)skipFrame, 0, 3);
+            => this.SetOptionEnum("-skip_frame", skipFrame);
 
         /// <summary>
-        /// Prefer processing on both iGfx and dGfx simultaneously (from 0 to 2) (default off)
+        /// Prefer processing on both iGfx and dGfx simultaneously (default off)
         /// </summary>
         public Hevc_qsv_CodecEncoder DualGfx(Hevc_qsv_DualGfx dualGfx)
-            => this.SetOptionRange("-dual_gfx", (int)dualGfx, 0, 2);
+            => this.SetOptionEnum("-dual_gfx", dualGfx);
 
         /// <summary>
         /// Distance (in I-frames) between IDR frames (from -1 to INT_MAX) (default 0)
@@ -249,10 +274,10 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOptionRange("-idr_interval", interval, -1, INT_MAX);
 
         /// <summary>
-        /// A user plugin to load in an internal session (from 0 to 2) (default hevc_hw)
+        /// A user plugin to load in an internal session (default hevc_hw)
         /// </summary>
         public Hevc_qsv_CodecEncoder LoadPlugin(Hevc_qsv_LoadPlugin plugin)
-            => this.SetOptionRange("-load_plugin", (int)plugin, 0, 2);
+            => this.SetOptionEnum("-load_plugin", plugin);
 
         /// <summary>
         /// A :-separate list of hexadecimal plugin UIDs to load in an internal session
@@ -270,13 +295,13 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// Encoding profile (default unknown)
         /// </summary>
         public Hevc_qsv_CodecEncoder Profile(Hevc_qsv_Profile profile)
-            => this.SetOptionRange("-profile", (int)profile, 0, INT_MAX);
+            => this.SetOptionEnum("-profile", profile);
 
         /// <summary>
-        /// Set the encoding tier (from 0 to 256) (default high)
+        /// Set the encoding tier (default high)
         /// </summary>
         public Hevc_qsv_CodecEncoder Tier(Hevc_qsv_Tier tier)
-            => this.SetOptionRange("-tier", (int)tier, 0, 256);
+            => this.SetOptionEnum("-tier", tier);
 
         /// <summary>
         /// 1: GPB (generalized P/B frame); 0: regular P frame (default true)
@@ -321,10 +346,10 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => this.SetOptionRange("-transform_skip", value, -1, 1);
 
         /// <summary>
-        /// Intra refresh type. B frames should be set to 0 (from -1 to 65535) (default -1)
+        /// Intra refresh type. B frames should be set to 0 (default -1)
         /// </summary>
         public Hevc_qsv_CodecEncoder IntRefType(Hevc_qsv_IntRefType type)
-            => this.SetOptionRange("-int_ref_type", (int)type, -1, 65535);
+            => this.SetOptionEnum("-int_ref_type", type);
 
         /// <summary>
         /// Number of frames in the intra refresh cycle (from -1 to 65535) (default -1)

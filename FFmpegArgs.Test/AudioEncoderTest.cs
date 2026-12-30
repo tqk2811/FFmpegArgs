@@ -75,10 +75,10 @@ namespace FFmpegArgs.Test
         [TestMethod]
         public void Aac_EnumOption_AacCoder()
         {
-            // enum -> -aac_coder 1 (fast)
+            // enum -> -aac_coder fast
             string args = RenderStreamArgs(s => s.Aac_Codec(c => c.AacCoder(Aac_Coder.fast)));
             StringAssert.Contains(args, "-c:a:0 aac");
-            StringAssert.Contains(args, "-aac_coder:a:0 1");
+            StringAssert.Contains(args, "-aac_coder:a:0 fast");
         }
 
         [TestMethod]
@@ -92,10 +92,10 @@ namespace FFmpegArgs.Test
         [TestMethod]
         public void Ac3_EnumOption_RoomType()
         {
-            // enum -> -room_type 1 (large)
+            // enum -> -room_type large
             string args = RenderStreamArgs(s => s.Ac3_Codec(c => c.RoomType(Ac3_RoomType.large)));
             StringAssert.Contains(args, "-c:a:0 ac3");
-            StringAssert.Contains(args, "-room_type:a:0 1");
+            StringAssert.Contains(args, "-room_type:a:0 large");
         }
 
         [TestMethod]
@@ -117,10 +117,10 @@ namespace FFmpegArgs.Test
         [TestMethod]
         public void Libopus_EnumOption_Application()
         {
-            // enum with non-zero base value -> -application 2048 (voip)
+            // enum with non-zero base value -> -application voip
             string args = RenderStreamArgs(s => s.Opus_libopus_Codec(c => c.Application(Opus_libopus_Application.voip)));
             StringAssert.Contains(args, "-c:a:0 libopus");
-            StringAssert.Contains(args, "-application:a:0 2048");
+            StringAssert.Contains(args, "-application:a:0 voip");
         }
     }
 }
