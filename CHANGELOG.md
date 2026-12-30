@@ -8,6 +8,8 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(refactor)* **(codec)** Name encoder enums after their encoder classes [**breaking**]
+- *(docs)* Update changelog
 - *(docs)* **(readme)** Use the current ImageStream and RcLookahead names
 - *(fix)* **(options)** Require the Target norm and limit Delay to outputs [**breaking**]
 - *(refactor)* **(codec)** Name encoder and decoder classes consistently [**breaking**]
