@@ -39,6 +39,15 @@ namespace FFmpegArgs.Test.CoreTest
         }
 
         [TestMethod]
+        public void Timestamp_IsObsolete()
+        {
+            var attribute = (ObsoleteAttribute)typeof(InputOutputOptionsExtension).GetMethod("Timestamp")
+                .GetCustomAttributes(typeof(ObsoleteAttribute), false).Single();
+
+            StringAssert.Contains(attribute.Message, "creation_time=");
+        }
+
+        [TestMethod]
         public void AddOption_RejectsEmpty()
         {
             Assert.ThrowsException<ArgumentNullException>(() => CreateOutput().AddOption("", "a"));
