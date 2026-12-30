@@ -22,7 +22,7 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
             "in_w", "in_h", "iw", "ih", "out_w", "out_h", "ow", "oh",
             "x", "y", "a", "sar", "dar"
         };
-        readonly FFmpegExpression expression = new FFmpegExpression();
+        readonly FFmpegExpression expression = new FFmpegExpression(_variables);
         internal PadOpenclFilter(ImageMap imageMap) : base("pad_opencl", imageMap)
         {
             AddMapOut();

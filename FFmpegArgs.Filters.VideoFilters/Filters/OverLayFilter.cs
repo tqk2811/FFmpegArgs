@@ -40,7 +40,7 @@ namespace FFmpegArgs.Filters.VideoFilters
             "overlay_h", "h",
             "x", "y",
             "hsub", "vsub",
-            "n", "pos","t"
+            "n", "t"
         };
         readonly FFmpegExpression expression = new FFmpegExpression(_variables);
         internal OverlayFilter(ImageMap bottom, ImageMap top) : base("overlay", bottom, top)

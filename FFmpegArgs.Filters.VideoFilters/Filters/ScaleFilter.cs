@@ -76,8 +76,7 @@ namespace FFmpegArgs.Filters.VideoFilters
             "sar", "dar",
             "hsub", "vsub",
             "ohsub", "ovsub",
-            "n", "t",
-            "pos"
+            "n", "t"
         };
         readonly FFmpegExpression expression = new FFmpegExpression(_scalevariables);
         internal ScaleFilter(ImageMap imageMap) : base("scale", imageMap)

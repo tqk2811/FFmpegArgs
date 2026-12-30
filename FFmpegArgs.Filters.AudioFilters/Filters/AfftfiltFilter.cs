@@ -63,14 +63,18 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="real"></param>
         /// <returns></returns>
         public AfftfiltFilter Real(ExpressionValue real)
-         => this.SetOption("real", expression.Check(real));
+         => this.SetOption("real", CheckPerChannel(real));
         /// <summary>
         /// Set frequency domain imaginary expression for each separate channel separated by ’|’. Default is "im".
         /// </summary>
         /// <param name="imag"></param>
         /// <returns></returns>
         public AfftfiltFilter Imag(ExpressionValue imag)
-         => this.SetOption("imag", expression.Check(imag));
+         => this.SetOption("imag", CheckPerChannel(imag));
+
+        string CheckPerChannel(ExpressionValue expressions)
+            => string.Join("|", expression.Checks(expressions.ToString().Split('|').Select(x => new ExpressionValue(x))));
+
         /// <summary>
         /// Set window size. Allowed range is from 16 to 131072. Default is 4096
         /// </summary>

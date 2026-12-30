@@ -234,12 +234,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Sai âm thầm. Sửa: interpolated string handler, hoặc bắt dùng `Invariant`.
 - Ngày ghi: 2026-12-29
 
-### [Vừa] Biểu thức có atan2 luôn bị từ chối
-- Vấn đề: Regex tách `atan2` thành `atan` + `2`. Ngược lại, token lạ bị bỏ qua nên tên gõ sai vẫn lọt.
-- Vị trí: `FFmpegArgs.Filters/Expressions/FFmpegExpression.cs:249`.
-- Vì sao: Sửa: `[A-Za-z_][A-Za-z0-9_]*`. Siết token lạ thì phải sửa trước danh sách biến ở `ASelectFilter.cs:22`, `DrawTextFilter.cs:70`, PadOpencl.
-- Ngày ghi: 2026-12-29
-
 ### [Vừa] IEnumerable lazy truyền vào VideoOutput bị duyệt 2 lần
 - Vấn đề: `maps.Select(m => m.AvgblurFilter().MapOut)` tạo filter 2 lần rồi ném "are not bind".
 - Vị trí: `FFmpegArgs.Cores/Outputs/VideoOutput.cs:71-74`; cùng mẫu ở `VideoMap.cs:28-38`.
@@ -473,7 +467,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Thông báo lỗi khó hiểu
-- Vấn đề: `FFmpegRenderException` không có message (nên ghi exit code và vài dòng stderr cuối); `AudioFilterGraphInput` ném `NullReferenceException` ghi nhầm tên `ImageFilterGraphInput`; `GetEnumAttribute` với giá trị enum không khai báo ném `ArgumentNullException: name`; `FFmpegExpression.Check("1,2")` ném "Sequence contains no elements"; các hàm `XxxCodec(stream, Action)` không kiểm `action` null.
-- Vị trí: `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`, `FFmpegArgs.Inputs/AudioFilterGraphInput.cs:45`, `FFmpegArgs.Cores/Attributes/AttributeExtensions.cs:17-19`, `FFmpegArgs.Filters/Expressions/FFmpegExpression.cs:279`, `FFmpegArgs.Codec/Decoders/Images/Av1_CodecDecoder.cs:37`.
+- Vấn đề: `FFmpegRenderException` không có message (nên ghi exit code và vài dòng stderr cuối); `AudioFilterGraphInput` ném `NullReferenceException` ghi nhầm tên `ImageFilterGraphInput`; `GetEnumAttribute` với giá trị enum không khai báo ném `ArgumentNullException: name`; các hàm `XxxCodec(stream, Action)` không kiểm `action` null.
+- Vị trí: `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`, `FFmpegArgs.Inputs/AudioFilterGraphInput.cs:45`, `FFmpegArgs.Cores/Attributes/AttributeExtensions.cs:17-19`, `FFmpegArgs.Codec/Decoders/Images/Av1_CodecDecoder.cs:37`.
 - Vì sao: người dùng không biết sai ở đâu.
 - Ngày ghi: 2026-12-30

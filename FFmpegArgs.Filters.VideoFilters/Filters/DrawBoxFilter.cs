@@ -30,7 +30,7 @@ namespace FFmpegArgs.Filters.VideoFilters
             "sar",
             "x", "y",
             "w", "h",
-            "t"
+            "t", "fill"
         };
         readonly FFmpegExpression expression = new FFmpegExpression(_variables);
         internal DrawBoxFilter(ImageMap imageMap) : base("drawbox", imageMap)

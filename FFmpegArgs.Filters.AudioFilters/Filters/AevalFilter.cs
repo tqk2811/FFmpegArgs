@@ -14,10 +14,13 @@ namespace FFmpegArgs.Filters.AudioFilters
         static readonly IEnumerable<string> _variables = new List<string>()
         {
             "ch", "n", "s", "t",
-            "nb_in_channels", "nb_out_channels",
-            "val"
+            "nb_in_channels", "nb_out_channels"
         };
-        readonly FFmpegExpression expression = new FFmpegExpression(_variables);
+        static readonly IEnumerable<ShuntingYardFunction> _functions = new List<ShuntingYardFunction>()
+        {
+            new ShuntingYardFunction("val", "val_1")
+        };
+        readonly FFmpegExpression expression = new FFmpegExpression(_variables, _functions);
         internal AevalFilter(AudioMap audioMap) : base("aeval", audioMap)
         {
             AddMapOut();
@@ -29,7 +32,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="exprs"></param>
         /// <returns></returns>
         public AevalFilter Exprs(params ExpressionValue[] exprs)
-            => this.SetOption("exprs", string.Join("|", expression.Checks(exprs)));
+            => this.SetOption("exprs", string.Join("|", expression.Checks(exprs.SelectMany(x => x.ToString().Split('|')).Select(x => new ExpressionValue(x)))));
         /// <summary>
         /// Set output channel layout.<br>
         /// </br> If not specified, the channel layout is specified by the number of expressions.<br>

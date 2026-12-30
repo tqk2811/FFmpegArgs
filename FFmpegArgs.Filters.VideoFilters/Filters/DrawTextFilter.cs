@@ -67,19 +67,21 @@ namespace FFmpegArgs.Filters.VideoFilters
             "line_h", "lh",
             "main_h", "h", "H",
             "main_w", "w", "W",
-            "max_glyph_a, ascent",
-            "max_glyph_d, descent",
+            "max_glyph_a", "ascent", "font_a", "top_a",
+            "max_glyph_d", "descent", "font_d", "bottom_d",
             "max_glyph_h", "max_glyph_w",
             "n", "sar", "t",
             "text_h", "th",
             "text_w", "tw",
             "x", "y",
             "pict_type",
-            "pkt_pos",
-            "pkt_duration",
-            "pkt_size"
+            "duration"
         };
-        readonly FFmpegExpression expression = new FFmpegExpression(_variables);
+        static readonly IEnumerable<ShuntingYardFunction> _functions = new List<ShuntingYardFunction>()
+        {
+            new ShuntingYardFunction("rand", "rand_2")
+        };
+        readonly FFmpegExpression expression = new FFmpegExpression(_variables, _functions);
         internal DrawTextFilter(ImageMap imageMap) : base("drawtext", imageMap)
         {
             AddMapOut();
@@ -177,7 +179,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <param name="color"></param>
         /// <returns></returns>
         public DrawTextFilter FontColorExpr(ExpressionValue color)
-          => this.SetOption("fontcolor_expr", expression.Check(color));
+          => this.SetOption("fontcolor_expr", color);//expanded like the text (%{...}), not an arithmetic expression
         /// <summary>
         /// The font family to be used for drawing text. By default Sans.
         /// </summary>
