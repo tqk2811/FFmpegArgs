@@ -41,7 +41,7 @@
         }
 
 
-        private Process BuildProcess(FFmpegRenderResult renderResult)
+        private Process BuildProcess(FFmpegRenderResult renderResult, Action<RenderProgress>? onEncodingProgress)
         {
             ProcessStartInfo info = new ProcessStartInfo(this.Config.FFmpegBinaryPath)
             {
@@ -78,6 +78,7 @@
                 if (progress is not null)
                 {
                     OnEncodingProgress?.Invoke(progress);
+                    onEncodingProgress?.Invoke(progress);
                 }
                 else
                 {
@@ -152,14 +153,14 @@
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="onEncodingProgress"></param>
+        /// <param name="onEncodingProgress">Called for the progress of this run only</param>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         public FFmpegRenderResult Execute(Action<RenderProgress> onEncodingProgress, CancellationToken token = default)
         {
-            this.OnEncodingProgress += onEncodingProgress ?? throw new ArgumentNullException(nameof(onEncodingProgress));
-            return this.Execute(token);
+            if (onEncodingProgress is null) throw new ArgumentNullException(nameof(onEncodingProgress));
+            return this.ExecuteCore(onEncodingProgress, token);
         }
 
         /// <summary>
@@ -169,13 +170,15 @@
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
-        public FFmpegRenderResult Execute(CancellationToken token = default)
+        public FFmpegRenderResult Execute(CancellationToken token = default) => this.ExecuteCore(null, token);
+
+        private FFmpegRenderResult ExecuteCore(Action<RenderProgress>? onEncodingProgress, CancellationToken token)
         {
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
             try
             {
                 this._filterScript?.Acquire(this.Config.WorkingDirectory);
-                using Process process = this.BuildProcess(renderResult);
+                using Process process = this.BuildProcess(renderResult, onEncodingProgress);
                 if (!process.Start())
                 {
                     throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
@@ -194,15 +197,15 @@
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="onEncodingProgress"></param>
+        /// <param name="onEncodingProgress">Called for the progress of this run only</param>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
         public Task<FFmpegRenderResult> ExecuteAsync(Action<RenderProgress> onEncodingProgress, CancellationToken token = default)
         {
-            this.OnEncodingProgress += onEncodingProgress ?? throw new ArgumentNullException(nameof(onEncodingProgress));
-            return this.ExecuteAsync(token);
+            if (onEncodingProgress is null) throw new ArgumentNullException(nameof(onEncodingProgress));
+            return this.ExecuteCoreAsync(onEncodingProgress, token);
         }
 
         /// <summary>
@@ -212,13 +215,15 @@
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
-        public async Task<FFmpegRenderResult> ExecuteAsync(CancellationToken token = default)
+        public Task<FFmpegRenderResult> ExecuteAsync(CancellationToken token = default) => this.ExecuteCoreAsync(null, token);
+
+        private async Task<FFmpegRenderResult> ExecuteCoreAsync(Action<RenderProgress>? onEncodingProgress, CancellationToken token)
         {
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
             try
             {
                 this._filterScript?.Acquire(this.Config.WorkingDirectory);
-                using Process process = this.BuildProcess(renderResult);
+                using Process process = this.BuildProcess(renderResult, onEncodingProgress);
                 if (!process.Start())
                 {
                     throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +

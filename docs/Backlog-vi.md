@@ -1,11 +1,5 @@
 # Backlog FFmpegArgs
 
-### [Thấp] Execute(onEncodingProgress) cộng dồn handler mỗi lần gọi
-- Vấn đề: overload nhận callback `+=` vào event và không bao giờ gỡ; gọi lại trên cùng `FFmpegRender` thì callback cũ vẫn chạy.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:160`, `FFmpegArgs.Executes/FFmpegRender.cs:195`.
-- Vì sao: callback chạy lặp, giữ tham chiếu ngoài ý muốn. Gỡ trong `finally`.
-- Ngày: 2026-11-30
-
 ### [Thấp] Kiểm tra cấu hình chưa nhất quán
 - Vấn đề: `FromArgumentsList(Action<FFmpegRenderConfig>, ...)` không kiểm `config` null (NRE thay vì `ArgumentNullException`); `ArgumentsMaxLength` không đặt lại được về -1 (không giới hạn); `FFmpegBinaryPath` mặc định `"ffmpeg"` (tra PATH) nhưng setter đòi `File.Exists` nên không gán lại được tên trong PATH.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:339-344`, `FFmpegArgs.Executes/FFmpegRenderConfig.cs` (setter `ArgumentsMaxLength`, `FFmpegBinaryPath`).
