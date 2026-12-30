@@ -40,12 +40,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: extension này không có cách dùng đúng. Cần quyết định: bỏ hẳn (hoặc `[Obsolete]`), hay cho nó thay đường dẫn của input.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] FiltergraphEscapingLv1 nhân backslash lên 8 cho mọi option filter
-- Vấn đề: Lv1 thay `\` bằng 8 backslash, Lv2 không đụng backslash trơn. Sau 2 tầng unescape của ffmpeg (filtergraph rồi option) còn lại 2 backslash thật. Theo tài liệu "Notes on filtergraph escaping", 2 tầng chỉ cần 4; 8 chỉ đúng cho `drawtext text` (có tầng expansion thứ 3). Với giá trị khác (đường dẫn `movie`/`subtitles`/`fontfile`, chuỗi UNC `\server\share`, regex...) giá trị nhận được bị nhân đôi backslash.
-- Vị trí: `FFmpegArgs.Cores/Extensions/FilterExtensions.cs:15`, áp chung ở `FFmpegArgs.Cores/Filters/BaseFilter.cs:83` (dòng `GetFilterOptions`).
-- Vì sao: giá trị filter chứa `\` bị sai (UNC path hỏng, text có `\` hiển thị đôi ở filter không phải drawtext). Sửa: Lv1 dùng `\` (2), Lv2 thoát mọi `\` thành `\`; tầng expansion của drawtext tự thêm ở DrawTextFilter. Cần test so khớp chuỗi escape với ví dụ trong tài liệu ffmpeg.
-- Ngày ghi: 2026-11-30
-
 ### [Vừa] ConcatDemuxer: tham số safe bị đảo nghĩa
 - Vấn đề: `if (safe) result.SetOption("-safe", "0");` mặc định `safe = true` lại TẮT chế độ safe của demuxer concat (`-safe 0` cho phép mọi đường dẫn), còn `safe=false` thì giữ mặc định safe=1 của ffmpeg.
 - Vị trí: `FFmpegArgs.Inputs/VideoFilesConcatInput.cs:26`, `FFmpegArgs.Inputs/ImageFilesConcatInput.cs:31`.

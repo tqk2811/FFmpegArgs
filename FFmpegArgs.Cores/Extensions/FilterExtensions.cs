@@ -16,27 +16,27 @@
         /// <summary>
         /// https://ffmpeg.org/ffmpeg-filters.html#Notes-on-filtergraph-escaping <br></br>
         /// https://ffmpeg.org/ffmpeg-utils.html#quoting_005fand_005fescaping <br></br>
-        /// Text Level
+        /// Option value level (<c>key=value:key=value</c>)
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
         internal static string FiltergraphEscapingLv1(this string input)
         {
             return input
-                .ReplaceOrdinal(@"\", @"\\\\\\\\")
+                .ReplaceOrdinal(@"\", @"\\")
                 .ReplaceOrdinal(@"'", @"\'")
                 .ReplaceOrdinal(@":", @"\:");
         }
         /// <summary>
-        /// Filter level
+        /// Filtergraph level: applied to all the options of a filter, after <see cref="FiltergraphEscapingLv1"/>
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
         internal static string FiltergraphEscapingLv2(this string input)
         {
             return input
-              .ReplaceOrdinal(@"\'", @"\\\'")
-              .ReplaceOrdinal(@"\:", @"\\:")
+              .ReplaceOrdinal(@"\", @"\\")
+              .ReplaceOrdinal(@"'", @"\'")
               .ReplaceOrdinal(@"[", @"\[")
               .ReplaceOrdinal(@"]", @"\]")
               .ReplaceOrdinal(@";", @"\;")

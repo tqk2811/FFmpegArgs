@@ -80,7 +80,18 @@
         /// <returns></returns>
         public string GetFilterOptions()
         {
-            return string.Join(":", Options.Select(x => $"{x.Key}={x.Value.FiltergraphEscapingLv1()}")).FiltergraphEscapingLv2();
+            return string.Join(":", Options.Select(x => $"{x.Key}={EscapeTextExpansion(x.Key, x.Value).FiltergraphEscapingLv1()}")).FiltergraphEscapingLv2();
+        }
+
+        /// <summary>
+        /// The text of drawtext goes through a third unescaping level, the text expansion, unless expansion is none or strftime.<br></br>
+        /// Done here rather than in a filter class, because more than one class builds drawtext (hand-written and generated).
+        /// </summary>
+        string EscapeTextExpansion(string key, string value)
+        {
+            if (FilterName != "drawtext" || key != "text") return value;
+            bool isExpanded = !Options.TryGetValue("expansion", out string? expansion) || expansion == "normal";
+            return isExpanded ? value.ReplaceOrdinal(@"\", @"\\") : value;
         }
 
         /// <summary>
