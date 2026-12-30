@@ -54,7 +54,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// Set the rav1e configuration using a :-separated list of key=value parameters
         /// </summary>
         public Av1_librav1e_CodecEncoder Rav1eParams(IReadOnlyDictionary<string, string> rav1eParams)
-            => this.SetOption("-rav1e-params", string.Join(":", rav1eParams.Select(x => $"{x.Key}={x.Value}")));
+            => this.SetOption("-rav1e-params", CodecParams.ToDictionaryText(rav1eParams));
     }
 
     public static partial class ImageEncoderExtensions

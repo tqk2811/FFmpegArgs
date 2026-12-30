@@ -111,7 +111,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
 
         /// <inheritdoc/>
         public IHevc_libx265_Encoder X265Params(IReadOnlyDictionary<string, string> x265params)
-            => this.SetOption("-x265-params", string.Join(":", x265params.Select(x => $"{x.Key}={x.Value}")));
+            => this.SetOption("-x265-params", CodecParams.ToDictionaryText(x265params));
     }
 
     public static partial class ImageEncoderExtensions

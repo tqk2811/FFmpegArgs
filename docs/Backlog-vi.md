@@ -113,13 +113,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: giá trị vô nghĩa lọt xuống ffmpeg. Sửa: bỏ ctor rỗng hoặc chặn mẫu số 0 trong ctor.
 - Ngày ghi: 2026-11-30
 
-### [Thấp] Ghép dictionary key=value cho -x264opts/-x264-params/-x265-params/-aom-params/-rav1e-params không escape
-
-- Vấn đề: `string.Join(":", ...$"{Key}={Value}")` không escape `:`/`=`/`,` có trong value (vd đường dẫn `C:\...` của `stats`/`zones`), nên ffmpeg/encoder tách sai cặp.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:369`, `:673`; `FFmpegArgs.Codec/Encoders/Images/IHevc_libx265_Encoder.cs:111`; `FFmpegArgs.Codec/Encoders/Images/Av1_libaom_CodecEncoder.cs:418`; `FFmpegArgs.Codec/Encoders/Images/Av1_librav1e_CodecEncoder.cs:57`
-- Vì sao: av_dict_parse_string hỗ trợ escape bằng `\`; escape `:`,`=`,`\` trong key/value (hoặc ném lỗi khi gặp ký tự cấm).
-- Ngày ghi: 2026-11-30
-
 ### [Thấp] Khoảng kiểm tra lệch doc: BitplanenoiseFilter.Bitplane, AlimiterFilter.Attack
 
 - Vấn đề: Bitplane doc ghi 1..16 nhưng code cho phép 0, nên giá trị 0 lọt qua rồi FFmpeg mới báo lỗi. Attack doc ghi 0.1..80 nhưng code cho 0.01.

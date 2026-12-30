@@ -417,7 +417,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// Set libaom options using a :-separated list of key=value pairs
         /// </summary>
         public Av1_libaom_CodecEncoder AomParams(IReadOnlyDictionary<string, string> aomParams)
-            => this.SetOption("-aom-params", string.Join(":", aomParams.Select(x => $"{x.Key}={x.Value}")));
+            => this.SetOption("-aom-params", CodecParams.ToDictionaryText(aomParams));
     }
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
