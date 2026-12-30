@@ -4,6 +4,7 @@ The standout feature that many cli-wrapper libraries don't have is the **FFmpeg 
 
 Get it on [NuGet Package](https://www.nuget.org/packages?q=FFmpegArgs)  
 📖 Examples grouped by feature: [docs/EXAMPLES.md](docs/EXAMPLES.md)  
+⬆️ Upgrading from 2.2: [docs/MIGRATION-3.0.md](docs/MIGRATION-3.0.md)  
 📝 Commit message rules (English, Conventional Commits): [docs/COMMIT_CONVENTION.md](docs/COMMIT_CONVENTION.md)  
 ________________________________________  
 - Support file/url/pipe in/output.

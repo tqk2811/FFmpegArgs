@@ -1,0 +1,53 @@
+# Upgrading from 2.2 to 3.0
+
+Version 3.0 is generated from and tested with **ffmpeg 9.0**. Most changes below fix commands that ffmpeg rejected or misread.
+Rebuild your project first: the compiler reports the renamed and removed members. The section [Same code, different behavior](#same-code-different-behavior) lists what the compiler does not report.
+
+## Same code, different behavior
+
+| What | 2.2 | 3.0 |
+|---|---|---|
+| Canceling `Execute`/`ExecuteAsync` | usually returned a result with a failing exit code | throws `OperationCanceledException` |
+| Backslash in a filter option (paths, text) | reached the filter doubled | reaches the filter unchanged; remove your workaround |
+| `ConcatDemuxer(file, safe: true)` | wrote `-safe 0` | writes `-safe 1`, ffmpeg then rejects absolute paths. The default command is still `-safe 0` |
+| Filter script | always `FS.txt` in the working directory, written by `Render()`, never deleted | temporary file, written by `Execute`, deleted after ffmpeg exits. A name set with `WithFilterScriptName` is kept |
+| Long commands on Windows | failed with `Win32Exception` | the filter graph moves to a script automatically, with an option that needs ffmpeg 7 or later |
+| stdin | inherited; ffmpeg could wait forever for `[y/N]` | `-nostdin` is added when no stdin stream is set. `FFmpegRender` can no longer run other programs such as ffprobe |
+| Output file exists and `OverWriteOutput()` is missing | asked `[y/N]` | nothing is written, but ffmpeg exits with 0, so `EnsureSuccess()` does not throw |
+| Enum options of encoders | written as numbers | written as names: ffmpeg renumbered some of them, such as the nvenc presets. Tests that compare command lines change |
+| `X264Params` with a dictionary | values written as is | values are escaped; do not escape them yourself |
+| Expressions with an unknown name | the name was ignored and reached ffmpeg | throws `InvalidTokenExpressionException` |
+| Values that ffmpeg rejects | often passed | throw `InvalidRangeException` |
+
+## Renamed
+
+- Decoders: `Av1CodecDecoder` and `H264CodecDecoder` are `Av1_CodecDecoder` and `H264_CodecDecoder`; the extension methods `Av1Codec` and `H264Codec` are `Av1_Codec` and `H264_Codec`.
+- Encoder enums follow the class: `Libx264_*` is `H264_libx264_*`, `LibOpenH264_*` is `H264_libopenh264_*`.
+- Encoder methods follow the ffmpeg option: `RateControl` is `Rc`, `CRF` is `Crf`, `TwoPass` is `_2pass`, `CutOff` is `Cutoff`, `QP`/`AQ`/`SEI` are `Qp`/`Aq`/`Sei`.
+- `LogLevel`, `VSyncMethod`, `OutputVStreamTop` moved to the namespace `FFmpegArgs.Cores.Enums`.
+- `AdynamicequalizerMode.Cut`/`Boost` are `CutBelow`/`CutAbove`/`BoostBelow`/`BoostAbove`; `AcrossfadeCurve.nofad` is `nofade`; `DatascopeFilter.Mode(Size)` is `Size(Size)`.
+- `XfadeFilder` is `XfadeFilter` (the old name still works, but is obsolete).
+
+## Changed signatures
+
+- `AfirFilter`, `AxcorrelateFilter`, `ConvolveFilter`, `DeconvolveFilter`, `XfadeOpenclFilter` take the second stream that ffmpeg requires.
+- `Bm3dFilter.Ref`, `DecimateFilter.Ppsrc`, `ProgramOpenclFilter.Inputs`, `AfirFilter.Nbirs` are replaced by overloads that take the extra streams.
+- `Target` takes `TargetType` and `TargetNorm`. `Aspect` only exists on output video streams, `Delay` only on output streams.
+- `SwsFlags` is a `[Flags]` enum: combine values with `|`.
+- Generated filters: `Ebur128FilterGen`, `AphasemeterFilterGen`, `AiirFilterGen`, `AnequalizerFilterGen`, `AvsynctestFilterGen` have `AudioMapOut` and `ImageMapOut`. Options that take flags use `[Flags]` enums.
+- Resampler: mix levels and `DitherScale` take a `float`, `Cheby` a `bool`. `AfirsrcFilter` `Frequency`/`Magnitude`/`Phase` take a `double[]`.
+- `new Rational()` is gone, use `Rational(num, den)`.
+
+## Removed
+
+Options that ffmpeg does not have: `LogToDbg` (AMF), `FrameNumber`, `CodecTag`, `HasBFrames`, `BlockAlign`, `RcOverrideCount`, `SliceCount`, `BitsPerCodedSample`, `AdynamicequalizerFilter.Knee`/`Slew`, `BufferFilter.SwsParam`, the resampler channel counts (use the channel layout setters), `AV_SAMPLE_FMT_NONE`, `AV_SAMPLE_FMT_NB`.
+
+## Obsolete
+
+- `VSync` and `Top`: removed in ffmpeg 9.0. Use `FpsMode` and the `setfield` filter.
+- `Timestamp`: writes a wrong time. Use `AddOption("-metadata", "creation_time=2025-01-01T00:00:00Z")`.
+- Old nvenc presets and rate control modes: ffmpeg 8 accepts them, 9.0 does not.
+
+## Known limits
+
+- Subtitle streams cannot be mapped with a typed API yet. Add `AddOption("-map", "0:s:0")` to the output, otherwise `Scodec()` and `CopySubtitle()` have no effect.

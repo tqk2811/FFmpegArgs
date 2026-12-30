@@ -1,7 +1,7 @@
 # FFmpegArgs — Tóm tắt Codebase
 
 > Tài liệu sinh tự động từ việc đọc codebase (cập nhật: 2026-06-22).
-> Phiên bản hiện tại: **2.2** (`AssemblyVersion 2.1`, `FileVersion 2.2.0.0`).
+> Phiên bản đang chuẩn bị: **3.0** (đã phát hành: 2.2).
 > Link code dùng đường dẫn tương đối từ thư mục `docs/` (prefix `../`).
 
 ---
