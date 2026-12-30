@@ -39,7 +39,7 @@ These are the exact types `cliff.toml` recognizes. The changelog prints the type
 | `fix`      | A bug fix                                                      | `(fix)`      |
 | `perf`     | A performance improvement (no behavior change)                | `(perf)`     |
 | `refactor` | Code change that neither fixes a bug nor adds a feature       | `(refactor)` |
-| `docs`     | Documentation only (README, `.docs/`, XML doc comments)       | `(docs)`     |
+| `docs`     | Documentation only (README, `docs/`, XML doc comments)       | `(docs)`     |
 | `test`     | Adding or fixing tests                                        | `(test)`     |
 | `build`    | Build system, packaging, nuspec, NuGet                        | `(build)`    |
 | `ci`       | CI workflows (`.github/workflows/`)                           | `(ci)`       |
