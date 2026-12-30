@@ -8,6 +8,13 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(docs)* **(readme)** Use the current ImageStream and RcLookahead names
+- *(fix)* **(options)** Require the Target norm and limit Delay to outputs [**breaking**]
+- *(refactor)* **(codec)** Name encoder and decoder classes consistently [**breaking**]
+- *(fix)* **(options)** Type SwsFlags, Target and Aspect to what ffmpeg accepts [**breaking**]
+- *(fix)* **(options)** Remove option methods that ffmpeg rejects [**breaking**]
+- *(refactor)* **(codec)** Name encoder option methods after their CLI options [**breaking**]
+- *(docs)* Update changelog
 - *(docs)* Target 3.0.0 as the next release
 - *(refactor)* **(options)** Move LogLevel, VSyncMethod and OutputVStreamTop to FFmpegArgs.Cores.Enums [**breaking**]
 - *(docs)* Update changelog
