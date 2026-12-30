@@ -8,7 +8,7 @@ namespace FFmpegArgs.Test
         {
             FFmpegArg ffmpegArg = new FFmpegArg();
             VideoFileInput input = new VideoFileInput("input.mp4");
-            input.Hwaccel(HardwareAccel.cuda);
+            input.Hwaccel(Hwaccel.cuda);
             ffmpegArg.AddInput(input);
 
             var args = ffmpegArg.GetInputsArgs().ToList();
@@ -42,7 +42,7 @@ namespace FFmpegArgs.Test
         {
             FFmpegArg ffmpegArg = new FFmpegArg();
             VideoFileInput input = new VideoFileInput("input.mp4");
-            input.Hwaccel(HardwareAccel.cuda).HwaccelDevice("0");
+            input.Hwaccel(Hwaccel.cuda).HwaccelDevice("0");
             ffmpegArg.AddInput(input);
 
             var args = ffmpegArg.GetInputsArgs().ToList();
@@ -60,7 +60,7 @@ namespace FFmpegArgs.Test
         {
             FFmpegArg ffmpegArg = new FFmpegArg();
             VideoFileInput input = new VideoFileInput("input.mp4");
-            input.Hwaccel(HardwareAccel.cuda).HwaccelOutputFormat("cuda");
+            input.Hwaccel(Hwaccel.cuda).HwaccelOutputFormat("cuda");
             ffmpegArg.AddInput(input);
 
             var args = ffmpegArg.GetInputsArgs().ToList();
@@ -78,7 +78,7 @@ namespace FFmpegArgs.Test
         {
             FFmpegArg ffmpegArg = new FFmpegArg();
             VideoFileInput input = new VideoFileInput("input.mp4");
-            input.Hwaccel(HardwareAccel.d3d11va);
+            input.Hwaccel(Hwaccel.d3d11va);
             ffmpegArg.AddInput(input);
 
             var args = ffmpegArg.GetInputsArgs().ToList();

@@ -32,7 +32,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
-                .ImageStreams.First().FpsMode(FrameRateMode.vfr)
+                .ImageStreams.First().FpsMode(FpsMode.vfr)
                 //.Fps(config.Fps)
                 .G(0)
                 .H264_libx264_Codec()
@@ -65,7 +65,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             //Output
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
-                .ImageStreams.First().FpsMode(FrameRateMode.vfr)
+                .ImageStreams.First().FpsMode(FpsMode.vfr)
                 .G(0)
                 .H264_libx264_Codec()
                     .RCLookahead(0)

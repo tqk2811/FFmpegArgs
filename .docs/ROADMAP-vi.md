@@ -58,7 +58,7 @@
 ## P4 — Tính năng nâng cao (3.0)
 
 - [x] ~~**ffprobe wrapper**~~: bỏ, dùng [FFMpegCore](https://github.com/rosenbjerg/FFMpegCore) (`FFProbe.Analyse`).
-- [ ] **Chuỗi tăng tốc phần cứng** (đã làm một phần, 2.3): có `-hwaccel`, `-hwaccel_device`, `-hwaccel_output_format`, `-init_hw_device`, `-filter_hw_device`, enum [HardwareAccel](../FFmpegArgs.Cores/Enums/HardwareAccel.cs). Còn lại: `hwdownload`/`hwmap`, format trung gian GPU cho [OpenCLVideoFilters](../FFmpegArgs.Filters.OpenCLVideoFilters/) / [VAAPIVideoFilters](../FFmpegArgs.Filters.VAAPIVideoFilters/).
+- [ ] **Chuỗi tăng tốc phần cứng** (đã làm một phần, 2.3): có `-hwaccel`, `-hwaccel_device`, `-hwaccel_output_format`, `-init_hw_device`, `-filter_hw_device`, enum [Hwaccel](../FFmpegArgs.Cores/Enums/Hwaccel.cs). Còn lại: `hwdownload`/`hwmap`, format trung gian GPU cho [OpenCLVideoFilters](../FFmpegArgs.Filters.OpenCLVideoFilters/) / [VAAPIVideoFilters](../FFmpegArgs.Filters.VAAPIVideoFilters/).
 - [x] **Validate đồ thị** (đã làm, 2.3): [Validate()](../FFmpegArgs.Extensions/Validation/GraphValidationExtension.cs) chỉ đọc, gọi khi cần; báo đầu ra filter bị treo, thiếu input/output.
 - [ ] **Autogen bằng Roslyn Source Generator**: chuyển [Autogens](../Autogens/) (console app sinh file `.g.cs`) sang incremental source generator để filter generated luôn đồng bộ khi build (giảm rủi ro lệch nguồn).
 - [ ] **AOT / trimming friendly**: kiểm tra tương thích NativeAOT/trimming (tránh reflection runtime), gắn annotation phù hợp.

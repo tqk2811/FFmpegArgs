@@ -8,7 +8,7 @@ namespace FFmpegArgs.Cores.Enums
     /// The set of methods actually available depends on how the running ffmpeg binary was built.
     /// Use the <c>string</c> overload of the <c>Hwaccel</c> extension for any method not listed here.
     /// </remarks>
-    public enum HardwareAccel
+    public enum Hwaccel
     {
         /// <summary>
         /// Do not use any hardware acceleration (the default).

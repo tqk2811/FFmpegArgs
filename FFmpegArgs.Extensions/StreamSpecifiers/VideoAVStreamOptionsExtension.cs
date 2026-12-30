@@ -184,7 +184,7 @@
         /// <param name="t"></param>
         /// <param name="mode"></param>
         /// <returns></returns>
-        public static T FpsMode<T>(this T t, FrameRateMode mode) where T : ImageOutputAVStream // (output,per-stream)
+        public static T FpsMode<T>(this T t, FpsMode mode) where T : ImageOutputAVStream // (output,per-stream)
             => t.SetOption("-fps_mode", mode);
 
         // -dc precision
@@ -221,7 +221,7 @@
     /// <summary>
     /// Values of -fps_mode
     /// </summary>
-    public enum FrameRateMode
+    public enum FpsMode
     {
         /// <summary>
         /// Chooses between cfr and vfr depending on muxer capabilities. This is the default.

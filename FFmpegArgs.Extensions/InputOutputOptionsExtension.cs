@@ -93,7 +93,7 @@ namespace FFmpegArgs
         /// <param name="t"></param>
         /// <param name="hwaccel">A well-known hardware acceleration method.</param>
         /// <returns></returns>
-        public static T Hwaccel<T>(this T t, HardwareAccel hwaccel) where T : BaseInput
+        public static T Hwaccel<T>(this T t, Hwaccel hwaccel) where T : BaseInput
             => t.SetOption("-hwaccel", hwaccel);
 
         /// <summary>

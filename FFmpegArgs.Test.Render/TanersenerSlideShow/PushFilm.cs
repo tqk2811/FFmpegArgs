@@ -128,7 +128,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
                 .FpsFilter().Fps(config.Fps).MapOut
                 .FormatFilter(PixFmt.yuv420p).MapOut;
             var videoOut = new ImageFileOutput(outputFileName, out_map);
-            videoOut.ImageStreams.First().FpsMode(FrameRateMode.vfr)
+            videoOut.ImageStreams.First().FpsMode(FpsMode.vfr)
                 .Codec("libx264")
                 .SetOption("-rc-lookahead", 0)
                 .SetOption("-g", 0)
@@ -262,7 +262,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
                 .FpsFilter().Fps(config.Fps).MapOut
                 .FormatFilter(PixFmt.yuv420p).MapOut;
             var videoOut = new ImageFileOutput(outputFileName, out_map);
-            videoOut.ImageStreams.First().FpsMode(FrameRateMode.vfr)                
+            videoOut.ImageStreams.First().FpsMode(FpsMode.vfr)                
                 .SetOption("-rc-lookahead", 0)
                 .SetOption("-g", 0)
                 .Codec("libx264")

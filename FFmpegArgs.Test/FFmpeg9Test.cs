@@ -25,7 +25,7 @@ namespace FFmpegArgs.Test
         public void FpsMode_IsOutputStreamOption()
         {
             ImageFileOutput output = new ImageFileOutput("out.mp4", new ImageMap(new FilterGraph(), "v"));
-            output.ImageStreams.First().FpsMode(FrameRateMode.vfr);
+            output.ImageStreams.First().FpsMode(FpsMode.vfr);
 
             string args = string.Join(" ", output.GetAllArgs());
 

@@ -74,7 +74,7 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             ImageFileOutput imageFileOutput = new ImageFileOutput(outputFileName, out_map);
             imageFileOutput
               .Duration(TOTAL_DURATION)
-              .ImageStreams.First().FpsMode(FrameRateMode.vfr)
+              .ImageStreams.First().FpsMode(FpsMode.vfr)
                   .Codec("libx264")
                   //.Fps(config.Fps)
                   .SetOption("-g", "0")

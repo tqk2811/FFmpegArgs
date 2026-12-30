@@ -442,10 +442,10 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: có đường né là `Codec("libsvtav1")` cộng `SetOption`. Danh sách option so bằng script, cần kiểm lại từng encoder khi làm.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Tên enum chưa phát hành lệch CLI, nên đổi trước bản kế tiếp
-- Vấn đề: `FrameRateMode` → `FpsMode` (`-fps_mode`); `HardwareAccel` → `Hwaccel` (`-hwaccel`), enum này còn thiếu giá trị `amf`.
-- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:224`, `FFmpegArgs.Cores/Enums/HardwareAccel.cs:11`.
-- Vì sao: đã kiểm, cả hai chưa có trong tag nào nên đổi bây giờ không phải breaking change; phát hành rồi thì phải giữ tên cũ.
+### [Thấp] Enum Hwaccel thiếu giá trị amf
+- Vấn đề: `ffmpeg -hwaccels` 8.0.1 có `amf`, enum chưa có.
+- Vị trí: `FFmpegArgs.Cores/Enums/Hwaccel.cs:11`.
+- Vì sao: có đường né là overload `Hwaccel(string)`.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Tên hàm lệch CLI
