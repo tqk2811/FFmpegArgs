@@ -8,6 +8,8 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(fix)* **(filters)** Write numbers of interpolated expressions with a dot on every culture
+- *(docs)* Update changelog
 - *(fix)* **(options)** Move Threads from FFmpegArg to the streams [**breaking**]
 - *(docs)* Update changelog
 - *(fix)* **(inputs)** Remove Input() which wrote a second -i [**breaking**]
