@@ -27,7 +27,7 @@ namespace FFmpegArgs.Test.BuildTest
                 .CpuCount(1)
                 .HideBanner()
                 .RecastMedia()
-                .StatsPeriod(TimeSpan.Zero)
+                .StatsPeriod(TimeSpan.FromSeconds(1))
                 .NoautoConversionFilters()
                 .Threads(1)
                 .VSync(VSyncMethod.auto)
