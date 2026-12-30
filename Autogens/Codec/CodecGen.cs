@@ -24,7 +24,10 @@ namespace Autogens.Codec
         internal static void Gen(List<string> lines)
         {
             var enumMembers = new List<EnumMemberDeclarationSyntax>();
-            foreach (string line in lines.Skip(12).Concat(_removedCodecs.Keys))
+            // the legend above the list looks like codecs too
+            int separator = lines.FindIndex(x => x.Trim() == "-------");
+            if (separator < 0) throw new System.InvalidOperationException("Can't find the list of codecs");
+            foreach (string line in lines.Skip(separator + 1).Concat(_removedCodecs.Keys))
             {
                 Match match = regex_parse.Match(line);
                 if (!match.Success)

@@ -21,27 +21,42 @@ using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 
 namespace Autogens.Filter
 {
-    internal static class FiltersGen
+    internal class FiltersGen
     {
         static readonly IEnumerable<string> _skip = new string[]
         {
             //"concat"
         };
-        static Regex regex_filter { get; } = new Regex("^([TS.]{2}) +([a-z0-9_]+) +([AVN|]{1,}->[AVN|]{1,}) +(.+)$");
-        static readonly Regex regex_parseTypeConvert = new Regex("(\\||N|V+|A+)->(\\||N|V+|A+)");
+        /// <summary>
+        /// "-filters" prints A->N for these, but N is the audio and an optional video, not a number of audios.
+        /// ffmpeg does not print it, see the calls of ff_append_outpad in the source of each filter.
+        /// </summary>
+        static readonly IReadOnlyDictionary<string, OptionalVideoOutput> _optionalVideoOutputs = new Dictionary<string, OptionalVideoOutput>
+        {
+            ["aiir"] = new OptionalVideoOutput("response", Default: false, IsVideoFirst: false),
+            ["anequalizer"] = new OptionalVideoOutput("curves", Default: false, IsVideoFirst: false),
+            ["aphasemeter"] = new OptionalVideoOutput("video", Default: true, IsVideoFirst: false),
+            ["ebur128"] = new OptionalVideoOutput("video", Default: false, IsVideoFirst: true),
+        };
+        static Regex regex_filter { get; } = new Regex("^ ([TS.]{2}) +([a-z0-9_]+) +([AVN|]+->[AVN|]+) +(.+)$");
+        static readonly Regex regex_parseTypeConvert = new Regex("^(\\||N|V+|A+)->(\\||N|V+|A+|AV)$");
 
+        readonly FFmpegProcess _ffmpeg;
+        readonly DurationRangeProbe _durationRangeProbe;
 
+        internal FiltersGen(FFmpegProcess ffmpeg)
+        {
+            _ffmpeg = ffmpeg;
+            _durationRangeProbe = new DurationRangeProbe(ffmpeg);
+        }
 
-        public static void Gen(List<string> filters, List<DocLine> docLines)
+        internal void Gen()
         {
             var genDir = Path.Combine("FFmpegArgs.Filters.Generated", "Gen");
             Directory.CreateDirectory(genDir);
-            //foreach (var file in Directory.GetFiles(genDir, "*.g.cs"))
-            //{
-            //    File.Delete(file);
-            //}
+            Dictionary<string, string> files = new Dictionary<string, string>();
 
-            foreach (var filter in filters)
+            foreach (var filter in _ffmpeg.ReadLines("-filters"))
             {
                 Match match = regex_filter.Match(filter);
                 if (match.Success)
@@ -50,19 +65,14 @@ namespace Autogens.Filter
                     string name = match.Groups[2].Value;
                     string type = match.Groups[3].Value;
                     string description = match.Groups[4].Value;
-                    DocLine? docLine = docLines.FirstOrDefault(x => x.LineData.StartsWith($"{name} AVOptions:", StringComparison.Ordinal));
-                    if (docLine is null)
-                    {
-                        Console.WriteLine($"{"Filters.Gen not found",-40}: {filter}");
-                        continue;
-                    }
                     if (_skip.Contains(name))
                     {
                         Console.WriteLine($"{"Filters.Gen skip",-40}: {filter}");
                         continue;
                     }
                     Match match_type = regex_parseTypeConvert.Match(type);
-                    if (!match.Success ||
+                    if (!match_type.Success) throw new InvalidOperationException($"Unknown inputs/outputs: {filter}");
+                    if (
                         type.Contains("N->N", StringComparison.OrdinalIgnoreCase) || //ignore N->N
                         type.Contains("|->N", StringComparison.OrdinalIgnoreCase) || //ignore |->N
                         type.Contains("->|", StringComparison.OrdinalIgnoreCase)//ignore ->|
@@ -71,6 +81,20 @@ namespace Autogens.Filter
                         Console.WriteLine($"{"Filters.Gen can't get FilterTypeName",-40}: {filter}");
                         continue;
                     }
+                    List<FilterData> filterFunctions = FilterHelpParser.Parse(name, _ffmpeg.ReadLines("-h", $"filter={name}"))
+                        .Where(x => !x.IsReadOnly)
+                        .ToList();
+                    _optionalVideoOutputs.TryGetValue(name, out OptionalVideoOutput? optionalVideo);
+                    bool isMixed = optionalVideo is not null || type.EndsWith("->AV", StringComparison.Ordinal);
+                    if (optionalVideo is not null)
+                    {
+                        // the constructor sets it, together with the outputs
+                        FilterData option = filterFunctions.Single(x => x.Name == optionalVideo.Option);
+                        if (option.Type != "boolean" || !option.Description.Contains($"(default {(optionalVideo.Default ? "true" : "false")})", StringComparison.Ordinal))
+                            throw new InvalidOperationException($"{name}: the option of the video output changed: {option.Line}");
+                        filterFunctions.Remove(option);
+                    }
+
                     string className = $"{name.UpperFirst()}FilterGen";
 
                     string inSymbols = match_type.Groups[1].Value;
@@ -110,6 +134,9 @@ namespace Autogens.Filter
 
                         _ => throw new InvalidOperationException(),
                     };
+                    string baseClassName = !isMixed ? inheritClass.Name
+                        : inSymbol == "|" ? $"MixedOutputFilter<{nameof(BaseMap)}>"
+                        : $"MixedOutputFilter<{nameof(AudioMap)}>";
                     IEnumerable<Type> inheritInterfaces = GetFilterInterface(support);
 
 
@@ -117,6 +144,7 @@ namespace Autogens.Filter
                     {
                         "A" => typeof(AudioMap),//InputCount == 1 ? typeof(AudioMap) : typeof(AudioMap[]),
                         "V" => typeof(ImageMap),//InputCount == 1 ? typeof(ImageMap) : typeof(ImageMap[]),
+                        "|" when isMixed => typeof(IFilterGraph),
                         "|" => outSymbol switch
                         {
                             "A" => typeof(IAudioFilterGraph),
@@ -131,17 +159,9 @@ namespace Autogens.Filter
 
                     //gen class, enums
                     {
-                        List<FilterData> filterFunctions = docLine.ChildLines
-                            .Select(x => FilterData.Create(x))
-                            .Where(x => x is not null)
-                            .ToList()!;
-                        //remove function alias(same description, and name start with)
-                        var removes = filterFunctions
-                            .GroupBy(x => x.Description)
-                            .Where(x => x.Count() == 2)
-                            .Select(x => x.OrderBy(y => y.Name.Length))
-                            .Where(x => x.Last().Name.StartsWith(x.First().Name, StringComparison.Ordinal))
-                            .Select(x => x.First())
+                        // an alias: keep only the long name
+                        List<FilterData> removes = filterFunctions
+                            .Where(x => filterFunctions.Any(x.IsShortAliasOf))
                             .ToList();
 
                         var classMembers = new List<MemberDeclarationSyntax>();
@@ -177,13 +197,17 @@ namespace Autogens.Filter
                                 }
                             }
 
-                            if (OutputCount == 0)
+                            if (optionalVideo is not null)
+                            {
+                                parameters.Add(Parameter(Identifier(optionalVideo.Option)).WithType(PredefinedType(Token(SyntaxKind.BoolKeyword))));
+                            }
+                            else if (OutputCount == 0)
                             {
                                 ParameterSyntax parameterSyntax = Parameter(Identifier("outputCount"))
                                     .WithType(IdentifierName("int"));
                                 parameters.Add(parameterSyntax);
                             }
-                            ExpressionStatementSyntax ctorBody = OutputCount switch
+                            StatementSyntax ctorBody = OutputCount switch
                             {
                                 //N
                                 0 => ExpressionStatement(
@@ -211,6 +235,20 @@ namespace Autogens.Filter
                                     ),
                             };
 
+                            List<StatementSyntax> ctorStatements = [ctorBody];
+                            if (isMixed)
+                            {
+                                ctorStatements = [ParseStatement("AddAudioMapOut();")];
+                                string addVideo = "AddImageMapOut();";
+                                if (optionalVideo is not null)
+                                    addVideo = $"if ({optionalVideo.Option}) {addVideo}";
+                                ctorStatements.Insert(optionalVideo?.IsVideoFirst == true ? 0 : 1, ParseStatement(addVideo));
+                                if (optionalVideo is not null)
+                                    ctorStatements.Insert(0, ParseStatement($"this.SetOption(\"{optionalVideo.Option}\", {optionalVideo.Option}.ToFFmpegFlag());"));
+                            }
+                            // a source has no input: an unnamed map only carries the graph
+                            string baseArgument = isMixed && inSymbol == "|" ? $"new {nameof(AudioMap)}({paramName}, string.Empty)" : paramName;
+
                             var ctorDecl = ConstructorDeclaration(Identifier(className))
                                 .WithModifiers(TokenList(Token(SyntaxKind.InternalKeyword)))
                                 .WithParameterList(ParameterList(SeparatedList(parameters)))
@@ -222,13 +260,13 @@ namespace Autogens.Filter
                                                 new SyntaxNodeOrToken[]{
                                                     Argument(LiteralExpression(SyntaxKind.StringLiteralExpression, Literal(name))),
                                                     Token(SyntaxKind.CommaToken),
-                                                    Argument(IdentifierName(paramName))
+                                                    Argument(ParseExpression(baseArgument))
                                                 }
                                             )
                                         )
                                     )
                                 )
-                                .WithBody(Block(SingletonList<StatementSyntax>(ctorBody)))
+                                .WithBody(Block(ctorStatements))
                                 ;
                             classMembers.Add(ctorDecl);
                         }
@@ -237,17 +275,16 @@ namespace Autogens.Filter
                         var enums = new List<EnumDeclarationSyntax>();
                         foreach (var filterData in filterFunctions.Except(removes))
                         {
-                            (MethodDeclarationSyntax? methodDeclarationSyntax, EnumDeclarationSyntax? enumDeclarationSyntax)
-                                = FilterFunctionGen.GenMethodDeclarationSyntax(filterData, className);
-                            if (methodDeclarationSyntax is not null)
-                                classMembers.Add(methodDeclarationSyntax);
+                            (List<MethodDeclarationSyntax> methodDeclarations, EnumDeclarationSyntax? enumDeclarationSyntax)
+                                = FilterFunctionGen.GenMethodDeclarationSyntax(filterData, className, x => _durationRangeProbe.GetRange(name, x.Name));
+                            classMembers.AddRange(methodDeclarations);
                             if (enumDeclarationSyntax is not null)
                                 enums.Add(enumDeclarationSyntax);
                         }
 
                         List<SimpleBaseTypeSyntax> inherits =
                         [
-                            SimpleBaseType(IdentifierName(inheritClass.Name)),
+                            SimpleBaseType(ParseTypeName(baseClassName)),
                             .. inheritInterfaces.Select(x => SimpleBaseType(IdentifierName(x.Name))),
                         ];
 
@@ -257,7 +294,7 @@ namespace Autogens.Filter
                             .WithBaseList(BaseList(SeparatedList<BaseTypeSyntax>(inherits)))
                             .WithLeadingTrivia(TriviaList(
                                 Comment("/// <summary>"),
-                                Comment($"/// {match.Value.FixSummaryRule()}"),
+                                Comment($"/// {match.Value.TrimStart().FixSummaryRule()}"),
                                 Comment("/// </summary>")
                             ));
 
@@ -309,7 +346,14 @@ namespace Autogens.Filter
                                 }
                             }
 
-                            if (OutputCount == 0)
+                            if (optionalVideo is not null)
+                            {
+                                parameters.Add(Parameter(Identifier(optionalVideo.Option))
+                                    .WithType(PredefinedType(Token(SyntaxKind.BoolKeyword)))
+                                    .WithDefault(EqualsValueClause(ParseExpression(optionalVideo.Default ? "true" : "false"))));
+                                arguments.Add(Argument(IdentifierName(optionalVideo.Option)));
+                            }
+                            else if (OutputCount == 0)
                             {
                                 ParameterSyntax parameterSyntax = Parameter(Identifier("outputCount"))
                                     .WithType(IdentifierName("int"));
@@ -355,9 +399,17 @@ namespace Autogens.Filter
                         .WithMembers(SingletonList<MemberDeclarationSyntax>(namespaceDecl))
                         .NormalizeWhitespace();
                     string code = compilationUnit.ToFullString();
-                    File.WriteAllText(Path.Combine(genDir, $"{className}.g.cs"), code, Encoding.UTF8);
+                    files.Add($"{className}.g.cs", code);
                 }
             }
+
+            // Only now: a failure above keeps the old files.
+            foreach (KeyValuePair<string, string> file in files)
+                File.WriteAllText(Path.Combine(genDir, file.Key), file.Value, Encoding.UTF8);
+            // Not deleted: a filter is also missing when this build of ffmpeg lacks its library (whisper, dnn_*).
+            foreach (string file in Directory.GetFiles(genDir, "*.g.cs").Select(x => Path.GetFileName(x)).Where(x => !files.ContainsKey(x)))
+                Console.WriteLine($"{"Filters.Gen not in this ffmpeg, kept as is",-40}: {file}");
+            Console.WriteLine($"Filters.Gen: {files.Count} filters");
         }
 
         static IEnumerable<Type> GetFilterInterface(string support)

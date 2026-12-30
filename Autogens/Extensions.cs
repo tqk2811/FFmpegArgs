@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.CodeAnalysis.CSharp;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -67,7 +68,7 @@ namespace Autogens
                 .Replace(" ", "_", StringComparison.Ordinal)
                 ;
             if (int.TryParse(input.First().ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int r)) return $"_{input}";
-            if (_NameRule.Contains(input)) return $"_{input}";
+            if (_NameRule.Contains(input) || SyntaxFacts.GetKeywordKind(input) != SyntaxKind.None) return $"_{input}";
             return input;
         }
          

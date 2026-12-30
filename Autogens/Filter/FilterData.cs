@@ -1,8 +1,20 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace Autogens.Filter
 {
+    /// <summary>
+    /// An option of a filter, from "ffmpeg -h filter=".
+    /// </summary>
     internal class FilterData
     {
+        public required string Name { get; init; }
+        /// <summary>
+        /// Type of the option, or of its items when <see cref="IsArray"/>
+        /// </summary>
+        public required string Type { get; init; }
+        public required bool IsArray { get; init; }
         /// <summary>
         /// libavutil\opt.h
         /// EDFVASXRBTP
@@ -18,39 +30,34 @@ namespace Autogens.Filter
         ///          T      AV_OPT_FLAG_RUNTIME_PARAM
         ///           P     AV_OPT_FLAG_DEPRECATED
         /// </summary>
-        internal static Regex regex_DocLineMethod { get; } = new Regex("^(.*?) +(|[0-9A-z<>-]+) +([.EDFVASXRBTP]{11})(.*?|)$");
-        static Regex regex_DocLineMethodFromTo { get; } = new Regex("from ([0-9A-Z-+._e]+) to ([0-9A-Z-+._e]+)");
-        private FilterData()
-        {
-        }
-        public static FilterData? Create(DocLine function)
-        {
-            Match match_method = regex_DocLineMethod.Match(function.LineData);
-            if (!match_method.Success) return null;
-
-            string description = match_method.Groups[4].Value;
-            FilterData filterData = new FilterData()
-            {
-                Function = function,
-                Name = match_method.Groups[1].Value.TrimStart('-'),
-                Type = match_method.Groups[2].Value,
-                Flag = match_method.Groups[3].Value,
-                Description = description,
-            };
-            Match match_fromto = regex_DocLineMethodFromTo.Match(description);
-            if (match_fromto.Success)
-            {
-                filterData.Min = match_fromto.Groups[1].Value;
-                filterData.Max = match_fromto.Groups[2].Value;
-            }
-            return filterData;
-        }
-        public required DocLine Function { get; init; }
-        public required string Name { get; init; }
-        public required string Type { get; init; }
         public required string Flag { get; init; }
         public required string Description { get; init; }
-        public string? Min { get; private set; }
-        public string? Max { get; private set; }
+        public required string Line { get; init; }
+        public string? Min { get; init; }
+        public string? Max { get; init; }
+        public List<FilterConst> Consts { get; } = new List<FilterConst>();
+
+        /// <summary>
+        /// ffmpeg only exports the value, setting it is an error.
+        /// </summary>
+        public bool IsReadOnly => Flag[7] == 'R';
+
+        /// <summary>
+        /// Throws when the option has no range, a number option always has one.
+        /// </summary>
+        public (string Min, string Max) GetRange()
+            => (Min ?? throw new InvalidOperationException($"No range: {Line}"), Max ?? throw new InvalidOperationException($"No range: {Line}"));
+
+        /// <summary>
+        /// ffmpeg declares an alias as a second option, identical but for the name.
+        /// </summary>
+        public bool IsShortAliasOf(FilterData other)
+            => Name.Length < other.Name.Length
+                && other.Name.StartsWith(Name, StringComparison.Ordinal)
+                && Type == other.Type
+                && IsArray == other.IsArray
+                && Flag == other.Flag
+                && Description == other.Description
+                && Consts.SequenceEqual(other.Consts);
     }
 }
