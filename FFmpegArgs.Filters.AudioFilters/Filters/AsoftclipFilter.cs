@@ -13,7 +13,7 @@ asoftclip AVOptions:
   threshold         <double>     ..F.A....T. set softclip threshold (from 1e-06 to 1) (default 1)
   output            <double>     ..F.A....T. set softclip output gain (from 1e-06 to 16) (default 1)
   param             <double>     ..F.A....T. set softclip parameter (from 0.01 to 3) (default 1)
-  oversample        <int>        ..F.A...... set oversample factor (from 1 to 32) (default 1)
+  oversample        <int>        ..F.A....T. set oversample factor (from 1 to 64) (default 1)
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -61,12 +61,12 @@ namespace FFmpegArgs.Filters.AudioFilters
             => this.SetOptionRange("param", param, 0.01, 3);
 
         /// <summary>
-        /// set oversample factor (from 1 to 32) (default 1)
+        /// set oversample factor (from 1 to 64) (default 1)
         /// </summary>
         /// <param name="oversample"></param>
         /// <returns></returns>
         public AsoftclipFilter Oversample(int oversample)
-            => this.SetOptionRange("oversample", oversample, 1, 32);
+            => this.SetOptionRange("oversample", oversample, 1, 64);
     }
     /// <summary>
     /// 

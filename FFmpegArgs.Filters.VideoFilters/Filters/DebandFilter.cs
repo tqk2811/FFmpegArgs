@@ -18,7 +18,7 @@
         /// <param name="val"></param>
         /// <returns></returns>
         public DebandFilter BandingDetectionThreshold(DebandPlane plane, float val)
-            => this.SetOptionRange(plane.ToString().Substring(1), val, 0.00003, 0.5);
+            => this.SetOptionRange(plane.ToString().Substring(1), val, 0.00003f, 0.5f);
         /// <summary>
         /// Banding detection range in pixels. Default is 16. If positive, random number in range 0 to set value will be used. If negative, exact absolute value will be used. The range defines square of four pixels around current pixel.
         /// </summary>

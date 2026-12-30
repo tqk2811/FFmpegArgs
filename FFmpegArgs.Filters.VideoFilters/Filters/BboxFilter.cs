@@ -4,7 +4,7 @@
     /// T.C bbox              V->V       Compute bounding box for each frame.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#bbox
     /// </summary>
-    public class BboxFilter : ImageToImageFilter
+    public class BboxFilter : ImageToImageFilter, ITimelineSupport
     {
         internal BboxFilter(ImageMap imageMap) : base("bbox", imageMap)
         {

@@ -12,7 +12,7 @@
             "in_w","in_h", "iw", "ih",
             "out_w","out_h", "ow", "oh",
             "a", "sar", "dar", "hsub", "vsub",
-            "n", "pos", "t"
+            "n", "t"
         };
         readonly FFmpegExpression expression = new FFmpegExpression(_variables);
         internal CropFilter(ImageMap imageMap) : base("crop", imageMap)

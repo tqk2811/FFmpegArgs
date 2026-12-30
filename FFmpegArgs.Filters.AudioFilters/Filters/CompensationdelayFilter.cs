@@ -1,11 +1,11 @@
 ﻿/*
 compensationdelay AVOptions:
-  mm                <int>        ..F.A...... set mm distance (from 0 to 10) (default 0)
-  cm                <int>        ..F.A...... set cm distance (from 0 to 100) (default 0)
-  m                 <int>        ..F.A...... set meter distance (from 0 to 100) (default 0)
-  dry               <double>     ..F.A...... set dry amount (from 0 to 1) (default 0)
-  wet               <double>     ..F.A...... set wet amount (from 0 to 1) (default 1)
-  temp              <int>        ..F.A...... set temperature °C (from -50 to 50) (default 20)
+  mm                <int>        ..F.A....T. set mm distance (from 0 to 10) (default 0)
+  cm                <int>        ..F.A....T. set cm distance (from 0 to 100) (default 0)
+  m                 <int>        ..F.A....T. set meter distance (from 0 to 100) (default 0)
+  dry               <double>     ..F.A....T. set dry amount (from 0 to 1) (default 0)
+  wet               <double>     ..F.A....T. set wet amount (from 0 to 1) (default 1)
+  temp              <int>        ..F.A....T. set temperature °C (from -50 to 50) (default 20)
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -13,7 +13,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// ... compensationdelay A->A       Audio Compensation Delay Line.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#compensationdelay
     /// </summary>
-    public class CompensationdelayFilter : AudioToAudioFilter
+    public class CompensationdelayFilter : AudioToAudioFilter, ITimelineSupport
     {
         internal CompensationdelayFilter(AudioMap audioMap) : base("compensationdelay", audioMap)
         {

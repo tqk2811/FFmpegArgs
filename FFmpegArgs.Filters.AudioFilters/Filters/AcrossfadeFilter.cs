@@ -1,12 +1,14 @@
 ﻿/*
 acrossfade AVOptions:
-  nb_samples        <int>        ..F.A...... set number of samples for cross fade duration (from 1 to 2.14748e+08) (default 44100)
-  ns                <int>        ..F.A...... set number of samples for cross fade duration (from 1 to 2.14748e+08) (default 44100)
+  inputs            <int>        ..F.A...... set number of input files to cross fade (from 1 to INT_MAX) (default 2)
+  n                 <int>        ..F.A...... set number of input files to cross fade (from 1 to INT_MAX) (default 2)
+  nb_samples        <int64>      ..F.A...... set number of samples for cross fade duration (from 1 to 2.14748e+08) (default 44100)
+  ns                <int64>      ..F.A...... set number of samples for cross fade duration (from 1 to 2.14748e+08) (default 44100)
   duration          <duration>   ..F.A...... set cross fade duration (default 0)
   d                 <duration>   ..F.A...... set cross fade duration (default 0)
   overlap           <boolean>    ..F.A...... overlap 1st stream end with 2nd stream start (default true)
   o                 <boolean>    ..F.A...... overlap 1st stream end with 2nd stream start (default true)
-  curve1            <int>        ..F.A...... set fade curve type for 1st stream (from -1 to 18) (default tri)
+  curve1            <int>        ..F.A...... set fade curve type for 1st stream (from -1 to 22) (default tri)
      nofade          -1           ..F.A...... no fade; keep audio as-is
      tri             0            ..F.A...... linear slope
      qsin            1            ..F.A...... quarter of sine wave
@@ -27,7 +29,11 @@ acrossfade AVOptions:
      losi            16           ..F.A...... logistic sigmoid
      sinc            17           ..F.A...... sine cardinal function
      isinc           18           ..F.A...... inverted sine cardinal function
-  c1                <int>        ..F.A...... set fade curve type for 1st stream (from -1 to 18) (default tri)
+     quat            19           ..F.A...... quartic
+     quatr           20           ..F.A...... quartic root
+     qsin2           21           ..F.A...... squared quarter of sine wave
+     hsin2           22           ..F.A...... squared half of sine wave
+  c1                <int>        ..F.A...... set fade curve type for 1st stream (from -1 to 22) (default tri)
      nofade          -1           ..F.A...... no fade; keep audio as-is
      tri             0            ..F.A...... linear slope
      qsin            1            ..F.A...... quarter of sine wave
@@ -48,7 +54,11 @@ acrossfade AVOptions:
      losi            16           ..F.A...... logistic sigmoid
      sinc            17           ..F.A...... sine cardinal function
      isinc           18           ..F.A...... inverted sine cardinal function
-  curve2            <int>        ..F.A...... set fade curve type for 2nd stream (from -1 to 18) (default tri)
+     quat            19           ..F.A...... quartic
+     quatr           20           ..F.A...... quartic root
+     qsin2           21           ..F.A...... squared quarter of sine wave
+     hsin2           22           ..F.A...... squared half of sine wave
+  curve2            <int>        ..F.A...... set fade curve type for 2nd stream (from -1 to 22) (default tri)
      nofade          -1           ..F.A...... no fade; keep audio as-is
      tri             0            ..F.A...... linear slope
      qsin            1            ..F.A...... quarter of sine wave
@@ -69,7 +79,11 @@ acrossfade AVOptions:
      losi            16           ..F.A...... logistic sigmoid
      sinc            17           ..F.A...... sine cardinal function
      isinc           18           ..F.A...... inverted sine cardinal function
-  c2                <int>        ..F.A...... set fade curve type for 2nd stream (from -1 to 18) (default tri)
+     quat            19           ..F.A...... quartic
+     quatr           20           ..F.A...... quartic root
+     qsin2           21           ..F.A...... squared quarter of sine wave
+     hsin2           22           ..F.A...... squared half of sine wave
+  c2                <int>        ..F.A...... set fade curve type for 2nd stream (from -1 to 22) (default tri)
      nofade          -1           ..F.A...... no fade; keep audio as-is
      tri             0            ..F.A...... linear slope
      qsin            1            ..F.A...... quarter of sine wave
@@ -90,6 +104,10 @@ acrossfade AVOptions:
      losi            16           ..F.A...... logistic sigmoid
      sinc            17           ..F.A...... sine cardinal function
      isinc           18           ..F.A...... inverted sine cardinal function
+     quat            19           ..F.A...... quartic
+     quatr           20           ..F.A...... quartic root
+     qsin2           21           ..F.A...... squared quarter of sine wave
+     hsin2           22           ..F.A...... squared half of sine wave
  */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -164,7 +182,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <summary>
         /// no fade; keep audio as-is
         /// </summary>
-        nofad = -1,
+        nofade = -1,
         /// <summary>
         /// linear slope
         /// </summary>
@@ -240,6 +258,22 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <summary>
         /// inverted sine cardinal function
         /// </summary>
-        isinc
+        isinc,
+        /// <summary>
+        /// quartic
+        /// </summary>
+        quat,
+        /// <summary>
+        /// quartic root
+        /// </summary>
+        quatr,
+        /// <summary>
+        /// squared quarter of sine wave
+        /// </summary>
+        qsin2,
+        /// <summary>
+        /// squared half of sine wave
+        /// </summary>
+        hsin2
     }
 }

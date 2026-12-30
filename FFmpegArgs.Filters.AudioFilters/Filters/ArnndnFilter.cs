@@ -12,7 +12,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// </summary>
     public class ArnndnFilter : AudioToAudioFilter, ITimelineSupport, ISliceThreading, ICommandSupport
     {
-        internal ArnndnFilter(AudioMap audioMap) : base("", audioMap)
+        internal ArnndnFilter(AudioMap audioMap) : base("arnndn", audioMap)
         {
             AddMapOut();
         }

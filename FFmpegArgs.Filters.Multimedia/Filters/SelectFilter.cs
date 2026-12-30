@@ -17,10 +17,13 @@ namespace FFmpegArgs.Filters.Multimedia
         {
             "n","selected_n", "prev_selected_n",
             "TB", "pts", "t",
-            "prev_pts", "prev_selected_pts", "prev_selected_t",
+            "prev_pts", "prev_t", "prev_selected_pts", "prev_selected_t",
             "start_pts", "start_t",
-            //"pict_type", "interlace_type", //i dont know how to use this
-            "key", "pos", "scene",
+            "pict_type", "I", "P", "B", "S", "SI", "SP", "BI",
+            "PICT_TYPE_I", "PICT_TYPE_P", "PICT_TYPE_B", "PICT_TYPE_S", "PICT_TYPE_SI", "PICT_TYPE_SP", "PICT_TYPE_BI",
+            "interlace_type", "PROGRESSIVE", "TOPFIRST", "BOTTOMFIRST",
+            "iw", "ih",
+            "key", "scene",
             "concatdec_select"
         };
         readonly FFmpegExpression expression = new FFmpegExpression(_variables);

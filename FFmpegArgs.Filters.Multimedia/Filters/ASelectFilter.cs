@@ -17,10 +17,10 @@ namespace FFmpegArgs.Filters.Multimedia
         {
             "n","selected_n", "prev_selected_n",
             "TB", "pts", "t",
-            "prev_pts", "prev_selected_pts", "prev_selected_t",
+            "prev_pts", "prev_t", "prev_selected_pts", "prev_selected_t",
             "start_pts", "start_t",
-            "consumed_sample_n ", "samples_n", "sample_rate",
-            "key", "pos",
+            "consumed_samples_n", "samples_n", "sample_rate",
+            "key",
             "concatdec_select"
         };
         readonly FFmpegExpression expression = new FFmpegExpression(_variables);

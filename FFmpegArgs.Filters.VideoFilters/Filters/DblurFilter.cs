@@ -18,12 +18,12 @@
         public DblurFilter Angle(float angle)
             => this.SetOptionRange("angle", angle, 0, 360);
         /// <summary>
-        /// Set radius of directional blur (from 1 to 8192) (default 5)
+        /// Set radius of directional blur (from 0 to 8192) (default 5)
         /// </summary>
         /// <param name="radius"></param>
         /// <returns></returns>
         public DblurFilter Radius(float radius)
-           => this.SetOptionRange("radius", radius, 1, 8192);
+           => this.SetOptionRange("radius", radius, 0, 8192);
         /// <summary>
         /// Set which planes to filter. By default all planes are filtered. (from 0 to 15) (default 15)
         /// </summary>

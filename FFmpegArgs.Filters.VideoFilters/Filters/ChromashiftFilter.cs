@@ -43,7 +43,7 @@
         public ChromashiftFilter Crv(int crv)
           => this.SetOptionRange("crv", crv, -255, 255);
         /// <summary>
-        /// Set edge mode, can be smear, default, or warp.
+        /// Set edge mode, can be smear (default) or wrap.
         /// </summary>
         /// <param name="mode"></param>
         /// <returns></returns>
@@ -61,7 +61,6 @@
     public enum ChromashiftEdgeMode
     {
         _smear,
-        _default,
-        _warp
+        _wrap
     }
 }

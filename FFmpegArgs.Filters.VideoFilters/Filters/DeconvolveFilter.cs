@@ -14,7 +14,7 @@ namespace FFmpegArgs.Filters.VideoFilters
     /// </summary>
     public class DeconvolveFilter : ImageToImageFilter, ITimelineSupport, ISliceThreading, IFramesync
     {
-        internal DeconvolveFilter(ImageMap imageMap) : base("deconvolve", imageMap)
+        internal DeconvolveFilter(ImageMap imageMap, ImageMap impulse) : base("deconvolve", imageMap, impulse)
         {
             AddMapOut();
         }
@@ -45,7 +45,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <summary>
         /// Apply 2D deconvolution of video stream in frequency domain using second stream as impulse.
         /// </summary>
-        public static DeconvolveFilter DeconvolveFilter(this ImageMap imageMap) => new DeconvolveFilter(imageMap);
+        public static DeconvolveFilter DeconvolveFilter(this ImageMap imageMap, ImageMap impulse) => new DeconvolveFilter(imageMap, impulse);
     }
     public enum DeconvolveImpulse
     {

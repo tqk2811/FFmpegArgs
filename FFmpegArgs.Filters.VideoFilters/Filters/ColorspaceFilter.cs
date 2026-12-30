@@ -30,7 +30,7 @@
         /// <param name="trc"></param>
         /// <returns></returns>
         public ColorspaceFilter Trc(ColorspaceTrc trc)
-          => this.SetOption("str", trc.GetEnumAttribute<NameAttribute>().Name);
+          => this.SetOption("trc", trc.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Specify output color primaries.
         /// </summary>
@@ -192,7 +192,11 @@
         /// <summary>
         /// BT.2020 with non-constant luminance
         /// </summary>
-        bt2020ncl
+        bt2020ncl,
+        /// <summary>
+        /// GBR, IEC 61966-2-1 (sRGB)
+        /// </summary>
+        gbr
     }
     /// <summary>
     /// 
@@ -250,7 +254,15 @@
         /// <summary>
         /// BT.2020 for 12-bits content
         /// </summary>
-        [Name("bt2020-12")] bt2020_12
+        [Name("bt2020-12")] bt2020_12,
+        /// <summary>
+        /// Linear
+        /// </summary>
+        [Name("linear")] linear,
+        /// <summary>
+        /// Panasonic V-Log, ffmpeg 9.0 and later
+        /// </summary>
+        [Name("vlog")] vlog
     }
     /// <summary>
     /// 
@@ -296,7 +308,15 @@
         /// <summary>
         /// JEDEC P22 phosphors
         /// </summary>
-        [Name("jedec-p22")] jedec_p22
+        [Name("jedec-p22")] jedec_p22,
+        /// <summary>
+        /// SMPTE-428, ffmpeg 9.0 and later
+        /// </summary>
+        [Name("smpte428")] smpte428,
+        /// <summary>
+        /// Panasonic V-Gamut, ffmpeg 9.0 and later
+        /// </summary>
+        [Name("vgamut")] vgamut
     }
     /// <summary>
     /// 

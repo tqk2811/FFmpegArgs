@@ -24,7 +24,7 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
     /// </summary>
     public class XfadeOpenclFilter : ImageToImageFilter
     {
-        internal XfadeOpenclFilter(ImageMap imageMap) : base("xfade_opencl", imageMap)
+        internal XfadeOpenclFilter(ImageMap first, ImageMap second) : base("xfade_opencl", first, second)
         {
             AddMapOut();
         }
@@ -73,8 +73,8 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
         /// <summary>
         /// Cross fade two videos with custom transition effect by using OpenCL.
         /// </summary>
-        public static XfadeOpenclFilter XfadeOpenclFilter(this ImageMap imageMap)
-          => new XfadeOpenclFilter(imageMap);
+        public static XfadeOpenclFilter XfadeOpenclFilter(this ImageMap first, ImageMap second)
+          => new XfadeOpenclFilter(first, second);
     }
     /// <summary>
     /// 

@@ -23,7 +23,7 @@
         /// <param name="end_scale"></param>
         /// <returns></returns>
         public MandelbrotFilter EndScale(double end_scale)
-          => this.SetOptionRange("end_scale", end_scale, 0, I64_MAX);
+          => this.SetOptionRange("end_scale", end_scale, 0, FLT_MAX);
         /// <summary>
         /// Set the inner coloring mode, that is the algorithm used to draw the Mandelbrot fractal internal region.
         /// </summary>
@@ -104,14 +104,14 @@
         /// <param name="morphxf"></param>
         /// <returns></returns>
         public MandelbrotFilter morphxf(double morphxf)
-            => this.SetOptionRange("morphxf", morphxf, double.MinValue, double.MaxValue);
+            => this.SetOptionRange("morphxf", morphxf, -FLT_MAX, FLT_MAX);
         /// <summary>
         /// set morph y frequency (from -FLT_MAX to FLT_MAX) (default 0.0123)
         /// </summary>
         /// <param name="morphyf"></param>
         /// <returns></returns>
         public MandelbrotFilter Morphyf(double morphyf)
-            => this.SetOptionRange("morphyf", morphyf, double.MinValue, double.MaxValue);
+            => this.SetOptionRange("morphyf", morphyf, -FLT_MAX, FLT_MAX);
     }
     /// <summary>
     /// 
@@ -155,7 +155,15 @@
         /// <summary>
         /// set normalized iteration count mode.
         /// </summary>
-        normalized_iteration_count
+        normalized_iteration_count,
+        /// <summary>
+        /// Set white mode.
+        /// </summary>
+        white,
+        /// <summary>
+        /// Set outz mode.
+        /// </summary>
+        outz
     }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
 }

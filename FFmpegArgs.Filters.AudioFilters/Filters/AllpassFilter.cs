@@ -2,38 +2,44 @@
 allpass AVOptions:
   frequency         <double>     ..F.A....T. set central frequency (from 0 to 999999) (default 3000)
   f                 <double>     ..F.A....T. set central frequency (from 0 to 999999) (default 3000)
-  width_type        <int>        ..F.A....T. set filter-width type (from 1 to 5) (default h)
+  width_type        <int>        ..F.A....T. set filter-width type (from 1 to 5) (default q)
      h               1            ..F.A....T. Hz
      q               3            ..F.A....T. Q-Factor
      o               2            ..F.A....T. octave
      s               4            ..F.A....T. slope
      k               5            ..F.A....T. kHz
-  t                 <int>        ..F.A....T. set filter-width type (from 1 to 5) (default h)
+  t                 <int>        ..F.A....T. set filter-width type (from 1 to 5) (default q)
      h               1            ..F.A....T. Hz
      q               3            ..F.A....T. Q-Factor
      o               2            ..F.A....T. octave
      s               4            ..F.A....T. slope
      k               5            ..F.A....T. kHz
-  width             <double>     ..F.A....T. set filter-width (from 0 to 99999) (default 707.1)
-  w                 <double>     ..F.A....T. set filter-width (from 0 to 99999) (default 707.1)
+  width             <double>     ..F.A....T. set width (from 0 to 99999) (default 0.707)
+  w                 <double>     ..F.A....T. set width (from 0 to 99999) (default 0.707)
   mix               <double>     ..F.A....T. set mix (from 0 to 1) (default 1)
   m                 <double>     ..F.A....T. set mix (from 0 to 1) (default 1)
-  channels          <channel_layout> ..F.A....T. set channels to filter (default 0xffffffffffffffff)
-  c                 <channel_layout> ..F.A....T. set channels to filter (default 0xffffffffffffffff)
+  channels          <string>     ..F.A....T. set channels to filter (default "all")
+  c                 <string>     ..F.A....T. set channels to filter (default "all")
   normalize         <boolean>    ..F.A....T. normalize coefficients (default false)
   n                 <boolean>    ..F.A....T. normalize coefficients (default false)
   order             <int>        ..F.A....T. set filter order (from 1 to 2) (default 2)
   o                 <int>        ..F.A....T. set filter order (from 1 to 2) (default 2)
-  transform         <int>        ..F.A...... set transform type (from 0 to 3) (default di)
+  transform         <int>        ..F.A...... set transform type (from 0 to 6) (default di)
      di              0            ..F.A...... direct form I
      dii             1            ..F.A...... direct form II
-     tdii            2            ..F.A...... transposed direct form II
-     latt            3            ..F.A...... lattice-ladder form
-  a                 <int>        ..F.A...... set transform type (from 0 to 3) (default di)
+     tdi             2            ..F.A...... transposed direct form I
+     tdii            3            ..F.A...... transposed direct form II
+     latt            4            ..F.A...... lattice-ladder form
+     svf             5            ..F.A...... state variable filter form
+     zdf             6            ..F.A...... zero-delay filter form
+  a                 <int>        ..F.A...... set transform type (from 0 to 6) (default di)
      di              0            ..F.A...... direct form I
      dii             1            ..F.A...... direct form II
-     tdii            2            ..F.A...... transposed direct form II
-     latt            3            ..F.A...... lattice-ladder form
+     tdi             2            ..F.A...... transposed direct form I
+     tdii            3            ..F.A...... transposed direct form II
+     latt            4            ..F.A...... lattice-ladder form
+     svf             5            ..F.A...... state variable filter form
+     zdf             6            ..F.A...... zero-delay filter form
   precision         <int>        ..F.A...... set filtering precision (from -1 to 3) (default auto)
      auto            -1           ..F.A...... automatic
      s16             0            ..F.A...... signed 16-bit
@@ -192,7 +198,19 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <summary>
         /// lattice-ladder form
         /// </summary>
-        latt
+        latt,
+        /// <summary>
+        /// transposed direct form I
+        /// </summary>
+        tdi,
+        /// <summary>
+        /// state variable filter form
+        /// </summary>
+        svf,
+        /// <summary>
+        /// zero-delay filter form
+        /// </summary>
+        zdf
     }
 
     /// <summary>

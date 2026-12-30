@@ -27,13 +27,14 @@ namespace FFmpegArgs.Filters.VideoFilters
             "out_time", "time","ot",
             "x", "y",
             "px","py",
-            "zoom",
+            "zoom", "frame",
             "pzoom",
             "duration",
             "pduration",
             "a",
             "sar",
-            "dar"
+            "dar",
+            "hsub", "vsub"
         };
         readonly FFmpegExpression expression = new FFmpegExpression(_variables);
         internal ZoompanFilter(ImageMap imageMap) : base("zoompan", imageMap)

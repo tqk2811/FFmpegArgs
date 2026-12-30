@@ -1,26 +1,37 @@
 ﻿/*
 afir AVOptions:
-  dry               <float>      ..F.A...... set dry gain (from 0 to 10) (default 1)
-  wet               <float>      ..F.A...... set wet gain (from 0 to 10) (default 1)
+  dry               <float>      ..F.A....T. set dry gain (from 0 to 10) (default 1)
+  wet               <float>      ..F.A....T. set wet gain (from 0 to 10) (default 1)
   length            <float>      ..F.A...... set IR length (from 0 to 1) (default 1)
-  gtype             <int>        ..F.A...... set IR auto gain type (from -1 to 2) (default peak)
-     none            -1           ..F.A...... without auto gain
-     peak            0            ..F.A...... peak gain
-     dc              1            ..F.A...... DC gain
-     gn              2            ..F.A...... gain to noise
+  gtype             <int>        ..F.A.....P set IR auto gain type (from -1 to 4) (default peak)
+     none            -1           ..F.A.....P without auto gain
+     peak            0            ..F.A.....P peak gain
+     dc              1            ..F.A.....P DC gain
+     gn              2            ..F.A.....P gain to noise
+     ac              3            ..F.A.....P AC gain
+     rms             4            ..F.A.....P RMS gain
+  irnorm            <float>      ..F.A...... set IR norm (from -1 to 2) (default 1)
+  irlink            <boolean>    ..F.A...... set IR link (default true)
   irgain            <float>      ..F.A...... set IR gain (from 0 to 1) (default 1)
   irfmt             <int>        ..F.A...... set IR format (from 0 to 1) (default input)
      mono            0            ..F.A...... single channel
      input           1            ..F.A...... same as input
   maxir             <float>      ..F.A...... set max IR length (from 0.1 to 60) (default 30)
-  response          <boolean>    ..FV....... show IR frequency response (default false)
-  channel           <int>        ..FV....... set IR channel to display frequency response (from 0 to 1024) (default 0)
-  size              <image_size> ..FV....... set video size (default "hd720")
-  rate              <video_rate> ..FV....... set video rate (default "25")
-  minp              <int>        ..F.A...... set min partition size (from 1 to 32768) (default 8192)
-  maxp              <int>        ..F.A...... set max partition size (from 8 to 32768) (default 8192)
+  response          <boolean>    ..FV......P show IR frequency response (default false)
+  channel           <int>        ..FV......P set IR channel to display frequency response (from 0 to 1024) (default 0)
+  size              <image_size> ..FV......P set video size (default "hd720")
+  rate              <video_rate> ..FV......P set video rate (default "25")
+  minp              <int>        ..F.A...... set min partition size (from 1 to 65536) (default 8192)
+  maxp              <int>        ..F.A...... set max partition size (from 8 to 65536) (default 8192)
   nbirs             <int>        ..F.A...... set number of input IRs (from 1 to 32) (default 1)
   ir                <int>        ..F.A....T. select IR (from 0 to 31) (default 0)
+  precision         <int>        ..F.A...... set processing precision (from 0 to 2) (default auto)
+     auto            0            ..F.A...... set auto processing precision
+     float           1            ..F.A...... set single-floating point processing precision
+     double          2            ..F.A...... set double-floating point processing precision
+  irload            <int>        ..F.A...... set IR loading type (from 0 to 1) (default init)
+     init            0            ..F.A...... load all IRs on init
+     access          1            ..F.A...... load IR on access
  */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -28,10 +39,11 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// .SC afir              N->N       Apply Finite Impulse Response filter with supplied coefficients in additional stream(s)<br>
     /// </br>https://ffmpeg.org/ffmpeg-filters.html#afir-1
     /// </summary>
-    public class AfirFilter : AudioToAudioFilter, ISliceThreading, ICommandSupport
+    public class AfirFilter : AudioToAudioFilter, ITimelineSupport, ISliceThreading, ICommandSupport
     {
-        internal AfirFilter(AudioMap audioMap) : base("afir", audioMap)
+        internal AfirFilter(params AudioMap[] audioMaps) : base("afir", audioMaps)
         {
+            this.SetOptionRange("nbirs", audioMaps.Length - 1, 1, 32);
             AddMapOut();
         }
         /// <summary>
@@ -115,31 +127,23 @@ namespace FFmpegArgs.Filters.AudioFilters
         public AfirFilter Rate(Rational rate)
           => this.SetOption("rate", rate.Check(0, double.MaxValue));
         /// <summary>
-        /// Set minimal partition size used for convolution. Default is 8192. Allowed range is from 1 to 32768.<br>
+        /// Set minimal partition size used for convolution. Default is 8192. Allowed range is from 1 to 65536.<br>
         /// </br> Lower values decreases latency at cost of higher CPU usage.
         /// </summary>
         /// <param name="minp"></param>
         /// <returns></returns>
         public AfirFilter Minp(int minp)
-          => this.SetOptionRange("minp", minp, 1, 32768);
+          => this.SetOptionRange("minp", minp, 1, 65536);
         /// <summary>
-        /// Set maximal partition size used for convolution. Default is 8192. Allowed range is from 8 to 32768.<br>
+        /// Set maximal partition size used for convolution. Default is 8192. Allowed range is from 8 to 65536.<br>
         /// </br> Lower values may increase CPU usage.
         /// </summary>
         /// <param name="maxp"></param>
         /// <returns></returns>
         public AfirFilter Maxp(int maxp)
-         => this.SetOptionRange("maxp", maxp, 8, 32768);
+         => this.SetOptionRange("maxp", maxp, 8, 65536);
         /// <summary>
-        /// Set number of input impulse responses streams which will be switchable at runtime.<br>
-        /// </br> Allowed range is from 1 to 32. Default is 1.
-        /// </summary>
-        /// <param name="nbirs"></param>
-        /// <returns></returns>
-        public AfirFilter Nbirs(int nbirs)
-         => this.SetOptionRange("nbirs", nbirs, 1, 32);
-        /// <summary>
-        /// Set IR stream which will be used for convolution, starting from 0, should always be lower than supplied value by nbirs option.<br>
+        /// Set IR stream which will be used for convolution, starting from 0, should always be lower than the number of impulse streams.<br>
         /// </br> Default is 0. This option can be changed at runtime via commands.
         /// <br></br>select IR (from 0 to 31) (default 0)
         /// </summary>
@@ -160,9 +164,11 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// This filter uses the streams higher than first one as FIR coefficients.If the non-first stream holds a single channel, it will be used for all input channels in the first stream, otherwise the number of channels in the non-first stream must be same as the number of channels in the first stream.
         /// </summary>
         /// <param name="audioMap"></param>
+        /// <param name="impulse">The impulse response</param>
+        /// <param name="impulses">More impulse responses, selected with <see cref="AudioFilters.AfirFilter.Ir(int)"/></param>
         /// <returns></returns>
-        public static AfirFilter AfirFilter(this AudioMap audioMap)
-          => new AfirFilter(audioMap);
+        public static AfirFilter AfirFilter(this AudioMap audioMap, AudioMap impulse, params AudioMap[] impulses)
+          => new AfirFilter(new[] { audioMap, impulse }.Concat(impulses).ToArray());
     }
     /// <summary>
     /// 
@@ -184,7 +190,15 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <summary>
         /// select gain to noise approach, this is most popular one.
         /// </summary>
-        gn
+        gn,
+        /// <summary>
+        /// select AC gain
+        /// </summary>
+        ac,
+        /// <summary>
+        /// select RMS gain
+        /// </summary>
+        rms
     }
     /// <summary>
     /// 

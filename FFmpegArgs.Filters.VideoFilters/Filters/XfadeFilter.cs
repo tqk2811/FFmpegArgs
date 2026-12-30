@@ -1,6 +1,6 @@
 ﻿/*
 xfade AVOptions:
-   transition        <int>        ..FV....... set cross fade transition (from -1 to 43) (default fade)
+   transition        <int>        ..FV....... set cross fade transition (from -1 to 57) (default fade)
      custom          -1           ..FV....... custom transition
      fade            0            ..FV....... fade transition
      wipeleft        1            ..FV....... wipe left transition
@@ -46,6 +46,20 @@ xfade AVOptions:
      squeezeh        41           ..FV....... squeeze h transition
      squeezev        42           ..FV....... squeeze v transition
      zoomin          43           ..FV....... zoom in transition
+     fadefast        44           ..FV....... fast fade transition
+     fadeslow        45           ..FV....... slow fade transition
+     hlwind          46           ..FV....... hl wind transition
+     hrwind          47           ..FV....... hr wind transition
+     vuwind          48           ..FV....... vu wind transition
+     vdwind          49           ..FV....... vd wind transition
+     coverleft       50           ..FV....... cover left transition
+     coverright      51           ..FV....... cover right transition
+     coverup         52           ..FV....... cover up transition
+     coverdown       53           ..FV....... cover down transition
+     revealleft      54           ..FV....... reveal left transition
+     revealright     55           ..FV....... reveal right transition
+     revealup        56           ..FV....... reveal up transition
+     revealdown      57           ..FV....... reveal down transition
    duration          <duration>   ..FV....... set cross fade duration (default 1)
    offset            <duration>   ..FV....... set cross fade start relative to first input stream (default 0)
    expr              <string>     ..FV....... set expression for custom transition
@@ -184,6 +198,62 @@ namespace FFmpegArgs.Filters.VideoFilters
         squeezeh,
         squeezev,
         zoomin,
+        /// <summary>
+        /// fast fade transition
+        /// </summary>
+        fadefast,
+        /// <summary>
+        /// slow fade transition
+        /// </summary>
+        fadeslow,
+        /// <summary>
+        /// horizontal left wind transition
+        /// </summary>
+        hlwind,
+        /// <summary>
+        /// horizontal right wind transition
+        /// </summary>
+        hrwind,
+        /// <summary>
+        /// vertical up wind transition
+        /// </summary>
+        vuwind,
+        /// <summary>
+        /// vertical down wind transition
+        /// </summary>
+        vdwind,
+        /// <summary>
+        /// cover left transition
+        /// </summary>
+        coverleft,
+        /// <summary>
+        /// cover right transition
+        /// </summary>
+        coverright,
+        /// <summary>
+        /// cover up transition
+        /// </summary>
+        coverup,
+        /// <summary>
+        /// cover down transition
+        /// </summary>
+        coverdown,
+        /// <summary>
+        /// reveal left transition
+        /// </summary>
+        revealleft,
+        /// <summary>
+        /// reveal right transition
+        /// </summary>
+        revealright,
+        /// <summary>
+        /// reveal up transition
+        /// </summary>
+        revealup,
+        /// <summary>
+        /// reveal down transition
+        /// </summary>
+        revealdown
     }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
 }

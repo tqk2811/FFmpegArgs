@@ -15,7 +15,7 @@ namespace FFmpegArgs.Filters.VideoFilters
     /// </summary>
     public class DctdnoizFilter : ImageToImageFilter, ITimelineSupport, ISliceThreading
     {
-        readonly FFmpegExpression expression = new FFmpegExpression();
+        readonly FFmpegExpression expression = new FFmpegExpression(new[] { "c" });
         internal DctdnoizFilter(ImageMap imageMap) : base("dctdnoiz", imageMap)
         {
             AddMapOut();

@@ -17,7 +17,7 @@
         /// <param name="val"></param>
         /// <returns></returns>
         public AtadenoiseFilter ThressholdA(AtadenoiseThresholdA a, float val)
-          => this.SetOptionRange(a.ToString().Substring(1), val, 0, 0.3);
+          => this.SetOptionRange(a.ToString().Substring(1), val, 0, 0.3f);
         /// <summary>
         /// Set threshold B for 1,2,3 plane. Default is 0.04. Valid range is 0 to 5.
         /// </summary>

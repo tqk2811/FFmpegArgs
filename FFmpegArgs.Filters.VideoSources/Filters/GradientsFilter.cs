@@ -61,8 +61,8 @@
         /// </summary>
         /// <param name="seed"></param>
         /// <returns></returns>
-        public GradientsFilter Seed(uint seed)
-          => this.SetOptionRange("seed", seed, -1, long.MaxValue);
+        public GradientsFilter Seed(long seed)
+          => this.SetOptionRange("seed", seed, -1, uint.MaxValue);
         /// <summary>
         /// Set the duration of the sourced video<br></br>
         /// If not specified, or the expressed duration is negative, the video is supposed to be generated forever.
@@ -77,7 +77,7 @@
         /// <param name="speed"></param>
         /// <returns></returns>
         public GradientsFilter Speed(float speed)
-          => this.SetOptionRange("speed", speed, 1e-05f, 1);
+          => this.SetOptionRange("speed", speed, 0, 1);
     }
     /// <summary>
     /// 

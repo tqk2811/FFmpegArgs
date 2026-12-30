@@ -20,6 +20,12 @@ dynaudnorm AVOptions:
   s                 <double>     ..F.A....T. set the compress factor (from 0 to 30) (default 0)
   threshold         <double>     ..F.A....T. set the threshold value (from 0 to 1) (default 0)
   t                 <double>     ..F.A....T. set the threshold value (from 0 to 1) (default 0)
+  channels          <string>     ..F.A....T. set channels to filter (default "all")
+  h                 <string>     ..F.A....T. set channels to filter (default "all")
+  overlap           <double>     ..F.A....T. set the frame overlap (from 0 to 1) (default 0)
+  o                 <double>     ..F.A....T. set the frame overlap (from 0 to 1) (default 0)
+  curve             <string>     ..F.A....T. set the custom peak mapping curve
+  v                 <string>     ..F.A....T. set the custom peak mapping curve
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -27,7 +33,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// T.C dynaudnorm        A->A       Dynamic Audio Normalizer.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#dynaudnorm
     /// </summary>
-    public class DynaudnormFilter : AudioToAudioFilter, ITimelineSupport, ICommandSupport
+    public class DynaudnormFilter : AudioToAudioFilter, ISliceThreading, ITimelineSupport, ICommandSupport
     {
         internal DynaudnormFilter(AudioMap audioMap) : base("dynaudnorm", audioMap)
         {

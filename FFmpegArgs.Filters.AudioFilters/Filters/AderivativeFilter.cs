@@ -7,7 +7,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// ... aderivative       A->A       Compute derivative of input audio.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#aderivative_002c-aintegral
     /// </summary>
-    public class AderivativeFilter : AudioToAudioFilter
+    public class AderivativeFilter : AudioToAudioFilter, ITimelineSupport
     {
         internal AderivativeFilter(AudioMap audioMap) : base("aderivative", audioMap)
         {

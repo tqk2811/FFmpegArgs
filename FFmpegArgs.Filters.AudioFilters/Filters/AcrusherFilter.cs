@@ -20,7 +20,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     ///  ..C acrusher          A->A       Reduce audio bit resolution.<br>
     ///  </br>https://ffmpeg.org/ffmpeg-filters.html#acrusher (need more info)
     /// </summary>
-    public class AcrusherFilter : AudioToAudioFilter, ICommandSupport
+    public class AcrusherFilter : AudioToAudioFilter, ITimelineSupport, ICommandSupport
     {
         internal AcrusherFilter(AudioMap audioMap) : base("acrusher", audioMap)
         {

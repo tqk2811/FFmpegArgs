@@ -4,7 +4,7 @@
     /// ... blackframe        V->V       Detect frames that are (almost) black.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#blackframe
     /// </summary>
-    public class BlackframeFilter : ImageToImageFilter
+    public class BlackframeFilter : ImageToImageFilter, ISliceThreading
     {
         internal BlackframeFilter(ImageMap imageMap) : base("blackframe", imageMap)
         {

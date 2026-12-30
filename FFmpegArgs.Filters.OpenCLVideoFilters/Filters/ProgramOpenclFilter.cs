@@ -14,8 +14,9 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
     /// </summary>
     public class ProgramOpenclFilter : ImageToImageFilter, IFramesync
     {
-        internal ProgramOpenclFilter(ImageMap imageMap) : base("program_opencl", imageMap)
+        internal ProgramOpenclFilter(params ImageMap[] imageMaps) : base("program_opencl", imageMaps)
         {
+            this.SetOption("inputs", imageMaps.Length);
             AddMapOut();
         }
 
@@ -34,13 +35,6 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
         public ProgramOpenclFilter Kernel(string kernel)
             => this.SetOption("kernel", kernel);
         /// <summary>
-        /// Number of inputs to the filter. (from 1 to INT_MAX) (default 1)
-        /// </summary>
-        /// <param name="inputs"></param>
-        /// <returns></returns>
-        public ProgramOpenclFilter Inputs(int inputs)
-            => this.SetOptionRange("inputs", inputs, 1, INT_MAX);
-        /// <summary>
         /// Size of output frames. Defaults to the same as the first input.
         /// </summary>
         /// <param name="size"></param>
@@ -57,7 +51,7 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
         /// Filter video using an OpenCL program.<br>
         /// </br><see href="https://ffmpeg.org/ffmpeg-filters.html#program_005fopencl-1">Document</see>
         /// </summary>
-        public static ProgramOpenclFilter ProgramOpenclFilter(this ImageMap imageMap)
-          => new ProgramOpenclFilter(imageMap);
+        public static ProgramOpenclFilter ProgramOpenclFilter(this ImageMap imageMap, params ImageMap[] imageMaps)
+          => new ProgramOpenclFilter(new[] { imageMap }.Concat(imageMaps).ToArray());
     }
 }

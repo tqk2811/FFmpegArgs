@@ -33,7 +33,7 @@ namespace FFmpegArgs.Filters.AudioSources
         /// <param name="exprs"></param>
         /// <returns></returns>
         public AevalsrcFilter Exprs(params ExpressionValue[] exprs)
-          => this.SetOption("exprs", string.Join("|", expression.Checks(exprs)));
+          => this.SetOption("exprs", string.Join("|", expression.Checks(exprs.SelectMany(x => x.ToString().Split('|')).Select(x => new ExpressionValue(x)))));
         // #NeedMoreInfo
         /// <summary>
         /// Set the channel layout. The number of channels in the specified layout must be equal to the number of specified expressions.

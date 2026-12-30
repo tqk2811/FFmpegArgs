@@ -1,7 +1,7 @@
 ﻿/*
- overlay AVOptions:
-   x                 <string>     ..FV....... set the x expression (default "0")
-   y                 <string>     ..FV....... set the y expression (default "0")
+overlay AVOptions:
+   x                 <string>     ..FV.....T. set the x expression (default "0")
+   y                 <string>     ..FV.....T. set the y expression (default "0")
    eof_action        <int>        ..FV....... Action to take when encountering EOF from secondary input  (from 0 to 2) (default repeat)
      repeat          0            ..FV....... Repeat the previous frame.
      endall          1            ..FV....... End both streams.
@@ -10,18 +10,21 @@
      init            0            ..FV....... eval expressions once during initialization
      frame           1            ..FV....... eval expressions per-frame
    shortest          <boolean>    ..FV....... force termination when the shortest input terminates (default false)
-   format            <int>        ..FV....... set output format (from 0 to 7) (default yuv420)
+   format            <int>        ..FV....... set output format (from 0 to 8) (default yuv420)
      yuv420          0            ..FV....... 
      yuv420p10       1            ..FV....... 
      yuv422          2            ..FV....... 
      yuv422p10       3            ..FV....... 
      yuv444          4            ..FV....... 
-     rgb             5            ..FV....... 
-     gbrp            6            ..FV....... 
-     auto            7            ..FV....... 
+     yuv444p10       5            ..FV....... 
+     rgb             6            ..FV....... 
+     gbrp            7            ..FV....... 
+     auto            8            ..FV....... 
    repeatlast        <boolean>    ..FV....... repeat overlay of the last overlay frame (default true)
-   alpha             <int>        ..FV....... alpha format (from 0 to 1) (default straight)
-     straight        0            ..FV....... 
+   alpha             <int>        ..FV....... alpha format (from 0 to 2) (default auto)
+     auto            0            ..FV....... 
+     unknown         0            ..FV....... 
+     straight        2            ..FV....... 
      premultiplied   1            ..FV....... 
  */
 namespace FFmpegArgs.Filters.VideoFilters
@@ -40,7 +43,7 @@ namespace FFmpegArgs.Filters.VideoFilters
             "overlay_h", "h",
             "x", "y",
             "hsub", "vsub",
-            "n", "pos","t"
+            "n", "t"
         };
         readonly FFmpegExpression expression = new FFmpegExpression(_variables);
         internal OverlayFilter(ImageMap bottom, ImageMap top) : base("overlay", bottom, top)
@@ -112,7 +115,11 @@ namespace FFmpegArgs.Filters.VideoFilters
     public enum OverlayAlpha
     {
         [Name("straight")] Straight,
-        [Name("premultiplied")] Premultiplied
+        [Name("premultiplied")] Premultiplied,
+        /// <summary>
+        /// Use the alpha mode of the input, ffmpeg 9.0 and later
+        /// </summary>
+        [Name("auto")] Auto
     }
     public enum OverlayPixFmt
     {
@@ -147,7 +154,11 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <summary>
         /// automatically pick format
         /// </summary>
-        auto
+        auto,
+        /// <summary>
+        /// force YUV444p10 output
+        /// </summary>
+        yuv444p10
     }
     /// <summary>
     /// Set when the expressions for x, and y are evaluated.

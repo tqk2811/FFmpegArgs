@@ -12,9 +12,10 @@ afirsrc AVOptions:
   r                 <int>        ..F.A...... set sample rate (from 1 to INT_MAX) (default 44100)
   nb_samples        <int>        ..F.A...... set the number of samples per requested frame (from 1 to INT_MAX) (default 1024)
   n                 <int>        ..F.A...... set the number of samples per requested frame (from 1 to INT_MAX) (default 1024)
-  win_func          <int>        ..F.A...... set window function (from 0 to 19) (default blackman)
+  win_func          <int>        ..F.A...... set window function (from 0 to 20) (default blackman)
      rect            0            ..F.A...... Rectangular
      bartlett        4            ..F.A...... Bartlett
+     hann            1            ..F.A...... Hann
      hanning         1            ..F.A...... Hanning
      hamming         2            ..F.A...... Hamming
      blackman        3            ..F.A...... Blackman
@@ -33,9 +34,11 @@ afirsrc AVOptions:
      parzen          17           ..F.A...... Parzen
      poisson         18           ..F.A...... Poisson
      bohman          19           ..F.A...... Bohman
-  w                 <int>        ..F.A...... set window function (from 0 to 19) (default blackman)
+     kaiser          20           ..F.A...... Kaiser
+  w                 <int>        ..F.A...... set window function (from 0 to 20) (default blackman)
      rect            0            ..F.A...... Rectangular
      bartlett        4            ..F.A...... Bartlett
+     hann            1            ..F.A...... Hann
      hanning         1            ..F.A...... Hanning
      hamming         2            ..F.A...... Hamming
      blackman        3            ..F.A...... Blackman
@@ -54,6 +57,7 @@ afirsrc AVOptions:
      parzen          17           ..F.A...... Parzen
      poisson         18           ..F.A...... Poisson
      bohman          19           ..F.A...... Bohman
+     kaiser          20           ..F.A...... Kaiser
  */
 namespace FFmpegArgs.Filters.AudioSources
 {
@@ -81,14 +85,14 @@ namespace FFmpegArgs.Filters.AudioSources
         /// </summary>
         /// <param name="f"></param>
         /// <returns></returns>
-        public AfirsrcFilter Frequency(params int[] f)
+        public AfirsrcFilter Frequency(params double[] f)
           => this.SetOption("f", string.Join(" ", f.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// set magnitude values (default "1 1")
         /// </summary>
         /// <param name="f"></param>
         /// <returns></returns>
-        public AfirsrcFilter Magnitude(params int[] f)
+        public AfirsrcFilter Magnitude(params double[] f)
           => this.SetOption("m", string.Join(" ", f.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// Set phase value for every frequency point set by frequency.<br>
@@ -97,7 +101,7 @@ namespace FFmpegArgs.Filters.AudioSources
         /// </summary>
         /// <param name="p"></param>
         /// <returns></returns>
-        public AfirsrcFilter Phase(params int[] p)
+        public AfirsrcFilter Phase(params double[] p)
          => this.SetOption("p", string.Join(" ", p.Select(x => x.ToString(CultureInfo.InvariantCulture))));
         /// <summary>
         /// Set sample rate, (from 1 to INT_MAX) (default 44100)
@@ -220,5 +224,9 @@ namespace FFmpegArgs.Filters.AudioSources
         /// Bohman
         /// </summary>
         bohman,
+        /// <summary>
+        /// Kaiser
+        /// </summary>
+        kaiser
     }
 }

@@ -59,6 +59,7 @@
                 "pow",
                 "print",
                 "random",
+                "randomi",
                 "root",
                 "round",
                 "sgn",
@@ -115,6 +116,7 @@
                 "print_1",
                 "print_2",
                 "random_1",
+                "randomi_3",
                 "root_2",
                 "round_1",
                 "sgn_1",
@@ -136,8 +138,7 @@
                 "PI",
                 "E",
                 "PHI",
-                "INT_MAX",
-                "NAN"
+                "QP2LAMBDA"
             };
 
             DefaultInstance = new FFmpegExpression();
@@ -246,44 +247,53 @@
 
             //https://en.wikipedia.org/wiki/Shunting-yard_algorithm
             //check....
-            string[] tokens = Regex.Split(expression, @"([0-9]+\.[0-9]+|[0-9]+|[*+\-\/(),]|[A-z_]+)");
-            tokens = tokens.Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
+            List<string> tokens = Tokenize(expression);
             Stack<string> stacks = new Stack<string>();
             Queue<string> outputs = new Queue<string>();
-            for (int i = 0; i < tokens.Length; i++)
+            HashSet<string> numbers = new HashSet<string>(StringComparer.Ordinal);
+            List<string> unknown_tokens = new List<string>();
+            for (int i = 0; i < tokens.Count; i++)
             {
-                if (_adv_functionName.Any(x => string.Equals(x, tokens[i], StringComparison.Ordinal)))
+                string token = tokens[i];
+                bool isBeforeBracket = i + 1 < tokens.Count && string.Equals("(", tokens[i + 1], StringComparison.Ordinal);
+                if (isBeforeBracket && _adv_functionName.Contains(token, StringComparer.Ordinal))
                 {
-                    stacks.Push(tokens[i]);// if is function -> push to stack
+                    stacks.Push(token);// if is function -> push to stack
                 }
-                else if (string.Equals("(", tokens[i], StringComparison.Ordinal))
+                else if (string.Equals("(", token, StringComparison.Ordinal))
                 {
-                    stacks.Push(tokens[i]);      //if is ( -> push to stack
+                    stacks.Push(token);      //if is ( -> push to stack
                 }
-                else if (_binaryOperators.Any(x => string.Equals(x, tokens[i], StringComparison.Ordinal)))
+                else if (_binaryOperators.Contains(token, StringComparer.Ordinal))
                 {
                     //Pop stack to output
                     //Push token to stack
-                    if (stacks.Count > 0 && !string.Equals(stacks.First(), "(", StringComparison.Ordinal) && !string.Equals(stacks.First(), ",", StringComparison.Ordinal)) outputs.Enqueue(stacks.Pop());
-                    stacks.Push(tokens[i]);
+                    if (stacks.Count > 0 && !IsBracketOrComma(stacks.Peek())) outputs.Enqueue(stacks.Pop());
+                    stacks.Push(token);
                 }
-                else if (                                         //if is number, const, variables
-                  double.TryParse(tokens[i], NumberStyles.Float, CultureInfo.InvariantCulture, out double n) ||     //number
-                  _adv_variables.Any(x => string.Equals(x, tokens[i], StringComparison.Ordinal)) ||     //variables
-                  _consts.Any(x => string.Equals(x, tokens[i], StringComparison.Ordinal)))          //const
+                else if (_adv_variables.Contains(token, StringComparer.Ordinal) || _consts.Contains(token, StringComparer.Ordinal))
                 {
-                    outputs.Enqueue(tokens[i]);//-> push to queue
+                    outputs.Enqueue(token);//-> push to queue
                 }
-                else if (string.Equals(",", tokens[i], StringComparison.Ordinal))//comma, that mean is inside function
+                else if (_numberRegex.IsMatch(token))
                 {
-                    while (!string.Equals(",", stacks.First(), StringComparison.Ordinal) && !string.Equals("(", stacks.First(), StringComparison.Ordinal))//not , and (
+                    numbers.Add(token);
+                    outputs.Enqueue(token);//-> push to queue
+                }
+                else if (string.Equals(";", token, StringComparison.Ordinal))//end of one expression, the next one follows
+                {
+                    while (stacks.Count > 0 && !IsBracketOrComma(stacks.Peek())) outputs.Enqueue(stacks.Pop());
+                }
+                else if (string.Equals(",", token, StringComparison.Ordinal))//comma, that mean is inside function
+                {
+                    while (stacks.Count > 0 && !IsBracketOrComma(stacks.Peek()))//not , and (
                     {
                         outputs.Enqueue(stacks.Pop());
-                        if (stacks.Count == 0) throw new InvalidInputExpressionException($"Invalid comma (,) not inside function");//that mean not inside function, wrong input
                     }
-                    stacks.Push(tokens[i]);
+                    if (stacks.Count == 0) throw Misplaced("Invalid comma (,) not inside function");//that mean not inside function, wrong input
+                    stacks.Push(token);
                 }
-                else if (string.Equals(")", tokens[i], StringComparison.Ordinal))//pop stack to output & pop stack
+                else if (string.Equals(")", token, StringComparison.Ordinal))//pop stack to output & pop stack
                 {
                     //pop stack to output
                     //Repeated until "(" is at the top of the stack
@@ -291,14 +301,15 @@
                     while (true)
                     {
                         if (stacks.Count == 0)
-                            throw new InvalidInputExpressionException($"Surplus )");
+                            throw Misplaced("Surplus )");
                         string pop = stacks.Pop();
                         if (string.Equals(pop, "(", StringComparison.Ordinal))
                         {
-                            if (stacks.Count > 0 && _adv_functionName.Any(x => string.Equals(x, stacks.First(), StringComparison.Ordinal)))
+                            if (stacks.Count > 0 && _adv_functionName.Contains(stacks.Peek(), StringComparer.Ordinal))
                             {
                                 outputs.Enqueue(FormattableString.Invariant($"{stacks.Pop()}_{comma_count + 1}"));
                             }
+                            else if (comma_count > 0) throw Misplaced("Invalid comma (,) not inside function");
                             break;
                         }
                         else if (string.Equals(pop, ",", StringComparison.Ordinal))
@@ -308,20 +319,39 @@
                         else outputs.Enqueue(pop);
                     }
                 }
+                else unknown_tokens.Add(token);//unknown name or character
             }
             while (stacks.Count > 0) outputs.Enqueue(stacks.Pop());//end Pop entire stack to output
             //check invalid
-            var invalid_tokens = outputs
+            if (unknown_tokens.Count > 0) throw Unknown(unknown_tokens);
+            List<string> invalid_tokens = outputs
               .Except(_adv_functionSY)
               .Except(_consts)
               .Except(_binaryOperators)
               .Except(_adv_variables)
-              .Where(x => !double.TryParse(x, NumberStyles.Float, CultureInfo.InvariantCulture, out double y))
+              .Except(numbers)
               .ToList();
-            if (invalid_tokens.Count > 0) throw new InvalidTokenExpressionException(string.Join(" ", invalid_tokens));
+            if (invalid_tokens.Count > 0) throw Unknown(invalid_tokens);
             shuntingYard = string.Join(" ", outputs);
             return expression;
+
+            ExpressionException Unknown(IEnumerable<string> names)
+                => new InvalidTokenExpressionException($"Unknown or misplaced {string.Join(" ", names)} in '{expression}'");
+            // An unknown function name is the likely reason of a misplaced comma, so it is reported first.
+            ExpressionException Misplaced(string message)
+                => unknown_tokens.Count > 0 ? Unknown(unknown_tokens) : new InvalidInputExpressionException($"{message} in '{expression}'");
         }
+
+        // A number as av_strtod reads it: decimal or hex, then an SI prefix (k, M, Ki...), "B" or "dB".
+        const string NumberPattern = @"(?:0[xX][0-9A-Fa-f]+|(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)(?:dB|[yzafpnumcdhkKMGTPEZY]i?B?|B)?";
+        static readonly Regex _numberRegex = new Regex($"^(?:{NumberPattern}|[nN][aA][nN]|[iI][nN][fF](?:[iI][nN][iI][tT][yY])?)$", RegexOptions.CultureInvariant);
+        static readonly Regex _tokenRegex = new Regex($@"{NumberPattern}(?![A-Za-z0-9_.])|[A-Za-z0-9_.]+|\S", RegexOptions.CultureInvariant);
+
+        static List<string> Tokenize(string expression)
+            => _tokenRegex.Matches(expression).Cast<Match>().Select(x => x.Value).ToList();
+
+        static bool IsBracketOrComma(string token)
+            => string.Equals("(", token, StringComparison.Ordinal) || string.Equals(",", token, StringComparison.Ordinal);
 
 #if DEBUG
         /// <summary>

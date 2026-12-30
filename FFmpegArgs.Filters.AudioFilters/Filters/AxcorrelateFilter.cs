@@ -1,9 +1,10 @@
 ﻿/*
 axcorrelate AVOptions:
-  size              <int>        ..F.A...... set segment size (from 2 to 131072) (default 256)
-  algo              <int>        ..F.A...... set alghorithm (from 0 to 1) (default slow)
+  size              <int>        ..F.A...... set the segment size (from 2 to 131072) (default 256)
+  algo              <int>        ..F.A...... set the algorithm (from 0 to 2) (default best)
      slow            0            ..F.A...... slow algorithm
      fast            1            ..F.A...... fast algorithm
+     best            2            ..F.A...... best algorithm
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -13,7 +14,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// </summary>
     public class AxcorrelateFilter : AudioToAudioFilter
     {
-        internal AxcorrelateFilter(AudioMap audioMap) : base("axcorrelate", audioMap)
+        internal AxcorrelateFilter(AudioMap audioMap, AudioMap second) : base("axcorrelate", audioMap, second)
         {
             AddMapOut();
         }
@@ -43,8 +44,8 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// Calculate normalized windowed cross-correlation between two input audio streams.<br>
         /// </br>Resulted samples are always between -1 and 1 inclusive.If result is 1 it means two input samples are highly correlated in that selected segment.Result 0 means they are not correlated at all.If result is -1 it means two input samples are out of phase, which means they cancel each other.
         /// </summary>
-        public static AxcorrelateFilter AxcorrelateFilter(this AudioMap audioMap)
-          => new AxcorrelateFilter(audioMap);
+        public static AxcorrelateFilter AxcorrelateFilter(this AudioMap audioMap, AudioMap second)
+          => new AxcorrelateFilter(audioMap, second);
     }
 
 
@@ -52,7 +53,11 @@ namespace FFmpegArgs.Filters.AudioFilters
     public enum AxcorrelateAlgo
     {
         slow,
-        fast
+        fast,
+        /// <summary>
+        /// best algorithm
+        /// </summary>
+        best
     }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
 }

@@ -32,7 +32,6 @@ namespace FFmpegArgs.Filters.AudioFilters
             "nb_channels",
             "nb_consumed_samples",
             "nb_samples",
-            "pos",
             "pts",
             "sample_rate",
             "startpts",

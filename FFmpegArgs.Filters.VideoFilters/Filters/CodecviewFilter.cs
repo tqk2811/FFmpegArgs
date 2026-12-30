@@ -16,7 +16,7 @@
         /// <param name="motionVector"></param>
         /// <returns></returns>
         public CodecviewFilter MV(CodecviewMotionVector motionVector)
-          => this.SetOption("mf", motionVector);
+          => this.SetOption("mv", motionVector);
         /// <summary>
         /// Display quantization parameters using the chroma planes.(default false)
         /// </summary>
@@ -37,7 +37,7 @@
         /// <param name="type"></param>
         /// <returns></returns>
         public CodecviewFilter FrameType(CodecviewFrameType type)
-          => this.SetOption("ft", type);
+          => this.SetOption("ft", type.ToString().Substring(1));
     }
     public static class CodecviewFilterExtensions
     {

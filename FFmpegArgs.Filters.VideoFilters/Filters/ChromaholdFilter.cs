@@ -1,7 +1,7 @@
 ﻿/*
 chromahold AVOptions:
   color             <color>      ..FV.....T. set the chromahold key color (default "black")
-  similarity        <float>      ..FV.....T. set the chromahold similarity value (from 0.01 to 1) (default 0.01)
+  similarity        <float>      ..FV.....T. set the chromahold similarity value (from 1e-05 to 1) (default 0.01)
   blend             <float>      ..FV.....T. set the chromahold blend value (from 0 to 1) (default 0)
   yuv               <boolean>    ..FV.....T. color parameter is in yuv instead of rgb (default false)
  */
@@ -30,7 +30,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <param name="similarity"></param>
         /// <returns></returns>
         public ChromaholdFilter Similarity(float similarity)
-          => this.SetOptionRange("similarity", similarity, 0.01f, 1);
+          => this.SetOptionRange("similarity", similarity, 0.00001f, 1);
         /// <summary>
         /// Blend percentage. 0.0 makes pixels either fully gray, or not gray at all. Higher values result in more preserved color.
         /// </summary>

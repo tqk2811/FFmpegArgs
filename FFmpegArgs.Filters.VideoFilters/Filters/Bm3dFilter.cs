@@ -4,28 +4,32 @@
     /// TS. bm3d              N->V       Block-Matching 3D denoiser.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#bm3d
     /// </summary>
-    public class Bm3dFilter : ImageToImageFilter
+    public class Bm3dFilter : ImageToImageFilter, ITimelineSupport, ISliceThreading
     {
         internal Bm3dFilter(ImageMap imageMap) : base("bm3d", imageMap)
         {
             AddMapOut();
         }
+        internal Bm3dFilter(ImageMap imageMap, ImageMap reference) : base("bm3d", imageMap, reference)
+        {
+            AddMapOut();
+            this.SetOption("ref", true.ToFFmpegFlag());
+        }
         /// <summary>
-        /// Set denoising strength. Default value is 1. Allowed range is from 0 to 999.9.<br>
+        /// Set denoising strength. Default value is 1. Allowed range is from 0 to 99999.9.<br>
         /// </br> The denoising algorithm is very sensitive to sigma, so adjust it according to the source.
         /// </summary>
         /// <param name="sigma"></param>
         /// <returns></returns>
         public Bm3dFilter Sigma(float sigma)
-          => this.SetOptionRange("sigma", sigma, 0, 999.9f);
+          => this.SetOptionRange("sigma", sigma, 0, 99999.9f);
         /// <summary>
-        /// Set local patch size. This sets dimensions in 2D.<br>
-        /// </br>..FV....... set log2(size) of local patch (from 4 to 6) (default 4)
+        /// Set local patch size. This sets dimensions in 2D. (from 8 to 64) (default 16)
         /// </summary>
         /// <param name="block"></param>
         /// <returns></returns>
         public Bm3dFilter Block(int block)
-          => this.SetOptionRange("block", block, 4, 6);
+          => this.SetOptionRange("block", block, 8, 64);
         /// <summary>
         /// Set sliding step for processing blocks. Default value is 4. Allowed range is from 1 to 64.<br>
         /// </br> Smaller values allows processing more reference blocks and is slower.
@@ -72,20 +76,13 @@
         public Bm3dFilter HdThr(float hdthr)
           => this.SetOptionRange("hdthr", hdthr, 0, int.MaxValue);
         /// <summary>
-        /// Set filtering estimation mode. Can be basic or final. Default is basic.
+        /// Set filtering estimation mode. Can be basic or final. Default is basic.<br>
+        /// </br> <see cref="Bm3dEstim.final"/> needs the reference stream.
         /// </summary>
         /// <param name="estim"></param>
         /// <returns></returns>
         public Bm3dFilter Estim(Bm3dEstim estim)
           => this.SetOption("estim", estim);
-        /// <summary>
-        /// If enabled, filter will use 2nd stream for block matching.<br>
-        /// </br> Default is disabled for basic value of estim option, and always enabled if value of estim is final.
-        /// </summary>
-        /// <param name="flag"></param>
-        /// <returns></returns>
-        public Bm3dFilter Ref(bool flag)
-          => this.SetOption("ref", flag.ToFFmpegFlag());
         /// <summary>
         /// Set planes to filter. Default is all available except alpha.<br>
         /// </br>..FV....... set planes to filter (from 0 to 15) (default 7)
@@ -93,7 +90,7 @@
         /// <param name="planes"></param>
         /// <returns></returns>
         public Bm3dFilter Planes(int planes)
-          => this.SetOptionRange("planes", planes, 0, int.MaxValue);
+          => this.SetOptionRange("planes", planes, 0, 15);
     }
     public static class Bm3dFilterExtensions
     {
@@ -102,6 +99,14 @@
         /// </summary>
         public static Bm3dFilter Bm3dFilter(this ImageMap imageMap)
           => new Bm3dFilter(imageMap);
+        /// <summary>
+        /// Denoise frames using Block-Matching 3D algorithm.
+        /// </summary>
+        /// <param name="imageMap"></param>
+        /// <param name="reference">The stream used for block matching, usually the output of a first pass with <see cref="Bm3dEstim.basic"/></param>
+        /// <returns></returns>
+        public static Bm3dFilter Bm3dFilter(this ImageMap imageMap, ImageMap reference)
+          => new Bm3dFilter(imageMap, reference);
     }
     public enum Bm3dEstim
     {

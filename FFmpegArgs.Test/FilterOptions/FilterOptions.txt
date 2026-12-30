@@ -1,0 +1,1520 @@
+# ffmpeg version n9.0-2-g03d9533176-20260808, written by Update-FilterOptions.ps1
+# F <name> <inputs> <outputs> <features>, then its options: <name|alias> <type> <min> <max> <constant=value,...>
+F	abuffer	-	audio	-
+	time_base	rational	0	INT_MAX
+	sample_rate	int	0	INT_MAX
+	sample_fmt	sample_fmt
+	channel_layout	channel_layout
+	channels	int	0	INT_MAX
+F	acompressor	audio	audio	-
+	level_in	double	0.015625	64
+	mode	int	0	1	downward=0,upward=1
+	threshold	double	0.000976563	1
+	ratio	double	1	20
+	attack	double	0.01	2000
+	release	double	0.01	9000
+	makeup	double	1	64
+	knee	double	1	8
+	link	int	0	1	average=0,maximum=1
+	detection	int	0	1	peak=0,rms=1
+	level_sc	double	0.015625	64
+	mix	double	0	1
+F	acontrast	audio	audio	-
+	contrast	float	0	100
+F	acopy	audio	audio	-
+F	acrossfade	*	audio	-
+	inputs|n	int	1	INT_MAX
+	nb_samples|ns	int64	1	2.14748e+08
+	duration|d	duration
+	overlap|o	boolean
+	curve1|c1	int	-1	22	nofade=-1,tri=0,qsin=1,esin=2,hsin=3,log=4,ipar=5,qua=6,cub=7,squ=8,cbr=9,par=10,exp=11,iqsin=12,ihsin=13,dese=14,desi=15,losi=16,sinc=17,isinc=18,quat=19,quatr=20,qsin2=21,hsin2=22
+	curve2|c2	int	-1	22	nofade=-1,tri=0,qsin=1,esin=2,hsin=3,log=4,ipar=5,qua=6,cub=7,squ=8,cbr=9,par=10,exp=11,iqsin=12,ihsin=13,dese=14,desi=15,losi=16,sinc=17,isinc=18,quat=19,quatr=20,qsin2=21,hsin2=22
+F	acrossover	audio	*	slice
+	split	string
+	order	int	0	9	2nd=0,4th=1,6th=2,8th=3,10th=4,12th=5,14th=6,16th=7,18th=8,20th=9
+	level	float	0	1
+	gain	string
+	precision	int	0	2	auto=0,float=1,double=2
+F	acrusher	audio	audio	timeline
+	level_in	double	0.015625	64
+	level_out	double	0.015625	64
+	bits	double	1	64
+	mix	double	0	1
+	mode	int	0	1	lin=0,log=1
+	dc	double	0.25	4
+	aa	double	0	1
+	samples	double	1	250
+	lfo	boolean
+	lforange	double	1	250
+	lforate	double	0.01	200
+F	acue	audio	audio	-
+	cue	int64	0	I64_MAX
+	preroll	duration
+	buffer	duration
+F	addroi	video	video	-
+	x	string
+	y	string
+	w	string
+	h	string
+	qoffset	rational	-1	1
+	clear	boolean
+F	adeclick	audio	audio	timeline,slice
+	window|w	double	10	100
+	overlap|o	double	50	95
+	arorder|a	double	0	25
+	threshold|t	double	1	100
+	burst|b	double	0	10
+	method|m	int	0	1	add=0,a=0,save=1,s=1
+F	adeclip	audio	audio	timeline,slice
+	window|w	double	10	100
+	overlap|o	double	50	95
+	arorder|a	double	0	25
+	threshold|t	double	1	100
+	hsize|n	int	100	9999
+	method|m	int	0	1	add=0,a=0,save=1,s=1
+F	adecorrelate	audio	audio	timeline,slice
+	stages	int	1	16
+	seed	int64	-1	UINT32_MAX
+F	adelay	audio	audio	timeline
+	delays	string
+	all	boolean
+F	adenorm	audio	audio	timeline,slice
+	level	double	-451	-90
+	type	int	0	3	dc=0,ac=1,square=2,pulse=3
+F	aderivative	audio	audio	timeline
+F	adynamicequalizer	audio	audio	timeline,slice
+	threshold	double	0	100
+	dfrequency	double	2	1e+06
+	dqfactor	double	0.001	1000
+	tfrequency	double	2	1e+06
+	tqfactor	double	0.001	1000
+	attack	double	0.01	2000
+	release	double	0.01	2000
+	ratio	double	0	30
+	makeup	double	0	1000
+	range	double	1	2000
+	mode	int	-1	3	listen=-1,cutbelow=0,cutabove=1,boostbelow=2,boostabove=3
+	dftype	int	0	3	bandpass=0,lowpass=1,highpass=2,peak=3
+	tftype	int	0	2	bell=0,lowshelf=1,highshelf=2
+	auto	int	1	4	disabled=1,off=2,on=3,adaptive=4
+	precision	int	0	2	auto=0,float=1,double=2
+F	adynamicsmooth	audio	audio	timeline
+	sensitivity	double	0	1e+06
+	basefreq	double	2	1e+06
+F	aecho	audio	audio	-
+	in_gain	float	0	1
+	out_gain	float	0	1
+	delays	string
+	decays	string
+F	aemphasis	audio	audio	timeline,slice
+	level_in	double	0	64
+	level_out	double	0	64
+	mode	int	0	1	reproduction=0,production=1
+	type	int	0	8	col=0,emi=1,bsi=2,riaa=3,cd=4,50fm=5,75fm=6,50kf=7,75kf=8
+F	aeval	audio	audio	timeline
+	exprs	string
+	channel_layout|c	string
+F	aevalsrc	-	audio	-
+	exprs	string
+	nb_samples|n	int	0	INT_MAX
+	sample_rate|s	string
+	duration|d	duration
+	channel_layout|c	string
+F	aexciter	audio	audio	timeline
+	level_in	double	0	64
+	level_out	double	0	64
+	amount	double	0	64
+	drive	double	0.1	10
+	blend	double	-10	10
+	freq	double	2000	12000
+	ceil	double	9999	20000
+	listen	boolean
+F	afade	audio	audio	timeline
+	type|t	int	0	1	in=0,out=1
+	start_sample|ss	int64	0	I64_MAX
+	nb_samples|ns	int64	1	I64_MAX
+	start_time|st	duration
+	duration|d	duration
+	curve|c	int	-1	22	nofade=-1,tri=0,qsin=1,esin=2,hsin=3,log=4,ipar=5,qua=6,cub=7,squ=8,cbr=9,par=10,exp=11,iqsin=12,ihsin=13,dese=14,desi=15,losi=16,sinc=17,isinc=18,quat=19,quatr=20,qsin2=21,hsin2=22
+	silence	double	0	1
+	unity	double	0	1
+F	afftdn	audio	audio	timeline,slice
+	noise_reduction|nr	float	0.01	97
+	noise_floor|nf	float	-80	-20
+	noise_type|nt	int	0	3	white=0,w=0,vinyl=1,v=1,shellac=2,s=2,custom=3,c=3
+	band_noise|bn	string
+	residual_floor|rf	float	-80	-20
+	track_noise|tn	boolean
+	track_residual|tr	boolean
+	output_mode|om	int	0	2	input=0,i=0,output=1,o=1,noise=2,n=2
+	adaptivity|ad	float	0	1
+	floor_offset|fo	float	-2	2
+	noise_link|nl	int	0	3	none=0,min=1,max=2,average=3
+	band_multiplier|bm	float	0.2	5
+	sample_noise|sn	int	0	2	none=0,start=1,begin=1,stop=2,end=2
+	gain_smooth|gs	int	0	50
+F	afftfilt	audio	audio	timeline,slice
+	real	string
+	imag	string
+	win_size	int	16	131072
+	win_func	int	0	20	rect=0,bartlett=4,hann=1,hanning=1,hamming=2,blackman=3,welch=5,flattop=6,bharris=7,bnuttall=8,bhann=11,sine=9,nuttall=10,lanczos=12,gauss=13,tukey=14,dolph=15,cauchy=16,parzen=17,poisson=18,bohman=19,kaiser=20
+	overlap	float	0	1
+F	afir	*	audio	timeline,slice
+	dry	float	0	10
+	wet	float	0	10
+	length	float	0	1
+	gtype	int	-1	4	none=-1,peak=0,dc=1,gn=2,ac=3,rms=4
+	irnorm	float	-1	2
+	irlink	boolean
+	irgain	float	0	1
+	irfmt	int	0	1	mono=0,input=1
+	maxir	float	0.1	60
+	response	boolean
+	channel	int	0	1024
+	size	image_size
+	rate	video_rate
+	minp	int	1	65536
+	maxp	int	8	65536
+	nbirs	int	1	32
+	ir	int	0	31
+	precision	int	0	2	auto=0,float=1,double=2
+	irload	int	0	1	init=0,access=1
+F	afirsrc	-	audio	-
+	taps|t	int	9	65535
+	frequency|f	string
+	magnitude|m	string
+	phase|p	string
+	sample_rate|r	int	1	INT_MAX
+	nb_samples|n	int	1	INT_MAX
+	win_func|w	int	0	20	rect=0,bartlett=4,hann=1,hanning=1,hamming=2,blackman=3,welch=5,flattop=6,bharris=7,bnuttall=8,bhann=11,sine=9,nuttall=10,lanczos=12,gauss=13,tukey=14,dolph=15,cauchy=16,parzen=17,poisson=18,bohman=19,kaiser=20,rect=0,bartlett=4,hann=1,hanning=1,hamming=2,blackman=3,welch=5,flattop=6,bharris=7,bnuttall=8,bhann=11,sine=9,nuttall=10,lanczos=12,gauss=13,tukey=14,dolph=15,cauchy=16,parzen=17,poisson=18,bohman=19,kaiser=20
+F	aformat	audio	audio	-
+	sample_fmts|f	sample_fmt[]
+	sample_rates|r	int[]
+	channel_layouts|cl	channel_layout[]
+F	afreqshift	audio	audio	timeline,slice
+	shift	double	-2.14748e+09	INT_MAX
+	level	double	0	1
+	order	int	1	16
+F	afwtdn	audio	audio	timeline,slice
+	sigma	double	0	1
+	levels	int	1	12
+	wavet	int	0	6	sym2=0,sym4=1,rbior68=2,deb10=3,sym10=4,coif5=5,bl3=6
+	percent	double	0	100
+	profile	boolean
+	adaptive	boolean
+	samples	int	512	65536
+	softness	double	0	10
+F	agate	audio	audio	timeline
+	level_in	double	0.015625	64
+	mode	int	0	1	downward=0,upward=1
+	range	double	0	1
+	threshold	double	0	1
+	ratio	double	1	9000
+	attack	double	0.01	9000
+	release	double	0.01	9000
+	makeup	double	1	64
+	knee	double	1	8
+	detection	int	0	1	peak=0,rms=1
+	link	int	0	1	average=0,maximum=1
+	level_sc	double	0.015625	64
+F	aiir	audio	*	slice
+	zeros|z	string
+	poles|p	string
+	gains|k	string
+	dry	double	0	1
+	wet	double	0	1
+	format|f	int	-2	4	ll=-2,sf=-1,tf=0,zp=1,pr=2,pd=3,sp=4
+	process|r	int	0	2	d=0,s=1,p=2
+	precision	int	0	3	dbl=0,flt=1,i32=2,i16=3
+	e	int	0	3	dbl=0,flt=1,i32=2,i16=3
+	normalize|n	boolean
+	mix	double	0	1
+	response	boolean
+	channel	int	0	1024
+	size	image_size
+	rate	video_rate
+F	aintegral	audio	audio	timeline
+F	alimiter	audio	audio	timeline
+	level_in	double	0.015625	64
+	level_out	double	0.015625	64
+	limit	double	0.0625	1
+	attack	double	0.1	80
+	release	double	1	8000
+	asc	boolean
+	asc_level	double	0	1
+	level	boolean
+	latency	boolean
+F	allpass	audio	audio	timeline,slice
+	frequency|f	double	0	999999
+	width_type|t	int	1	5	h=1,q=3,o=2,s=4,k=5
+	width|w	double	0	99999
+	mix|m	double	0	1
+	channels|c	string
+	normalize|n	boolean
+	order|o	int	1	2
+	transform|a	int	0	6	di=0,dii=1,tdi=2,tdii=3,latt=4,svf=5,zdf=6
+	precision|r	int	-1	3	auto=-1,s16=0,s32=1,f32=2,f64=3
+F	allrgb	-	video	-
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	allyuv	-	video	-
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	aloop	audio	audio	-
+	loop	int	-1	INT_MAX
+	size	int64	0	INT_MAX
+	start	int64	-1	I64_MAX
+	time	duration
+F	alphaextract	video	video	-
+F	alphamerge	video,video	video	timeline
+	eof_action	int	0	2	repeat=0,endall=1,pass=2
+	shortest	boolean
+	repeatlast	boolean
+	ts_sync_mode	int	0	1	default=0,nearest=1
+F	amerge	*	audio	-
+	inputs	int	1	64
+	layout_mode	int	0	2	legacy=0,reset=1,normal=2
+F	amix	*	audio	-
+	inputs	int	1	32767
+	duration	int	0	2	longest=0,shortest=1,first=2
+	dropout_transition	float	0	INT_MAX
+	weights	string
+	normalize	boolean
+F	amovie	-	*	-
+	filename	string
+	format_name|f	string
+	stream_index|si	int	-1	INT_MAX
+	seek_point|sp	double	0	9.22337e+12
+	streams|s	string
+	loop	int	0	INT_MAX
+	discontinuity	duration
+	dec_threads	int	0	INT_MAX
+	format_opts	dictionary
+F	amplify	video	video	timeline,slice
+	radius	int	1	63
+	factor	float	0	65535
+	threshold	float	0	65535
+	tolerance	float	0	65535
+	low	float	0	65535
+	high	float	0	65535
+	planes	flags
+F	amultiply	audio,audio	audio	-
+F	anequalizer	audio	*	timeline,slice
+	params	string
+	curves	boolean
+	size	image_size
+	mgain	double	-900	900
+	fscale	int	0	1	lin=0,log=1
+	colors	string
+F	anlmdn	audio	audio	timeline,slice
+	strength|s	float	1e-05	10000
+	patch|p	duration
+	research|r	duration
+	output|o	int	0	2	i=0,o=1,n=2
+	smooth|m	float	1	1000
+F	anlmf	audio,audio	audio	timeline,slice
+	order	int	1	32767
+	mu	float	0	2
+	eps	float	0	1
+	leakage	float	0	1
+	out_mode	int	0	4	i=0,d=1,o=2,n=3,e=4
+	precision	int	0	2	auto=0,float=1,double=2
+F	anlms	audio,audio	audio	timeline,slice
+	order	int	1	32767
+	mu	float	0	2
+	eps	float	0	1
+	leakage	float	0	1
+	out_mode	int	0	4	i=0,d=1,o=2,n=3,e=4
+	precision	int	0	2	auto=0,float=1,double=2
+F	anoisesrc	-	audio	-
+	sample_rate|r	int	15	INT_MAX
+	amplitude|a	double	0	1
+	duration|d	duration
+	color|colour|c	int	0	5	white=0,pink=1,brown=2,blue=3,violet=4,velvet=5
+	seed|s	int64	-1	UINT32_MAX
+	nb_samples|n	int	1	INT_MAX
+	density	double	0	1
+F	anull	audio	audio	-
+F	anullsink	audio	-	-
+F	anullsrc	-	audio	-
+	channel_layout|cl	channel_layout
+	sample_rate|r	int	1	INT_MAX
+	nb_samples|n	int	1	65535
+	duration|d	duration
+F	apad	audio	audio	timeline
+	packet_size	int	0	INT_MAX
+	pad_len	int64	-1	I64_MAX
+	whole_len	int64	-1	I64_MAX
+	pad_dur	duration
+	whole_dur	duration
+F	aphaser	audio	audio	-
+	in_gain	double	0	1
+	out_gain	double	0	1e+09
+	delay	double	0	5
+	decay	double	0	0.99
+	speed	double	0.1	2
+	type	int	0	1	triangular=1,t=1,sinusoidal=0,s=0
+F	aphaseshift	audio	audio	timeline,slice
+	shift	double	-1	1
+	level	double	0	1
+	order	int	1	16
+F	apsyclip	audio	audio	timeline,slice
+	level_in	double	0.015625	64
+	level_out	double	0.015625	64
+	clip	double	0.015625	1
+	diff	boolean
+	adaptive	double	0	1
+	iterations	int	1	20
+	level	boolean
+F	apulsator	audio	audio	-
+	level_in	double	0.015625	64
+	level_out	double	0.015625	64
+	mode	int	0	4	sine=0,triangle=1,square=2,sawup=3,sawdown=4
+	amount	double	0	1
+	offset_l	double	0	1
+	offset_r	double	0	1
+	width	double	0	2
+	timing	int	0	2	bpm=0,ms=1,hz=2
+	bpm	double	30	300
+	ms	int	10	2000
+	hz	double	0.01	100
+F	aresample	audio	audio	-
+	sample_rate	int	0	INT_MAX
+	isr|in_sample_rate	int	0	INT_MAX
+	osr|out_sample_rate	int	0	INT_MAX
+	isf|in_sample_fmt	sample_fmt
+	osf|out_sample_fmt	sample_fmt
+	tsf|internal_sample_fmt	sample_fmt
+	ichl|in_chlayout	channel_layout
+	ochl|out_chlayout	channel_layout
+	uchl|used_chlayout	channel_layout
+	clev|center_mix_level	float	-32	32
+	slev|surround_mix_level	float	-32	32
+	lfe_mix_level	float	-32	32
+	rmvol|rematrix_volume	float	-1000	1000
+	rematrix_maxval	float	0	1000
+	flags|swr_flags	flags			res=
+	dither_scale	float	0	INT_MAX
+	dither_method	int	0	71	rectangular=1,triangular=2,triangular_hp=3,lipshitz=65,shibata=69,low_shibata=70,high_shibata=71,f_weighted=66,modified_e_weighted=67,improved_e_weighted=68
+	filter_size	int	0	INT_MAX
+	phase_shift	int	0	24
+	linear_interp	boolean
+	exact_rational	boolean
+	cutoff|resample_cutoff	double	0	1
+	resampler	int	0	1	swr=0,soxr=1
+	precision	double	15	33
+	cheby	boolean
+	min_comp	float	0	FLT_MAX
+	min_hard_comp	float	0	INT_MAX
+	comp_duration	float	0	INT_MAX
+	max_soft_comp	float	INT_MIN	INT_MAX
+	async	float	INT_MIN	INT_MAX
+	first_pts	int64	I64_MIN	I64_MAX
+	matrix_encoding	int	0	6	none=0,dolby=1,dplii=2
+	filter_type	int	0	2	cubic=0,blackman_nuttall=1,kaiser=2
+	kaiser_beta	double	2	16
+	output_sample_bits	int	0	64
+F	areverse	audio	audio	-
+F	arnndn	audio	audio	timeline,slice
+	model|m	string
+	mix	float	-1	1
+F	asdr	audio,audio	audio	timeline,slice
+F	aselect	audio	*	-
+	expr|e	string
+	outputs|n	int	1	INT_MAX
+F	asetnsamples	audio	audio	timeline
+	nb_out_samples|n	int	1	INT_MAX
+	pad|p	boolean
+F	asetpts	audio	audio	-
+	expr	string
+F	asetrate	audio	audio	-
+	sample_rate|r	int	1	INT_MAX
+F	asettb	audio	audio	-
+	expr|tb	string
+F	ashowinfo	audio	audio	-
+F	asoftclip	audio	audio	timeline,slice
+	type	int	-1	7	hard=-1,tanh=0,atan=1,cubic=2,exp=3,alg=4,quintic=5,sin=6,erf=7
+	threshold	double	1e-06	1
+	output	double	1e-06	16
+	param	double	0.01	3
+	oversample	int	1	64
+F	aspectralstats	audio	audio	slice
+	win_size	int	32	65536
+	win_func	int	0	20	rect=0,bartlett=4,hann=1,hanning=1,hamming=2,blackman=3,welch=5,flattop=6,bharris=7,bnuttall=8,bhann=11,sine=9,nuttall=10,lanczos=12,gauss=13,tukey=14,dolph=15,cauchy=16,parzen=17,poisson=18,bohman=19,kaiser=20
+	overlap	float	0	1
+	measure	flags			none=,all=,mean=,variance=,centroid=,spread=,skewness=,kurtosis=,entropy=,flatness=,crest=,flux=,slope=,decrease=,rolloff=
+F	asplit	audio	*	-
+	outputs	int	1	INT_MAX
+# not in this build: asr
+F	ass	video	video	-
+	filename|f	string
+	original_size	image_size
+	fontsdir	string
+	alpha	boolean
+	shaping	int	-1	1	auto=-1,simple=0,complex=1
+F	astats	audio	audio	slice
+	length	double	0	10
+	metadata	boolean
+	reset	int	0	INT_MAX
+	measure_perchannel	flags			none=,all=,Bit_depth=,Crest_factor=,DC_offset=,Dynamic_range=,Entropy=,Flat_factor=,Max_difference=,Max_level=,Mean_difference=,Min_difference=,Min_level=,Noise_floor=,Noise_floor_count=,Number_of_Infs=,Number_of_NaNs=,Number_of_denormals=,Number_of_samples=,Peak_count=,Peak_level=,RMS_difference=,RMS_level=,RMS_peak=,RMS_trough=,Zero_crossings=,Zero_crossings_rate=,Abs_Peak_count=
+	measure_overall	flags			none=,all=,Bit_depth=,Crest_factor=,DC_offset=,Dynamic_range=,Entropy=,Flat_factor=,Max_difference=,Max_level=,Mean_difference=,Min_difference=,Min_level=,Noise_floor=,Noise_floor_count=,Number_of_Infs=,Number_of_NaNs=,Number_of_denormals=,Number_of_samples=,Peak_count=,Peak_level=,RMS_difference=,RMS_level=,RMS_peak=,RMS_trough=,Zero_crossings=,Zero_crossings_rate=,Abs_Peak_count=
+F	astreamselect	*	*	-
+	inputs	int	2	INT_MAX
+	map	string
+F	asubboost	audio	audio	timeline,slice
+	dry	double	0	1
+	wet	double	0	1
+	boost	double	1	12
+	decay	double	0	1
+	feedback	double	0	1
+	cutoff	double	50	900
+	slope	double	0.0001	1
+	delay	double	1	100
+	channels	string
+F	asubcut	audio	audio	timeline,slice
+	cutoff	double	2	200
+	order	int	3	20
+	level	double	0	1
+F	asupercut	audio	audio	timeline,slice
+	cutoff	double	20000	192000
+	order	int	3	20
+	level	double	0	1
+F	asuperpass	audio	audio	timeline,slice
+	centerf	double	2	999999
+	order	int	4	20
+	qfactor	double	0.01	100
+	level	double	0	2
+F	asuperstop	audio	audio	timeline,slice
+	centerf	double	2	999999
+	order	int	4	20
+	qfactor	double	0.01	100
+	level	double	0	2
+F	atadenoise	video	video	timeline,slice
+	0a	float	0	0.3
+	0b	float	0	5
+	1a	float	0	0.3
+	1b	float	0	5
+	2a	float	0	0.3
+	2b	float	0	5
+	s	int	5	129
+	p	flags
+	a	int	0	1	p=0,s=1
+	0s	float	0	32767
+	1s	float	0	32767
+	2s	float	0	32767
+F	atempo	audio	audio	-
+	tempo	double	0.5	100
+F	atilt	audio	audio	timeline,slice
+	freq	double	20	192000
+	slope	double	-1	1
+	width	double	100	10000
+	order	int	2	30
+	level	double	0	4
+F	atrim	audio	audio	-
+	start|starti	duration
+	end|endi	duration
+	start_pts	int64	I64_MIN	I64_MAX
+	end_pts	int64	I64_MIN	I64_MAX
+	duration|durationi	duration
+	start_sample	int64	-1	I64_MAX
+	end_sample	int64	0	I64_MAX
+F	avgblur	video	video	timeline
+	sizeX	int	1	1024
+	planes	int	0	15
+	sizeY	int	0	1024
+F	avgblur_opencl	video	video	-
+	sizeX	int	1	1024
+	planes	int	0	15
+	sizeY	int	0	1024
+F	axcorrelate	audio,audio	audio	-
+	size	int	2	131072
+	algo	int	0	2	slow=0,fast=1,best=2
+F	bandpass	audio	audio	timeline,slice
+	frequency|f	double	0	999999
+	width_type|t	int	1	5	h=1,q=3,o=2,s=4,k=5
+	width|w	double	0	99999
+	csg	boolean
+	mix|m	double	0	1
+	channels|c	string
+	normalize|n	boolean
+	transform|a	int	0	6	di=0,dii=1,tdi=2,tdii=3,latt=4,svf=5,zdf=6
+	precision|r	int	-1	3	auto=-1,s16=0,s32=1,f32=2,f64=3
+	blocksize|b	int	0	32768
+F	bandreject	audio	audio	timeline,slice
+	frequency|f	double	0	999999
+	width_type|t	int	1	5	h=1,q=3,o=2,s=4,k=5
+	width|w	double	0	99999
+	mix|m	double	0	1
+	channels|c	string
+	normalize|n	boolean
+	transform|a	int	0	6	di=0,dii=1,tdi=2,tdii=3,latt=4,svf=5,zdf=6
+	precision|r	int	-1	3	auto=-1,s16=0,s32=1,f32=2,f64=3
+	blocksize|b	int	0	32768
+F	bass	audio	audio	timeline,slice
+	frequency|f	double	0	999999
+	width_type|t	int	1	5	h=1,q=3,o=2,s=4,k=5
+	width|w	double	0	99999
+	gain|g	double	-900	900
+	poles|p	int	1	2
+	mix|m	double	0	1
+	channels|c	string
+	normalize|n	boolean
+	transform|a	int	0	6	di=0,dii=1,tdi=2,tdii=3,latt=4,svf=5,zdf=6
+	precision|r	int	-1	3	auto=-1,s16=0,s32=1,f32=2,f64=3
+	blocksize|b	int	0	32768
+F	bbox	video	video	timeline
+	min_val	int	0	65535
+F	bilateral	video	video	timeline,slice
+	sigmaS	float	0	512
+	sigmaR	float	0	1
+	planes	int	0	15
+F	biquad	audio	audio	timeline,slice
+	a0	double	INT_MIN	INT_MAX
+	a1	double	INT_MIN	INT_MAX
+	a2	double	INT_MIN	INT_MAX
+	b0	double	INT_MIN	INT_MAX
+	b1	double	INT_MIN	INT_MAX
+	b2	double	INT_MIN	INT_MAX
+	mix|m	double	0	1
+	channels|c	string
+	normalize|n	boolean
+	transform|a	int	0	6	di=0,dii=1,tdi=2,tdii=3,latt=4,svf=5,zdf=6
+	precision|r	int	-1	3	auto=-1,s16=0,s32=1,f32=2,f64=3
+	blocksize|b	int	0	32768
+F	bitplanenoise	video	video	timeline
+	bitplane	int	1	16
+	filter	boolean
+F	blackdetect	video	video	slice
+	d|black_min_duration	double	0	DBL_MAX
+	picture_black_ratio_th|pic_th	double	0	1
+	pixel_black_th|pix_th	double	0	1
+	alpha	boolean
+F	blackframe	video	video	slice
+	amount	int	0	100
+	threshold|thresh	int	0	255
+F	blend	video,video	video	timeline,slice
+	c0_mode	int	0	39	addition=1,addition128=28,grainmerge=28,and=2,average=3,burn=4,darken=5,difference=6,difference128=7,grainextract=7,divide=8,dodge=9,exclusion=10,extremity=32,freeze=31,glow=27,hardlight=11,hardmix=25,heat=30,lighten=12,linearlight=26,multiply=13,multiply128=29,negation=14,normal=0,or=15,overlay=16,phoenix=17,pinlight=18,reflect=19,screen=20,softlight=21,subtract=22,vividlight=23,xor=24,softdifference=33,geometric=34,harmonic=35,bleach=36,stain=37,interpolate=38,hardoverlay=39
+	c1_mode	int	0	39	addition=1,addition128=28,grainmerge=28,and=2,average=3,burn=4,darken=5,difference=6,difference128=7,grainextract=7,divide=8,dodge=9,exclusion=10,extremity=32,freeze=31,glow=27,hardlight=11,hardmix=25,heat=30,lighten=12,linearlight=26,multiply=13,multiply128=29,negation=14,normal=0,or=15,overlay=16,phoenix=17,pinlight=18,reflect=19,screen=20,softlight=21,subtract=22,vividlight=23,xor=24,softdifference=33,geometric=34,harmonic=35,bleach=36,stain=37,interpolate=38,hardoverlay=39
+	c2_mode	int	0	39	addition=1,addition128=28,grainmerge=28,and=2,average=3,burn=4,darken=5,difference=6,difference128=7,grainextract=7,divide=8,dodge=9,exclusion=10,extremity=32,freeze=31,glow=27,hardlight=11,hardmix=25,heat=30,lighten=12,linearlight=26,multiply=13,multiply128=29,negation=14,normal=0,or=15,overlay=16,phoenix=17,pinlight=18,reflect=19,screen=20,softlight=21,subtract=22,vividlight=23,xor=24,softdifference=33,geometric=34,harmonic=35,bleach=36,stain=37,interpolate=38,hardoverlay=39
+	c3_mode	int	0	39	addition=1,addition128=28,grainmerge=28,and=2,average=3,burn=4,darken=5,difference=6,difference128=7,grainextract=7,divide=8,dodge=9,exclusion=10,extremity=32,freeze=31,glow=27,hardlight=11,hardmix=25,heat=30,lighten=12,linearlight=26,multiply=13,multiply128=29,negation=14,normal=0,or=15,overlay=16,phoenix=17,pinlight=18,reflect=19,screen=20,softlight=21,subtract=22,vividlight=23,xor=24,softdifference=33,geometric=34,harmonic=35,bleach=36,stain=37,interpolate=38,hardoverlay=39
+	all_mode	int	-1	39	addition=1,addition128=28,grainmerge=28,and=2,average=3,burn=4,darken=5,difference=6,difference128=7,grainextract=7,divide=8,dodge=9,exclusion=10,extremity=32,freeze=31,glow=27,hardlight=11,hardmix=25,heat=30,lighten=12,linearlight=26,multiply=13,multiply128=29,negation=14,normal=0,or=15,overlay=16,phoenix=17,pinlight=18,reflect=19,screen=20,softlight=21,subtract=22,vividlight=23,xor=24,softdifference=33,geometric=34,harmonic=35,bleach=36,stain=37,interpolate=38,hardoverlay=39
+	c0_expr	string
+	c1_expr	string
+	c2_expr	string
+	c3_expr	string
+	all_expr	string
+	c0_opacity	double	0	1
+	c1_opacity	double	0	1
+	c2_opacity	double	0	1
+	c3_opacity	double	0	1
+	all_opacity	double	0	1
+	eof_action	int	0	2	repeat=0,endall=1,pass=2
+	shortest	boolean
+	repeatlast	boolean
+	ts_sync_mode	int	0	1	default=0,nearest=1
+F	bm3d	*	video	timeline,slice
+	sigma	float	0	99999.9
+	block	int	8	64
+	bstep	int	1	64
+	group	int	1	256
+	range	int	1	INT_MAX
+	mstep	int	1	64
+	thmse	float	0	INT_MAX
+	hdthr	float	0	INT_MAX
+	estim	int	0	1	basic=0,final=1
+	ref	boolean
+	planes	int	0	15
+F	boxblur	video	video	timeline
+	luma_radius|lr	string
+	luma_power|lp	int	0	INT_MAX
+	chroma_radius|cr	string
+	chroma_power|cp	int	-1	INT_MAX
+	alpha_radius|ar	string
+	alpha_power|ap	int	-1	INT_MAX
+F	boxblur_opencl	video	video	-
+	luma_radius|lr	string
+	luma_power|lp	int	0	INT_MAX
+	chroma_radius|cr	string
+	chroma_power|cp	int	-1	INT_MAX
+	alpha_radius|ar	string
+	alpha_power|ap	int	-1	INT_MAX
+# not in this build: bs2b
+F	buffer	-	video	-
+	width	int	0	INT_MAX
+	video_size	image_size
+	height	int	0	INT_MAX
+	pix_fmt	pix_fmt
+	sar|pixel_aspect	rational	0	DBL_MAX
+	time_base	rational	0	DBL_MAX
+	frame_rate	rational	0	DBL_MAX
+	colorspace	int	0	17	gbr=0,bt709=1,unknown=2,fcc=4,bt470bg=5,smpte170m=6,smpte240m=7,ycgco=8,ycgco-re=16,ycgco-ro=17,bt2020nc=9,bt2020c=10,smpte2085=11,chroma-derived-nc=12,chroma-derived-c=13,ictcp=14,ipt-c2=15
+	range	int	0	2	unspecified=0,unknown=0,limited=1,tv=1,mpeg=1,full=2,pc=2,jpeg=2
+	alpha_mode	int	0	2	unspecified=0,unknown=0,straight=2,premultiplied=1
+F	bwdif	video	video	timeline,slice
+	mode	int	0	1	send_frame=0,send_field=1
+	parity	int	-1	1	tff=0,bff=1,auto=-1
+	deint	int	0	1	all=0,interlaced=1
+F	cas	video	video	timeline,slice
+	strength	float	0	1
+	planes	flags
+F	cellauto	-	video	-
+	filename|f	string
+	pattern|p	string
+	rate|r	video_rate
+	size|s	image_size
+	rule	int	0	255
+	random_fill_ratio|ratio	double	0	1
+	random_seed|seed	int64	-1	UINT32_MAX
+	scroll	boolean
+	start_full	boolean
+	full	boolean
+	stitch	boolean
+F	channelmap	audio	audio	-
+	map	string
+	channel_layout	channel_layout
+F	channelsplit	audio	*	-
+	channel_layout	channel_layout
+	channels	string
+F	chorus	audio	audio	-
+	in_gain	float	0	1
+	out_gain	float	0	1
+	delays	string
+	decays	string
+	speeds	string
+	depths	string
+F	chromahold	video	video	timeline,slice
+	color	color
+	similarity	float	1e-05	1
+	blend	float	0	1
+	yuv	boolean
+F	chromakey	video	video	timeline,slice
+	color	color
+	similarity	float	1e-05	1
+	blend	float	0	1
+	yuv	boolean
+F	chromanr	video	video	timeline,slice
+	thres	float	1	200
+	sizew	int	1	100
+	sizeh	int	1	100
+	stepw	int	1	50
+	steph	int	1	50
+	threy	float	1	200
+	threu	float	1	200
+	threv	float	1	200
+	distance	int	0	1	manhattan=0,euclidean=1
+F	chromashift	video	video	timeline,slice
+	cbh	int	-255	255
+	cbv	int	-255	255
+	crh	int	-255	255
+	crv	int	-255	255
+	edge	int	0	1	smear=0,wrap=1
+F	ciescope	video	video	-
+	system	int	0	9	ntsc=0,470m=0,ebu=1,470bg=1,smpte=2,240m=3,apple=4,widergb=5,cie1931=6,hdtv=7,rec709=7,uhdtv=8,rec2020=8,dcip3=9
+	cie	int	0	2	xyy=0,ucs=1,luv=2
+	gamuts	flags			ntsc=,470m=,ebu=,470bg=,smpte=,240m=,apple=,widergb=,cie1931=,hdtv=,rec709=,uhdtv=,rec2020=,dcip3=
+	size|s	int	256	8192
+	intensity|i	float	0	1
+	contrast	float	0	1
+	corrgamma	boolean
+	showwhite	boolean
+	gamma	double	0.1	6
+	fill	boolean
+F	codecview	video	video	timeline
+	mv	flags			pf=,bf=,bb=
+	qp	boolean
+	mv_type|mvt	flags			fp=,bp=
+	frame_type|ft	flags			if=,pf=,bf=
+	block	boolean
+F	color	-	video	-
+	color|c	color
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	colorbalance	video	video	timeline,slice
+	rs	float	-1	1
+	gs	float	-1	1
+	bs	float	-1	1
+	rm	float	-1	1
+	gm	float	-1	1
+	bm	float	-1	1
+	rh	float	-1	1
+	gh	float	-1	1
+	bh	float	-1	1
+	pl	boolean
+F	colorchannelmixer	video	video	timeline,slice
+	rr	double	-2	2
+	rg	double	-2	2
+	rb	double	-2	2
+	ra	double	-2	2
+	gr	double	-2	2
+	gg	double	-2	2
+	gb	double	-2	2
+	ga	double	-2	2
+	br	double	-2	2
+	bg	double	-2	2
+	bb	double	-2	2
+	ba	double	-2	2
+	ar	double	-2	2
+	ag	double	-2	2
+	ab	double	-2	2
+	aa	double	-2	2
+	pc	int	0	6	none=0,lum=1,max=2,avg=3,sum=4,nrm=5,pwr=6
+	pa	double	0	1
+F	colorcontrast	video	video	timeline,slice
+	rc	float	-1	1
+	gm	float	-1	1
+	by	float	-1	1
+	rcw	float	0	1
+	gmw	float	0	1
+	byw	float	0	1
+	pl	float	0	1
+F	colorcorrect	video	video	timeline,slice
+	rl	float	-1	1
+	bl	float	-1	1
+	rh	float	-1	1
+	bh	float	-1	1
+	saturation	float	-3	3
+	analyze	int	0	3	manual=0,average=1,minmax=2,median=3
+F	colorhold	video	video	timeline,slice
+	color	color
+	similarity	float	1e-05	1
+	blend	float	0	1
+F	colorize	video	video	timeline,slice
+	hue	float	0	360
+	saturation	float	0	1
+	lightness	float	0	1
+	mix	float	0	1
+F	colorkey	video	video	timeline,slice
+	color	color
+	similarity	float	1e-05	1
+	blend	float	0	1
+F	colorkey_opencl	video	video	-
+	color	color
+	similarity	float	0.01	1
+	blend	float	0	1
+F	colorlevels	video	video	timeline,slice
+	rimin	double	-1	1
+	gimin	double	-1	1
+	bimin	double	-1	1
+	aimin	double	-1	1
+	rimax	double	-1	1
+	gimax	double	-1	1
+	bimax	double	-1	1
+	aimax	double	-1	1
+	romin	double	0	1
+	gomin	double	0	1
+	bomin	double	0	1
+	aomin	double	0	1
+	romax	double	0	1
+	gomax	double	0	1
+	bomax	double	0	1
+	aomax	double	0	1
+	preserve	int	0	6	none=0,lum=1,max=2,avg=3,sum=4,nrm=5,pwr=6
+F	colormatrix	video	video	timeline,slice
+	src	int	-1	4	bt709=0,fcc=1,bt601=2,bt470=2,bt470bg=2,smpte170m=2,smpte240m=3,bt2020=4
+	dst	int	-1	4	bt709=0,fcc=1,bt601=2,bt470=2,bt470bg=2,smpte170m=2,smpte240m=3,bt2020=4
+F	colorspace	video	video	timeline,slice
+	all	int	0	8	bt470m=1,bt470bg=2,bt601-6-525=3,bt601-6-625=4,bt709=5,smpte170m=6,smpte240m=7,bt2020=8
+	space	int	0	17	bt709=1,fcc=4,bt470bg=5,smpte170m=6,smpte240m=7,ycgco=8,gbr=0,bt2020nc=9,bt2020ncl=9
+	range	int	0	2	tv=1,mpeg=1,pc=2,jpeg=2
+	primaries	int	0	256	bt709=1,bt470m=4,bt470bg=5,smpte170m=6,smpte240m=7,smpte428=10,film=8,smpte431=11,smpte432=12,bt2020=9,jedec-p22=22,ebu3213=22,vgamut=256
+	trc	int	0	256	bt709=1,bt470m=4,gamma22=4,bt470bg=5,gamma28=5,smpte170m=6,smpte240m=7,linear=8,srgb=13,iec61966-2-1=13,xvycc=11,iec61966-2-4=11,bt2020-10=14,bt2020-12=15,vlog=256
+	format	int	-1	161	yuv420p=0,yuv420p10=62,yuv420p12=123,yuv422p=4,yuv422p10=64,yuv422p12=127,yuv444p=5,yuv444p10=68,yuv444p12=131
+	fast	boolean
+	dither	int	0	1	none=0,fsb=1
+	wpadapt	int	0	2	bradford=0,vonkries=1,identity=2
+	clipgamut	int	0	1	none=0,rgb=1
+	iall	int	0	8	bt470m=1,bt470bg=2,bt601-6-525=3,bt601-6-625=4,bt709=5,smpte170m=6,smpte240m=7,bt2020=8
+	ispace	int	0	22	bt709=1,fcc=4,bt470bg=5,smpte170m=6,smpte240m=7,ycgco=8,gbr=0,bt2020nc=9,bt2020ncl=9
+	irange	int	0	2	tv=1,mpeg=1,pc=2,jpeg=2
+	iprimaries	int	0	256	bt709=1,bt470m=4,bt470bg=5,smpte170m=6,smpte240m=7,smpte428=10,film=8,smpte431=11,smpte432=12,bt2020=9,jedec-p22=22,ebu3213=22,vgamut=256
+	itrc	int	0	256	bt709=1,bt470m=4,gamma22=4,bt470bg=5,gamma28=5,smpte170m=6,smpte240m=7,linear=8,srgb=13,iec61966-2-1=13,xvycc=11,iec61966-2-4=11,bt2020-10=14,bt2020-12=15,vlog=256
+F	colortemperature	video	video	timeline,slice
+	temperature	float	1000	40000
+	mix	float	0	1
+	pl	float	0	1
+F	compand	audio	audio	-
+	attacks	string
+	decays	string
+	points	string
+	soft-knee	double	0.01	900
+	gain	double	-900	900
+	volume	double	-900	0
+	delay	double	0	20
+F	compensationdelay	audio	audio	timeline
+	mm	int	0	10
+	cm	int	0	100
+	m	int	0	100
+	dry	double	0	1
+	wet	double	0	1
+	temp	int	-50	50
+F	concat	*	*	-
+	n	int	1	INT_MAX
+	v	int	0	INT_MAX
+	a	int	0	INT_MAX
+	unsafe	boolean
+F	convolution	video	video	timeline,slice
+	0m	string
+	1m	string
+	2m	string
+	3m	string
+	0rdiv	float	0	INT_MAX
+	1rdiv	float	0	INT_MAX
+	2rdiv	float	0	INT_MAX
+	3rdiv	float	0	INT_MAX
+	0bias	float	0	INT_MAX
+	1bias	float	0	INT_MAX
+	2bias	float	0	INT_MAX
+	3bias	float	0	INT_MAX
+	0mode	int	0	2	square=0,row=1,column=2
+	1mode	int	0	2	square=0,row=1,column=2
+	2mode	int	0	2	square=0,row=1,column=2
+	3mode	int	0	2	square=0,row=1,column=2
+F	convolution_opencl	video	video	-
+	0m	string
+	1m	string
+	2m	string
+	3m	string
+	0rdiv	float	0	INT_MAX
+	1rdiv	float	0	INT_MAX
+	2rdiv	float	0	INT_MAX
+	3rdiv	float	0	INT_MAX
+	0bias	float	0	INT_MAX
+	1bias	float	0	INT_MAX
+	2bias	float	0	INT_MAX
+	3bias	float	0	INT_MAX
+F	convolve	video,video	video	timeline,slice
+	planes	int	0	15
+	impulse	int	0	1	first=0,all=1
+	noise	float	0	1
+	eof_action	int	0	2	repeat=0,endall=1,pass=2
+	shortest	boolean
+	repeatlast	boolean
+	ts_sync_mode	int	0	1	default=0,nearest=1
+F	copy	video	video	-
+# not in this build: coreimage
+F	cover_rect	video	video	-
+	cover	string
+	mode	int	0	1	cover=0,blur=1
+F	crop	video	video	-
+	out_w|w	string
+	out_h|h	string
+	x	string
+	y	string
+	keep_aspect	boolean
+	exact	boolean
+F	cropdetect	video	video	timeline
+	limit	float	0	65535
+	round	int	0	INT_MAX
+	reset	int	0	INT_MAX
+	skip	int	0	INT_MAX
+	reset_count	int	0	INT_MAX
+	max_outliers	int	0	INT_MAX
+	mode	int	0	1	black=0,mvedges=1
+	high	float	0	1
+	low	float	0	1
+	mv_threshold	int	0	100
+F	crossfeed	audio	audio	timeline
+	strength	double	0	1
+	range	double	0	1
+	slope	double	0.01	1
+	level_in	double	0	1
+	level_out	double	0	1
+	block_size	int	0	32768
+F	crystalizer	audio	audio	timeline,slice
+	i	float	-10	10
+	c	boolean
+F	cue	video	video	-
+	cue	int64	0	I64_MAX
+	preroll	duration
+	buffer	duration
+F	curves	video	video	timeline,slice
+	preset	int	0	10	none=0,color_negative=1,cross_process=2,darker=3,increase_contrast=4,lighter=5,linear_contrast=6,medium_contrast=7,negative=8,strong_contrast=9,vintage=10
+	master|m	string
+	red|r	string
+	green|g	string
+	blue|b	string
+	all	string
+	psfile	string
+	plot	string
+	interp	int	0	1	natural=0,pchip=1
+F	datascope	video	video	slice
+	size|s	image_size
+	x	int	0	INT_MAX
+	y	int	0	INT_MAX
+	mode	int	0	2	mono=0,color=1,color2=2
+	axis	boolean
+	opacity	float	0	1
+	format	int	0	1	hex=0,dec=1
+	components	int	1	15
+F	dblur	video	video	timeline
+	angle	float	0	360
+	radius	float	0	8192
+	planes	int	0	15
+F	dcshift	audio	audio	timeline
+	shift	double	-1	1
+	limitergain	double	0	1
+F	dctdnoiz	video	video	timeline,slice
+	sigma|s	float	0	999
+	overlap	int	-1	15
+	expr|e	string
+	n	int	3	4
+F	deband	video	video	timeline,slice
+	1thr	float	3e-05	0.5
+	2thr	float	3e-05	0.5
+	3thr	float	3e-05	0.5
+	4thr	float	3e-05	0.5
+	range|r	int	INT_MIN	INT_MAX
+	direction|d	float	-6.28319	6.28319
+	blur|b	boolean
+	coupling|c	boolean
+F	deblock	video	video	timeline
+	filter	int	0	1	weak=0,strong=1
+	block	int	4	512
+	alpha	float	0	1
+	beta	float	0	1
+	gamma	float	0	1
+	delta	float	0	1
+	planes	int	0	15
+F	decimate	*	video	-
+	cycle	int	2	25
+	dupthresh	double	0	100
+	scthresh	double	0	100
+	blockx	int	4	512
+	blocky	int	4	512
+	ppsrc	boolean
+	chroma	boolean
+	mixed	boolean
+F	deconvolve	video,video	video	timeline,slice
+	planes	int	0	15
+	impulse	int	0	1	first=0,all=1
+	noise	float	0	1
+	eof_action	int	0	2	repeat=0,endall=1,pass=2
+	shortest	boolean
+	repeatlast	boolean
+	ts_sync_mode	int	0	1	default=0,nearest=1
+F	dedot	video	video	timeline,slice
+	m	flags			dotcrawl=,rainbows=
+	lt	float	0	1
+	tl	float	0	1
+	tc	float	0	1
+	ct	float	0	1
+F	deesser	audio	audio	timeline
+	i	double	0	1
+	m	double	0	1
+	f	double	0	1
+	s	int	0	2	i=0,o=1,e=2
+F	deshake_opencl	video	video	-
+	tripod	boolean
+	debug	boolean
+	adaptive_crop	boolean
+	refine_features	boolean
+	smooth_strength	float	0	1
+	smooth_window_multiplier	float	0.1	10
+F	dialoguenhance	audio	audio	timeline
+	original	double	0	1
+	enhance	double	0	3
+	voice	double	2	32
+F	dilation_opencl	video	video	-
+	threshold0	float	0	65535
+	threshold1	float	0	65535
+	threshold2	float	0	65535
+	threshold3	float	0	65535
+	coordinates	int	0	255
+F	drawbox	video	video	timeline
+	x	string
+	y	string
+	width|w	string
+	height|h	string
+	color|c	string
+	thickness|t	string
+	replace	boolean
+	box_source	string
+F	drawtext	video	video	timeline
+	fontfile	string
+	text	string
+	textfile	string
+	fontcolor	color
+	fontcolor_expr	string
+	boxcolor	color
+	bordercolor	color
+	shadowcolor	color
+	box	boolean
+	boxborderw	string
+	line_spacing	int	INT_MIN	INT_MAX
+	fontsize	string
+	text_align	flags			left=,L=,right=,R=,center=,C=,top=,T=,bottom=,B=,middle=,M=
+	x	string
+	y	string
+	boxw	int	0	INT_MAX
+	boxh	int	0	INT_MAX
+	shadowx	int	INT_MIN	INT_MAX
+	shadowy	int	INT_MIN	INT_MAX
+	borderw	int	INT_MIN	INT_MAX
+	tabsize	int	0	INT_MAX
+	basetime	int64	I64_MIN	I64_MAX
+	font	string
+	expansion	int	0	2	none=0,normal=1,strftime=2
+	y_align	int	0	2	text=0,baseline=1,font=2
+	timecode	string
+	tc24hmax	boolean
+	timecode_rate|r|rate	rational	0	INT_MAX
+	reload	int	0	INT_MAX
+	alpha	string
+	fix_bounds	boolean
+	start_number	int	0	INT_MAX
+	text_source	string
+	text_shaping	boolean
+	ft_load_flags	flags			default=,no_scale=,no_hinting=,render=,no_bitmap=,vertical_layout=,force_autohint=,crop_bitmap=,pedantic=,ignore_global_advance_width=,no_recurse=,ignore_transform=,monochrome=,linear_design=,no_autohint=
+F	drmeter	audio	audio	-
+	length	double	0.01	10
+F	dynaudnorm	audio	audio	timeline,slice
+	framelen|f	int	10	8000
+	gausssize|g	int	3	301
+	peak|p	double	0	1
+	maxgain|m	double	1	100
+	targetrms|r	double	0	1
+	coupling|n	boolean
+	correctdc|c	boolean
+	altboundary|b	boolean
+	compress|s	double	0	30
+	threshold|t	double	0	1
+	channels|h	string
+	overlap|o	double	0	1
+	curve|v	string
+F	earwax	audio	audio	-
+F	equalizer	audio	audio	timeline,slice
+	frequency|f	double	0	999999
+	width_type|t	int	1	5	h=1,q=3,o=2,s=4,k=5
+	width|w	double	0	99999
+	gain|g	double	-900	900
+	mix|m	double	0	1
+	channels|c	string
+	normalize|n	boolean
+	transform|a	int	0	6	di=0,dii=1,tdi=2,tdii=3,latt=4,svf=5,zdf=6
+	precision|r	int	-1	3	auto=-1,s16=0,s32=1,f32=2,f64=3
+	blocksize|b	int	0	32768
+F	erosion_opencl	video	video	-
+	threshold0	float	0	65535
+	threshold1	float	0	65535
+	threshold2	float	0	65535
+	threshold3	float	0	65535
+	coordinates	int	0	255
+F	fade	video	video	timeline,slice
+	type|t	int	0	1	in=0,out=1
+	start_frame|s	int	0	INT_MAX
+	nb_frames|n	int	1	INT_MAX
+	alpha	boolean
+	start_time|st	duration
+	duration|d	duration
+	color|c	color
+# not in this build: flite
+F	format	video	video	-
+	pix_fmts	string
+	color_spaces	string
+	color_ranges	string
+	alpha_modes	string
+F	fps	video	video	-
+	fps	string
+	start_time	double	-DBL_MAX	DBL_MAX
+	round	int	0	5	zero=0,inf=1,down=2,up=3,near=5
+	eof_action	int	0	1	round=0,pass=1
+F	geq	video	video	timeline,slice
+	lum_expr|lum	string
+	cb_expr|cb	string
+	cr_expr|cr	string
+	alpha_expr|a	string
+	red_expr|r	string
+	green_expr|g	string
+	blue_expr|b	string
+	interpolation|i	int	0	1	nearest=0,n=0,bilinear=1,b=1
+F	gradients	-	video	slice
+	size|s	image_size
+	rate|r	video_rate
+	c0	color
+	c1	color
+	c2	color
+	c3	color
+	c4	color
+	c5	color
+	c6	color
+	c7	color
+	x0	int	-1	INT_MAX
+	y0	int	-1	INT_MAX
+	x1	int	-1	INT_MAX
+	y1	int	-1	INT_MAX
+	nb_colors|n	int	2	8
+	seed	int64	-1	UINT32_MAX
+	duration|d	duration
+	speed	float	0	1
+	type|t	int	0	4	linear=0,radial=1,circular=2,spiral=3,square=4
+F	haldclutsrc	-	video	-
+	level	int	2	16
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	hilbert	-	audio	-
+	sample_rate|r	int	1	INT_MAX
+	taps|t	int	11	65535
+	nb_samples|n	int	1	INT_MAX
+	win_func|w	int	0	20	rect=0,bartlett=4,hann=1,hanning=1,hamming=2,blackman=3,welch=5,flattop=6,bharris=7,bnuttall=8,bhann=11,sine=9,nuttall=10,lanczos=12,gauss=13,tukey=14,dolph=15,cauchy=16,parzen=17,poisson=18,bohman=19,kaiser=20,rect=0,bartlett=4,hann=1,hanning=1,hamming=2,blackman=3,welch=5,flattop=6,bharris=7,bnuttall=8,bhann=11,sine=9,nuttall=10,lanczos=12,gauss=13,tukey=14,dolph=15,cauchy=16,parzen=17,poisson=18,bohman=19,kaiser=20
+F	hstack	*	video	slice
+	inputs	int	2	INT_MAX
+	shortest	boolean
+F	hue	video	video	timeline
+	h	string
+	s	string
+	H	string
+	b	string
+F	life	-	video	-
+	filename|f	string
+	size|s	image_size
+	rate|r	video_rate
+	rule	string
+	random_fill_ratio|ratio	double	0	1
+	random_seed|seed	int64	-1	UINT32_MAX
+	stitch	boolean
+	mold	int	0	255
+	life_color	color
+	death_color	color
+	mold_color	color
+F	loop	video	video	-
+	loop	int	-1	INT_MAX
+	size	int64	0	32767
+	start	int64	-1	I64_MAX
+	time	duration
+F	lowshelf	audio	audio	timeline,slice
+	frequency|f	double	0	999999
+	width_type|t	int	1	5	h=1,q=3,o=2,s=4,k=5
+	width|w	double	0	99999
+	gain|g	double	-900	900
+	poles|p	int	1	2
+	mix|m	double	0	1
+	channels|c	string
+	normalize|n	boolean
+	transform|a	int	0	6	di=0,dii=1,tdi=2,tdii=3,latt=4,svf=5,zdf=6
+	precision|r	int	-1	3	auto=-1,s16=0,s32=1,f32=2,f64=3
+	blocksize|b	int	0	32768
+F	lv2	*	audio	-
+	plugin|p	string
+	controls|c	string
+	sample_rate|s	int	1	INT_MAX
+	nb_samples|n	int	1	INT_MAX
+	duration|d	duration
+F	mandelbrot	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	maxiter	int	1	INT_MAX
+	start_x	double	-100	100
+	start_y	double	-100	100
+	start_scale	double	0	FLT_MAX
+	end_scale	double	0	FLT_MAX
+	end_pts	double	0	I64_MAX
+	bailout	double	0	FLT_MAX
+	morphxf	double	-FLT_MAX	FLT_MAX
+	morphyf	double	-FLT_MAX	FLT_MAX
+	morphamp	double	-FLT_MAX	FLT_MAX
+	outer	int	0	INT_MAX	iteration_count=0,normalized_iteration_count=1,white=2,outz=3
+	inner	int	0	INT_MAX	black=0,period=1,convergence=2,mincol=3
+F	movie	-	*	-
+	filename	string
+	format_name|f	string
+	stream_index|si	int	-1	INT_MAX
+	seek_point|sp	double	0	9.22337e+12
+	streams|s	string
+	loop	int	0	INT_MAX
+	discontinuity	duration
+	dec_threads	int	0	INT_MAX
+	format_opts	dictionary
+F	mptestsrc	-	video	-
+	rate|r	video_rate
+	duration|d	duration
+	test|t	int	0	INT_MAX	dc_luma=0,dc_chroma=1,freq_luma=2,freq_chroma=3,amp_luma=4,amp_chroma=5,cbp=6,mv=7,ring1=8,ring2=9,all=10
+	max_frames|m	int64	1	I64_MAX
+F	nlmeans_opencl	video	video	-
+	s	double	1	30
+	p	int	0	99
+	pc	int	0	99
+	r	int	0	99
+	rc	int	0	99
+F	nullsink	video	-	-
+F	nullsrc	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	openclsrc	-	video	-
+	source	string
+	kernel	string
+	size|s	image_size
+	format	pix_fmt
+	rate|r	video_rate
+F	overlay	video,video	video	timeline,slice
+	x	string
+	y	string
+	eof_action	int	0	2	repeat=0,endall=1,pass=2
+	eval	int	0	1	init=0,frame=1
+	shortest	boolean
+	format	int	0	8	yuv420=0,yuv420p10=1,yuv422=2,yuv422p10=3,yuv444=4,yuv444p10=5,rgb=6,gbrp=7,auto=8
+	repeatlast	boolean
+	alpha	int	0	2	auto=0,unknown=0,straight=2,premultiplied=1
+	ts_sync_mode	int	0	1	default=0,nearest=1
+F	overlay_opencl	video,video	video	-
+	x	int	0	INT_MAX
+	y	int	0	INT_MAX
+F	pad	video	video	-
+	width|w	string
+	height|h	string
+	x	string
+	y	string
+	color	color
+	eval	int	0	1	init=0,frame=1
+	aspect	rational	0	DBL_MAX
+F	pad_opencl	video	video	-
+	width|w	string
+	height|h	string
+	x	string
+	y	string
+	color	color
+	aspect	rational	0	32767
+F	pal100bars	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	pal75bars	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	prewitt_opencl	video	video	-
+	planes	int	0	15
+	scale	float	0	65535
+	delta	float	-65535	65535
+F	program_opencl	*	video	-
+	source	string
+	kernel	string
+	inputs	int	1	INT_MAX
+	size|s	image_size
+	eof_action	int	0	2	repeat=0,endall=1,pass=2
+	shortest	boolean
+	repeatlast	boolean
+	ts_sync_mode	int	0	1	default=0,nearest=1
+F	rgbtestsrc	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+	complement|co	boolean
+F	roberts_opencl	video	video	-
+	planes	int	0	15
+	scale	float	0	65535
+	delta	float	-65535	65535
+F	rotate	video	video	timeline,slice
+	angle|a	string
+	out_w|ow	string
+	out_h|oh	string
+	fillcolor|c	string
+	bilinear	boolean
+F	scale	*	video	-
+	w|width	string
+	h|height	string
+	flags	string
+	interl	boolean
+	size|s	string
+	in_color_matrix	int	-1	17	auto=-1,bt601=5,bt470=5,smpte170m=5,bt470bg=5,bt709=1,fcc=4,smpte240m=7,bt2020=9,bt2020nc=9
+	out_color_matrix	int	0	17	auto=-1,bt601=5,bt470=5,smpte170m=5,bt470bg=5,bt709=1,fcc=4,smpte240m=7,bt2020=9,bt2020nc=9
+	in_range	int	0	2	auto=0,unknown=0,full=2,limited=1,jpeg=2,mpeg=1,tv=1,pc=2
+	out_range	int	0	2	auto=0,unknown=0,full=2,limited=1,jpeg=2,mpeg=1,tv=1,pc=2
+	in_chroma_loc	int	0	6	auto=0,unknown=0,left=1,center=2,topleft=3,top=4,bottomleft=5,bottom=6
+	out_chroma_loc	int	0	6	auto=0,unknown=0,left=1,center=2,topleft=3,top=4,bottomleft=5,bottom=6
+	in_primaries	int	-1	22	auto=-1,bt709=1,bt470m=4,bt470bg=5,smpte170m=6,smpte240m=7,film=8,bt2020=9,smpte428=10,smpte431=11,smpte432=12,jedec-p22=22,ebu3213=22
+	out_primaries	int	-1	22	auto=-1,bt709=1,bt470m=4,bt470bg=5,smpte170m=6,smpte240m=7,film=8,bt2020=9,smpte428=10,smpte431=11,smpte432=12,jedec-p22=22,ebu3213=22
+	in_transfer	int	-1	18	auto=-1,bt709=1,bt470m=4,gamma22=4,bt470bg=5,gamma28=5,smpte170m=6,smpte240m=7,linear=8,iec61966-2-1=13,srgb=13,iec61966-2-4=11,xvycc=11,bt1361e=12,bt2020-10=14,bt2020-12=15,smpte2084=16,smpte428=17,arib-std-b67=18
+	out_transfer	int	-1	18	auto=-1,bt709=1,bt470m=4,gamma22=4,bt470bg=5,gamma28=5,smpte170m=6,smpte240m=7,linear=8,iec61966-2-1=13,srgb=13,iec61966-2-4=11,xvycc=11,bt1361e=12,bt2020-10=14,bt2020-12=15,smpte2084=16,smpte428=17,arib-std-b67=18
+	in_v_chr_pos	int	-513	512
+	in_h_chr_pos	int	-513	512
+	out_v_chr_pos	int	-513	512
+	out_h_chr_pos	int	-513	512
+	force_original_aspect_ratio	int	0	2	disable=0,decrease=1,increase=2
+	force_divisible_by	int	1	256
+	reset_sar	boolean
+	param0	double	-DBL_MAX	DBL_MAX
+	param1	double	-DBL_MAX	DBL_MAX
+	eval	int	0	1	init=0,frame=1
+	sws_flags	flags			fast_bilinear=,bilinear=,bicubic=,experimental=,neighbor=,area=,bicublin=,gauss=,sinc=,lanczos=,spline=,print_info=,accurate_rnd=,full_chroma_int=,full_chroma_inp=,bitexact=,error_diffusion=,unstable=,strict=
+	scaler	int	0	8	auto=0,bilinear=1,bicubic=2,point=3,neighbor=3,area=4,gaussian=5,sinc=6,lanczos=7,spline=8
+	scaler_sub	int	0	8	auto=0,bilinear=1,bicubic=2,point=3,neighbor=3,area=4,gaussian=5,sinc=6,lanczos=7,spline=8
+	srcw	int	1	INT_MAX
+	srch	int	1	INT_MAX
+	dstw	int	1	INT_MAX
+	dsth	int	1	INT_MAX
+	src_format	pix_fmt
+	dst_format	pix_fmt
+	src_range	boolean
+	dst_range	boolean
+	gamma	boolean
+	src_v_chr_pos	int	-513	1024
+	src_h_chr_pos	int	-513	1024
+	dst_v_chr_pos	int	-513	1024
+	dst_h_chr_pos	int	-513	1024
+	sws_dither	int	0	5	auto=1,none=0,bayer=2,ed=3,a_dither=4,x_dither=5
+	alphablend	int	0	2	none=0,uniform_color=1,checkerboard=2
+	threads	int	0	INT_MAX	auto=0
+	intent	int	0	3	perceptual=0,relative_colorimetric=1,saturation=2,absolute_colorimetric=3
+	sws_backends	flags			auto=,stable=,unstable=,all=,legacy=,c=,memcpy=,x86=,aarch64=,spirv=
+	eof_action	int	0	2	repeat=0,endall=1,pass=2
+	shortest	boolean
+	repeatlast	boolean
+	ts_sync_mode	int	0	1	default=0,nearest=1
+F	select	video	*	-
+	expr|e	string
+	outputs|n	int	1	INT_MAX
+F	setdar	video	video	-
+	dar|ratio|r	string
+	max	int	1	INT_MAX
+F	setpts	video	video	-
+	expr	string
+	strip_fps	boolean
+F	setsar	video	video	-
+	sar|ratio|r	string
+	max	int	1	INT_MAX
+F	settb	video	video	-
+	expr|tb	string
+F	showinfo	video	video	-
+	checksum	boolean
+	udu_sei_as_ascii	boolean
+F	sierpinski	-	video	slice
+	size|s	image_size
+	rate|r	video_rate
+	seed	int64	-1	UINT32_MAX
+	jump	int	1	10000
+	type	int	0	1	carpet=0,triangle=1
+F	sinc	-	audio	-
+	sample_rate|r	int	1	INT_MAX
+	nb_samples|n	int	1	INT_MAX
+	hp	float	0	INT_MAX
+	lp	float	0	INT_MAX
+	phase	float	0	100
+	beta	float	-1	256
+	att	float	40	180
+	round	boolean
+	hptaps	int	0	32768
+	lptaps	int	0	32768
+F	sine	-	audio	-
+	frequency|f	double	0	DBL_MAX
+	beep_factor|b	double	0	DBL_MAX
+	sample_rate|r	int	1	INT_MAX
+	duration|d	duration
+	samples_per_frame	string
+F	smptebars	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	smptehdbars	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	sobel_opencl	video	video	-
+	planes	int	0	15
+	scale	float	0	65535
+	delta	float	-65535	65535
+F	split	video	*	-
+	outputs	int	1	INT_MAX
+F	streamselect	*	*	-
+	inputs	int	2	INT_MAX
+	map	string
+F	subtitles	video	video	-
+	filename|f	string
+	original_size	image_size
+	fontsdir	string
+	alpha	boolean
+	charenc	string
+	stream_index|si	int	-1	INT_MAX
+	force_style	string
+	wrap_unicode	boolean
+	shaping	int	-1	1	auto=-1,simple=0,complex=1
+F	testsrc	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+	decimals|n	int	0	17
+F	testsrc2	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+	alpha	int	0	255
+F	tonemap_opencl	video	video	-
+	tonemap	int	0	6	none=0,linear=1,gamma=2,clip=3,reinhard=4,hable=5,mobius=6
+	transfer|t	int	-1	INT_MAX	bt709=1,bt2020=14
+	matrix|m	int	-1	INT_MAX	bt709=1,bt2020=9
+	primaries|p	int	-1	INT_MAX	bt709=1,bt2020=9
+	range|r	int	-1	INT_MAX	tv=1,pc=2,limited=1,full=2
+	format	pix_fmt
+	peak	double	0	DBL_MAX
+	param	double	DBL_MIN	DBL_MAX
+	desat	double	0	DBL_MAX
+	threshold	double	0	DBL_MAX
+F	tpad	video	video	-
+	start	int	0	INT_MAX
+	stop	int	-1	INT_MAX
+	start_mode	int	0	1	add=0,clone=1
+	stop_mode	int	0	1	add=0,clone=1
+	start_duration	duration
+	stop_duration	duration
+	color	color
+F	trim	video	video	-
+	start|starti	duration
+	end|endi	duration
+	start_pts	int64	I64_MIN	I64_MAX
+	end_pts	int64	I64_MIN	I64_MAX
+	duration|durationi	duration
+	start_frame	int64	-1	I64_MAX
+	end_frame	int64	0	I64_MAX
+F	unsharp_opencl	video	video	-
+	luma_msize_x|lx	float	1	23
+	luma_msize_y|ly	float	1	23
+	luma_amount|la	float	-10	10
+	chroma_msize_x|cx	float	1	23
+	chroma_msize_y|cy	float	1	23
+	chroma_amount|ca	float	-10	10
+F	volume	audio	audio	timeline
+	volume	string
+	precision	int	0	2	fixed=0,float=1,double=2
+	eval	int	0	1	once=0,frame=1
+	replaygain	int	0	3	drop=0,ignore=1,track=2,album=3
+	replaygain_preamp	double	-15	15
+	replaygain_noclip	boolean
+F	vstack	*	video	slice
+	inputs	int	2	INT_MAX
+	shortest	boolean
+F	xfade	video,video	video	slice
+	transition	int	-1	57	custom=-1,fade=0,wipeleft=1,wiperight=2,wipeup=3,wipedown=4,slideleft=5,slideright=6,slideup=7,slidedown=8,circlecrop=9,rectcrop=10,distance=11,fadeblack=12,fadewhite=13,radial=14,smoothleft=15,smoothright=16,smoothup=17,smoothdown=18,circleopen=19,circleclose=20,vertopen=21,vertclose=22,horzopen=23,horzclose=24,dissolve=25,pixelize=26,diagtl=27,diagtr=28,diagbl=29,diagbr=30,hlslice=31,hrslice=32,vuslice=33,vdslice=34,hblur=35,fadegrays=36,wipetl=37,wipetr=38,wipebl=39,wipebr=40,squeezeh=41,squeezev=42,zoomin=43,fadefast=44,fadeslow=45,hlwind=46,hrwind=47,vuwind=48,vdwind=49,coverleft=50,coverright=51,coverup=52,coverdown=53,revealleft=54,revealright=55,revealup=56,revealdown=57
+	duration	duration
+	offset	duration
+	expr	string
+F	xfade_opencl	video,video	video	-
+	transition	int	0	9	custom=0,fade=1,wipeleft=2,wiperight=3,wipeup=4,wipedown=5,slideleft=6,slideright=7,slideup=8,slidedown=9
+	source	string
+	kernel	string
+	duration	duration
+	offset	duration
+F	yuvtestsrc	-	video	-
+	size|s	image_size
+	rate|r	video_rate
+	duration|d	duration
+	sar	rational	0	INT_MAX
+F	zoompan	video	video	-
+	zoom|z	string
+	x	string
+	y	string
+	d	string
+	s	image_size
+	fps	video_rate

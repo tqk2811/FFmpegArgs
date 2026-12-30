@@ -125,7 +125,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="precision"></param>
         /// <returns></returns>
         public AiirFilter Precision(AiirPrecision precision)
-            => this.SetOption("e", precision.ToString());
+            => this.SetOption("precision", precision.ToString());
 
         /// <summary>
         /// Normalize filter coefficients, by default is enabled. Enabling it will normalize magnitude response at DC to 0dB.
@@ -158,7 +158,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="channel"></param>
         /// <returns></returns>
         public AiirFilter Channel(int channel)
-           => this.SetOptionRange("channel", channel, 0, 1);
+           => this.SetOptionRange("channel", channel, 0, 1024);
 
         /// <summary>
         /// Set video stream size. This option is used only when response is enabled. (default "hd720")

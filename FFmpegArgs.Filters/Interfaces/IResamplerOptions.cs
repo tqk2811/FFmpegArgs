@@ -13,21 +13,6 @@
     public static class ResamplerOptionsExtension
     {
         /// <summary>
-        /// Set the number of input channels. Default value is 0. Setting this value is not mandatory if the corresponding channel layout in_channel_layout is set.
-        /// </summary>
-        public static T InChannelCount<T>(this T t, int ich) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("ich", ich, 0, int.MaxValue);
-        /// <summary>
-        /// Set the number of output channels. Default value is 0. Setting this value is not mandatory if the corresponding channel layout out_channel_layout is set.
-        /// </summary>
-        public static T OutChannelCount<T>(this T t, int och) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("och", och, 0, int.MaxValue);
-        /// <summary>
-        /// Set the number of used input channels. Default value is 0. This option is only used for special remapping.
-        /// </summary>
-        public static T UsedChannelCount<T>(this T t, int uch) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("uch", uch, 0, int.MaxValue);
-        /// <summary>
         /// Set the input sample rate. Default value is 0.
         /// </summary>
         public static T InSampleRate<T>(this T t, int isr) where T : BaseOption, IResamplerOptions
@@ -53,50 +38,55 @@
         public static T InternalSampleFmt<T>(this T t, string tsf) where T : BaseOption, IResamplerOptions
             => t.SetOption("tsf", tsf);
         /// <summary>
-        /// Set the input/output channel layout.
+        /// Set the input channel layout.
         /// </summary>
         public static T InChannelLayout<T>(this T t, ChannelLayout icl) where T : BaseOption, IResamplerOptions
-            => t.SetOption("icl", icl.GetEnumAttribute<NameAttribute>().Name);
+            => t.SetOption("ichl", icl.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
-        /// Set the input/output channel layout.
+        /// Set the output channel layout.
         /// </summary>
         public static T OutChannelLayout<T>(this T t, ChannelLayout ocl) where T : BaseOption, IResamplerOptions
-            => t.SetOption("ocl", ocl.GetEnumAttribute<NameAttribute>().Name);
+            => t.SetOption("ochl", ocl.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        /// Set the used input channel layout. This option is only used for special remapping.
+        /// </summary>
+        public static T UsedChannelLayout<T>(this T t, ChannelLayout uchl) where T : BaseOption, IResamplerOptions
+            => t.SetOption("uchl", uchl.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Set the center mix level. It is a value expressed in deciBel, and must be in the interval [-32,32].
         /// </summary>
-        public static T CenterMixLevel<T>(this T t, int clev) where T : BaseOption, IResamplerOptions
+        public static T CenterMixLevel<T>(this T t, float clev) where T : BaseOption, IResamplerOptions
             => t.SetOptionRange("clev", clev, -32, 32);
         /// <summary>
         /// Set the surround mix level. It is a value expressed in deciBel, and must be in the interval [-32,32].
         /// </summary>
-        public static T SurroundMixLevel<T>(this T t, int slev) where T : BaseOption, IResamplerOptions
+        public static T SurroundMixLevel<T>(this T t, float slev) where T : BaseOption, IResamplerOptions
             => t.SetOptionRange("slev", slev, -32, 32);
         /// <summary>
         /// Set LFE mix into non LFE level. It is used when there is a LFE input but no LFE output. It is a value expressed in deciBel, and must be in the interval [-32,32].
         /// </summary>
-        public static T LfeMixLevel<T>(this T t, int lfe_mix_level) where T : BaseOption, IResamplerOptions
+        public static T LfeMixLevel<T>(this T t, float lfe_mix_level) where T : BaseOption, IResamplerOptions
             => t.SetOptionRange("lfe_mix_level", lfe_mix_level, -32, 32);
         /// <summary>
         /// Set rematrix volume. Default value is 1.0.
         /// </summary>
         public static T RematrixVolume<T>(this T t, double rmvol) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("rmvol", rmvol, double.MinValue, double.MaxValue);
+            => t.SetOptionRange("rmvol", rmvol, -1000, 1000);
         /// <summary>
         /// Set maximum output value for rematrixing. This can be used to prevent clipping vs. preventing volume reduction. A value of 1.0 prevents clipping.
         /// </summary>
         public static T RematrixMaxval<T>(this T t, double rematrix_maxval) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("rematrix_maxval", rematrix_maxval, double.MinValue, double.MaxValue);
+            => t.SetOptionRange("rematrix_maxval", rematrix_maxval, 0, 1000);
         /// <summary>
         /// Set flags used by the converter. Default value is 0.
         /// </summary>
         public static T SwrFlags<T>(this T t, ResamplerOptionsSwrFlag flags) where T : BaseOption, IResamplerOptions
             => t.SetOption("flags", flags);
         /// <summary>
-        /// Set the number of input channels. Default value is 0. Setting this value is not mandatory if the corresponding channel layout in_channel_layout is set.
+        /// Set the dither scale. Default value is 1.
         /// </summary>
-        public static T DitherScale<T>(this T t, bool flag) where T : BaseOption, IResamplerOptions
-            => t.SetOption("dither_scale", flag.ToFFmpegFlag());
+        public static T DitherScale<T>(this T t, float dither_scale) where T : BaseOption, IResamplerOptions
+            => t.SetOptionRange("dither_scale", dither_scale, 0, int.MaxValue);
         /// <summary>
         /// Set dither method. Default value is 0.
         /// </summary>
@@ -110,13 +100,13 @@
         /// <summary>
         /// For swr only, set resampling filter size, default value is 32.
         /// </summary>
-        public static T FilterSize<T>(this T t, double filter_size) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("filter_size", filter_size, double.MinValue, int.MaxValue);
+        public static T FilterSize<T>(this T t, int filter_size) where T : BaseOption, IResamplerOptions
+            => t.SetOptionRange("filter_size", filter_size, 0, int.MaxValue);
         /// <summary>
-        /// For swr only, set resampling phase shift, default value is 10, and must be in the interval [0,30].
+        /// For swr only, set resampling phase shift, default value is 10, and must be in the interval [0,24].
         /// </summary>
-        public static T PhaseShift<T>(this T t, double phase_shift) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("phase_shift", phase_shift, 0, 30);
+        public static T PhaseShift<T>(this T t, int phase_shift) where T : BaseOption, IResamplerOptions
+            => t.SetOptionRange("phase_shift", phase_shift, 0, 24);
         /// <summary>
         /// Use linear interpolation when enabled (the default). Disable it if you want to preserve speed instead of quality when exact_rational fails.
         /// </summary>
@@ -133,45 +123,45 @@
         public static T Cutoff<T>(this T t, float cutoff) where T : BaseOption, IResamplerOptions
             => t.SetOptionRange("cutoff", cutoff, 0, 1);
         /// <summary>
-        /// For soxr only, the precision in bits to which the resampled signal will be calculated. The default value of 20 (which, with suitable dithering, is appropriate for a destination bit-depth of 16) gives SoX’s ’High Quality’; a value of 28 gives SoX’s ’Very High Quality’.
+        /// For soxr only, the precision in bits to which the resampled signal will be calculated. The default value of 20 (which, with suitable dithering, is appropriate for a destination bit-depth of 16) gives SoX’s ’High Quality’; a value of 28 gives SoX’s ’Very High Quality’. Must be in the interval [15,33].
         /// </summary>
         public static T Precision<T>(this T t, double precision) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("precision", precision, double.MinValue, double.MaxValue);
+            => t.SetOptionRange("precision", precision, 15, 33);
         /// <summary>
-        /// For soxr only, selects passband rolloff none (Chebyshev) &amp; higher-precision approximation for ’irrational’ ratios. Default value is 0.
+        /// For soxr only, selects passband rolloff none (Chebyshev) &amp; higher-precision approximation for ’irrational’ ratios. Disabled by default.
         /// </summary>
-        public static T Cheby<T>(this T t, double cheby) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("cheby", cheby, double.MinValue, double.MaxValue);
+        public static T Cheby<T>(this T t, bool cheby) where T : BaseOption, IResamplerOptions
+            => t.SetOption("cheby", cheby.ToFFmpegFlag());
         /// <summary>
         /// For swr only, simple 1 parameter audio sync to timestamps using stretching, squeezing, filling and trimming. Setting this to 1 will enable filling and trimming, larger values represent the maximum amount in samples that the data may be stretched or squeezed for each second. Default value is 0, thus no compensation is applied to make the samples match the audio timestamps.
         /// </summary>
-        public static T Async<T>(this T t, int async) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("async", async, 0, int.MaxValue);
+        public static T Async<T>(this T t, float async) where T : BaseOption, IResamplerOptions
+            => t.SetOptionRange("async", async, int.MinValue, int.MaxValue);
         /// <summary>
         /// For swr only, assume the first pts should be this value. The time unit is 1 / sample rate. This allows for padding/trimming at the start of stream. By default, no assumption is made about the first frame’s expected pts, so no padding or trimming is done. For example, this could be set to 0 to pad the beginning with silence if an audio stream starts after the video stream or to trim any samples with a negative pts due to encoder delay.
         /// </summary>
-        public static T FirstPts<T>(this T t, double first_pts) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("first_pts", first_pts, 0, double.MaxValue);
+        public static T FirstPts<T>(this T t, long first_pts) where T : BaseOption, IResamplerOptions
+            => t.SetOptionRange("first_pts", first_pts, long.MinValue, long.MaxValue);
         /// <summary>
         /// For swr only, set the minimum difference between timestamps and audio data (in seconds) to trigger stretching/squeezing/filling or trimming of the data to make it match the timestamps. The default is that stretching/squeezing/filling and trimming is disabled (min_comp = FLT_MAX).
         /// </summary>
-        public static T MinComp<T>(this T t, double min_comp) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("min_comp", min_comp, 0, double.MaxValue);
+        public static T MinComp<T>(this T t, float min_comp) where T : BaseOption, IResamplerOptions
+            => t.SetOptionRange("min_comp", min_comp, 0, float.MaxValue);
         /// <summary>
         /// For swr only, set the minimum difference between timestamps and audio data (in seconds) to trigger adding/dropping samples to make it match the timestamps. This option effectively is a threshold to select between hard (trim/fill) and soft (squeeze/stretch) compensation. Note that all compensation is by default disabled through min_comp. The default is 0.1.
         /// </summary>
         public static T MinHardComp<T>(this T t, double min_hard_comp) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("min_hard_comp", min_hard_comp, 0, double.MaxValue);
+            => t.SetOptionRange("min_hard_comp", min_hard_comp, 0, int.MaxValue);
         /// <summary>
         /// For swr only, set duration (in seconds) over which data is stretched/squeezed to make it match the timestamps. Must be a non-negative double float value, default value is 1.0.
         /// </summary>
         public static T CompDuration<T>(this T t, double comp_duration) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("comp_duration", comp_duration, 0, double.MaxValue);
+            => t.SetOptionRange("comp_duration", comp_duration, 0, int.MaxValue);
         /// <summary>
-        /// For swr only, set maximum factor by which data is stretched/squeezed to make it match the timestamps. Must be a non-negative double float value, default value is 0.
+        /// For swr only, set maximum factor by which data is stretched/squeezed to make it match the timestamps. Default value is 0.
         /// </summary>
         public static T MaxSoftComp<T>(this T t, double max_soft_comp) where T : BaseOption, IResamplerOptions
-            => t.SetOptionRange("max_soft_comp", max_soft_comp, 0, double.MaxValue);
+            => t.SetOptionRange("max_soft_comp", max_soft_comp, int.MinValue, int.MaxValue);
         /// <summary>
         /// Select matrixed stereo encoding.
         /// </summary>
