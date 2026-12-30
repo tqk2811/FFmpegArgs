@@ -150,6 +150,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Flac_Codec<T>(this T stream, Action<Flac_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Flac_Codec());
             return stream;
         }

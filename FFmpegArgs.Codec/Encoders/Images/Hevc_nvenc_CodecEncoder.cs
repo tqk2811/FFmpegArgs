@@ -567,6 +567,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Hevc_nvenc_CodecEncoder(stream);
         public static T Hevc_nvenc_Codec<T>(this T stream, Action<Hevc_nvenc_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Hevc_nvenc_Codec());
             return stream;
         }

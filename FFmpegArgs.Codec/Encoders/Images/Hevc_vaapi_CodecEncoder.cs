@@ -203,6 +203,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Hevc_vaapi_CodecEncoder(stream);
         public static T Hevc_vaapi_Codec<T>(this T stream, Action<Hevc_vaapi_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Hevc_vaapi_Codec());
             return stream;
         }

@@ -36,6 +36,7 @@ namespace FFmpegArgs.Codec.Decoders.Images
             => new Av1_CodecDecoder(stream);
         public static T Av1_Codec<T>(this T stream, Action<Av1_CodecDecoder> action) where T : ImageInputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Av1_Codec());
             return stream;
         }

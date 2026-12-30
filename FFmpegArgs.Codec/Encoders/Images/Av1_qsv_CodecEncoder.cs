@@ -164,6 +164,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Av1_qsv_CodecEncoder(stream);
         public static T Av1_qsv_Codec<T>(this T stream, Action<Av1_qsv_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Av1_qsv_Codec());
             return stream;
         }

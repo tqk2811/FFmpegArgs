@@ -493,6 +493,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Hevc_amf_CodecEncoder(stream);
         public static T Hevc_amf_Codec<T>(this T stream, Action<Hevc_amf_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Hevc_amf_Codec());
             return stream;
         }

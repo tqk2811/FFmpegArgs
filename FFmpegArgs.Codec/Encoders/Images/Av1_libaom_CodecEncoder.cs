@@ -450,6 +450,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Av1_libaom_CodecEncoder(stream);
         public static T Av1_libaom_Codec<T>(this T stream, Action<Av1_libaom_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Av1_libaom_Codec());
             return stream;
         }

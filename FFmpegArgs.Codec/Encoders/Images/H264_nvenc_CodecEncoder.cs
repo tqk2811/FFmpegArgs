@@ -763,6 +763,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new H264_nvenc_CodecEncoder(stream);
         public static T H264_nvenc_Codec<T>(this T stream, Action<H264_nvenc_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.H264_nvenc_Codec());
             return stream;
         }

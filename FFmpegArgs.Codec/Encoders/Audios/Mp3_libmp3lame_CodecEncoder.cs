@@ -63,6 +63,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Mp3_libmp3lame_Codec<T>(this T stream, Action<Mp3_libmp3lame_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Mp3_libmp3lame_Codec());
             return stream;
         }

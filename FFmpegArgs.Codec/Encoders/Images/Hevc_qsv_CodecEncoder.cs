@@ -451,6 +451,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Hevc_qsv_CodecEncoder(stream);
         public static T Hevc_qsv_Codec<T>(this T stream, Action<Hevc_qsv_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Hevc_qsv_Codec());
             return stream;
         }

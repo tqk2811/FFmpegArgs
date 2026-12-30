@@ -35,6 +35,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Vorbis_libvorbis_Codec<T>(this T stream, Action<Vorbis_libvorbis_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Vorbis_libvorbis_Codec());
             return stream;
         }

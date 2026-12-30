@@ -163,6 +163,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new H264_mf_CodecEncoder(stream);
         public static T H264_mf_Codec<T>(this T stream, Action<H264_mf_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.H264_mf_Codec());
             return stream;
         }

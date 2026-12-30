@@ -176,6 +176,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Eac3_Codec<T>(this T stream, Action<Eac3_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Eac3_Codec());
             return stream;
         }

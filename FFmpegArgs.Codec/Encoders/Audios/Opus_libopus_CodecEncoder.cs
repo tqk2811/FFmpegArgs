@@ -105,6 +105,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Opus_libopus_Codec<T>(this T stream, Action<Opus_libopus_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Opus_libopus_Codec());
             return stream;
         }

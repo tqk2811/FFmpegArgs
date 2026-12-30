@@ -486,6 +486,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Av1_amf_CodecEncoder(stream);
         public static T Av1_amf_Codec<T>(this T stream, Action<Av1_amf_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Av1_amf_Codec());
             return stream;
         }

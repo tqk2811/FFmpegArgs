@@ -42,6 +42,7 @@ namespace FFmpegArgs.Codec.Encoders.Audios
         /// </summary>
         public static T Alac_Codec<T>(this T stream, Action<Alac_CodecEncoder> action) where T : AudioOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Alac_Codec());
             return stream;
         }

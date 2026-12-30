@@ -66,6 +66,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
             => new Av1_librav1e_CodecEncoder(stream);
         public static T Av1_librav1e_Codec<T>(this T stream, Action<Av1_librav1e_CodecEncoder> action) where T : ImageOutputAVStream
         {
+            if (action is null) throw new ArgumentNullException(nameof(action));
             action.Invoke(stream.Av1_librav1e_Codec());
             return stream;
         }
