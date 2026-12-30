@@ -282,13 +282,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 ### [Vừa] Không map được subtitle/data/attachment, và `-map` chỉ có một dạng
 - Vấn đề: chỉ có `ImageMap`/`AudioMap`, sinh `n:v:i`/`n:a:i`. Thiếu `n:s:i`, `n:d`, `n:t`, map cả file (`0`), map tuỳ chọn (`0:a:0?`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
 - Vị trí: `FFmpegArgs.Cores/Maps/ImageMap.cs:33`, `FFmpegArgs.Cores/Maps/AudioMap.cs:31`, `FFmpegArgs.Cores/Outputs/BaseOutput.cs:34`.
-- Vì sao: thiếu sót được cả hai lượt quét xếp cần dùng nhiều nhất. Lưu ý `docs/ROADMAP-vi.md` mục Subtitle đang ghi HOÃN vì là thay đổi kiến trúc lớn, nên cần chủ dự án quyết. Bước nhỏ có thể làm trước: `Map(string)` gọi nhiều lần được.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] Option được phép lặp bị ghi đè âm thầm
-- Vấn đề: option lưu trong `Dictionary`, mỗi tên chỉ giữ giá trị cuối. Đã chạy thử: `InitHwDevice("d3d11va=a").InitHwDevice("vulkan=b")` chỉ còn `-init_hw_device vulkan=b`. `SetOption` cho `-metadata`, `-map`, `-attach` cũng vậy.
-- Vị trí: `FFmpegArgs.Cores/BaseOption.cs:79`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:125`.
-- Vì sao: chặn đường làm `-metadata`, `-map` nhiều lần. Sửa: thêm kho option lặp giữ thứ tự (vd `AddOption(key, value)`), `InitHwDevice` dùng kho này.
+- Vì sao: thiếu sót được cả hai lượt quét xếp cần dùng nhiều nhất. Lưu ý `docs/ROADMAP-vi.md` mục Subtitle đang ghi HOÃN vì là thay đổi kiến trúc lớn, nên cần chủ dự án quyết. Đường né hiện có: `AddOption("-map", "0:s:0")` gọi nhiều lần được.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] ErrorDatas của FFmpegRender hỏng chữ có dấu
@@ -324,7 +318,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
   - codec dùng chung: màu (`-color_primaries`, `-color_trc`, `-colorspace`, `-color_range`), `-strict`, `-flags`, `-threads`, `-profile`, `-level`, `-keyint_min`, `-sc_threshold`;
   - chỉ có ở 9.0: `-mastering_display`, `-content_light`.
 - Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`, `FFmpegArgs.Extensions/StreamSpecifiers/`.
-- Vì sao: đây là nhóm dùng hằng ngày. `-metadata` cần làm kho option lặp trước; làm `-threads` theo stream sẽ đóng luôn mục "Threads() trên FFmpegArg không tới encoder".
+- Vì sao: đây là nhóm dùng hằng ngày. `-metadata` dùng kho option lặp `AddOption` đã có; làm `-threads` theo stream sẽ đóng luôn mục "Threads() trên FFmpegArg không tới encoder".
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option global
@@ -397,12 +391,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: nhánh ghi script gọi cứng `GetFiltersArgs(true, true)`. Đã chạy thử: script vẫn là `[0:v:0]hflip,vflip[f_1]`.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:258`.
 - Vì sao: cấu hình không có tác dụng. Sửa: truyền `config.IsUseFilterChain`.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] Flag đặt trên một stream mất stream specifier
-- Vấn đề: đã chạy thử `ImageStreams.First().SetFlag("-copyinkf")` sinh `-copyinkf` thay vì `-copyinkf:v:0`, nên áp cho mọi stream.
-- Vị trí: `FFmpegArgs.Cores/Streams/Outputs/OutputAVStream.cs:31-34`, `FFmpegArgs.Cores/Streams/Inputs/InputAVStream.cs:30-33`.
-- Vì sao: thư viện chưa tự gọi, nhưng sẽ vướng khi thêm `Autorotate`, `Copyinkf`.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Dòng tiến độ có N/A hoặc thời gian âm bị coi là lỗi

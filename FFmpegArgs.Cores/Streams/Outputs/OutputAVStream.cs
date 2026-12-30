@@ -23,14 +23,14 @@
         }
         public override IEnumerable<string> GetAllArgs()
         {
-            foreach (var option in base.Options)
+            foreach (var option in base.Options.Concat(base.RepeatedOptions))
             {
                 yield return FormattableString.Invariant($"{option.Key}:{StreamSymbol}:{StreamIndex}");
                 yield return option.Value;
             }
             foreach (var flag in base.Flags)
             {
-                yield return flag;
+                yield return FormattableString.Invariant($"{flag}:{StreamSymbol}:{StreamIndex}");
             }
             yield return "-map";
             if (this.BaseMap.IsInput) yield return this.BaseMap.MapName;
