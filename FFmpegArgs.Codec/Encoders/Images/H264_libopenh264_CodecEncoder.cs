@@ -49,7 +49,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="profile"></param>
         /// <returns></returns>
-        public H264_libopenh264_CodecEncoder Profile(LibOpenH264_Profile profile)
+        public H264_libopenh264_CodecEncoder Profile(H264_libopenh264_Profile profile)
             => this.SetOption("-profile", (int)profile);
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="coder"></param>
         /// <returns></returns>
-        public H264_libopenh264_CodecEncoder Coder(LibOpenH264_Coder coder)
+        public H264_libopenh264_CodecEncoder Coder(H264_libopenh264_Coder coder)
             => this.SetOptionRange("-coder", (int)coder, -1, 1);
 
         /// <summary>
@@ -81,18 +81,18 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// </summary>
         /// <param name="rcMode"></param>
         /// <returns></returns>
-        public H264_libopenh264_CodecEncoder RcMode(LibOpenH264_RcMode rcMode)
+        public H264_libopenh264_CodecEncoder RcMode(H264_libopenh264_RcMode rcMode)
             => this.SetOptionRange("-rc_mode", (int)rcMode, -1, 1);
     }
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-    public enum LibOpenH264_Profile
+    public enum H264_libopenh264_Profile
     {
         constrained_baseline = 578,
         main = 77,
         high = 100,
     }
-    public enum LibOpenH264_Coder
+    public enum H264_libopenh264_Coder
     {
         @default = -1,
         cavlc = 0,
@@ -100,7 +100,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         vlc = 0,
         ac = 1,
     }
-    public enum LibOpenH264_RcMode
+    public enum H264_libopenh264_RcMode
     {
         /// <summary>
         /// bit rate control off

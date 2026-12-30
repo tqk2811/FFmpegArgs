@@ -85,7 +85,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
         /// <summary>
         /// Set rate control mode (from 0 to 6) (default auto)
         /// </summary>
-        public Av1_vaapi_CodecEncoder RcMode(Av1_vaapi_RCMode mode)
+        public Av1_vaapi_CodecEncoder RcMode(Av1_vaapi_RcMode mode)
             => this.SetOptionRange("-rc_mode", (int)mode, 0, 6);
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace FFmpegArgs.Codec.Encoders.Images
     }
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-    public enum Av1_vaapi_RCMode
+    public enum Av1_vaapi_RcMode
     {
         /// <summary>Choose mode automatically based on other parameters</summary>
         auto = 0,

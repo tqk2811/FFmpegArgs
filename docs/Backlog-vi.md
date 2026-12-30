@@ -67,7 +67,7 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 
 ### [Vừa] libopenh264 RcMode chặn range -1..1, enum có buffer=2/timestamp=3 nên luôn ném lỗi
 
-- Vấn đề: `SetOptionRange("-rc_mode", (int)rcMode, -1, 1)` trong khi enum `LibOpenH264_RcMode` có `buffer = 2`, `timestamp = 3`; gọi với 2 giá trị này ném `InvalidRangeException`.
+- Vấn đề: `SetOptionRange("-rc_mode", (int)rcMode, -1, 1)` trong khi enum `H264_libopenh264_RcMode` có `buffer = 2`, `timestamp = 3`; gọi với 2 giá trị này ném `InvalidRangeException`.
 - Vị trí: `FFmpegArgs.Codec/Encoders/Images/H264_libopenh264_CodecEncoder.cs:85`
 - Vì sao: header ghi `-rc_mode (from -1 to 3)`; sửa max thành 3.
 - Ngày ghi: 2026-11-30
@@ -308,12 +308,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: review chạy thử ffmpeg 8.0.1, so MD5 ảnh ra: `-sws_flags neighbor` đặt ở input, hoặc ở output kèm `-filter_complex`, đều không đổi kết quả; chỉ có tác dụng với `-vf`, mà thư viện chưa có hàm `-vf`.
 - Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:148`.
 - Vì sao: gọi đúng cú pháp nhưng vô dụng, không báo lỗi. Sửa: XML doc chỉ sang `ScaleFilter.Flags`, hoặc bỏ hàm.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] Tên enum và cách viết hoa hàm encoder còn lệch khuôn
-- Vấn đề: lớp là `H264_libx264_CodecEncoder` nhưng enum là `Libx264_*`; tương tự `LibOpenH264_*`; `Av1_vaapi_RCMode`, `Hevc_vaapi_RCMode` lệch `H264_vaapi_RcMode`. Vài hàm tách từ khác option: `MultiPass` (`-multipass`), `HighBitDepth` (`-highbitdepth`), `ExtBrc` (`-extbrc`) cạnh `Mbbrc` (`-mbbrc`).
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:175-276`, `H264_libopenh264_CodecEncoder.cs:89`, `Av1_vaapi_CodecEncoder.cs:129`, `Hevc_vaapi_CodecEncoder.cs:138`, `Hevc_qsv_CodecEncoder.cs:134`, `:140`.
-- Vì sao: đổi sau 3.0.0 lại là breaking change, nên chốt trước khi phát hành.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Scodec()/CopySubtitle() không có tác dụng, phụ đề mất mà không báo lỗi
