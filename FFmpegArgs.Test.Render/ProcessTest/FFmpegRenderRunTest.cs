@@ -35,6 +35,37 @@ namespace FFmpegArgs.Test.ProcessTest
         }
 
         /// <summary>
+        /// ffmpeg is a child of the started process: killing only the wrapper would wait until ffmpeg ends by itself.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "sync")]
+        [DataRow(true, DisplayName = "async")]
+        public void Cancel_WithWrapper_KillsFFmpeg(bool isAsync)
+        {
+            string wrapper = Path.GetFullPath($"{nameof(FFmpegRenderRunTest)}_{Guid.NewGuid():N}.cmd");
+            File.WriteAllText(wrapper, $"@\"{Path.Combine(AppContext.BaseDirectory, "ffmpeg.exe")}\" %*");
+            try
+            {
+                FFmpegRender render = FFmpegRender.FromArgumentsList(
+                    new FFmpegRenderConfig() { FFmpegBinaryPath = wrapper },
+                    "-re", "-f", "lavfi", "-i", "color=d=20", "-f", "null", "-");
+                using CancellationTokenSource cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(1));
+                Stopwatch stopwatch = Stopwatch.StartNew();
+
+                Assert.ThrowsException<OperationCanceledException>(() => isAsync
+                    ? render.ExecuteAsync(cancellation.Token).GetAwaiter().GetResult()
+                    : render.Execute(cancellation.Token));
+
+                Assert.IsTrue(stopwatch.Elapsed > TimeSpan.FromMilliseconds(900), $"ended before the cancellation: {stopwatch.Elapsed}");
+                Assert.IsTrue(stopwatch.Elapsed < TimeSpan.FromSeconds(10), $"took {stopwatch.Elapsed}");
+            }
+            finally
+            {
+                File.Delete(wrapper);
+            }
+        }
+
+        /// <summary>
         /// The stdin of this process is open but silent, like the one of a service or of a program started by another one.
         /// </summary>
         [DataTestMethod]

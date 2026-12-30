@@ -24,7 +24,8 @@
         /// </summary>
         public IEnumerable<string> ErrorDatas { get { return _ErrorDatas; } }
         /// <summary>
-        /// 
+        /// Throws when the exit code is not 0.<br></br>
+        /// When the output file exists and -y is missing, ffmpeg writes nothing but still exits with 0: that is not detected here.
         /// </summary>
         /// <returns></returns>
         /// <exception cref="FFmpegRenderException"></exception>

@@ -303,7 +303,12 @@ namespace FFmpegArgs.Executes
         {
             try
             {
+#if NET5_0_OR_GREATER
+                // ffmpeg may be started by a wrapper (.cmd, shim): it would go on, and keep stderr open.
+                _process.Kill(true);
+#else
                 _process.Kill();
+#endif
             }
             catch (Exception ex)
             {
