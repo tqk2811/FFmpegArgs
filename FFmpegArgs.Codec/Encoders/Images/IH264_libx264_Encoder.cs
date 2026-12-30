@@ -327,8 +327,8 @@ namespace FFmpegArgs.Codec.Encoders.Images
         public static T Level<T>(this T t, string level) where T : BaseImageCodecEncoder, IH264_libx264_Encoder
             => t.SetOption("-level", level);
         /// <summary>
-        /// Filename for 2 pass stats
-        /// Use this or X264Params("stats=...") for the 2 pass log file: -stats is a global ffmpeg option, so it has no method of its own.
+        /// Filename prefix for 2 pass stats: "plog" gives "plog-0.log".<br/>
+        /// libx264 has its own -stats option for this, but ffmpeg reads -stats as a global option, so it has no method here.
         /// </summary>
         /// <param name="t"></param>
         /// <param name="filename"></param>

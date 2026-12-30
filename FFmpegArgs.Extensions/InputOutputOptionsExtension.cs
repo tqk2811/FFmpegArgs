@@ -186,16 +186,16 @@ namespace FFmpegArgs
             => t.SetOption("-timestamp", date.ToFFmpegDate());
 
         /// <summary>
-        /// Specify target file type (vcd, svcd, dvd, dv, dv50). All the format options (bitrate, codecs, buffer sizes) are then set automatically.<br>
-        /// </br>The norm (pal, ntsc or film) selects the corresponding standard. Without it ffmpeg guesses the norm from the frame rate and may fail with an error.
+        /// Specify target file type (vcd, svcd, dvd, dv, dv50). All the format options (bitrate, codecs, buffer sizes) are then set automatically.<br/>
+        /// The norm (pal, ntsc or film) is required, because without it ffmpeg fails with "Could not determine norm" on most inputs (mp4, mkv, mpg), whatever their frame rate.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="type"></param>
         /// <param name="norm"></param>
         /// <returns></returns>
-        public static T Target<T>(this T t, TargetType type, TargetNorm? norm = null) where T : BaseOutput
-            => t.SetOption("-target", norm is null ? type.ToString() : $"{norm}-{type}");
+        public static T Target<T>(this T t, TargetType type, TargetNorm norm) where T : BaseOutput
+            => t.SetOption("-target", $"{norm}-{type}");
 
         /// <summary>
         /// Set the number of data frames to output. This is an obsolete alias for -frames:d, which you should use instead.

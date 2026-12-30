@@ -131,7 +131,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         public ScaleFilter Interl(ScaleInterl interl)
           => this.SetOption("interl", (int)interl);
         /// <summary>
-        /// Set libswscale scaling flags.
+        /// Set libswscale scaling flags. Combine at most one scaling algorithm with any modifiers, for example <c>SwsFlags.bicubic | SwsFlags.accurate_rnd</c>.
         /// </summary>
         /// <param name="flag"></param>
         /// <returns></returns>

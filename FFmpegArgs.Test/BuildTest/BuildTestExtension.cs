@@ -57,12 +57,10 @@ namespace FFmpegArgs.Test.BuildTest
                 .Ac(1)
                 .Ar(1)
                 .Codec("copy")
-                .Delay(1)
                 .GuessLayoutMax(1)
                 ;
             videoFileInput.ImageStream
                .Codec("copy")
-               .Delay(1)
                .Fps(1)
                .PixFmt(PixFmt.abgr)
                .R(1)

@@ -151,7 +151,7 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 ### [Thấp] Ghép dictionary key=value cho -x264opts/-x264-params/-x265-params/-aom-params/-rav1e-params không escape
 
 - Vấn đề: `string.Join(":", ...$"{Key}={Value}")` không escape `:`/`=`/`,` có trong value (vd đường dẫn `C:\...` của `stats`/`zones`), nên ffmpeg/encoder tách sai cặp.
-- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:368`, `:680`; `FFmpegArgs.Codec/Encoders/Images/IHevc_libx265_Encoder.cs:111`; `FFmpegArgs.Codec/Encoders/Images/Av1_libaom_CodecEncoder.cs:418`; `FFmpegArgs.Codec/Encoders/Images/Av1_librav1e_CodecEncoder.cs:57`
+- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:369`, `:673`; `FFmpegArgs.Codec/Encoders/Images/IHevc_libx265_Encoder.cs:111`; `FFmpegArgs.Codec/Encoders/Images/Av1_libaom_CodecEncoder.cs:418`; `FFmpegArgs.Codec/Encoders/Images/Av1_librav1e_CodecEncoder.cs:57`
 - Vì sao: av_dict_parse_string hỗ trợ escape bằng `\`; escape `:`,`=`,`\` trong key/value (hoặc ném lỗi khi gặp ký tự cấm).
 - Ngày ghi: 2026-11-30
 
@@ -303,6 +303,18 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 ## Đợt rà API công khai 2026-12-30 (master 9977419)
 
 Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy thật và bản dump 9.0 trong `docs/dump/`. Không quét `FFmpegArgs.Filters.*`. Mục ghi "đã chạy thử" là đã kiểm bằng API thật hoặc lệnh ffmpeg thật. Chưa quét kỹ: từng member enum và XML doc của `FFmpegArgs.Codec`, encoder phần cứng, phần chạy tiến trình của `FFplayArgs`, target `netstandard2.0`/`net6.0`, Linux, ffmpeg 9.0 thật.
+
+### [Vừa] SwsFlags() trên input/output không có tác dụng với filter_complex
+- Vấn đề: review chạy thử ffmpeg 8.0.1, so MD5 ảnh ra: `-sws_flags neighbor` đặt ở input, hoặc ở output kèm `-filter_complex`, đều không đổi kết quả; chỉ có tác dụng với `-vf`, mà thư viện chưa có hàm `-vf`.
+- Vị trí: `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:148`.
+- Vì sao: gọi đúng cú pháp nhưng vô dụng, không báo lỗi. Sửa: XML doc chỉ sang `ScaleFilter.Flags`, hoặc bỏ hàm.
+- Ngày ghi: 2026-12-30
+
+### [Thấp] Tên enum và cách viết hoa hàm encoder còn lệch khuôn
+- Vấn đề: lớp là `H264_libx264_CodecEncoder` nhưng enum là `Libx264_*`; tương tự `LibOpenH264_*`; `Av1_vaapi_RCMode`, `Hevc_vaapi_RCMode` lệch `H264_vaapi_RcMode`. Vài hàm tách từ khác option: `MultiPass` (`-multipass`), `HighBitDepth` (`-highbitdepth`), `ExtBrc` (`-extbrc`) cạnh `Mbbrc` (`-mbbrc`).
+- Vị trí: `FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs:175-276`, `H264_libopenh264_CodecEncoder.cs:89`, `Av1_vaapi_CodecEncoder.cs:129`, `Hevc_vaapi_CodecEncoder.cs:138`, `Hevc_qsv_CodecEncoder.cs:134`, `:140`.
+- Vì sao: đổi sau 3.0.0 lại là breaking change, nên chốt trước khi phát hành.
+- Ngày ghi: 2026-12-30
 
 ### [Vừa] Scodec()/CopySubtitle() không có tác dụng, phụ đề mất mà không báo lỗi
 - Vấn đề: mọi output luôn phát `-map` cho từng stream video/audio nên ffmpeg tắt tự chọn stream, còn thư viện không có cách map phụ đề. Đã chạy thử: `-map 0:v:0 -map 0:a:0 -c:s copy` trả exit 0, output chỉ có video và audio.

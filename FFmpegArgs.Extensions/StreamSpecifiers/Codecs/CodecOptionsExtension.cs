@@ -67,7 +67,7 @@
         /// <param name="t"></param>
         /// <param name="delay"></param>
         /// <returns></returns>
-        public static T Delay<T>(this T t, int delay) where T : BaseAVStream, ICodec
+        public static T Delay<T>(this T t, int delay) where T : OutputAVStream, ICodec // (output,per-stream)
             => t.SetOptionRange("-delay", delay, int.MinValue, int.MaxValue);
 
         //log_level_offset 
