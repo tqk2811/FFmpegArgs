@@ -10,12 +10,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: render bị bỏ qua mà code gọi tưởng là xong. Cần quyết định có dò dòng thông báo đó trong stderr không; hiện chỉ ghi trong doc của `Execute`.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] Chuỗi nội suy vào ExpressionValue vẫn theo culture
-- Vấn đề: Trên vi-VN `$"if(gt(t,1),{0.5})"` thành `if(gt(t,1),0,5)` vì C# chọn toán tử nhận `string`, không chọn `FormattableString`.
-- Vị trí: `FFmpegArgs.Filters/Expressions/ExpressionValue.cs:73-74`; mẫu dùng ở `FFmpegArgs.Test.Render/TanersenerSlideShow/PushFilm.cs:112`.
-- Vì sao: Sai âm thầm. Sửa: interpolated string handler, hoặc bắt dùng `Invariant`.
-- Ngày ghi: 2026-12-29
-
 ### [Thấp] 7 filter sinh tự động không có trong ffmpeg của gói NuGet
 - Vấn đề: `derain`, `dnn_classify`, `dnn_detect`, `dnn_processing`, `pp`, `sr`, `whisper` không có trong `ffmpeg -filters` của gói 9.0.2 nên bộ sinh không sinh lại được; file cũ được giữ nguyên, vẫn theo luật cũ (duration cứng `TimeSpan.Zero..MaxValue`, `<int>` có hằng con chỉ nhận enum).
 - Vị trí: `FFmpegArgs.Filters.Generated/Gen/`, bộ sinh in tên các file này ở cuối `Autogens/Filter/FiltersGen.cs`.

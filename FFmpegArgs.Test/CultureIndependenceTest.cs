@@ -50,6 +50,51 @@ namespace FFmpegArgs.Test
         });
 
         [DataTestMethod]
+        [DataRow("vi-VN")]
+        [DataRow("de-DE")]
+        public void ExpressionValue_FromInterpolatedString_UsesDot(string cultureName) => RunUnderCulture(cultureName, () =>
+        {
+            double number = 0.5;
+            string text = "iw";
+            ExpressionValue simple = $"if(gt(t,1),{number})";
+            ExpressionValue formatted = $"{number:0.00}*{text}+{1.25f}+{2.75m}+{-3}";
+            ExpressionValue joined = $"{number}+" + $"{number}";
+            ExpressionValue nested = $"{simple}+1";
+            ExpressionValue aligned = $"{number,5}|{number,-5:0.0}|{(string?)null}|{{}}";
+            ExpressionValue formattable = (FormattableString)$"{number}";
+
+            Assert.AreEqual("if(gt(t,1),0.5)", simple.Value);
+            Assert.AreEqual("0.50*iw+1.25+2.75+-3", formatted.Value);
+            Assert.AreEqual("0.5+0.5", joined.Value);
+            Assert.AreEqual("if(gt(t,1),0.5)+1", nested.ToString());
+            Assert.AreEqual("  0.5|0.5  ||{}", aligned.Value);
+            Assert.AreEqual("0.5", formattable.Value);
+        });
+
+        [DataTestMethod]
+        [DataRow("vi-VN")]
+        public void FilterExpression_FromInterpolatedString_UsesDot(string cultureName) => RunUnderCulture(cultureName, () =>
+        {
+            double number = 0.5;
+            FFmpegArg ffmpegArg = new FFmpegArg();
+            ImageMap image = ffmpegArg.AddImagesInput(new ImageFileInput("in.png")).First();
+            CropFilter crop = image.CropFilter().X($"if(gt(t,1),{number},0)");
+
+            Assert.AreEqual("if(gt(t,1),0.5,0)", crop.Options["x"]);
+        });
+
+        [TestMethod]
+        public void ExpressionValue_FromBlankInterpolatedString_Throws()
+        {
+            string empty = "";
+            Assert.ThrowsException<ArgumentNullException>(() =>
+            {
+                ExpressionValue value = $"{empty} ";
+                return value.Value;
+            });
+        }
+
+        [DataTestMethod]
         [DataRow("tr-TR")]
         [DataRow("vi-VN")]
         public void Rational_FormatAndParse_UseDot(string cultureName) => RunUnderCulture(cultureName, () =>

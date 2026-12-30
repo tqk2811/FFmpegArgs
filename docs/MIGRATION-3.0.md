@@ -17,6 +17,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 | Enum options of encoders | written as numbers | written as names: ffmpeg renumbered some of them, such as the nvenc presets. Tests that compare command lines change |
 | `X264Params` with a dictionary | values written as is | values are escaped; do not escape them yourself |
 | Expressions with an unknown name | the name was ignored and reached ffmpeg | throws `InvalidTokenExpressionException` |
+| `$"..."` passed to an expression, such as `X($"iw*{0.5}")` | numbers followed the culture of the machine, `0,5` on some | always `0.5`, if your project uses C# 10 or later. A `string` built before the call still follows the culture: use `FormattableString.Invariant` |
 | Values that ffmpeg rejects | often passed | throw `InvalidRangeException` |
 
 ## Renamed
