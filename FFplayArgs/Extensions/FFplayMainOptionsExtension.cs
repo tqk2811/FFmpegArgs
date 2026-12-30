@@ -13,7 +13,7 @@ namespace FFplayArgs
         /// <param name="logLevel"></param>
         /// <returns></returns>
         public static T LogLevel<T>(this T ffplayArg, LogLevel logLevel) where T : FFplayArg
-            => ffplayArg.SetOption("-v", (int)logLevel);
+            => ffplayArg.SetOption("-v", logLevel.ToFFmpegLogLevel());
 
         /// <summary>
         /// Force displayed width.

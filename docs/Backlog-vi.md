@@ -10,12 +10,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: extension này không có cách dùng đúng. Cần quyết định: bỏ hẳn (hoặc `[Obsolete]`), hay cho nó thay đường dẫn của input.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] Range duration của filter sinh tự động cấm giá trị âm
-- Vấn đề: ở filter sinh tự động, option `<duration>` bị cứng range `TimeSpan.Zero..TimeSpan.MaxValue`, bỏ qua range thật và chặn duration âm hợp lệ (vd default -0.000001, trim start/end timestamp âm).
-- Vị trí: bộ sinh `Autogens/Filter/FilterFunctionGen.cs:93-109`, 53 chỗ dùng, vd `FFmpegArgs.Filters.Generated/Gen/TrimFilterGen.g.cs:16`.
-- Vì sao: không đặt được giá trị âm.
-- Ngày ghi: 2026-11-30
-
 ## Đợt rà toàn bộ code 2026-12-29 (master sau khi merge dev2.3)
 
 Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.
@@ -44,16 +38,10 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Chưa rõ filter nào ffmpeg đã bỏ hẳn (nên xoá hoặc `[Obsolete]`) và filter nào chỉ thiếu vì bản build không kèm thư viện (nên sinh từ bản build khác).
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Range và enum cũ hơn ffmpeg 8.0.1
-- Vấn đề: Nhiều range rộng hoặc hẹp hơn, enum thiếu giá trị mới (Xfade, Afade, Transform, PixFmt, ChannelLayout, NVENC/AMF); H264_nvenc RateControl dùng hằng deprecated.
-- Vị trí: Chủ yếu ở `FFmpegArgs.Filters.VideoFilters/Filters/`, `FFmpegArgs.Filters.AudioFilters/Filters/`, `FFmpegArgs.Codec/Encoders/Images/`.
-- Vì sao: Giá trị hợp lệ bị chặn, hoặc giá trị sai chỉ bị ffmpeg báo. Nên đối chiếu bằng script với `ffmpeg -h` và đưa thành test.
-- Ngày ghi: 2026-12-29
-
-### [Thấp] Lỗi nhỏ ở phần lõi
-- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; `LogLevel.level`/`repeat` không có tác dụng.
-- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
-- Vì sao: Sai trong trường hợp ít gặp.
+### [Thấp] Enum ở Cores có thể thiếu giá trị mới của ffmpeg
+- Vấn đề: `PixFmt`, `ChannelLayout` chưa được đối chiếu với ffmpeg 9.0. Filter viết tay và encoder đã có test so với bảng option của ffmpeg.
+- Vị trí: `FFmpegArgs.Cores/Enums/`.
+- Vì sao: giá trị mới không chọn được bằng enum.
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] FFplayRender và FFmpegRender là hai phần chạy tiến trình riêng
@@ -126,15 +114,9 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: `Image*` đổi là breaking rất lớn, chỉ nên giải thích trong README và doc lớp.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Tên tham số chép nhầm hoặc vô nghĩa
-- Vấn đề: `FFmpegRenderException(int ExitCode, ...)` → `exitCode`.
-- Vị trí: `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`.
-- Vì sao: chỉ ảnh hưởng người gọi bằng tham số đặt tên.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] XML doc sai hoặc thiếu
-- Vấn đề: `DitherScale` chép nhầm doc số kênh; `InChannelLayout`/`OutChannelLayout` dùng chung doc; phần lớn lớp ở Cores/Inputs/Outputs có summary rỗng; nhiều hàm video không ghi tên option CLI.
-- Vị trí: `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:57-64`, `:95`; `FFmpegArgs.Cores/`, `FFmpegArgs.Inputs/`, `FFmpegArgs.Outputs/`; `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs`.
+### [Thấp] XML doc còn thiếu
+- Vấn đề: phần lớn lớp ở Cores/Inputs/Outputs có summary rỗng; nhiều hàm video không ghi tên option CLI.
+- Vị trí: `FFmpegArgs.Cores/`, `FFmpegArgs.Inputs/`, `FFmpegArgs.Outputs/`; `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs`.
 - Vì sao: doc này hiện trong IntelliSense của người dùng package.
 - Ngày ghi: 2026-12-30
 
@@ -142,22 +124,4 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; hàm của `Hevc_libx265_CodecEncoder` trả interface nên không nối tiếp `SetOption` được; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
 - Vị trí: `FFmpegArgs.Inputs/`, `FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:17`, `:49`, `:74`, `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:95`, `:107`, `FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:649`, `IHevc_libx265_Encoder.cs:78-111`, `FFmpegArgs.Cores/Inputs/VideoInput.cs:17`, `FFmpegArgs.Cores/BaseOption.cs:75`.
 - Vì sao: có ở chỗ này thì người dùng chờ có ở chỗ song song.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] Range và kiểu lệch ffmpeg ở phần viết tay
-- Vấn đề: để lọt giá trị ffmpeg từ chối: `Threads(-1)` của filter. Resampler: `CenterMixLevel`/`SurroundMixLevel`/`LfeMixLevel` nhận `int` và `DitherScale` nhận `bool` trong khi ffmpeg dùng float; `PhaseShift` 0..30 (thật 0..24); `FirstPts` cấm số âm.
-- Vị trí: `FFmpegArgs.Filters/Interfaces/ISliceThreading.cs:22`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:68-153`.
-- Vì sao: lỗi chỉ lộ khi chạy ffmpeg. Lấy range theo `ffmpeg -h full`.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] Thông báo lỗi khó hiểu
-- Vấn đề: `FFmpegRenderException` không có message (nên ghi exit code và vài dòng stderr cuối); `FFmpegExpression.Check("1,2")` ném "Sequence contains no elements"; các hàm `XxxCodec(stream, Action)` không kiểm `action` null.
-- Vị trí: `FFmpegArgs.Executes/Exceptions/FFmpegRenderException.cs:21`, `FFmpegArgs.Filters/Expressions/FFmpegExpression.cs:279`, `FFmpegArgs.Codec/Decoders/Images/Av1_CodecDecoder.cs:37`.
-- Vì sao: người dùng không biết sai ở đâu.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] LogLevel() của FFplayArg bỏ qua cờ level/repeat
-- Vấn đề: ghi số `(int)logLevel`, nên `LogLevel.level | LogLevel.info` thành `-v 36`, ffplay không thêm tiền tố `[info]`. `FFmpegArg.LogLevel` đã sửa bằng `ToFFmpegLogLevel()` (ghi `level+32`).
-- Vị trí: hàm `LogLevel` của `FFplayArgs` (`FFplayMainOptionsExtension`).
-- Vì sao: sửa bằng cách gọi `LogLevelExtensions.ToFFmpegLogLevel`.
 - Ngày ghi: 2026-12-30

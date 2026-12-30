@@ -15,5 +15,11 @@ namespace FFmpegArgs.Test.CoreTest
         {
             Assert.AreEqual(expected, new FFmpegArg().LogLevel(logLevel).Options["-v"]);
         }
+
+        [TestMethod]
+        public void FFplay_WritesTheSameValue()
+        {
+            Assert.AreEqual("level+32", new FFplayArg().LogLevel(LogLevel.level | LogLevel.info).Options["-v"]);
+        }
     }
 }
