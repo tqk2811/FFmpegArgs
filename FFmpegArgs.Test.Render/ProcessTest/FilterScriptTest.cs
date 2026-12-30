@@ -88,15 +88,7 @@ namespace FFmpegArgs.Test.ProcessTest
             using CancellationTokenSource cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(500));
             FFmpegRender render = CreateRender(80_000, x => { }, out _, Stream.Null);
 
-            try
-            {
-                HardTimeout.Execute(render, isAsync, cancellation.Token);
-            }
-            catch (OperationCanceledException)
-            {
-            }
-
-            Assert.IsTrue(cancellation.IsCancellationRequested);
+            Assert.ThrowsException<OperationCanceledException>(() => HardTimeout.Execute(render, isAsync, cancellation.Token));
             Assert.IsFalse(File.Exists(GetScriptPath(render)));
         }
 

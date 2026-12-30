@@ -176,6 +176,7 @@
         /// <param name="onEncodingProgress">Called for the progress of this run only</param>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
+        /// <exception cref="OperationCanceledException"><paramref name="token"/> was canceled, ffmpeg was killed</exception>
         /// <exception cref="ArgumentNullException"></exception>
         public FFmpegRenderResult Execute(Action<RenderProgress> onEncodingProgress, CancellationToken token = default)
         {
@@ -190,12 +191,14 @@
         /// </summary>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
+        /// <exception cref="OperationCanceledException"><paramref name="token"/> was canceled, ffmpeg was killed</exception>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
         public FFmpegRenderResult Execute(CancellationToken token = default) => this.ExecuteCore(null, token);
 
         private FFmpegRenderResult ExecuteCore(Action<RenderProgress>? onEncodingProgress, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
             try
             {
@@ -222,6 +225,7 @@
         /// <param name="onEncodingProgress">Called for the progress of this run only</param>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
+        /// <exception cref="OperationCanceledException"><paramref name="token"/> was canceled, ffmpeg was killed</exception>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
         public Task<FFmpegRenderResult> ExecuteAsync(Action<RenderProgress> onEncodingProgress, CancellationToken token = default)
@@ -237,12 +241,14 @@
         /// </summary>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
+        /// <exception cref="OperationCanceledException"><paramref name="token"/> was canceled, ffmpeg was killed</exception>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
         public Task<FFmpegRenderResult> ExecuteAsync(CancellationToken token = default) => this.ExecuteCoreAsync(null, token);
 
         private async Task<FFmpegRenderResult> ExecuteCoreAsync(Action<RenderProgress>? onEncodingProgress, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
             try
             {

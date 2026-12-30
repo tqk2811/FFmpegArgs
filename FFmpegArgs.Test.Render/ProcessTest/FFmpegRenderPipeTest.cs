@@ -132,52 +132,58 @@ namespace FFmpegArgs.Test.ProcessTest
             }
         }
 
-        [TestMethod]
-        public void CancelWithStdIn_Sync_KillsProcessAndReturnsExitCode()
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "sync")]
+        [DataRow(true, DisplayName = "async")]
+        public void CancelWithStdIn_KillsProcessAndThrows(bool isAsync)
         {
             string file = NewOutputFile();
             using CancellationTokenSource cancellation = new CancellationTokenSource();
             FFmpegRender render = CreateRender("-f", "rawvideo", file)
                 .WithStdInStream(CreateCancelingSource(file, cancellation));
 
-            FFmpegRenderResult result = HardTimeout.Execute(render, false, cancellation.Token);
-
-            Assert.AreNotEqual(0, result.ExitCode);
-            AssertProcessExited(file);
-        }
-
-        [TestMethod]
-        public void CancelWithStdIn_Async_KillsProcessAndThrows()
-        {
-            string file = NewOutputFile();
-            using CancellationTokenSource cancellation = new CancellationTokenSource();
-            FFmpegRender render = CreateRender("-f", "rawvideo", file)
-                .WithStdInStream(CreateCancelingSource(file, cancellation));
-
-            try
-            {
-                HardTimeout.Execute(render, true, cancellation.Token);
-                Assert.Fail("Cancellation was not reported");
-            }
-            catch (OperationCanceledException)
-            {
-            }
+            Assert.ThrowsException<OperationCanceledException>(() => HardTimeout.Execute(render, isAsync, cancellation.Token));
             AssertProcessExited(file);
         }
 
         [DataTestMethod]
         [DataRow(false, DisplayName = "sync")]
         [DataRow(true, DisplayName = "async")]
-        public void CancelWithStdOut_KillsProcessAndReturnsExitCode(bool isAsync)
+        public void CancelWithStdOut_KillsProcessAndThrows(bool isAsync)
         {
             using CancellationTokenSource cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(1));
             FFmpegRender render = FFmpegRender.FromArgumentsList(new FFmpegRenderConfig(),
                     "-hide_banner", "-f", "lavfi", "-i", "color", "-f", "rawvideo", "pipe:1")
                 .WithStdOutStream(Stream.Null);
 
-            FFmpegRenderResult result = HardTimeout.Execute(render, isAsync, cancellation.Token);
+            Assert.ThrowsException<OperationCanceledException>(() => HardTimeout.Execute(render, isAsync, cancellation.Token));
+        }
 
-            Assert.AreNotEqual(0, result.ExitCode);
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "sync")]
+        [DataRow(true, DisplayName = "async")]
+        public void CancelWithoutPipe_KillsProcessAndThrows(bool isAsync)
+        {
+            string file = NewOutputFile();
+            using CancellationTokenSource cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(1));
+            FFmpegRender render = FFmpegRender.FromArgumentsList(new FFmpegRenderConfig(),
+                    "-hide_banner", "-re", "-f", "lavfi", "-i", "color", "-f", "rawvideo", file);
+
+            Assert.ThrowsException<OperationCanceledException>(() => HardTimeout.Execute(render, isAsync, cancellation.Token));
+            AssertProcessExited(file);
+        }
+
+        [DataTestMethod]
+        [DataRow(false, DisplayName = "sync")]
+        [DataRow(true, DisplayName = "async")]
+        public void CanceledBeforeStart_DoesNotStartProcess(bool isAsync)
+        {
+            string file = NewOutputFile();
+            FFmpegRender render = FFmpegRender.FromArgumentsList(new FFmpegRenderConfig(),
+                    "-hide_banner", "-f", "lavfi", "-i", "color=d=1", "-f", "rawvideo", file);
+
+            Assert.ThrowsException<OperationCanceledException>(() => HardTimeout.Execute(render, isAsync, new CancellationToken(true)));
+            Assert.IsFalse(File.Exists(file));
         }
 
         static FFmpegRender CreateRender(params string[] outputArguments)

@@ -7,7 +7,7 @@ namespace FFmpegArgs.Test
     {
         /// <summary>
         /// Cancel khi dang render: CancellationToken phai KILL process ffmpeg (FFmpegRender dang ky
-        /// token.Register(() => process.Kill())) -> Execute tra ve som thay vi chay het.
+        /// token.Register(() => process.Kill())) -> Execute nem OperationCanceledException som thay vi chay het.
         /// Dung render danh nghia rat dai (-t 23h) nen khong may nao encode xong trong vai giay;
         /// cancel sau 800ms -> bien do "tra ve som" cuc lon, khong phu thuoc toc do may.
         /// </summary>
@@ -33,11 +33,9 @@ namespace FFmpegArgs.Test
             cts.CancelAfter(TimeSpan.FromMilliseconds(800));
 
             Stopwatch sw = Stopwatch.StartNew();
-            FFmpegRenderResult result = render.Execute(cts.Token);
+            Assert.ThrowsException<OperationCanceledException>(() => render.Execute(cts.Token));
             sw.Stop();
 
-            //process bi kill -> khong the exit 0
-            Assert.AreNotEqual(0, result.ExitCode, $"killed process should not exit 0 (elapsed {sw.Elapsed})");
             //da chay den khi cancel (~800ms), khong phai loi args instant
             Assert.IsTrue(sw.Elapsed >= TimeSpan.FromMilliseconds(300), $"render should run until cancel, took {sw.Elapsed}");
             //tra ve som, khong chay het 23h

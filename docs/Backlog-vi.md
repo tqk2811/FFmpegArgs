@@ -246,9 +246,9 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Giá trị hợp lệ bị chặn, hoặc giá trị sai chỉ bị ffmpeg báo. Nên đối chiếu bằng script với `ffmpeg -h` và đưa thành test.
 - Ngày ghi: 2026-12-29
 
-### [Thấp] Lỗi nhỏ ở phần lõi và phần chạy
-- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
-- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Executes/ProcessPipeRunner.cs`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
+### [Thấp] Lỗi nhỏ ở phần lõi
+- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; `LogLevel.level`/`repeat` không có tác dụng.
+- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
 - Vì sao: Sai trong trường hợp ít gặp.
 - Ngày ghi: 2026-12-29
 
