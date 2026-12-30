@@ -145,7 +145,7 @@ public static class ScaleFilterExtension {
 Luồng: `FFmpegArg.GetFullCommandline()` → `FFmpegRender` → `Execute()`.
 
 - [FFmpegRender.cs](../FFmpegArgs.Executes/FFmpegRender.cs): `BuildProcess()` tạo `ProcessStartInfo` (redirect stdin/stdout/stderr), gắn handler parse stderr; `Execute()/ExecuteAsync()` (có/không callback tiến độ, có `CancellationToken`). Hỗ trợ pipe qua `WithStdInStream` / `WithStdOutStream`.
-- [FFmpegRenderConfig.cs](../FFmpegArgs.Executes/FFmpegRenderConfig.cs): đường dẫn binary (mặc định `"ffmpeg"`), thư mục làm việc, dùng filter-chain hay không, ép dùng filter-script (`FS.txt`), giới hạn độ dài argument (Windows ~32766).
+- [FFmpegRenderConfig.cs](../FFmpegArgs.Executes/FFmpegRenderConfig.cs): đường dẫn binary (mặc định `"ffmpeg"`), thư mục làm việc, dùng filter-chain hay không, ép dùng filter-script (mặc định file tạm tên duy nhất, ghi lúc Execute và xoá sau khi ffmpeg thoát; đặt `FilterScriptName` thì file được giữ lại), giới hạn độ dài argument (Windows ~32766).
 - [FFmpegRenderResult.cs](../FFmpegArgs.Executes/FFmpegRenderResult.cs): `ExitCode`, `ErrorDatas`, `EnsureSuccess()` (ném `FFmpegRenderException` nếu lỗi).
 - [RenderProgress.cs](../FFmpegArgs.Executes/RenderProgress.cs): regex parse `frame=/fps=/size=/time=/bitrate=/speed=` từ stderr.
 

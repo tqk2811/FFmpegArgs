@@ -5,6 +5,9 @@
     /// </summary>
     public class FFmpegRender
     {
+        const string NoStdInFlag = "-nostdin";
+        const string StdInFlag = "-stdin";
+
         /// <summary>
         /// 
         /// </summary>
@@ -25,6 +28,7 @@
         private Stream? StdIn { get; set; }
         private Stream? StdOut { get; set; }
         private bool _isFromFFmpegArgs = false;
+        private FilterScriptFile? _filterScript;
 
         private FFmpegRender(FFmpegRenderConfig config, IReadOnlyList<string> argumentList)
         {
@@ -40,7 +44,7 @@
         }
 
 
-        private Process BuildProcess(FFmpegRenderResult renderResult)
+        private Process BuildProcess(FFmpegRenderResult renderResult, Action<RenderProgress>? onEncodingProgress)
         {
             ProcessStartInfo info = new ProcessStartInfo(this.Config.FFmpegBinaryPath)
             {
@@ -49,26 +53,29 @@
                 RedirectStandardOutput = this.StdOut != null,
                 RedirectStandardInput = this.StdIn != null,
                 RedirectStandardError = true,
+                StandardErrorEncoding = Encoding.UTF8,
                 WorkingDirectory = this.Config.WorkingDirectory
             };
             if (ArgumentsList.Any())
             {
+                IEnumerable<string> argumentsList = this.StdIn is null ? WithNoStdIn(this.ArgumentsList) : this.ArgumentsList;
 #if NET5_0_OR_GREATER
-                foreach (var item in this.ArgumentsList)
+                foreach (var item in argumentsList)
                 {
                     info.ArgumentList.Add(item);
                 }
                 renderResult.ArgumentList = info.ArgumentList;
 #else
-                string arguments = CommandLineEscaper.Join(ArgumentsList);
+                string arguments = CommandLineEscaper.Join(argumentsList);
                 info.Arguments = arguments;
                 renderResult.Arguments = arguments;
 #endif
             }
             else
             {
-                info.Arguments = this.Arguments;
-                renderResult.Arguments = this.Arguments;
+                string arguments = this.StdIn is null ? WithNoStdIn(this.Arguments) : this.Arguments;
+                info.Arguments = arguments;
+                renderResult.Arguments = arguments;
             }
             Process process = new Process();
             process.ErrorDataReceived += (s, e) =>
@@ -77,6 +84,7 @@
                 if (progress is not null)
                 {
                     OnEncodingProgress?.Invoke(progress);
+                    onEncodingProgress?.Invoke(progress);
                 }
                 else
                 {
@@ -86,6 +94,20 @@
             process.StartInfo = info;
             return process;
         }
+
+        /// <summary>
+        /// Without a stream for stdin ffmpeg inherits the stdin of this process, and would wait there for an answer
+        /// when the output file exists and -y is missing. First, so that a -stdin of the user still wins.
+        /// </summary>
+        private static IEnumerable<string> WithNoStdIn(IEnumerable<string> arguments)
+            => arguments.Any(IsStdInFlag) ? arguments : arguments.Prepend(NoStdInFlag);
+
+        /// <inheritdoc cref="WithNoStdIn(IEnumerable{string})"/>
+        private static string WithNoStdIn(string arguments)
+            => arguments.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Any(IsStdInFlag) ? arguments : $"{NoStdInFlag} {arguments}";
+
+        private static bool IsStdInFlag(string argument)
+            => string.Equals(argument, NoStdInFlag, StringComparison.Ordinal) || string.Equals(argument, StdInFlag, StringComparison.Ordinal);
 
 
 
@@ -151,70 +173,100 @@
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="onEncodingProgress"></param>
+        /// <param name="onEncodingProgress">Called for the progress of this run only</param>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
+        /// <exception cref="OperationCanceledException"><paramref name="token"/> was canceled, ffmpeg was killed</exception>
         /// <exception cref="ArgumentNullException"></exception>
         public FFmpegRenderResult Execute(Action<RenderProgress> onEncodingProgress, CancellationToken token = default)
         {
-            this.OnEncodingProgress += onEncodingProgress ?? throw new ArgumentNullException(nameof(onEncodingProgress));
-            return this.Execute(token);
+            if (onEncodingProgress is null) throw new ArgumentNullException(nameof(onEncodingProgress));
+            return this.ExecuteCore(onEncodingProgress, token);
         }
 
         /// <summary>
-        /// 
+        /// Run ffmpeg until it exits.<br></br>
+        /// -nostdin is added when no stream is set for stdin: ffmpeg does not overwrite an existing output file without -y,
+        /// and exits with code 0 in that case.
         /// </summary>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
+        /// <exception cref="OperationCanceledException"><paramref name="token"/> was canceled, ffmpeg was killed</exception>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
-        public FFmpegRenderResult Execute(CancellationToken token = default)
+        public FFmpegRenderResult Execute(CancellationToken token = default) => this.ExecuteCore(null, token);
+
+        private FFmpegRenderResult ExecuteCore(Action<RenderProgress>? onEncodingProgress, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
-            using Process process = this.BuildProcess(renderResult);
-            if (!process.Start())
+            try
             {
-                throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
-                    "This could mean that the target executable doesn't exist or that execute permission is missing.");
+                this._filterScript?.Acquire(this.Config.WorkingDirectory);
+                using Process process = this.BuildProcess(renderResult, onEncodingProgress);
+                if (!process.Start())
+                {
+                    throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
+                        "This could mean that the target executable doesn't exist or that execute permission is missing.");
+                }
+                new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).Run();
+                renderResult.ExitCode = process.ExitCode;
+                return renderResult;
             }
-            new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).Run();
-            renderResult.ExitCode = process.ExitCode;
-            return renderResult;
+            finally
+            {
+                this._filterScript?.Release();
+            }
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="onEncodingProgress"></param>
+        /// <param name="onEncodingProgress">Called for the progress of this run only</param>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
+        /// <exception cref="OperationCanceledException"><paramref name="token"/> was canceled, ffmpeg was killed</exception>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
         public Task<FFmpegRenderResult> ExecuteAsync(Action<RenderProgress> onEncodingProgress, CancellationToken token = default)
         {
-            this.OnEncodingProgress += onEncodingProgress ?? throw new ArgumentNullException(nameof(onEncodingProgress));
-            return this.ExecuteAsync(token);
+            if (onEncodingProgress is null) throw new ArgumentNullException(nameof(onEncodingProgress));
+            return this.ExecuteCoreAsync(onEncodingProgress, token);
         }
 
         /// <summary>
-        /// 
+        /// Run ffmpeg until it exits.<br></br>
+        /// -nostdin is added when no stream is set for stdin: ffmpeg does not overwrite an existing output file without -y,
+        /// and exits with code 0 in that case.
         /// </summary>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
+        /// <exception cref="OperationCanceledException"><paramref name="token"/> was canceled, ffmpeg was killed</exception>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
-        public async Task<FFmpegRenderResult> ExecuteAsync(CancellationToken token = default)
+        public Task<FFmpegRenderResult> ExecuteAsync(CancellationToken token = default) => this.ExecuteCoreAsync(null, token);
+
+        private async Task<FFmpegRenderResult> ExecuteCoreAsync(Action<RenderProgress>? onEncodingProgress, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
-            using Process process = this.BuildProcess(renderResult);
-            if (!process.Start())
+            try
             {
-                throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
-                    "This could mean that the target executable doesn't exist or that execute permission is missing.");
+                this._filterScript?.Acquire(this.Config.WorkingDirectory);
+                using Process process = this.BuildProcess(renderResult, onEncodingProgress);
+                if (!process.Start())
+                {
+                    throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
+                        "This could mean that the target executable doesn't exist or that execute permission is missing.");
+                }
+                await new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).RunAsync().ConfigureAwait(false);
+                renderResult.ExitCode = process.ExitCode;
+                return renderResult;
             }
-            await new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).RunAsync().ConfigureAwait(false);
-            renderResult.ExitCode = process.ExitCode;
-            return renderResult;
+            finally
+            {
+                this._filterScript?.Release();
+            }
         }
 
         #endregion
@@ -222,6 +274,22 @@
 
 
         #region Build
+
+        /// <summary>
+        /// Length of the command line that .NET builds: "binary" arguments
+        /// </summary>
+        private static int GetCommandLineLength(FFmpegRenderConfig config, string arguments)
+            => config.FFmpegBinaryPath.Length + 3 + arguments.Length;
+
+        private static bool IsTooLong(FFmpegRenderConfig config, string arguments)
+            => config.ArgumentsMaxLength > 0 && GetCommandLineLength(config, arguments) > config.ArgumentsMaxLength;
+
+        private static void ThrowIfTooLong(FFmpegRenderConfig config, string arguments)
+        {
+            if (IsTooLong(config, arguments))
+                throw new ProcessArgumentOutOfRangeException(
+                    FormattableString.Invariant($"ffmpeg command line too long: {GetCommandLineLength(config, arguments)} > {config.ArgumentsMaxLength}"));
+        }
 
         /// <summary>
         /// 
@@ -252,19 +320,25 @@
         {
             if (ffmpegArg == null) throw new ArgumentNullException(nameof(ffmpegArg));
             if (config == null) throw new ArgumentNullException(nameof(config));
+            Stream? stdIn = ffmpegArg.Inputs.FirstOrDefault(x => x.PipeStream != null)?.PipeStream;
+            string JoinArguments(IEnumerable<string> x) => CommandLineEscaper.Join(stdIn is null ? WithNoStdIn(x) : x);
+
             string[] args = ffmpegArg.GetFullCommandline(config.IsUseFilterChain).ToArray();
-            if (config.IsForceUseScript || (config.ArgumentsMaxLength > 0 && args.Sum(x => x.Length) > config.ArgumentsMaxLength))
+            FilterScriptFile? filterScript = null;
+            if (config.IsForceUseScript || IsTooLong(config, JoinArguments(args)))
             {
-                string scripts = ffmpegArg.FilterGraph.GetFiltersArgs(true, true);
-                if (string.IsNullOrWhiteSpace(scripts)) throw new ProcessArgumentOutOfRangeException($"{nameof(IFFmpegArg)} argument too long");
-                File.WriteAllText(Path.Combine(config.WorkingDirectory, config.FilterScriptName), scripts);
-                args = ffmpegArg.GetFullCommandlineWithFilterScript(config.FilterScriptName).ToArray();
-                if (config.ArgumentsMaxLength > 0 && args.Sum(x => x.Length) > config.ArgumentsMaxLength)
-                    throw new ProcessArgumentOutOfRangeException($"{nameof(IFFmpegArg)} argument too long");
+                string scripts = ffmpegArg.FilterGraph.GetFiltersArgs(true, config.IsUseFilterChain);
+                if (!string.IsNullOrWhiteSpace(scripts))
+                {
+                    filterScript = new FilterScriptFile(scripts, config.FilterScriptName);
+                    args = ffmpegArg.GetFullCommandlineWithFilterScript(filterScript.Name).ToArray();
+                }
+                ThrowIfTooLong(config, JoinArguments(args));
             }
             FFmpegRender ffmpegBuild = new FFmpegRender(config, args);
             ffmpegBuild._isFromFFmpegArgs = true;
-            ffmpegBuild.StdIn = ffmpegArg.Inputs.FirstOrDefault(x => x.PipeStream != null)?.PipeStream;
+            ffmpegBuild._filterScript = filterScript;
+            ffmpegBuild.StdIn = stdIn;
             ffmpegBuild.StdOut = ffmpegArg.Outputs.FirstOrDefault(x => x.PipeStream != null)?.PipeStream;
             return ffmpegBuild;
         }
@@ -281,8 +355,7 @@
         {
             if (string.IsNullOrWhiteSpace(commands)) throw new ArgumentNullException(nameof(commands));
             if (config == null) throw new ArgumentNullException(nameof(config));
-            if (config.ArgumentsMaxLength > 0 && commands.Length > config.ArgumentsMaxLength)
-                throw new ProcessArgumentOutOfRangeException($"{nameof(commands)} too long");
+            ThrowIfTooLong(config, WithNoStdIn(commands));
             return new FFmpegRender(config, commands);
         }
 
@@ -315,8 +388,7 @@
         {
             if (args is null || args.Length == 0 || args.Any(x => x is null)) throw new ArgumentNullException(nameof(args));
             if (config is null) throw new ArgumentNullException(nameof(config));
-            if (config.ArgumentsMaxLength > 0 && args.Sum(x => x.Length + 1) > config.ArgumentsMaxLength)
-                throw new ProcessArgumentOutOfRangeException($"{nameof(args)} too long");
+            ThrowIfTooLong(config, CommandLineEscaper.Join(WithNoStdIn(args)));
             return new FFmpegRender(config, args);
         }
         /// <summary>
@@ -338,6 +410,7 @@
         /// <exception cref="ProcessArgumentOutOfRangeException"></exception>
         public static FFmpegRender FromArgumentsList(Action<FFmpegRenderConfig> config, params string[] args)
         {
+            if (config is null) throw new ArgumentNullException(nameof(config));
             FFmpegRenderConfig buildConfig = new FFmpegRenderConfig();
             config.Invoke(buildConfig);
             return FromArgumentsList(buildConfig, args);

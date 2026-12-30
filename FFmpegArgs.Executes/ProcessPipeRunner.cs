@@ -23,7 +23,10 @@ namespace FFmpegArgs.Executes
 
         ExceptionDispatchInfo? _failure;
         volatile bool _isProcessExited;
-        volatile bool _isStdInFinished;
+        /// <summary>
+        /// Cancellation cut off a copy: the result is incomplete, even if ffmpeg managed to exit with code 0.
+        /// </summary>
+        volatile bool _isCopyCanceled;
 
         internal ProcessPipeRunner(Process process, Stream? source, Stream? destination, CancellationToken token)
         {
@@ -33,6 +36,7 @@ namespace FFmpegArgs.Executes
             _token = token;
         }
 
+        /// <exception cref="OperationCanceledException">The token was canceled before ffmpeg finished</exception>
         internal void Run()
         {
             using CancellationTokenRegistration registration = _token.Register(KillProcess);
@@ -65,9 +69,10 @@ namespace FFmpegArgs.Executes
                 _process.WaitForExit();
                 throw;
             }
-            _failure?.Throw();
+            ThrowIfUnfinished();
         }
 
+        /// <inheritdoc cref="Run"/>
         internal async Task RunAsync()
         {
 #if !NET5_0_OR_GREATER
@@ -103,15 +108,15 @@ namespace FFmpegArgs.Executes
                 await exited.Task.ConfigureAwait(false);
                 await stdErrClosed.Task.ConfigureAwait(false);
 #endif
+                // On Windows a killed process already has an exit code, which is all that WaitForExitAsync looks at, while the system
+                // still closes its files. This waits for the process itself: a few ms at most.
+                _process.WaitForExit();
                 _isProcessExited = true;
                 if (stdInTask != null)
                 {
-                    bool isCanceled = _token.IsCancellationRequested;
                     sourceCancellation.Cancel();
                     if (await Task.WhenAny(stdInTask, Task.Delay(_sourceReadGracePeriod)).ConfigureAwait(false) != stdInTask)
                         CloseStdIn(_process.StandardInput.BaseStream);
-                    if (isCanceled && !_isStdInFinished && _failure is null)
-                        throw new OperationCanceledException(_token);
                 }
             }
             catch
@@ -120,7 +125,15 @@ namespace FFmpegArgs.Executes
                 _process.WaitForExit();
                 throw;
             }
+            ThrowIfUnfinished();
+        }
+
+        private void ThrowIfUnfinished()
+        {
             _failure?.Throw();
+            // A render that finished in spite of a late cancellation keeps its result.
+            if (_token.IsCancellationRequested && (_isCopyCanceled || _process.ExitCode != 0))
+                throw new OperationCanceledException(_token);
         }
 
         #region StdIn
@@ -141,11 +154,7 @@ namespace FFmpegArgs.Executes
                         OnSourceFailed(ex);
                         return;
                     }
-                    if (count <= 0)
-                    {
-                        _isStdInFinished = true;
-                        return;
-                    }
+                    if (count <= 0) return;
 
                     try
                     {
@@ -153,7 +162,7 @@ namespace FFmpegArgs.Executes
                     }
                     catch (Exception ex) when (IsClosedPipe(ex))
                     {
-                        OnStdInClosedByProcess();
+                        // ffmpeg needs no more input (-frames:v, -t...) or failed: its exit code and stderr tell which.
                         return;
                     }
                 }
@@ -182,6 +191,7 @@ namespace FFmpegArgs.Executes
                     }
                     catch (OperationCanceledException) when (token.IsCancellationRequested)
                     {
+                        OnStdInCopyCanceled();
                         return;
                     }
                     catch (Exception ex)
@@ -189,11 +199,7 @@ namespace FFmpegArgs.Executes
                         OnSourceFailed(ex);
                         return;
                     }
-                    if (count <= 0)
-                    {
-                        _isStdInFinished = true;
-                        return;
-                    }
+                    if (count <= 0) return;
 
                     try
                     {
@@ -201,11 +207,12 @@ namespace FFmpegArgs.Executes
                     }
                     catch (OperationCanceledException) when (token.IsCancellationRequested)
                     {
+                        OnStdInCopyCanceled();
                         return;
                     }
                     catch (Exception ex) when (IsClosedPipe(ex))
                     {
-                        OnStdInClosedByProcess();
+                        // ffmpeg needs no more input (-frames:v, -t...) or failed: its exit code and stderr tell which.
                         return;
                     }
                 }
@@ -228,11 +235,11 @@ namespace FFmpegArgs.Executes
         }
 
         /// <summary>
-        /// ffmpeg needs no more input (-frames:v, -t...) or failed: its exit code and stderr tell which.
+        /// The copy is also stopped when ffmpeg has exited and needs no more input: that is not a cancellation.
         /// </summary>
-        private void OnStdInClosedByProcess()
+        private void OnStdInCopyCanceled()
         {
-            if (!_token.IsCancellationRequested) _isStdInFinished = true;
+            if (!_isProcessExited) _isCopyCanceled = true;
         }
 
         private static bool IsClosedPipe(Exception exception)
@@ -272,7 +279,7 @@ namespace FFmpegArgs.Executes
             }
             catch (OperationCanceledException) when (_token.IsCancellationRequested)
             {
-                // The process is being killed: the caller gets its exit code.
+                _isCopyCanceled = true;
             }
             catch (Exception ex)
             {
@@ -286,7 +293,9 @@ namespace FFmpegArgs.Executes
         /// </summary>
         private void Fail(Exception exception)
         {
-            Interlocked.CompareExchange(ref _failure, ExceptionDispatchInfo.Capture(exception), null);
+            // A stream of the user that fails because of the cancellation is not a failure of its own.
+            if (_token.IsCancellationRequested) _isCopyCanceled = true;
+            else Interlocked.CompareExchange(ref _failure, ExceptionDispatchInfo.Capture(exception), null);
             KillProcess();
         }
 

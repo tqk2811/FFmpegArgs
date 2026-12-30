@@ -1,35 +1,5 @@
 # Backlog FFmpegArgs
 
-### [Vừa] Setter FilterScriptName kiểm giá trị cũ thay vì value
-- Vấn đề: `if (string.IsNullOrWhiteSpace(FilterScriptName))` kiểm thuộc tính hiện tại (luôn là "FS.txt") chứ không kiểm `value`, nên gán null/rỗng vẫn lọt và sau đó `Path.Combine` lỗi.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:40` (setter `FilterScriptName`).
-- Vì sao: validation vô hiệu; sửa thành kiểm `value`.
-- Ngày: 2026-11-30
-
-### [Vừa] File filter script dùng tên cố định, render song song ghi đè nhau
-- Vấn đề: `FromArguments(IFFmpegArg, ...)` ghi script vào `WorkingDirectory/FilterScriptName` (mặc định `FS.txt` ở thư mục hiện tại) và không bao giờ xoá. Hai render cùng lúc dùng cấu hình mặc định ghi đè file của nhau trước khi ffmpeg đọc.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:256-264`.
-- Vì sao: render ra kết quả sai filter khi chạy song song; file rác tồn đọng. Nên dùng tên tạm duy nhất và xoá sau khi tiến trình thoát.
-- Ngày: 2026-11-30
-
-### [Thấp] Execute(onEncodingProgress) cộng dồn handler mỗi lần gọi
-- Vấn đề: overload nhận callback `+=` vào event và không bao giờ gỡ; gọi lại trên cùng `FFmpegRender` thì callback cũ vẫn chạy.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:160`, `FFmpegArgs.Executes/FFmpegRender.cs:195`.
-- Vì sao: callback chạy lặp, giữ tham chiếu ngoài ý muốn. Gỡ trong `finally`.
-- Ngày: 2026-11-30
-
-### [Thấp] Kiểm tra cấu hình chưa nhất quán
-- Vấn đề: `FromArgumentsList(Action<FFmpegRenderConfig>, ...)` không kiểm `config` null (NRE thay vì `ArgumentNullException`); `ArgumentsMaxLength` không đặt lại được về -1 (không giới hạn); `FFmpegBinaryPath` mặc định `"ffmpeg"` (tra PATH) nhưng setter đòi `File.Exists` nên không gán lại được tên trong PATH.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:339-344`, `FFmpegArgs.Executes/FFmpegRenderConfig.cs` (setter `ArgumentsMaxLength`, `FFmpegBinaryPath`).
-- Vì sao: API khó dùng, lỗi khó hiểu.
-- Ngày: 2026-11-30
-
-### [Thấp] Thiếu test cho FFmpegRender
-- Vấn đề: chưa có test cho filter script (pipe stdin/stdout và huỷ bằng token đã có `FFmpegArgs.Test.Render/ProcessTest/FFmpegRenderPipeTest.cs`, RenderProgress dưới culture khác đã có `FFmpegArgs.Test/CultureIndependenceTest.cs`).
-- Vị trí: `FFmpegArgs.Test/`.
-- Vì sao: lỗi filter script ở trên không được test chặn.
-- Ngày: 2026-11-30
-
 ## Đợt rà sâu 2026-11-30 (theo nhánh dev2.4, commit 2b06b6e)
 
 Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
@@ -50,11 +20,11 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 
 Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.
 
-### [Vừa] File output đã có mà quên Y() thì có thể treo
-- Vấn đề: ffmpeg chờ trả lời [y/N] trên stdin kế thừa từ tiến trình cha.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:50`.
-- Vì sao: Sửa: thêm `-nostdin` khi không pipe stdin.
-- Ngày ghi: 2026-12-29
+### [Thấp] File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0
+- Vấn đề: ffmpeg in "File '...' already exists. Exiting." rồi thoát với mã 0 (đã chạy thử với ffmpeg 9.0), nên `EnsureSuccess()` không ném lỗi dù không render gì.
+- Vị trí: `FFmpegArgs.Executes/FFmpegRenderResult.cs` (`EnsureSuccess`).
+- Vì sao: render bị bỏ qua mà code gọi tưởng là xong. Cần quyết định có dò dòng thông báo đó trong stderr không; hiện chỉ ghi trong doc của `Execute`.
+- Ngày ghi: 2026-12-30
 
 ### [Vừa] Threads() trên FFmpegArg không tới encoder
 - Vấn đề: `-threads` đứng trước `-i` nên áp cho input đầu tiên.
@@ -80,9 +50,9 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Giá trị hợp lệ bị chặn, hoặc giá trị sai chỉ bị ffmpeg báo. Nên đối chiếu bằng script với `ffmpeg -h` và đưa thành test.
 - Ngày ghi: 2026-12-29
 
-### [Thấp] Lỗi nhỏ ở phần lõi và phần chạy
-- Vấn đề: Mất progress khi speed từ 1000x; `IsForceUseScript` khi không có filter báo sai "argument too long"; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
-- Vị trí: `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:308-311`.
+### [Thấp] Lỗi nhỏ ở phần lõi
+- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; `LogLevel.level`/`repeat` không có tác dụng.
+- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
 - Vì sao: Sai trong trường hợp ít gặp.
 - Ngày ghi: 2026-12-29
 
@@ -98,12 +68,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: nên báo lỗi rõ ngay khi dựng lệnh.
 - Ngày ghi: 2026-12-29
 
-### [Thấp] Test DestinationThrows (async) thỉnh thoảng hỏng khi máy bận
-- Vấn đề: báo "ffmpeg is still running" vì file output còn bị giữ ngay sau khi `ExecuteAsync` ném lỗi. Gặp 1 lần khi chạy song song với `dotnet pack`, chạy lại thì đạt.
-- Vị trí: `FFmpegArgs.Test.Render/ProcessTest/FFmpegRenderPipeTest.cs:58`, `FFmpegArgs.Executes/ProcessPipeRunner.cs:119`.
-- Vì sao: chưa rõ do code trả về trước khi tiến trình thoát hẳn hay do test kiểm quá sớm. Cần xem đường async có chờ tiến trình thoát sau khi kill không.
-- Ngày ghi: 2026-12-29
-
 ## Đợt rà API công khai 2026-12-30 (master 9977419)
 
 Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy thật và bản dump 9.0 trong `docs/dump/`. Không quét `FFmpegArgs.Filters.*`. Mục ghi "đã chạy thử" là đã kiểm bằng API thật hoặc lệnh ffmpeg thật. Chưa quét kỹ: từng member enum và XML doc của `FFmpegArgs.Codec`, encoder phần cứng, phần chạy tiến trình của `FFplayArgs`, target `netstandard2.0`/`net6.0`, Linux, ffmpeg 9.0 thật.
@@ -112,18 +76,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: chỉ có `ImageMap`/`AudioMap`, sinh `n:v:i`/`n:a:i`. Thiếu `n:s:i`, `n:d`, `n:t`, map cả file (`0`), map tuỳ chọn (`0:a:0?`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
 - Vị trí: `FFmpegArgs.Cores/Maps/ImageMap.cs:33`, `FFmpegArgs.Cores/Maps/AudioMap.cs:31`, `FFmpegArgs.Cores/Outputs/BaseOutput.cs:34`.
 - Vì sao: thiếu sót được cả hai lượt quét xếp cần dùng nhiều nhất. Lưu ý `docs/ROADMAP-vi.md` mục Subtitle đang ghi HOÃN vì là thay đổi kiến trúc lớn, nên cần chủ dự án quyết. Đường né hiện có: `AddOption("-map", "0:s:0")` gọi nhiều lần được.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] ErrorDatas của FFmpegRender hỏng chữ có dấu
-- Vấn đề: không đặt `StandardErrorEncoding`, nên .NET giải mã theo code page console trong khi ffmpeg ghi UTF-8. Đã chạy thử với code page 437: tên file `không có.mkv` bị hỏng; với 65001 thì đúng. `FFplayArgs/FFplayRender.cs:66` đã đặt đúng.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:45`.
-- Vì sao: thông báo lỗi khó đọc trên máy không dùng UTF-8. Sửa: `StandardErrorEncoding = Encoding.UTF8`.
-- Ngày ghi: 2026-12-30
-
-### [Vừa] Lệnh quá dài không tự chuyển sang filter script
-- Vấn đề: doc ghi "Window default: 32766" nhưng mặc định luôn là -1. Đã chạy thử 8000 filter với cấu hình mặc định: `Win32Exception: The filename or extension is too long`. Khi có đặt giới hạn thì phép đếm bỏ qua dấu cách và dấu nháy nên đếm thiếu.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:51-64`, `FFmpegArgs.Executes/FFmpegRender.cs:256`; cùng doc ở `FFplayArgs/FFplayRenderConfig.cs:60-73`.
-- Vì sao: code không làm như doc. Sửa: mặc định 32766 trên Windows, đo độ dài sau khi escape.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option output và per-stream hay dùng
@@ -141,7 +93,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 ### [Vừa] Thiếu option global
 - Vấn đề: chưa có `-n` (chỉ có `Y`), `-nostdin`, `-nostats` (`Stats()` chỉ bật được, bản FFplay nhận bool), `-progress`, `-copyts`, `-start_at_zero`, `-xerror`, `-abort_on`, `-copy_unknown`, `-cpuflags`, `-benchmark`, `-vaapi_device`/`-qsv_device`, `-print_graphs*`. `MaxAlloc` nhận `int` nên giới hạn 2 GiB.
 - Vị trí: `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs`.
-- Vì sao: `-n` và `-nostdin` liên quan trực tiếp mục "File output đã có mà quên Y() thì có thể treo".
+- Vì sao: `-n` liên quan trực tiếp mục "File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0". `FFmpegRender` đã tự thêm `-nostdin` khi không pipe stdin.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option input
@@ -196,18 +148,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: để lọt giá trị ffmpeg từ chối: `Threads(-1)` của filter. Resampler: `CenterMixLevel`/`SurroundMixLevel`/`LfeMixLevel` nhận `int` và `DitherScale` nhận `bool` trong khi ffmpeg dùng float; `PhaseShift` 0..30 (thật 0..24); `FirstPts` cấm số âm.
 - Vị trí: `FFmpegArgs.Filters/Interfaces/ISliceThreading.cs:22`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:68-153`.
 - Vì sao: lỗi chỉ lộ khi chạy ffmpeg. Lấy range theo `ffmpeg -h full`.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] UseFilterChain(false) bị bỏ qua khi dùng filter script
-- Vấn đề: nhánh ghi script gọi cứng `GetFiltersArgs(true, true)`. Đã chạy thử: script vẫn là `[0:v:0]hflip,vflip[f_1]`.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:258`.
-- Vì sao: cấu hình không có tác dụng. Sửa: truyền `config.IsUseFilterChain`.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] Dòng tiến độ có N/A hoặc thời gian âm bị coi là lỗi
-- Vấn đề: ffmpeg 8 in `time=N/A bitrate=N/A speed=N/A` ở các dòng đầu; `FromProgressString` trả null (đã chạy thử) nên dòng rơi vào `ErrorDatas` và mất cả `Frame`.
-- Vị trí: `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:81-84`.
-- Vì sao: `ErrorDatas` lẫn dòng không phải lỗi. Sửa: nhận `N/A` và dấu âm; về lâu dài đọc `-progress`.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Thông báo lỗi khó hiểu

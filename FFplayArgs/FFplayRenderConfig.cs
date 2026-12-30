@@ -8,6 +8,11 @@ namespace FFplayArgs
         const int UnlimitedArgumentsLength = -1;
 
         /// <summary>
+        /// CreateProcess allows 32767 characters, including the terminating null
+        /// </summary>
+        const int WindowsArgumentsLength = 32766;
+
+        /// <summary>
         /// Default: ffplay<br></br>
         /// A name without directory is resolved from PATH, otherwise the file must exist.
         /// </summary>
@@ -57,8 +62,10 @@ namespace FFplayArgs
         string _WorkingDirectory = Directory.GetCurrentDirectory();
 
         /// <summary>
-        /// Window default: 32766<br></br>
-        /// default: -1 (unlimited)
+        /// Max length of the whole command line: <see cref="FFplayBinaryPath"/> and the escaped arguments.
+        /// When it is exceeded the filters are loaded from files, see <see cref="IsForceUseScript"/>.<br></br>
+        /// Default on Windows: 32766 (limit of the system)<br></br>
+        /// Default on other systems: -1 (unlimited)
         /// </summary>
         /// <exception cref="InvalidDataException"></exception>
         public int ArgumentsMaxLength
@@ -70,7 +77,7 @@ namespace FFplayArgs
                 else throw new InvalidDataException($"ArgumentsMaxLength should be > 10, or {UnlimitedArgumentsLength} (unlimited)");
             }
         }
-        int _ArgumentsMaxLength = UnlimitedArgumentsLength;
+        int _ArgumentsMaxLength = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? WindowsArgumentsLength : UnlimitedArgumentsLength;
 
         /// <summary>
         /// Environment variables added to (or replaced in) the environment of the current process, a null value removes the variable.<br></br>

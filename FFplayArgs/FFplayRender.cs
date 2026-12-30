@@ -45,14 +45,20 @@ namespace FFplayArgs
             ThrowIfTooLong(config, arguments);
         }
 
+        /// <summary>
+        /// Length of the command line that .NET builds: "binary" arguments
+        /// </summary>
+        static int GetCommandLineLength(FFplayRenderConfig config, string arguments)
+            => config.FFplayBinaryPath.Length + 3 + arguments.Length;
+
         static bool IsTooLong(FFplayRenderConfig config, string arguments)
-            => config.ArgumentsMaxLength > 0 && arguments.Length > config.ArgumentsMaxLength;
+            => config.ArgumentsMaxLength > 0 && GetCommandLineLength(config, arguments) > config.ArgumentsMaxLength;
 
         static void ThrowIfTooLong(FFplayRenderConfig config, string arguments)
         {
             if (IsTooLong(config, arguments))
                 throw new ProcessArgumentOutOfRangeException(
-                    FormattableString.Invariant($"ffplay arguments too long: {arguments.Length} > {config.ArgumentsMaxLength}"));
+                    FormattableString.Invariant($"ffplay command line too long: {GetCommandLineLength(config, arguments)} > {config.ArgumentsMaxLength}"));
         }
 
         private ProcessStartInfo BuildStartInfo()

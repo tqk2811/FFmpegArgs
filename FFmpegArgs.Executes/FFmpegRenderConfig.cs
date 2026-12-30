@@ -5,22 +5,37 @@
     /// </summary>
     public class FFmpegRenderConfig
     {
+        const int UnlimitedArgumentsLength = -1;
+
         /// <summary>
-        /// Default: ffmpeg
+        /// CreateProcess allows 32767 characters, including the terminating null
         /// </summary>
+        const int WindowsArgumentsLength = 32766;
+
+        /// <summary>
+        /// Default: ffmpeg<br></br>
+        /// A name without directory is resolved from PATH, otherwise the file must exist.
+        /// </summary>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="FileNotFoundException"></exception>
         public string FFmpegBinaryPath
         {
             get { return _FFmpegBinaryPath; }
             set
             {
-                if (File.Exists(value)) _FFmpegBinaryPath = value;
-                else throw new FileNotFoundException(value);
+                if (string.IsNullOrWhiteSpace(value)) throw new ArgumentNullException(nameof(value));
+                bool isNameOnly = string.Equals(Path.GetFileName(value), value, StringComparison.Ordinal);
+                if (!isNameOnly && !File.Exists(value)) throw new FileNotFoundException($"ffmpeg not found: {value}", value);
+                // Full path: does not depend on WorkingDirectory
+                _FFmpegBinaryPath = isNameOnly ? value : Path.GetFullPath(value);
             }
         }
         string _FFmpegBinaryPath = "ffmpeg";
 
         /// <summary>
-        /// Default: False
+        /// Load the filter graph from a file (requires ffmpeg 7.0 or newer), see <see cref="FilterScriptName"/>.
+        /// Ignored when there is no filter.<br></br>
+        /// Default: False (only when <see cref="ArgumentsMaxLength"/> is exceeded)
         /// </summary>
         public bool IsForceUseScript { get; set; } = false;
 
@@ -30,18 +45,21 @@
         public bool IsUseFilterChain { get; set; } = true;
 
         /// <summary>
-        /// Default: FS.txt
+        /// Name of the filter script file in <see cref="WorkingDirectory"/> (or a full path). It is written by each Execute and kept;
+        /// renders running at the same time must not share it.<br></br>
+        /// Default: null, a unique file in the temp directory which is deleted after ffmpeg exits
         /// </summary>
-        public string FilterScriptName
+        /// <exception cref="ArgumentException">The name is empty</exception>
+        public string? FilterScriptName
         {
             get { return _FilterScriptName; }
             set
             {
-                if (string.IsNullOrWhiteSpace(FilterScriptName)) throw new ArgumentNullException(nameof(value));
-                else _FilterScriptName = value;
+                if (value != null && string.IsNullOrWhiteSpace(value)) throw new ArgumentException("The name must not be empty", nameof(value));
+                _FilterScriptName = value;
             }
         }
-        string _FilterScriptName = "FS.txt";
+        string? _FilterScriptName;
 
         /// <summary>
         /// Default: Directory.GetCurrentDirectory()
@@ -49,33 +67,36 @@
         public string WorkingDirectory { get; set; } = Directory.GetCurrentDirectory();
 
         /// <summary>
-        /// Window default: 32766<br></br>
-        /// default: -1
+        /// Max length of the whole command line: <see cref="FFmpegBinaryPath"/> and the escaped arguments.
+        /// When it is exceeded the filter graph is loaded from a file, see <see cref="IsForceUseScript"/>.<br></br>
+        /// Default on Windows: 32766 (limit of the system)<br></br>
+        /// Default on other systems: -1 (unlimited)
         /// </summary>
+        /// <exception cref="InvalidDataException"></exception>
         public int ArgumentsMaxLength
         {
             get { return _ArgumentsMaxLength; }
             set
             {
-                if (value > 10) _ArgumentsMaxLength = value;
-                else throw new InvalidDataException($"ArgumentsMaxLength should be > 10");
+                if (value > 10 || value == UnlimitedArgumentsLength) _ArgumentsMaxLength = value;
+                else throw new InvalidDataException($"ArgumentsMaxLength should be > 10, or {UnlimitedArgumentsLength} (unlimited)");
             }
         }
-        int _ArgumentsMaxLength = -1;
+        int _ArgumentsMaxLength = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? WindowsArgumentsLength : UnlimitedArgumentsLength;
 
 
-        /// <summary>
-        /// Default: ffmpeg
-        /// </summary>
+        /// <inheritdoc cref="FFmpegBinaryPath"/>
         public FFmpegRenderConfig WithFFmpegBinaryPath(string filePath)
         {
-            if (File.Exists(filePath)) FFmpegBinaryPath = filePath;
-            else throw new FileNotFoundException(filePath);
+            FFmpegBinaryPath = filePath;
             return this;
         }
         /// <summary>
-        /// Default: FS.txt
+        /// Use this filter script file instead of a temporary one, see <see cref="FilterScriptName"/>
         /// </summary>
+        /// <param name="scriptName"></param>
+        /// <param name="forceUseScript">See <see cref="IsForceUseScript"/></param>
+        /// <exception cref="ArgumentNullException"></exception>
         public FFmpegRenderConfig WithFilterScriptName(string scriptName, bool forceUseScript = false)
         {
             if (string.IsNullOrWhiteSpace(scriptName)) throw new ArgumentNullException(nameof(scriptName));

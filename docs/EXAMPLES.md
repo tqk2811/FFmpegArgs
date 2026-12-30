@@ -167,7 +167,7 @@ using FFmpegArgs.Executes;
 
 // ffmpeg (default config resolves "ffmpeg" from PATH)
 FFmpegRenderResult result = ffmpegArg
-    .Render(b => b.WithFilterScriptName("fs.txt").UseFilterChain(true))
+    .Render()
     .Execute();
 if (result.ExitCode != 0) { /* inspect result error data */ }
 ```
@@ -201,6 +201,5 @@ FFmpegRenderResult result = ffmpegArg
     }, cts.Token);
 ```
 
-`Execute`/`ExecuteAsync` accept a `CancellationToken`; cancelling kills the ffmpeg/ffplay process.
-`FFplayRender`, and `FFmpegRender` with a pipe, then throw `OperationCanceledException`; `FFmpegRender`
-without a pipe returns a result with a non‑zero `ExitCode`.
+`Execute`/`ExecuteAsync` accept a `CancellationToken`; cancelling kills the ffmpeg/ffplay process
+and throws `OperationCanceledException`.
