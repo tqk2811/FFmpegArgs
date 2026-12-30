@@ -21,7 +21,7 @@
         /// <summary>
         ///  set video duration (default -0.000001)
         /// </summary>
-        public ColorspectrumFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public ColorspectrumFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
         /// <summary>
         ///  set video sample aspect ratio (from 0 to INT_MAX) (default 1/1)
         /// </summary>
@@ -30,6 +30,10 @@
         ///  set the color spectrum type (from 0 to 2) (default black)
         /// </summary>
         public ColorspectrumFilterGen type(ColorspectrumFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the color spectrum type (from 0 to 2) (default black)
+        /// </summary>
+        public ColorspectrumFilterGen type(int type) => this.SetOptionRange("type", type, 0, 2);
     }
 
     /// <summary>

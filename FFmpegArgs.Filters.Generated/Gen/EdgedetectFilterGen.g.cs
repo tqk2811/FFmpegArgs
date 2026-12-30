@@ -23,9 +23,13 @@
         /// </summary>
         public EdgedetectFilterGen mode(EdgedetectFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from 0 to 2) (default wires)
+        /// </summary>
+        public EdgedetectFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 2);
+        /// <summary>
         ///  set planes to filter (default y+u+v+r+g+b)
         /// </summary>
-        public EdgedetectFilterGen planes(EdgedetectFilterGenPlanes planes) => this.SetOption("planes", planes.GetEnumAttribute<NameAttribute>().Name);
+        public EdgedetectFilterGen planes(EdgedetectFilterGenPlanes planes) => this.SetOption("planes", planes.ToFlagNames());
     }
 
     /// <summary>
@@ -53,38 +57,39 @@
     /// <summary>
     ///  set planes to filter (default y+u+v+r+g+b)
     /// </summary>
+    [Flags]
     public enum EdgedetectFilterGenPlanes
     {
         /// <summary>
         /// y                            ..FV....... filter luma plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("y")]
-        y,
+        y = 1,
         /// <summary>
         /// u                            ..FV....... filter u plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u,
+        u = 2,
         /// <summary>
         /// v                            ..FV....... filter v plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("v")]
-        v,
+        v = 4,
         /// <summary>
         /// r                            ..FV....... filter red plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("r")]
-        r,
+        r = 8,
         /// <summary>
         /// g                            ..FV....... filter green plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("g")]
-        g,
+        g = 16,
         /// <summary>
         /// b                            ..FV....... filter blue plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("b")]
-        b
+        b = 32
     }
 
     public static partial class FilterGeneratedExtensions

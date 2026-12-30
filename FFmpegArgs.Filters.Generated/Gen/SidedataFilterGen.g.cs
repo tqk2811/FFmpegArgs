@@ -15,9 +15,17 @@
         /// </summary>
         public SidedataFilterGen mode(SidedataFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set a mode of operation (from 0 to 1) (default select)
+        /// </summary>
+        public SidedataFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  set side data type (from -1 to INT_MAX) (default -1)
         /// </summary>
         public SidedataFilterGen type(SidedataFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set side data type (from -1 to INT_MAX) (default -1)
+        /// </summary>
+        public SidedataFilterGen type(int type) => this.SetOptionRange("type", type, -1, INT_MAX);
     }
 
     /// <summary>

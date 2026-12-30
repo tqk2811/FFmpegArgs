@@ -18,6 +18,10 @@
         ///  set the algorithm (from 0 to 2) (default best)
         /// </summary>
         public AxcorrelateFilterGen algo(AxcorrelateFilterGenAlgo algo) => this.SetOption("algo", algo.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the algorithm (from 0 to 2) (default best)
+        /// </summary>
+        public AxcorrelateFilterGen algo(int algo) => this.SetOptionRange("algo", algo, 0, 2);
     }
 
     /// <summary>

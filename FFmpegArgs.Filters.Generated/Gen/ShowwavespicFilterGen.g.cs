@@ -27,13 +27,25 @@
         /// </summary>
         public ShowwavespicFilterGen scale(ShowwavespicFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set amplitude scale (from 0 to 3) (default lin)
+        /// </summary>
+        public ShowwavespicFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 3);
+        /// <summary>
         ///  set draw mode (from 0 to 1) (default scale)
         /// </summary>
         public ShowwavespicFilterGen draw(ShowwavespicFilterGenDraw draw) => this.SetOption("draw", draw.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set draw mode (from 0 to 1) (default scale)
+        /// </summary>
+        public ShowwavespicFilterGen draw(int draw) => this.SetOptionRange("draw", draw, 0, 1);
+        /// <summary>
         ///  set filter mode (from 0 to 1) (default average)
         /// </summary>
         public ShowwavespicFilterGen filter(ShowwavespicFilterGenFilter filter) => this.SetOption("filter", filter.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set filter mode (from 0 to 1) (default average)
+        /// </summary>
+        public ShowwavespicFilterGen filter(int filter) => this.SetOptionRange("filter", filter, 0, 1);
     }
 
     /// <summary>

@@ -15,6 +15,10 @@
         /// </summary>
         public MestimateFilterGen method(MestimateFilterGenMethod method) => this.SetOption("method", method.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  motion estimation method (from 1 to 9) (default esa)
+        /// </summary>
+        public MestimateFilterGen method(int method) => this.SetOptionRange("method", method, 1, 9);
+        /// <summary>
         ///  macroblock size (from 8 to INT_MAX) (default 16)
         /// </summary>
         public MestimateFilterGen mb_size(int mb_size) => this.SetOptionRange("mb_size", mb_size, 8, INT_MAX);

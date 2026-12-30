@@ -78,6 +78,10 @@
         ///  set preserve color mode (from 0 to 6) (default none)
         /// </summary>
         public ColorlevelsFilterGen preserve(ColorlevelsFilterGenPreserve preserve) => this.SetOption("preserve", preserve.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set preserve color mode (from 0 to 6) (default none)
+        /// </summary>
+        public ColorlevelsFilterGen preserve(int preserve) => this.SetOptionRange("preserve", preserve, 0, 6);
     }
 
     /// <summary>

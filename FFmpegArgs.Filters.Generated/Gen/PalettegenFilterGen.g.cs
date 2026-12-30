@@ -26,6 +26,10 @@
         ///  set statistics mode (from 0 to 2) (default full)
         /// </summary>
         public PalettegenFilterGen stats_mode(PalettegenFilterGenStats_mode stats_mode) => this.SetOption("stats_mode", stats_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set statistics mode (from 0 to 2) (default full)
+        /// </summary>
+        public PalettegenFilterGen stats_mode(int stats_mode) => this.SetOptionRange("stats_mode", stats_mode, 0, 2);
     }
 
     /// <summary>

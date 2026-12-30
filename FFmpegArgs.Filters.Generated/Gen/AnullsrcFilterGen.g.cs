@@ -33,7 +33,7 @@
         /// <summary>
         ///  set the audio duration (default -0.000001)
         /// </summary>
-        public AnullsrcFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public AnullsrcFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
     }
 
     public static partial class FilterGeneratedExtensions

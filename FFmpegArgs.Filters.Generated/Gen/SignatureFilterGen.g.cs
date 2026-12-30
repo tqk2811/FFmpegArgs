@@ -15,6 +15,10 @@
         /// </summary>
         public SignatureFilterGen detectmode(SignatureFilterGenDetectmode detectmode) => this.SetOption("detectmode", detectmode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the detectmode (from 0 to 2) (default off)
+        /// </summary>
+        public SignatureFilterGen detectmode(int detectmode) => this.SetOptionRange("detectmode", detectmode, 0, 2);
+        /// <summary>
         ///  number of inputs (from 1 to INT_MAX) (default 1)
         /// </summary>
         public SignatureFilterGen nb_inputs(int nb_inputs) => this.SetOptionRange("nb_inputs", nb_inputs, 1, INT_MAX);
@@ -26,6 +30,10 @@
         ///  set output format (from 0 to 1) (default binary)
         /// </summary>
         public SignatureFilterGen format(SignatureFilterGenFormat format) => this.SetOption("format", format.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set output format (from 0 to 1) (default binary)
+        /// </summary>
+        public SignatureFilterGen format(int format) => this.SetOptionRange("format", format, 0, 1);
         /// <summary>
         ///  threshold to detect one word as similar (from 1 to INT_MAX) (default 9000)
         /// </summary>

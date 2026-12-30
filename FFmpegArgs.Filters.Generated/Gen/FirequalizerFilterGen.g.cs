@@ -31,6 +31,10 @@
         /// </summary>
         public FirequalizerFilterGen wfunc(FirequalizerFilterGenWfunc wfunc) => this.SetOption("wfunc", wfunc.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set window function (from 0 to 9) (default hann)
+        /// </summary>
+        public FirequalizerFilterGen wfunc(int wfunc) => this.SetOptionRange("wfunc", wfunc, 0, 9);
+        /// <summary>
         ///  set fixed frame samples (default false)
         /// </summary>
         public FirequalizerFilterGen _fixed(bool _fixed) => this.SetOption("fixed", _fixed.ToFFmpegFlag());
@@ -47,6 +51,10 @@
         /// </summary>
         public FirequalizerFilterGen scale(FirequalizerFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set gain scale (from 0 to 3) (default linlog)
+        /// </summary>
+        public FirequalizerFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 3);
+        /// <summary>
         ///  set dump file
         /// </summary>
         public FirequalizerFilterGen dumpfile(String dumpfile) => this.SetOption("dumpfile", dumpfile.ToString());
@@ -54,6 +62,10 @@
         ///  set dump scale (from 0 to 3) (default linlog)
         /// </summary>
         public FirequalizerFilterGen dumpscale(FirequalizerFilterGenDumpscale dumpscale) => this.SetOption("dumpscale", dumpscale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set dump scale (from 0 to 3) (default linlog)
+        /// </summary>
+        public FirequalizerFilterGen dumpscale(int dumpscale) => this.SetOptionRange("dumpscale", dumpscale, 0, 3);
         /// <summary>
         ///  set 2-channels fft (default false)
         /// </summary>

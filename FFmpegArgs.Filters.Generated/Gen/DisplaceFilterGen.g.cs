@@ -14,6 +14,10 @@
         ///  set edge mode (from 0 to 3) (default smear)
         /// </summary>
         public DisplaceFilterGen edge(DisplaceFilterGenEdge edge) => this.SetOption("edge", edge.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set edge mode (from 0 to 3) (default smear)
+        /// </summary>
+        public DisplaceFilterGen edge(int edge) => this.SetOptionRange("edge", edge, 0, 3);
     }
 
     /// <summary>

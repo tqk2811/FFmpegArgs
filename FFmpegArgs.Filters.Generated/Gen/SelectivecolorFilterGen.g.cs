@@ -15,6 +15,10 @@
         /// </summary>
         public SelectivecolorFilterGen correction_method(SelectivecolorFilterGenCorrection_method correction_method) => this.SetOption("correction_method", correction_method.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select correction method (from 0 to 1) (default absolute)
+        /// </summary>
+        public SelectivecolorFilterGen correction_method(int correction_method) => this.SetOptionRange("correction_method", correction_method, 0, 1);
+        /// <summary>
         ///  adjust red regions
         /// </summary>
         public SelectivecolorFilterGen reds(String reds) => this.SetOption("reds", reds.ToString());

@@ -18,6 +18,10 @@
         ///  set removal mode (from 0 to 1) (default blur)
         /// </summary>
         public Cover_rectFilterGen mode(Cover_rectFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set removal mode (from 0 to 1) (default blur)
+        /// </summary>
+        public Cover_rectFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
     }
 
     /// <summary>

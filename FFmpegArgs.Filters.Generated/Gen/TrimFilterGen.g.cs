@@ -13,11 +13,11 @@
         /// <summary>
         ///  Timestamp of the first frame that should be passed (default INT64_MAX)
         /// </summary>
-        public TrimFilterGen starti(TimeSpan starti) => this.SetOptionRange("starti", starti, TimeSpan.Zero, TimeSpan.MaxValue);
+        public TrimFilterGen starti(TimeSpan starti) => this.SetOption("starti", starti);
         /// <summary>
         ///  Timestamp of the first frame that should be dropped again (default INT64_MAX)
         /// </summary>
-        public TrimFilterGen endi(TimeSpan endi) => this.SetOptionRange("endi", endi, TimeSpan.Zero, TimeSpan.MaxValue);
+        public TrimFilterGen endi(TimeSpan endi) => this.SetOption("endi", endi);
         /// <summary>
         ///  Timestamp of the first frame that should be  passed (from I64_MIN to I64_MAX) (default I64_MIN)
         /// </summary>

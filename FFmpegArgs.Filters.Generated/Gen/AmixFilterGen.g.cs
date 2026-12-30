@@ -19,6 +19,10 @@
         /// </summary>
         public AmixFilterGen duration(AmixFilterGenDuration duration) => this.SetOption("duration", duration.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  How to determine the end-of-stream. (from 0 to 2) (default longest)
+        /// </summary>
+        public AmixFilterGen duration(int duration) => this.SetOptionRange("duration", duration, 0, 2);
+        /// <summary>
         ///  Transition time, in seconds, for volume renormalization when an input stream ends. (from 0 to INT_MAX) (default 2)
         /// </summary>
         public AmixFilterGen dropout_transition(float dropout_transition) => this.SetOptionRange("dropout_transition", dropout_transition, 0, INT_MAX);

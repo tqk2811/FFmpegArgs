@@ -15,6 +15,10 @@
         /// </summary>
         public CurvesFilterGen preset(CurvesFilterGenPreset preset) => this.SetOption("preset", preset.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select a color curves preset (from 0 to 10) (default none)
+        /// </summary>
+        public CurvesFilterGen preset(int preset) => this.SetOptionRange("preset", preset, 0, 10);
+        /// <summary>
         ///  set master points coordinates
         /// </summary>
         public CurvesFilterGen master(String master) => this.SetOption("master", master.ToString());
@@ -46,6 +50,10 @@
         ///  specify the kind of interpolation (from 0 to 1) (default natural)
         /// </summary>
         public CurvesFilterGen interp(CurvesFilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify the kind of interpolation (from 0 to 1) (default natural)
+        /// </summary>
+        public CurvesFilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 1);
     }
 
     /// <summary>

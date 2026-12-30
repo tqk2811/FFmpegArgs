@@ -15,6 +15,10 @@
         /// </summary>
         public AfadeFilterGen type(AfadeFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the fade direction (from 0 to 1) (default in)
+        /// </summary>
+        public AfadeFilterGen type(int type) => this.SetOptionRange("type", type, 0, 1);
+        /// <summary>
         ///  set number of first sample to start fading (from 0 to I64_MAX) (default 0)
         /// </summary>
         public AfadeFilterGen start_sample(long start_sample) => this.SetOptionRange("start_sample", start_sample, 0, I64_MAX);
@@ -42,6 +46,10 @@
         ///  set fade curve type (from -1 to 22) (default tri)
         /// </summary>
         public AfadeFilterGen curve(AfadeFilterGenCurve curve) => this.SetOption("curve", curve.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set fade curve type (from -1 to 22) (default tri)
+        /// </summary>
+        public AfadeFilterGen curve(int curve) => this.SetOptionRange("curve", curve, -1, 22);
         /// <summary>
         ///  set the silence gain (from 0 to 1) (default 0)
         /// </summary>

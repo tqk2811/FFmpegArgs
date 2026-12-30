@@ -23,9 +23,17 @@
         /// </summary>
         public TpadFilterGen start_mode(TpadFilterGenStart_mode start_mode) => this.SetOption("start_mode", start_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the mode of added frames to start (from 0 to 1) (default add)
+        /// </summary>
+        public TpadFilterGen start_mode(int start_mode) => this.SetOptionRange("start_mode", start_mode, 0, 1);
+        /// <summary>
         ///  set the mode of added frames to end (from 0 to 1) (default add)
         /// </summary>
         public TpadFilterGen stop_mode(TpadFilterGenStop_mode stop_mode) => this.SetOption("stop_mode", stop_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the mode of added frames to end (from 0 to 1) (default add)
+        /// </summary>
+        public TpadFilterGen stop_mode(int stop_mode) => this.SetOptionRange("stop_mode", stop_mode, 0, 1);
         /// <summary>
         ///  set the duration to delay input (default 0)
         /// </summary>

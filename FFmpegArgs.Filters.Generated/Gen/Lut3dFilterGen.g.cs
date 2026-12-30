@@ -19,9 +19,17 @@
         /// </summary>
         public Lut3dFilterGen clut(Lut3dFilterGenClut clut) => this.SetOption("clut", clut.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  when to process CLUT (from 0 to 1) (default all)
+        /// </summary>
+        public Lut3dFilterGen clut(int clut) => this.SetOptionRange("clut", clut, 0, 1);
+        /// <summary>
         ///  select interpolation mode (from 0 to 4) (default tetrahedral)
         /// </summary>
         public Lut3dFilterGen interp(Lut3dFilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select interpolation mode (from 0 to 4) (default tetrahedral)
+        /// </summary>
+        public Lut3dFilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 4);
     }
 
     /// <summary>

@@ -18,6 +18,10 @@
         ///  select interpolation mode (from 0 to 4) (default linear)
         /// </summary>
         public Lut1dFilterGen interp(Lut1dFilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select interpolation mode (from 0 to 4) (default linear)
+        /// </summary>
+        public Lut1dFilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 4);
     }
 
     /// <summary>

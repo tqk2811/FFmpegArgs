@@ -21,7 +21,7 @@
         /// <summary>
         ///  amount of temporal smoothing of the input range, to reduce flicker (from 0 to 2.68435e+08) (default 0)
         /// </summary>
-        public NormalizeFilterGen smoothing(int smoothing) => this.SetOptionRange("smoothing", smoothing, 0, 2.68435e+08);
+        public NormalizeFilterGen smoothing(int smoothing) => this.SetOptionRange("smoothing", smoothing, 0, 268435000);
         /// <summary>
         ///  proportion of independent to linked channel normalization (from 0 to 1) (default 1)
         /// </summary>

@@ -27,6 +27,10 @@
         /// </summary>
         public AfirFilterGen gtype(AfirFilterGenGtype gtype) => this.SetOption("gtype", gtype.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set IR auto gain type (from -1 to 4) (default peak)
+        /// </summary>
+        public AfirFilterGen gtype(int gtype) => this.SetOptionRange("gtype", gtype, -1, 4);
+        /// <summary>
         ///  set IR norm (from -1 to 2) (default 1)
         /// </summary>
         public AfirFilterGen irnorm(float irnorm) => this.SetOptionRange("irnorm", irnorm, -1, 2);
@@ -43,9 +47,13 @@
         /// </summary>
         public AfirFilterGen irfmt(AfirFilterGenIrfmt irfmt) => this.SetOption("irfmt", irfmt.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set IR format (from 0 to 1) (default input)
+        /// </summary>
+        public AfirFilterGen irfmt(int irfmt) => this.SetOptionRange("irfmt", irfmt, 0, 1);
+        /// <summary>
         ///  set max IR length (from 0.1 to 60) (default 30)
         /// </summary>
-        public AfirFilterGen maxir(float maxir) => this.SetOptionRange("maxir", maxir, 0.1, 60);
+        public AfirFilterGen maxir(float maxir) => this.SetOptionRange("maxir", maxir, 0.1f, 60);
         /// <summary>
         ///  show IR frequency response (default false)
         /// </summary>
@@ -83,9 +91,17 @@
         /// </summary>
         public AfirFilterGen precision(AfirFilterGenPrecision precision) => this.SetOption("precision", precision.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set processing precision (from 0 to 2) (default auto)
+        /// </summary>
+        public AfirFilterGen precision(int precision) => this.SetOptionRange("precision", precision, 0, 2);
+        /// <summary>
         ///  set IR loading type (from 0 to 1) (default init)
         /// </summary>
         public AfirFilterGen irload(AfirFilterGenIrload irload) => this.SetOption("irload", irload.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set IR loading type (from 0 to 1) (default init)
+        /// </summary>
+        public AfirFilterGen irload(int irload) => this.SetOptionRange("irload", irload, 0, 1);
     }
 
     /// <summary>

@@ -43,13 +43,17 @@
         /// </summary>
         public PerlinFilterGen random_mode(PerlinFilterGenRandom_mode random_mode) => this.SetOption("random_mode", random_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
-        ///  set the seed for filling the initial pattern (from 0 to UINT32_MAX) (default 0)
+        ///  set random mode used to compute initial pattern (from 0 to 2) (default random)
         /// </summary>
-        public PerlinFilterGen random_seed(String random_seed) => this.SetOption("random_seed", random_seed.ToString());
+        public PerlinFilterGen random_mode(int random_mode) => this.SetOptionRange("random_mode", random_mode, 0, 2);
         /// <summary>
         ///  set the seed for filling the initial pattern (from 0 to UINT32_MAX) (default 0)
         /// </summary>
-        public PerlinFilterGen seed(String seed) => this.SetOption("seed", seed.ToString());
+        public PerlinFilterGen random_seed(uint random_seed) => this.SetOptionRange("random_seed", random_seed, 0, UINT32_MAX);
+        /// <summary>
+        ///  set the seed for filling the initial pattern (from 0 to UINT32_MAX) (default 0)
+        /// </summary>
+        public PerlinFilterGen seed(uint seed) => this.SetOptionRange("seed", seed, 0, UINT32_MAX);
     }
 
     /// <summary>

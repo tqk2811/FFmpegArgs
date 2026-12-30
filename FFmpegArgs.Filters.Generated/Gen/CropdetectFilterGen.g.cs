@@ -35,6 +35,10 @@
         /// </summary>
         public CropdetectFilterGen mode(CropdetectFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from 0 to 1) (default black)
+        /// </summary>
+        public CropdetectFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  Set high threshold for edge detection (from 0 to 1) (default 0.0980392)
         /// </summary>
         public CropdetectFilterGen high(float high) => this.SetOptionRange("high", high, 0, 1);

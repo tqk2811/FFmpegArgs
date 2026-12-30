@@ -23,6 +23,10 @@
         /// </summary>
         public ApulsatorFilterGen mode(ApulsatorFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from 0 to 4) (default sine)
+        /// </summary>
+        public ApulsatorFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 4);
+        /// <summary>
         ///  set modulation (from 0 to 1) (default 1)
         /// </summary>
         public ApulsatorFilterGen amount(double amount) => this.SetOptionRange("amount", amount, 0, 1);
@@ -42,6 +46,10 @@
         ///  set timing (from 0 to 2) (default hz)
         /// </summary>
         public ApulsatorFilterGen timing(ApulsatorFilterGenTiming timing) => this.SetOption("timing", timing.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set timing (from 0 to 2) (default hz)
+        /// </summary>
+        public ApulsatorFilterGen timing(int timing) => this.SetOptionRange("timing", timing, 0, 2);
         /// <summary>
         ///  set BPM (from 30 to 300) (default 120)
         /// </summary>

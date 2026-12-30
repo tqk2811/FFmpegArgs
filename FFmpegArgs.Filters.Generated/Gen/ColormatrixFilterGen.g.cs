@@ -15,9 +15,17 @@
         /// </summary>
         public ColormatrixFilterGen src(ColormatrixFilterGenSrc src) => this.SetOption("src", src.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set source color matrix (from -1 to 4) (default -1)
+        /// </summary>
+        public ColormatrixFilterGen src(int src) => this.SetOptionRange("src", src, -1, 4);
+        /// <summary>
         ///  set destination color matrix (from -1 to 4) (default -1)
         /// </summary>
         public ColormatrixFilterGen dst(ColormatrixFilterGenDst dst) => this.SetOption("dst", dst.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set destination color matrix (from -1 to 4) (default -1)
+        /// </summary>
+        public ColormatrixFilterGen dst(int dst) => this.SetOptionRange("dst", dst, -1, 4);
     }
 
     /// <summary>

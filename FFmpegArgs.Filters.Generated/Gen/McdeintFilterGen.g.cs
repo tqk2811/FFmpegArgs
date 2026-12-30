@@ -15,9 +15,17 @@
         /// </summary>
         public McdeintFilterGen mode(McdeintFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from 0 to 3) (default fast)
+        /// </summary>
+        public McdeintFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 3);
+        /// <summary>
         ///  set the assumed picture field parity (from -1 to 1) (default bff)
         /// </summary>
         public McdeintFilterGen parity(McdeintFilterGenParity parity) => this.SetOption("parity", parity.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the assumed picture field parity (from -1 to 1) (default bff)
+        /// </summary>
+        public McdeintFilterGen parity(int parity) => this.SetOptionRange("parity", parity, -1, 1);
         /// <summary>
         ///  set qp (from INT_MIN to INT_MAX) (default 1)
         /// </summary>

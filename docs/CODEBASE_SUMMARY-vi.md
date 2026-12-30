@@ -48,7 +48,7 @@ File giải pháp: [FFmpegArgs.sln](../FFmpegArgs.sln)
 | | `.Filters.VideoSinks` (1) / `.AudioSinks` (1) | Sink filter: `nullsink`, `anullsink`. |
 | | `.Filters.OpenCLVideoFilters` (17) | Filter tăng tốc OpenCL. |
 | | `.Filters.VAAPIVideoFilters` (1) | Filter VAAPI. |
-| | `.Filters.Generated` (470) | Filter **auto-generate** từ `ffmpeg -filters`/`-h full`. |
+| | `.Filters.Generated` (567) | Filter **auto-generate** từ `ffmpeg -filters`/`-h filter=<name>`. |
 | **ffplay** | `FFplayArgs` | Wrapper `ffplay`: `FFplayArg` (đúng một input, tách `FilterGraph` thành `-vf`/`-af`), option typed theo `ffplay -h`, `FFplayRender` chạy ffplay (pipe stdin, huỷ bằng token, filter script tạm). |
 | **Công cụ** | `Autogens` | Console app (net8.0) sinh code: filter `.g.cs`, enum Codecs/Demuxer/Muxer. |
 | **Test** | `FFmpegArgs.Test` | MSTest (net8.0) — **không cần ffmpeg**, chỉ dựng & kiểm tra chuỗi argument. Chạy trên CI. |
@@ -126,7 +126,7 @@ public static class ScaleFilterExtension {
 → Người dùng gọi `map.ScaleFilter().W("iw/3").H("ih/3").MapOut` (lấy map đầu ra), hoặc `.SplitFilter(2).MapsOut` (nhiều đầu ra).
 
 ### 4.2 Filter auto-generate
-- Project [Autogens](../Autogens/Program.cs) chạy **LIVE** `ffmpeg -filters` / `-h full` / `-formats` / `-codecs` từ `ffmpeg.exe` của gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` (KHÔNG đọc `docs/dump/` — đó chỉ là snapshot backup, hiện là **ffmpeg n9.0-2-g03d9533176**; đổi version ffmpeg thì đổi version gói trong [Autogens.csproj](../Autogens/Autogens.csproj)), dùng **Roslyn** (`Microsoft.CodeAnalysis.CSharp`) sinh các file `.g.cs` vào [FFmpegArgs.Filters.Generated/Gen/](../FFmpegArgs.Filters.Generated/Gen/) + 3 enum `Codecs`/`DemuxingFileFormat`/`MuxingFileFormat` vào [FFmpegArgs.Cores/Enums/](../FFmpegArgs.Cores/Enums/). Regen phải chạy với **CWD = gốc repo** (generator dùng đường dẫn tương đối).
+- Project [Autogens](../Autogens/Program.cs) chạy **LIVE** `ffmpeg -filters` / `-h filter=<name>` / `-formats` / `-codecs` từ `ffmpeg.exe` của gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` (KHÔNG đọc `docs/dump/` — đó chỉ là snapshot backup, hiện là **ffmpeg n9.0-2-g03d9533176**; đổi version ffmpeg thì đổi version gói trong [Autogens.csproj](../Autogens/Autogens.csproj)), dùng **Roslyn** (`Microsoft.CodeAnalysis.CSharp`) sinh các file `.g.cs` vào [FFmpegArgs.Filters.Generated/Gen/](../FFmpegArgs.Filters.Generated/Gen/) + 3 enum `Codecs`/`DemuxingFileFormat`/`MuxingFileFormat` vào [FFmpegArgs.Cores/Enums/](../FFmpegArgs.Cores/Enums/). Regen phải chạy với **CWD = gốc repo** (generator dùng đường dẫn tương đối).
 - Generated khác filter viết tay: **chỉ có option cơ bản**, không có validate expression, ít interface, doc lấy từ help text. Ví dụ [HflipFilterGen.g.cs](../FFmpegArgs.Filters.Generated/Gen/HflipFilterGen.g.cs).
 - Logic sinh: [FiltersGen.cs](../Autogens/Filter/FiltersGen.cs); danh sách filter **bị bỏ qua** (loại `N->N`, `|->N`, thiếu doc) ghi tại `docs/dump/NotAutoGen_window.txt`.
 

@@ -15,6 +15,10 @@
         /// </summary>
         public AfireqsrcFilterGen preset(AfireqsrcFilterGenPreset preset) => this.SetOption("preset", preset.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set equalizer preset (from -1 to 17) (default flat)
+        /// </summary>
+        public AfireqsrcFilterGen preset(int preset) => this.SetOptionRange("preset", preset, -1, 17);
+        /// <summary>
         ///  set gain values per band (default &quot;0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0&quot;)
         /// </summary>
         public AfireqsrcFilterGen gains(String gains) => this.SetOption("gains", gains.ToString());
@@ -43,13 +47,25 @@
         /// </summary>
         public AfireqsrcFilterGen interp(AfireqsrcFilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the interpolation (from 0 to 1) (default linear)
+        /// </summary>
+        public AfireqsrcFilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 1);
+        /// <summary>
         ///  set the phase (from 0 to 1) (default min)
         /// </summary>
         public AfireqsrcFilterGen phase(AfireqsrcFilterGenPhase phase) => this.SetOption("phase", phase.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         ///  set the phase (from 0 to 1) (default min)
         /// </summary>
+        public AfireqsrcFilterGen phase(int phase) => this.SetOptionRange("phase", phase, 0, 1);
+        /// <summary>
+        ///  set the phase (from 0 to 1) (default min)
+        /// </summary>
         public AfireqsrcFilterGen h(AfireqsrcFilterGenH h) => this.SetOption("h", h.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the phase (from 0 to 1) (default min)
+        /// </summary>
+        public AfireqsrcFilterGen h(int h) => this.SetOptionRange("h", h, 0, 1);
     }
 
     /// <summary>

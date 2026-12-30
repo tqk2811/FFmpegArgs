@@ -30,6 +30,10 @@
         ///  set fractal type (from 0 to 1) (default carpet)
         /// </summary>
         public SierpinskiFilterGen type(SierpinskiFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set fractal type (from 0 to 1) (default carpet)
+        /// </summary>
+        public SierpinskiFilterGen type(int type) => this.SetOptionRange("type", type, 0, 1);
     }
 
     /// <summary>

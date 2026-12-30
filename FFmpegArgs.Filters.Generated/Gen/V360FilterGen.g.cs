@@ -15,13 +15,25 @@
         /// </summary>
         public V360FilterGen input(V360FilterGenInput input) => this.SetOption("input", input.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set input projection (from 0 to 24) (default e)
+        /// </summary>
+        public V360FilterGen input(int input) => this.SetOptionRange("input", input, 0, 24);
+        /// <summary>
         ///  set output projection (from 0 to 24) (default c3x2)
         /// </summary>
         public V360FilterGen output(V360FilterGenOutput output) => this.SetOption("output", output.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set output projection (from 0 to 24) (default c3x2)
+        /// </summary>
+        public V360FilterGen output(int output) => this.SetOptionRange("output", output, 0, 24);
+        /// <summary>
         ///  set interpolation method (from 0 to 7) (default line)
         /// </summary>
         public V360FilterGen interp(V360FilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set interpolation method (from 0 to 7) (default line)
+        /// </summary>
+        public V360FilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 7);
         /// <summary>
         ///  output width (from 0 to 32767) (default 0)
         /// </summary>
@@ -35,9 +47,17 @@
         /// </summary>
         public V360FilterGen in_stereo(V360FilterGenIn_stereo in_stereo) => this.SetOption("in_stereo", in_stereo.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  input stereo format (from 0 to 2) (default 2d)
+        /// </summary>
+        public V360FilterGen in_stereo(int in_stereo) => this.SetOptionRange("in_stereo", in_stereo, 0, 2);
+        /// <summary>
         ///  output stereo format (from 0 to 2) (default 2d)
         /// </summary>
         public V360FilterGen out_stereo(V360FilterGenOut_stereo out_stereo) => this.SetOption("out_stereo", out_stereo.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  output stereo format (from 0 to 2) (default 2d)
+        /// </summary>
+        public V360FilterGen out_stereo(int out_stereo) => this.SetOptionRange("out_stereo", out_stereo, 0, 2);
         /// <summary>
         ///  input cubemap face order (default &quot;rludfb&quot;)
         /// </summary>
@@ -57,11 +77,11 @@
         /// <summary>
         ///  percent input cubemap pads (from 0 to 0.1) (default 0)
         /// </summary>
-        public V360FilterGen in_pad(float in_pad) => this.SetOptionRange("in_pad", in_pad, 0, 0.1);
+        public V360FilterGen in_pad(float in_pad) => this.SetOptionRange("in_pad", in_pad, 0, 0.1f);
         /// <summary>
         ///  percent output cubemap pads (from 0 to 0.1) (default 0)
         /// </summary>
-        public V360FilterGen out_pad(float out_pad) => this.SetOptionRange("out_pad", out_pad, 0, 0.1);
+        public V360FilterGen out_pad(float out_pad) => this.SetOptionRange("out_pad", out_pad, 0, 0.1f);
         /// <summary>
         ///  fixed input cubemap pads (from 0 to 100) (default 0)
         /// </summary>

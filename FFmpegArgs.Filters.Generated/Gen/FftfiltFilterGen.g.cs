@@ -38,6 +38,10 @@
         ///  specify when to evaluate expressions (from 0 to 1) (default init)
         /// </summary>
         public FftfiltFilterGen eval(FftfiltFilterGenEval eval) => this.SetOption("eval", eval.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify when to evaluate expressions (from 0 to 1) (default init)
+        /// </summary>
+        public FftfiltFilterGen eval(int eval) => this.SetOptionRange("eval", eval, 0, 1);
     }
 
     /// <summary>

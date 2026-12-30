@@ -15,6 +15,10 @@
         /// </summary>
         public AmetadataFilterGen mode(AmetadataFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set a mode of operation (from 0 to 4) (default select)
+        /// </summary>
+        public AmetadataFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 4);
+        /// <summary>
         ///  set metadata key
         /// </summary>
         public AmetadataFilterGen key(String key) => this.SetOption("key", key.ToString());
@@ -26,6 +30,10 @@
         ///  function for comparing values (from 0 to 6) (default same_str)
         /// </summary>
         public AmetadataFilterGen function(AmetadataFilterGenFunction function) => this.SetOption("function", function.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  function for comparing values (from 0 to 6) (default same_str)
+        /// </summary>
+        public AmetadataFilterGen function(int function) => this.SetOptionRange("function", function, 0, 6);
         /// <summary>
         ///  set expression for expr function
         /// </summary>

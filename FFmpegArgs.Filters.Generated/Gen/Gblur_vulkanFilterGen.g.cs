@@ -13,7 +13,7 @@
         /// <summary>
         ///  Set sigma (from 0.01 to 1024) (default 0.5)
         /// </summary>
-        public Gblur_vulkanFilterGen sigma(float sigma) => this.SetOptionRange("sigma", sigma, 0.01, 1024);
+        public Gblur_vulkanFilterGen sigma(float sigma) => this.SetOptionRange("sigma", sigma, 0.01f, 1024);
         /// <summary>
         ///  Set vertical sigma (from 0 to 1024) (default 0)
         /// </summary>

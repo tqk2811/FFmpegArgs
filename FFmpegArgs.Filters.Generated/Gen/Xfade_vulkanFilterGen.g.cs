@@ -15,13 +15,17 @@
         /// </summary>
         public Xfade_vulkanFilterGen transition(Xfade_vulkanFilterGenTransition transition) => this.SetOption("transition", transition.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set cross fade transition (from 0 to 16) (default fade)
+        /// </summary>
+        public Xfade_vulkanFilterGen transition(int transition) => this.SetOptionRange("transition", transition, 0, 16);
+        /// <summary>
         ///  set cross fade duration (default 1)
         /// </summary>
-        public Xfade_vulkanFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public Xfade_vulkanFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.FromSeconds(60));
         /// <summary>
         ///  set cross fade start relative to first input stream (default 0)
         /// </summary>
-        public Xfade_vulkanFilterGen offset(TimeSpan offset) => this.SetOptionRange("offset", offset, TimeSpan.Zero, TimeSpan.MaxValue);
+        public Xfade_vulkanFilterGen offset(TimeSpan offset) => this.SetOption("offset", offset);
     }
 
     /// <summary>

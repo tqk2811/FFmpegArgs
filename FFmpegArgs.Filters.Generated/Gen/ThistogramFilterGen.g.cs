@@ -19,13 +19,25 @@
         /// </summary>
         public ThistogramFilterGen display_mode(ThistogramFilterGenDisplay_mode display_mode) => this.SetOption("display_mode", display_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set display mode (from 0 to 2) (default stack)
+        /// </summary>
+        public ThistogramFilterGen display_mode(int display_mode) => this.SetOptionRange("display_mode", display_mode, 0, 2);
+        /// <summary>
         ///  set levels mode (from 0 to 1) (default linear)
         /// </summary>
         public ThistogramFilterGen levels_mode(ThistogramFilterGenLevels_mode levels_mode) => this.SetOption("levels_mode", levels_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         ///  set levels mode (from 0 to 1) (default linear)
         /// </summary>
+        public ThistogramFilterGen levels_mode(int levels_mode) => this.SetOptionRange("levels_mode", levels_mode, 0, 1);
+        /// <summary>
+        ///  set levels mode (from 0 to 1) (default linear)
+        /// </summary>
         public ThistogramFilterGen m(ThistogramFilterGenM m) => this.SetOption("m", m.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set levels mode (from 0 to 1) (default linear)
+        /// </summary>
+        public ThistogramFilterGen m(int m) => this.SetOptionRange("m", m, 0, 1);
         /// <summary>
         ///  set color components to display (from 1 to 15) (default 7)
         /// </summary>
@@ -46,6 +58,10 @@
         ///  set slide mode (from 0 to 4) (default replace)
         /// </summary>
         public ThistogramFilterGen slide(ThistogramFilterGenSlide slide) => this.SetOption("slide", slide.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set slide mode (from 0 to 4) (default replace)
+        /// </summary>
+        public ThistogramFilterGen slide(int slide) => this.SetOptionRange("slide", slide, 0, 4);
     }
 
     /// <summary>

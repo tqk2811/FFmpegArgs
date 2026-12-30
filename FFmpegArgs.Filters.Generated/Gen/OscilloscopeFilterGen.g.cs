@@ -41,11 +41,11 @@
         /// <summary>
         ///  set trace width (from 0.1 to 1) (default 0.8)
         /// </summary>
-        public OscilloscopeFilterGen tw(float tw) => this.SetOptionRange("tw", tw, 0.1, 1);
+        public OscilloscopeFilterGen tw(float tw) => this.SetOptionRange("tw", tw, 0.1f, 1);
         /// <summary>
         ///  set trace height (from 0.1 to 1) (default 0.3)
         /// </summary>
-        public OscilloscopeFilterGen th(float th) => this.SetOptionRange("th", th, 0.1, 1);
+        public OscilloscopeFilterGen th(float th) => this.SetOptionRange("th", th, 0.1f, 1);
         /// <summary>
         ///  set components to trace (from 0 to 15) (default 7)
         /// </summary>

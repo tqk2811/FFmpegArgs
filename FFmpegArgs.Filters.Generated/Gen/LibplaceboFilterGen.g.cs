@@ -67,6 +67,10 @@
         /// </summary>
         public LibplaceboFilterGen force_original_aspect_ratio(LibplaceboFilterGenForce_original_aspect_ratio force_original_aspect_ratio) => this.SetOption("force_original_aspect_ratio", force_original_aspect_ratio.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  decrease or increase w/h if necessary to keep the original AR (from 0 to 2) (default disable)
+        /// </summary>
+        public LibplaceboFilterGen force_original_aspect_ratio(int force_original_aspect_ratio) => this.SetOptionRange("force_original_aspect_ratio", force_original_aspect_ratio, 0, 2);
+        /// <summary>
         ///  enforce that the output resolution is divisible by a defined integer when force_original_aspect_ratio is used (from 1 to 256) (default 1)
         /// </summary>
         public LibplaceboFilterGen force_divisible_by(int force_divisible_by) => this.SetOptionRange("force_divisible_by", force_divisible_by, 1, 256);
@@ -87,9 +91,17 @@
         /// </summary>
         public LibplaceboFilterGen fit_mode(LibplaceboFilterGenFit_mode fit_mode) => this.SetOption("fit_mode", fit_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Content fit strategy for placing input layers in the output (from 0 to 4) (default fill)
+        /// </summary>
+        public LibplaceboFilterGen fit_mode(int fit_mode) => this.SetOptionRange("fit_mode", fit_mode, 0, 4);
+        /// <summary>
         ///  Output size strategy (for the base layer only) (from 0 to 1) (default target)
         /// </summary>
         public LibplaceboFilterGen fit_sense(LibplaceboFilterGenFit_sense fit_sense) => this.SetOption("fit_sense", fit_sense.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output size strategy (for the base layer only) (from 0 to 1) (default target)
+        /// </summary>
+        public LibplaceboFilterGen fit_sense(int fit_sense) => this.SetOptionRange("fit_sense", fit_sense, 0, 1);
         /// <summary>
         ///  Background fill color (default &quot;black@0&quot;)
         /// </summary>
@@ -107,6 +119,10 @@
         /// </summary>
         public LibplaceboFilterGen lut_type(LibplaceboFilterGenLut_type lut_type) => this.SetOption("lut_type", lut_type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Application mode of the custom LUT (from 0 to 3) (default auto)
+        /// </summary>
+        public LibplaceboFilterGen lut_type(int lut_type) => this.SetOptionRange("lut_type", lut_type, 0, 3);
+        /// <summary>
         ///  Pass extra libplacebo-specific options using a :-separated list of key=value pairs
         /// </summary>
         public LibplaceboFilterGen extra_opts(String extra_opts) => this.SetOption("extra_opts", extra_opts.ToString());
@@ -119,29 +135,57 @@
         /// </summary>
         public LibplaceboFilterGen colorspace(LibplaceboFilterGenColorspace colorspace) => this.SetOption("colorspace", colorspace.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select colorspace (from -1 to 17) (default auto)
+        /// </summary>
+        public LibplaceboFilterGen colorspace(int colorspace) => this.SetOptionRange("colorspace", colorspace, -1, 17);
+        /// <summary>
         ///  select color range (from -1 to 2) (default auto)
         /// </summary>
         public LibplaceboFilterGen range(LibplaceboFilterGenRange range) => this.SetOption("range", range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select color range (from -1 to 2) (default auto)
+        /// </summary>
+        public LibplaceboFilterGen range(int range) => this.SetOptionRange("range", range, -1, 2);
         /// <summary>
         ///  select color primaries (from -1 to 256) (default auto)
         /// </summary>
         public LibplaceboFilterGen color_primaries(LibplaceboFilterGenColor_primaries color_primaries) => this.SetOption("color_primaries", color_primaries.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select color primaries (from -1 to 256) (default auto)
+        /// </summary>
+        public LibplaceboFilterGen color_primaries(int color_primaries) => this.SetOptionRange("color_primaries", color_primaries, -1, 256);
+        /// <summary>
         ///  select color transfer (from -1 to 256) (default auto)
         /// </summary>
         public LibplaceboFilterGen color_trc(LibplaceboFilterGenColor_trc color_trc) => this.SetOption("color_trc", color_trc.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select color transfer (from -1 to 256) (default auto)
+        /// </summary>
+        public LibplaceboFilterGen color_trc(int color_trc) => this.SetOptionRange("color_trc", color_trc, -1, 256);
         /// <summary>
         ///  select chroma location (from -1 to 6) (default auto)
         /// </summary>
         public LibplaceboFilterGen chroma_location(LibplaceboFilterGenChroma_location chroma_location) => this.SetOption("chroma_location", chroma_location.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select chroma location (from -1 to 6) (default auto)
+        /// </summary>
+        public LibplaceboFilterGen chroma_location(int chroma_location) => this.SetOptionRange("chroma_location", chroma_location, -1, 6);
+        /// <summary>
         ///  rotate the input clockwise (from 0 to 4) (default 0)
         /// </summary>
         public LibplaceboFilterGen rotate(LibplaceboFilterGenRotate rotate) => this.SetOption("rotate", rotate.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  rotate the input clockwise (from 0 to 4) (default 0)
+        /// </summary>
+        public LibplaceboFilterGen rotate(int rotate) => this.SetOptionRange("rotate", rotate, 0, 4);
+        /// <summary>
         ///  select alpha moda (from -1 to 2) (default auto)
         /// </summary>
         public LibplaceboFilterGen alpha_mode(LibplaceboFilterGenAlpha_mode alpha_mode) => this.SetOption("alpha_mode", alpha_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select alpha moda (from -1 to 2) (default auto)
+        /// </summary>
+        public LibplaceboFilterGen alpha_mode(int alpha_mode) => this.SetOptionRange("alpha_mode", alpha_mode, -1, 2);
         /// <summary>
         ///  Upscaler function (default &quot;spline36&quot;)
         /// </summary>
@@ -174,6 +218,10 @@
         ///  Deinterlacing mode (from 0 to 3) (default weave)
         /// </summary>
         public LibplaceboFilterGen deinterlace(LibplaceboFilterGenDeinterlace deinterlace) => this.SetOption("deinterlace", deinterlace.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Deinterlacing mode (from 0 to 3) (default weave)
+        /// </summary>
+        public LibplaceboFilterGen deinterlace(int deinterlace) => this.SetOptionRange("deinterlace", deinterlace, 0, 3);
         /// <summary>
         ///  Skip yadif spatial check (default false)
         /// </summary>
@@ -217,7 +265,7 @@
         /// <summary>
         ///  Hue shift (from -3.14159 to 3.14159) (default 0)
         /// </summary>
-        public LibplaceboFilterGen hue(float hue) => this.SetOptionRange("hue", hue, -3.14159, 3.14159);
+        public LibplaceboFilterGen hue(float hue) => this.SetOptionRange("hue", hue, -3.14159f, 3.14159f);
         /// <summary>
         ///  Gamma adjustment (from 0 to 16) (default 1)
         /// </summary>
@@ -251,9 +299,17 @@
         /// </summary>
         public LibplaceboFilterGen gamut_mode(LibplaceboFilterGenGamut_mode gamut_mode) => this.SetOption("gamut_mode", gamut_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Gamut-mapping mode (from 0 to 8) (default perceptual)
+        /// </summary>
+        public LibplaceboFilterGen gamut_mode(int gamut_mode) => this.SetOptionRange("gamut_mode", gamut_mode, 0, 8);
+        /// <summary>
         ///  Tone-mapping algorithm (from 0 to 11) (default auto)
         /// </summary>
         public LibplaceboFilterGen tonemapping(LibplaceboFilterGenTonemapping tonemapping) => this.SetOption("tonemapping", tonemapping.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Tone-mapping algorithm (from 0 to 11) (default auto)
+        /// </summary>
+        public LibplaceboFilterGen tonemapping(int tonemapping) => this.SetOptionRange("tonemapping", tonemapping, 0, 11);
         /// <summary>
         ///  Tunable parameter for some tone-mapping functions (from 0 to 100) (default 0)
         /// </summary>
@@ -279,6 +335,10 @@
         /// </summary>
         public LibplaceboFilterGen dithering(LibplaceboFilterGenDithering dithering) => this.SetOption("dithering", dithering.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Dither method to use (from -1 to 3) (default blue)
+        /// </summary>
+        public LibplaceboFilterGen dithering(int dithering) => this.SetOptionRange("dithering", dithering, -1, 3);
+        /// <summary>
         ///  Dithering LUT size (from 1 to 8) (default 6)
         /// </summary>
         public LibplaceboFilterGen dither_lut_size(int dither_lut_size) => this.SetOptionRange("dither_lut_size", dither_lut_size, 1, 8);
@@ -289,7 +349,7 @@
         /// <summary>
         ///  Colorblindness adaptation model (default 0)
         /// </summary>
-        public LibplaceboFilterGen cones(LibplaceboFilterGenCones cones) => this.SetOption("cones", cones.GetEnumAttribute<NameAttribute>().Name);
+        public LibplaceboFilterGen cones(LibplaceboFilterGenCones cones) => this.SetOption("cones", cones.ToFlagNames());
         /// <summary>
         ///  Colorblindness adaptation strength (from 0 to 10) (default 0)
         /// </summary>
@@ -1017,23 +1077,24 @@
     /// <summary>
     ///  Colorblindness adaptation model (default 0)
     /// </summary>
+    [Flags]
     public enum LibplaceboFilterGenCones
     {
         /// <summary>
         /// l                            ..FV....... L cone
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("l")]
-        l,
+        l = 1,
         /// <summary>
         /// m                            ..FV....... M cone
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("m")]
-        m,
+        m = 2,
         /// <summary>
         /// s                            ..FV....... S cone
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("s")]
-        s
+        s = 4
     }
 
     public static partial class FilterGeneratedExtensions

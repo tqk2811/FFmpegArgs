@@ -23,33 +23,65 @@
         /// </summary>
         public RubberbandFilterGen transients(RubberbandFilterGenTransients transients) => this.SetOption("transients", transients.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set transients (from 0 to INT_MAX) (default crisp)
+        /// </summary>
+        public RubberbandFilterGen transients(int transients) => this.SetOptionRange("transients", transients, 0, INT_MAX);
+        /// <summary>
         ///  set detector (from 0 to INT_MAX) (default compound)
         /// </summary>
         public RubberbandFilterGen detector(RubberbandFilterGenDetector detector) => this.SetOption("detector", detector.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set detector (from 0 to INT_MAX) (default compound)
+        /// </summary>
+        public RubberbandFilterGen detector(int detector) => this.SetOptionRange("detector", detector, 0, INT_MAX);
         /// <summary>
         ///  set phase (from 0 to INT_MAX) (default laminar)
         /// </summary>
         public RubberbandFilterGen phase(RubberbandFilterGenPhase phase) => this.SetOption("phase", phase.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set phase (from 0 to INT_MAX) (default laminar)
+        /// </summary>
+        public RubberbandFilterGen phase(int phase) => this.SetOptionRange("phase", phase, 0, INT_MAX);
+        /// <summary>
         ///  set window (from 0 to INT_MAX) (default standard)
         /// </summary>
         public RubberbandFilterGen window(RubberbandFilterGenWindow window) => this.SetOption("window", window.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set window (from 0 to INT_MAX) (default standard)
+        /// </summary>
+        public RubberbandFilterGen window(int window) => this.SetOptionRange("window", window, 0, INT_MAX);
         /// <summary>
         ///  set smoothing (from 0 to INT_MAX) (default off)
         /// </summary>
         public RubberbandFilterGen smoothing(RubberbandFilterGenSmoothing smoothing) => this.SetOption("smoothing", smoothing.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set smoothing (from 0 to INT_MAX) (default off)
+        /// </summary>
+        public RubberbandFilterGen smoothing(int smoothing) => this.SetOptionRange("smoothing", smoothing, 0, INT_MAX);
+        /// <summary>
         ///  set formant (from 0 to INT_MAX) (default shifted)
         /// </summary>
         public RubberbandFilterGen formant(RubberbandFilterGenFormant formant) => this.SetOption("formant", formant.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set formant (from 0 to INT_MAX) (default shifted)
+        /// </summary>
+        public RubberbandFilterGen formant(int formant) => this.SetOptionRange("formant", formant, 0, INT_MAX);
         /// <summary>
         ///  set pitch quality (from 0 to INT_MAX) (default speed)
         /// </summary>
         public RubberbandFilterGen pitchq(RubberbandFilterGenPitchq pitchq) => this.SetOption("pitchq", pitchq.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set pitch quality (from 0 to INT_MAX) (default speed)
+        /// </summary>
+        public RubberbandFilterGen pitchq(int pitchq) => this.SetOptionRange("pitchq", pitchq, 0, INT_MAX);
+        /// <summary>
         ///  set channels (from 0 to INT_MAX) (default apart)
         /// </summary>
         public RubberbandFilterGen channels(RubberbandFilterGenChannels channels) => this.SetOption("channels", channels.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set channels (from 0 to INT_MAX) (default apart)
+        /// </summary>
+        public RubberbandFilterGen channels(int channels) => this.SetOptionRange("channels", channels, 0, INT_MAX);
     }
 
     /// <summary>

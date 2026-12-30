@@ -15,25 +15,49 @@
         /// </summary>
         public ColorspaceFilterGen all(ColorspaceFilterGenAll all) => this.SetOption("all", all.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Set all color properties together (from 0 to 8) (default 0)
+        /// </summary>
+        public ColorspaceFilterGen all(int all) => this.SetOptionRange("all", all, 0, 8);
+        /// <summary>
         ///  Output colorspace (from 0 to 17) (default 2)
         /// </summary>
         public ColorspaceFilterGen space(ColorspaceFilterGenSpace space) => this.SetOption("space", space.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output colorspace (from 0 to 17) (default 2)
+        /// </summary>
+        public ColorspaceFilterGen space(int space) => this.SetOptionRange("space", space, 0, 17);
         /// <summary>
         ///  Output color range (from 0 to 2) (default 0)
         /// </summary>
         public ColorspaceFilterGen range(ColorspaceFilterGenRange range) => this.SetOption("range", range.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Output color range (from 0 to 2) (default 0)
+        /// </summary>
+        public ColorspaceFilterGen range(int range) => this.SetOptionRange("range", range, 0, 2);
+        /// <summary>
         ///  Output color primaries (from 0 to 256) (default 2)
         /// </summary>
         public ColorspaceFilterGen primaries(ColorspaceFilterGenPrimaries primaries) => this.SetOption("primaries", primaries.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output color primaries (from 0 to 256) (default 2)
+        /// </summary>
+        public ColorspaceFilterGen primaries(int primaries) => this.SetOptionRange("primaries", primaries, 0, 256);
         /// <summary>
         ///  Output transfer characteristics (from 0 to 256) (default 2)
         /// </summary>
         public ColorspaceFilterGen trc(ColorspaceFilterGenTrc trc) => this.SetOption("trc", trc.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Output transfer characteristics (from 0 to 256) (default 2)
+        /// </summary>
+        public ColorspaceFilterGen trc(int trc) => this.SetOptionRange("trc", trc, 0, 256);
+        /// <summary>
         ///  Output pixel format (from -1 to 161) (default -1)
         /// </summary>
         public ColorspaceFilterGen format(ColorspaceFilterGenFormat format) => this.SetOption("format", format.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output pixel format (from -1 to 161) (default -1)
+        /// </summary>
+        public ColorspaceFilterGen format(int format) => this.SetOptionRange("format", format, -1, 161);
         /// <summary>
         ///  Ignore primary chromaticity and gamma correction (default false)
         /// </summary>
@@ -43,33 +67,65 @@
         /// </summary>
         public ColorspaceFilterGen dither(ColorspaceFilterGenDither dither) => this.SetOption("dither", dither.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Dithering mode (from 0 to 1) (default none)
+        /// </summary>
+        public ColorspaceFilterGen dither(int dither) => this.SetOptionRange("dither", dither, 0, 1);
+        /// <summary>
         ///  Whitepoint adaptation method (from 0 to 2) (default bradford)
         /// </summary>
         public ColorspaceFilterGen wpadapt(ColorspaceFilterGenWpadapt wpadapt) => this.SetOption("wpadapt", wpadapt.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Whitepoint adaptation method (from 0 to 2) (default bradford)
+        /// </summary>
+        public ColorspaceFilterGen wpadapt(int wpadapt) => this.SetOptionRange("wpadapt", wpadapt, 0, 2);
         /// <summary>
         ///  Controls how to clip out-of-gamut colors that arise as a result of colorspace conversion. (from 0 to 1) (default none)
         /// </summary>
         public ColorspaceFilterGen clipgamut(ColorspaceFilterGenClipgamut clipgamut) => this.SetOption("clipgamut", clipgamut.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Controls how to clip out-of-gamut colors that arise as a result of colorspace conversion. (from 0 to 1) (default none)
+        /// </summary>
+        public ColorspaceFilterGen clipgamut(int clipgamut) => this.SetOptionRange("clipgamut", clipgamut, 0, 1);
+        /// <summary>
         ///  Set all input color properties together (from 0 to 8) (default 0)
         /// </summary>
         public ColorspaceFilterGen iall(ColorspaceFilterGenIall iall) => this.SetOption("iall", iall.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Set all input color properties together (from 0 to 8) (default 0)
+        /// </summary>
+        public ColorspaceFilterGen iall(int iall) => this.SetOptionRange("iall", iall, 0, 8);
         /// <summary>
         ///  Input colorspace (from 0 to 22) (default 2)
         /// </summary>
         public ColorspaceFilterGen ispace(ColorspaceFilterGenIspace ispace) => this.SetOption("ispace", ispace.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Input colorspace (from 0 to 22) (default 2)
+        /// </summary>
+        public ColorspaceFilterGen ispace(int ispace) => this.SetOptionRange("ispace", ispace, 0, 22);
+        /// <summary>
         ///  Input color range (from 0 to 2) (default 0)
         /// </summary>
         public ColorspaceFilterGen irange(ColorspaceFilterGenIrange irange) => this.SetOption("irange", irange.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Input color range (from 0 to 2) (default 0)
+        /// </summary>
+        public ColorspaceFilterGen irange(int irange) => this.SetOptionRange("irange", irange, 0, 2);
         /// <summary>
         ///  Input color primaries (from 0 to 256) (default 2)
         /// </summary>
         public ColorspaceFilterGen iprimaries(ColorspaceFilterGenIprimaries iprimaries) => this.SetOption("iprimaries", iprimaries.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Input color primaries (from 0 to 256) (default 2)
+        /// </summary>
+        public ColorspaceFilterGen iprimaries(int iprimaries) => this.SetOptionRange("iprimaries", iprimaries, 0, 256);
+        /// <summary>
         ///  Input transfer characteristics (from 0 to 256) (default 2)
         /// </summary>
         public ColorspaceFilterGen itrc(ColorspaceFilterGenItrc itrc) => this.SetOption("itrc", itrc.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Input transfer characteristics (from 0 to 256) (default 2)
+        /// </summary>
+        public ColorspaceFilterGen itrc(int itrc) => this.SetOptionRange("itrc", itrc, 0, 256);
     }
 
     /// <summary>

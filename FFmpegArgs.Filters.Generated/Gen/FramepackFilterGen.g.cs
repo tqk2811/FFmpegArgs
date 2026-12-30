@@ -14,6 +14,10 @@
         ///  Frame pack output format (from 0 to INT_MAX) (default sbs)
         /// </summary>
         public FramepackFilterGen format(FramepackFilterGenFormat format) => this.SetOption("format", format.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Frame pack output format (from 0 to INT_MAX) (default sbs)
+        /// </summary>
+        public FramepackFilterGen format(int format) => this.SetOptionRange("format", format, 0, INT_MAX);
     }
 
     /// <summary>

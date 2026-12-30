@@ -23,13 +23,25 @@
         /// </summary>
         public ShowfreqsFilterGen mode(ShowfreqsFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set display mode (from 0 to 2) (default bar)
+        /// </summary>
+        public ShowfreqsFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 2);
+        /// <summary>
         ///  set amplitude scale (from 0 to 3) (default log)
         /// </summary>
         public ShowfreqsFilterGen ascale(ShowfreqsFilterGenAscale ascale) => this.SetOption("ascale", ascale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set amplitude scale (from 0 to 3) (default log)
+        /// </summary>
+        public ShowfreqsFilterGen ascale(int ascale) => this.SetOptionRange("ascale", ascale, 0, 3);
+        /// <summary>
         ///  set frequency scale (from 0 to 2) (default lin)
         /// </summary>
         public ShowfreqsFilterGen fscale(ShowfreqsFilterGenFscale fscale) => this.SetOption("fscale", fscale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set frequency scale (from 0 to 2) (default lin)
+        /// </summary>
+        public ShowfreqsFilterGen fscale(int fscale) => this.SetOptionRange("fscale", fscale, 0, 2);
         /// <summary>
         ///  set window size (from 16 to 65536) (default 2048)
         /// </summary>
@@ -38,6 +50,10 @@
         ///  set window function (from 0 to 20) (default hann)
         /// </summary>
         public ShowfreqsFilterGen win_func(ShowfreqsFilterGenWin_func win_func) => this.SetOption("win_func", win_func.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set window function (from 0 to 20) (default hann)
+        /// </summary>
+        public ShowfreqsFilterGen win_func(int win_func) => this.SetOptionRange("win_func", win_func, 0, 20);
         /// <summary>
         ///  set window overlap (from 0 to 1) (default 1)
         /// </summary>
@@ -55,13 +71,21 @@
         /// </summary>
         public ShowfreqsFilterGen cmode(ShowfreqsFilterGenCmode cmode) => this.SetOption("cmode", cmode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set channel mode (from 0 to 1) (default combined)
+        /// </summary>
+        public ShowfreqsFilterGen cmode(int cmode) => this.SetOptionRange("cmode", cmode, 0, 1);
+        /// <summary>
         ///  set minimum amplitude (from FLT_MIN to 1e-06) (default 1e-06)
         /// </summary>
-        public ShowfreqsFilterGen minamp(float minamp) => this.SetOptionRange("minamp", minamp, FLT_MIN, 1e-06);
+        public ShowfreqsFilterGen minamp(float minamp) => this.SetOptionRange("minamp", minamp, FLT_MIN, 1e-06f);
         /// <summary>
         ///  set data mode (from 0 to 2) (default magnitude)
         /// </summary>
         public ShowfreqsFilterGen data(ShowfreqsFilterGenData data) => this.SetOption("data", data.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set data mode (from 0 to 2) (default magnitude)
+        /// </summary>
+        public ShowfreqsFilterGen data(int data) => this.SetOptionRange("data", data, 0, 2);
         /// <summary>
         ///  set channels to draw (default &quot;all&quot;)
         /// </summary>

@@ -31,9 +31,17 @@
         /// </summary>
         public HdcdFilterGen analyze_mode(HdcdFilterGenAnalyze_mode analyze_mode) => this.SetOption("analyze_mode", analyze_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Replace audio with solid tone and signal some processing aspect in the amplitude. (from 0 to 4) (default off)
+        /// </summary>
+        public HdcdFilterGen analyze_mode(int analyze_mode) => this.SetOptionRange("analyze_mode", analyze_mode, 0, 4);
+        /// <summary>
         ///  Valid bits per sample (location of the true LSB). (from 16 to 24) (default 16)
         /// </summary>
         public HdcdFilterGen bits_per_sample(HdcdFilterGenBits_per_sample bits_per_sample) => this.SetOption("bits_per_sample", bits_per_sample.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Valid bits per sample (location of the true LSB). (from 16 to 24) (default 16)
+        /// </summary>
+        public HdcdFilterGen bits_per_sample(int bits_per_sample) => this.SetOptionRange("bits_per_sample", bits_per_sample, 16, 24);
     }
 
     /// <summary>

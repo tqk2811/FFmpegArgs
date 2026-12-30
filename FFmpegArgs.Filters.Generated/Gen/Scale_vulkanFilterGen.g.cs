@@ -23,9 +23,17 @@
         /// </summary>
         public Scale_vulkanFilterGen scaler(Scale_vulkanFilterGenScaler scaler) => this.SetOption("scaler", scaler.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Scaler function (from 0 to 2) (default bilinear)
+        /// </summary>
+        public Scale_vulkanFilterGen scaler(int scaler) => this.SetOptionRange("scaler", scaler, 0, 2);
+        /// <summary>
         ///  Debayer algorithm to use (from 0 to 2) (default bilinear_hq)
         /// </summary>
         public Scale_vulkanFilterGen debayer(Scale_vulkanFilterGenDebayer debayer) => this.SetOption("debayer", debayer.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Debayer algorithm to use (from 0 to 2) (default bilinear_hq)
+        /// </summary>
+        public Scale_vulkanFilterGen debayer(int debayer) => this.SetOptionRange("debayer", debayer, 0, 2);
         /// <summary>
         ///  Output video format (software format of hardware frames)
         /// </summary>
@@ -34,6 +42,10 @@
         ///  Output colour range (from 0 to 2) (default 0) (from 0 to 2) (default 0)
         /// </summary>
         public Scale_vulkanFilterGen out_range(Scale_vulkanFilterGenOut_range out_range) => this.SetOption("out_range", out_range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output colour range (from 0 to 2) (default 0) (from 0 to 2) (default 0)
+        /// </summary>
+        public Scale_vulkanFilterGen out_range(int out_range) => this.SetOptionRange("out_range", out_range, 0, 2);
     }
 
     /// <summary>

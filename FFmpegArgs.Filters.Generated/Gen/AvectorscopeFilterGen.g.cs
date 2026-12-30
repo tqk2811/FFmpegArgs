@@ -15,6 +15,10 @@
         /// </summary>
         public AvectorscopeFilterGen mode(AvectorscopeFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from 0 to 2) (default lissajous)
+        /// </summary>
+        public AvectorscopeFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 2);
+        /// <summary>
         ///  set video rate (default &quot;25&quot;)
         /// </summary>
         public AvectorscopeFilterGen rate(Rational rate) => this.SetOption("rate", rate.ToString());
@@ -63,9 +67,17 @@
         /// </summary>
         public AvectorscopeFilterGen draw(AvectorscopeFilterGenDraw draw) => this.SetOption("draw", draw.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set draw mode (from 0 to 2) (default dot)
+        /// </summary>
+        public AvectorscopeFilterGen draw(int draw) => this.SetOptionRange("draw", draw, 0, 2);
+        /// <summary>
         ///  set amplitude scale mode (from 0 to 3) (default lin)
         /// </summary>
         public AvectorscopeFilterGen scale(AvectorscopeFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set amplitude scale mode (from 0 to 3) (default lin)
+        /// </summary>
+        public AvectorscopeFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 3);
         /// <summary>
         ///  swap x axis with y axis (default true)
         /// </summary>
@@ -74,6 +86,10 @@
         ///  mirror axis (from 0 to 3) (default none)
         /// </summary>
         public AvectorscopeFilterGen mirror(AvectorscopeFilterGenMirror mirror) => this.SetOption("mirror", mirror.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  mirror axis (from 0 to 3) (default none)
+        /// </summary>
+        public AvectorscopeFilterGen mirror(int mirror) => this.SetOptionRange("mirror", mirror, 0, 3);
     }
 
     /// <summary>

@@ -27,9 +27,17 @@
         /// </summary>
         public ArlsFilterGen out_mode(ArlsFilterGenOut_mode out_mode) => this.SetOption("out_mode", out_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set output mode (from 0 to 4) (default o)
+        /// </summary>
+        public ArlsFilterGen out_mode(int out_mode) => this.SetOptionRange("out_mode", out_mode, 0, 4);
+        /// <summary>
         ///  set processing precision (from 0 to 2) (default auto)
         /// </summary>
         public ArlsFilterGen precision(ArlsFilterGenPrecision precision) => this.SetOption("precision", precision.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set processing precision (from 0 to 2) (default auto)
+        /// </summary>
+        public ArlsFilterGen precision(int precision) => this.SetOptionRange("precision", precision, 0, 2);
     }
 
     /// <summary>

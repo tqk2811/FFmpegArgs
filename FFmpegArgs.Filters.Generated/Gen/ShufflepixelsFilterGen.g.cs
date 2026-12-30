@@ -15,9 +15,17 @@
         /// </summary>
         public ShufflepixelsFilterGen direction(ShufflepixelsFilterGenDirection direction) => this.SetOption("direction", direction.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set shuffle direction (from 0 to 1) (default forward)
+        /// </summary>
+        public ShufflepixelsFilterGen direction(int direction) => this.SetOptionRange("direction", direction, 0, 1);
+        /// <summary>
         ///  set shuffle mode (from 0 to 2) (default horizontal)
         /// </summary>
         public ShufflepixelsFilterGen mode(ShufflepixelsFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set shuffle mode (from 0 to 2) (default horizontal)
+        /// </summary>
+        public ShufflepixelsFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 2);
         /// <summary>
         ///  set block width (from 1 to 8000) (default 10)
         /// </summary>

@@ -15,13 +15,25 @@
         /// </summary>
         public EstdifFilterGen mode(EstdifFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the mode (from 0 to 1) (default field)
+        /// </summary>
+        public EstdifFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  specify the assumed picture field parity (from -1 to 1) (default auto)
         /// </summary>
         public EstdifFilterGen parity(EstdifFilterGenParity parity) => this.SetOption("parity", parity.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the assumed picture field parity (from -1 to 1) (default auto)
+        /// </summary>
+        public EstdifFilterGen parity(int parity) => this.SetOptionRange("parity", parity, -1, 1);
+        /// <summary>
         ///  specify which frames to deinterlace (from 0 to 1) (default all)
         /// </summary>
         public EstdifFilterGen deint(EstdifFilterGenDeint deint) => this.SetOption("deint", deint.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify which frames to deinterlace (from 0 to 1) (default all)
+        /// </summary>
+        public EstdifFilterGen deint(int deint) => this.SetOptionRange("deint", deint, 0, 1);
         /// <summary>
         ///  specify the search radius for edge slope tracing (from 1 to 15) (default 1)
         /// </summary>
@@ -46,6 +58,10 @@
         ///  specify the type of interpolation (from 0 to 2) (default 4p)
         /// </summary>
         public EstdifFilterGen interp(EstdifFilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify the type of interpolation (from 0 to 2) (default 4p)
+        /// </summary>
+        public EstdifFilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 2);
     }
 
     /// <summary>

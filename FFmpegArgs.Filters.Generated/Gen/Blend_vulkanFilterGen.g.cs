@@ -15,21 +15,41 @@
         /// </summary>
         public Blend_vulkanFilterGen c0_mode(Blend_vulkanFilterGenC0_mode c0_mode) => this.SetOption("c0_mode", c0_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set component #0 blend mode (from 0 to 39) (default normal)
+        /// </summary>
+        public Blend_vulkanFilterGen c0_mode(int c0_mode) => this.SetOptionRange("c0_mode", c0_mode, 0, 39);
+        /// <summary>
         ///  set component #1 blend mode (from 0 to 39) (default normal)
         /// </summary>
         public Blend_vulkanFilterGen c1_mode(Blend_vulkanFilterGenC1_mode c1_mode) => this.SetOption("c1_mode", c1_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set component #1 blend mode (from 0 to 39) (default normal)
+        /// </summary>
+        public Blend_vulkanFilterGen c1_mode(int c1_mode) => this.SetOptionRange("c1_mode", c1_mode, 0, 39);
         /// <summary>
         ///  set component #2 blend mode (from 0 to 39) (default normal)
         /// </summary>
         public Blend_vulkanFilterGen c2_mode(Blend_vulkanFilterGenC2_mode c2_mode) => this.SetOption("c2_mode", c2_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set component #2 blend mode (from 0 to 39) (default normal)
+        /// </summary>
+        public Blend_vulkanFilterGen c2_mode(int c2_mode) => this.SetOptionRange("c2_mode", c2_mode, 0, 39);
+        /// <summary>
         ///  set component #3 blend mode (from 0 to 39) (default normal)
         /// </summary>
         public Blend_vulkanFilterGen c3_mode(Blend_vulkanFilterGenC3_mode c3_mode) => this.SetOption("c3_mode", c3_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set component #3 blend mode (from 0 to 39) (default normal)
+        /// </summary>
+        public Blend_vulkanFilterGen c3_mode(int c3_mode) => this.SetOptionRange("c3_mode", c3_mode, 0, 39);
+        /// <summary>
         ///  set blend mode for all components (from -1 to 39) (default -1)
         /// </summary>
         public Blend_vulkanFilterGen all_mode(Blend_vulkanFilterGenAll_mode all_mode) => this.SetOption("all_mode", all_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set blend mode for all components (from -1 to 39) (default -1)
+        /// </summary>
+        public Blend_vulkanFilterGen all_mode(int all_mode) => this.SetOptionRange("all_mode", all_mode, -1, 39);
         /// <summary>
         ///  set color component #0 opacity (from 0 to 1) (default 1)
         /// </summary>

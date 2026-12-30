@@ -19,9 +19,17 @@
         /// </summary>
         public TiltandshiftFilterGen start(TiltandshiftFilterGenStart start) => this.SetOption("start", start.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Action at the start of input (from 0 to 3) (default none)
+        /// </summary>
+        public TiltandshiftFilterGen start(int start) => this.SetOptionRange("start", start, 0, 3);
+        /// <summary>
         ///  Action at the end of input (from 0 to 3) (default none)
         /// </summary>
         public TiltandshiftFilterGen end(TiltandshiftFilterGenEnd end) => this.SetOption("end", end.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Action at the end of input (from 0 to 3) (default none)
+        /// </summary>
+        public TiltandshiftFilterGen end(int end) => this.SetOptionRange("end", end, 0, 3);
         /// <summary>
         ///  Number of columns to hold at the start of the video (from 0 to INT_MAX) (default 0)
         /// </summary>

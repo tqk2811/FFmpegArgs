@@ -15,6 +15,10 @@
         /// </summary>
         public TonemapFilterGen tonemap(TonemapFilterGenTonemap tonemap) => this.SetOption("tonemap", tonemap.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  tonemap algorithm selection (from 0 to 6) (default none)
+        /// </summary>
+        public TonemapFilterGen tonemap(int tonemap) => this.SetOptionRange("tonemap", tonemap, 0, 6);
+        /// <summary>
         ///  tonemap parameter (from DBL_MIN to DBL_MAX) (default nan)
         /// </summary>
         public TonemapFilterGen param(double param) => this.SetOptionRange("param", param, DBL_MIN, DBL_MAX);

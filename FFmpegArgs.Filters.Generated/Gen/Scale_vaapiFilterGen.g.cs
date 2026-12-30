@@ -27,6 +27,10 @@
         /// </summary>
         public Scale_vaapiFilterGen mode(Scale_vaapiFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Scaling mode (from 0 to 768) (default hq)
+        /// </summary>
+        public Scale_vaapiFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 768);
+        /// <summary>
         ///  Output colour matrix coefficient set
         /// </summary>
         public Scale_vaapiFilterGen out_color_matrix(String out_color_matrix) => this.SetOption("out_color_matrix", out_color_matrix.ToString());
@@ -34,6 +38,10 @@
         ///  Output colour range (from 0 to 2) (default 0)
         /// </summary>
         public Scale_vaapiFilterGen out_range(Scale_vaapiFilterGenOut_range out_range) => this.SetOption("out_range", out_range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output colour range (from 0 to 2) (default 0)
+        /// </summary>
+        public Scale_vaapiFilterGen out_range(int out_range) => this.SetOptionRange("out_range", out_range, 0, 2);
         /// <summary>
         ///  Output colour primaries
         /// </summary>
@@ -50,6 +58,10 @@
         ///  decrease or increase w/h if necessary to keep the original AR (from 0 to 2) (default disable)
         /// </summary>
         public Scale_vaapiFilterGen force_original_aspect_ratio(Scale_vaapiFilterGenForce_original_aspect_ratio force_original_aspect_ratio) => this.SetOption("force_original_aspect_ratio", force_original_aspect_ratio.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  decrease or increase w/h if necessary to keep the original AR (from 0 to 2) (default disable)
+        /// </summary>
+        public Scale_vaapiFilterGen force_original_aspect_ratio(int force_original_aspect_ratio) => this.SetOptionRange("force_original_aspect_ratio", force_original_aspect_ratio, 0, 2);
         /// <summary>
         ///  enforce that the output resolution is divisible by a defined integer when force_original_aspect_ratio is used (from 1 to 256) (default 1)
         /// </summary>

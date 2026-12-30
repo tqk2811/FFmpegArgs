@@ -15,6 +15,10 @@
         /// </summary>
         public RemapFilterGen format(RemapFilterGenFormat format) => this.SetOption("format", format.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set output format (from 0 to 1) (default color)
+        /// </summary>
+        public RemapFilterGen format(int format) => this.SetOptionRange("format", format, 0, 1);
+        /// <summary>
         ///  set the color of the unmapped pixels (default &quot;black&quot;)
         /// </summary>
         public RemapFilterGen fill(Color fill) => this.SetOption("fill", fill.ToHexStringRGBA());

@@ -14,6 +14,10 @@
         ///  set phase mode (from 0 to 8) (default A)
         /// </summary>
         public PhaseFilterGen mode(PhaseFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set phase mode (from 0 to 8) (default A)
+        /// </summary>
+        public PhaseFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 8);
     }
 
     /// <summary>

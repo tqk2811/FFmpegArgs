@@ -27,6 +27,10 @@
         /// </summary>
         public AfftfiltFilterGen win_func(AfftfiltFilterGenWin_func win_func) => this.SetOption("win_func", win_func.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set window function (from 0 to 20) (default hann)
+        /// </summary>
+        public AfftfiltFilterGen win_func(int win_func) => this.SetOptionRange("win_func", win_func, 0, 20);
+        /// <summary>
         ///  set window overlap (from 0 to 1) (default 0.75)
         /// </summary>
         public AfftfiltFilterGen overlap(float overlap) => this.SetOptionRange("overlap", overlap, 0, 1);

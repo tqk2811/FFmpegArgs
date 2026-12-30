@@ -23,13 +23,25 @@
         /// </summary>
         public SpectrumsynthFilterGen scale(SpectrumsynthFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set input amplitude scale (from 0 to 1) (default log)
+        /// </summary>
+        public SpectrumsynthFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 1);
+        /// <summary>
         ///  set input sliding mode (from 0 to 3) (default fullframe)
         /// </summary>
         public SpectrumsynthFilterGen slide(SpectrumsynthFilterGenSlide slide) => this.SetOption("slide", slide.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set input sliding mode (from 0 to 3) (default fullframe)
+        /// </summary>
+        public SpectrumsynthFilterGen slide(int slide) => this.SetOptionRange("slide", slide, 0, 3);
+        /// <summary>
         ///  set window function (from 0 to 20) (default rect)
         /// </summary>
         public SpectrumsynthFilterGen win_func(SpectrumsynthFilterGenWin_func win_func) => this.SetOption("win_func", win_func.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set window function (from 0 to 20) (default rect)
+        /// </summary>
+        public SpectrumsynthFilterGen win_func(int win_func) => this.SetOptionRange("win_func", win_func, 0, 20);
         /// <summary>
         ///  set window overlap (from 0 to 1) (default 1)
         /// </summary>
@@ -38,6 +50,10 @@
         ///  set orientation (from 0 to 1) (default vertical)
         /// </summary>
         public SpectrumsynthFilterGen orientation(SpectrumsynthFilterGenOrientation orientation) => this.SetOption("orientation", orientation.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set orientation (from 0 to 1) (default vertical)
+        /// </summary>
+        public SpectrumsynthFilterGen orientation(int orientation) => this.SetOptionRange("orientation", orientation, 0, 1);
     }
 
     /// <summary>

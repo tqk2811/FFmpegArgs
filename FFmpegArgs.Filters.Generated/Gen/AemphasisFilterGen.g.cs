@@ -23,9 +23,17 @@
         /// </summary>
         public AemphasisFilterGen mode(AemphasisFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set filter mode (from 0 to 1) (default reproduction)
+        /// </summary>
+        public AemphasisFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  set filter type (from 0 to 8) (default cd)
         /// </summary>
         public AemphasisFilterGen type(AemphasisFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set filter type (from 0 to 8) (default cd)
+        /// </summary>
+        public AemphasisFilterGen type(int type) => this.SetOptionRange("type", type, 0, 8);
     }
 
     /// <summary>

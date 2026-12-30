@@ -15,13 +15,25 @@
         /// </summary>
         public Bwdif_vulkanFilterGen mode(Bwdif_vulkanFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the interlacing mode (from 0 to 3) (default send_frame)
+        /// </summary>
+        public Bwdif_vulkanFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 3);
+        /// <summary>
         ///  specify the assumed picture field parity (from -1 to 1) (default auto)
         /// </summary>
         public Bwdif_vulkanFilterGen parity(Bwdif_vulkanFilterGenParity parity) => this.SetOption("parity", parity.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the assumed picture field parity (from -1 to 1) (default auto)
+        /// </summary>
+        public Bwdif_vulkanFilterGen parity(int parity) => this.SetOptionRange("parity", parity, -1, 1);
+        /// <summary>
         ///  specify which frames to deinterlace (from 0 to 1) (default all)
         /// </summary>
         public Bwdif_vulkanFilterGen deint(Bwdif_vulkanFilterGenDeint deint) => this.SetOption("deint", deint.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify which frames to deinterlace (from 0 to 1) (default all)
+        /// </summary>
+        public Bwdif_vulkanFilterGen deint(int deint) => this.SetOptionRange("deint", deint, 0, 1);
     }
 
     /// <summary>

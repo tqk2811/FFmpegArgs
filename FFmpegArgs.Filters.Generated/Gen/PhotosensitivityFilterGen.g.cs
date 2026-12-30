@@ -17,7 +17,7 @@
         /// <summary>
         ///  set detection threshold factor (lower is stricter) (from 0.1 to FLT_MAX) (default 1)
         /// </summary>
-        public PhotosensitivityFilterGen threshold(float threshold) => this.SetOptionRange("threshold", threshold, 0.1, FLT_MAX);
+        public PhotosensitivityFilterGen threshold(float threshold) => this.SetOptionRange("threshold", threshold, 0.1f, FLT_MAX);
         /// <summary>
         ///  set pixels to skip when sampling frames (from 1 to 1024) (default 1)
         /// </summary>

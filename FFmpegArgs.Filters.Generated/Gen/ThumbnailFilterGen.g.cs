@@ -18,6 +18,10 @@
         ///  force stats logging level (from INT_MIN to INT_MAX) (default info)
         /// </summary>
         public ThumbnailFilterGen log(ThumbnailFilterGenLog log) => this.SetOption("log", log.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  force stats logging level (from INT_MIN to INT_MAX) (default info)
+        /// </summary>
+        public ThumbnailFilterGen log(int log) => this.SetOptionRange("log", log, INT_MIN, INT_MAX);
     }
 
     /// <summary>

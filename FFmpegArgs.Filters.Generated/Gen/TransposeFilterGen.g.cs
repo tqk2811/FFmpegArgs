@@ -15,9 +15,17 @@
         /// </summary>
         public TransposeFilterGen dir(TransposeFilterGenDir dir) => this.SetOption("dir", dir.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set transpose direction (from 0 to 7) (default cclock_flip)
+        /// </summary>
+        public TransposeFilterGen dir(int dir) => this.SetOptionRange("dir", dir, 0, 7);
+        /// <summary>
         ///  do not apply transposition if the input matches the specified geometry (from 0 to INT_MAX) (default none)
         /// </summary>
         public TransposeFilterGen passthrough(TransposeFilterGenPassthrough passthrough) => this.SetOption("passthrough", passthrough.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  do not apply transposition if the input matches the specified geometry (from 0 to INT_MAX) (default none)
+        /// </summary>
+        public TransposeFilterGen passthrough(int passthrough) => this.SetOptionRange("passthrough", passthrough, 0, INT_MAX);
     }
 
     /// <summary>

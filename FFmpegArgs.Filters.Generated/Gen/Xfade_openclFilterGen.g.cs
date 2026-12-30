@@ -15,6 +15,10 @@
         /// </summary>
         public Xfade_openclFilterGen transition(Xfade_openclFilterGenTransition transition) => this.SetOption("transition", transition.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set cross fade transition (from 0 to 9) (default fade)
+        /// </summary>
+        public Xfade_openclFilterGen transition(int transition) => this.SetOptionRange("transition", transition, 0, 9);
+        /// <summary>
         ///  set OpenCL program source file for custom transition
         /// </summary>
         public Xfade_openclFilterGen source(String source) => this.SetOption("source", source.ToString());
@@ -25,11 +29,11 @@
         /// <summary>
         ///  set cross fade duration (default 1)
         /// </summary>
-        public Xfade_openclFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public Xfade_openclFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.FromSeconds(60));
         /// <summary>
         ///  set cross fade start relative to first input stream (default 0)
         /// </summary>
-        public Xfade_openclFilterGen offset(TimeSpan offset) => this.SetOptionRange("offset", offset, TimeSpan.Zero, TimeSpan.MaxValue);
+        public Xfade_openclFilterGen offset(TimeSpan offset) => this.SetOption("offset", offset);
     }
 
     /// <summary>

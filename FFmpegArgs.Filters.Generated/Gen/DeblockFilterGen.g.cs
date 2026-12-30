@@ -15,6 +15,10 @@
         /// </summary>
         public DeblockFilterGen filter(DeblockFilterGenFilter filter) => this.SetOption("filter", filter.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set type of filter (from 0 to 1) (default strong)
+        /// </summary>
+        public DeblockFilterGen filter(int filter) => this.SetOptionRange("filter", filter, 0, 1);
+        /// <summary>
         ///  set size of block (from 4 to 512) (default 8)
         /// </summary>
         public DeblockFilterGen block(int block) => this.SetOptionRange("block", block, 4, 512);

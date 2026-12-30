@@ -14,6 +14,10 @@
         ///  Output video range (from 0 to 2) (default 0)
         /// </summary>
         public Colorspace_cudaFilterGen range(Colorspace_cudaFilterGenRange range) => this.SetOption("range", range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output video range (from 0 to 2) (default 0)
+        /// </summary>
+        public Colorspace_cudaFilterGen range(int range) => this.SetOptionRange("range", range, 0, 2);
     }
 
     /// <summary>

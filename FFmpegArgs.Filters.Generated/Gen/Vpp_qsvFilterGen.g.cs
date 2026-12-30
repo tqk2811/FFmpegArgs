@@ -15,6 +15,10 @@
         /// </summary>
         public Vpp_qsvFilterGen deinterlace(Vpp_qsvFilterGenDeinterlace deinterlace) => this.SetOption("deinterlace", deinterlace.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  deinterlace mode: 0=off, 1=bob, 2=advanced (from 0 to 2) (default 0)
+        /// </summary>
+        public Vpp_qsvFilterGen deinterlace(int deinterlace) => this.SetOptionRange("deinterlace", deinterlace, 0, 2);
+        /// <summary>
         ///  denoise level [0, 100] (from 0 to 100) (default 0)
         /// </summary>
         public Vpp_qsvFilterGen denoise(int denoise) => this.SetOptionRange("denoise", denoise, 0, 100);
@@ -50,6 +54,10 @@
         ///  set transpose direction (from -1 to 6) (default -1)
         /// </summary>
         public Vpp_qsvFilterGen transpose(Vpp_qsvFilterGenTranspose transpose) => this.SetOption("transpose", transpose.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set transpose direction (from -1 to 6) (default -1)
+        /// </summary>
+        public Vpp_qsvFilterGen transpose(int transpose) => this.SetOptionRange("transpose", transpose, -1, 6);
         /// <summary>
         ///  set the width crop area expression (default &quot;iw&quot;)
         /// </summary>
@@ -87,13 +95,25 @@
         /// </summary>
         public Vpp_qsvFilterGen scale_mode(Vpp_qsvFilterGenScale_mode scale_mode) => this.SetOption("scale_mode", scale_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  scaling &amp; format conversion mode (mode compute(3), vd(4) and ve(5) are only available on some platforms) (from 0 to 5) (default auto)
+        /// </summary>
+        public Vpp_qsvFilterGen scale_mode(int scale_mode) => this.SetOptionRange("scale_mode", scale_mode, 0, 5);
+        /// <summary>
         ///  Generate output at frame rate or field rate, available only for deinterlace mode (from 0 to 1) (default frame)
         /// </summary>
         public Vpp_qsvFilterGen rate(Vpp_qsvFilterGenRate rate) => this.SetOption("rate", rate.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Generate output at frame rate or field rate, available only for deinterlace mode (from 0 to 1) (default frame)
+        /// </summary>
+        public Vpp_qsvFilterGen rate(int rate) => this.SetOptionRange("rate", rate, 0, 1);
+        /// <summary>
         ///  Output color range (from 0 to 2) (default 0)
         /// </summary>
         public Vpp_qsvFilterGen out_range(Vpp_qsvFilterGenOut_range out_range) => this.SetOption("out_range", out_range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output color range (from 0 to 2) (default 0)
+        /// </summary>
+        public Vpp_qsvFilterGen out_range(int out_range) => this.SetOptionRange("out_range", out_range, 0, 2);
         /// <summary>
         ///  Output color matrix coefficient set
         /// </summary>

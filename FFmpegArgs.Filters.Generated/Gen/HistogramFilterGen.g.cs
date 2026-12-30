@@ -23,13 +23,25 @@
         /// </summary>
         public HistogramFilterGen display_mode(HistogramFilterGenDisplay_mode display_mode) => this.SetOption("display_mode", display_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set display mode (from 0 to 2) (default stack)
+        /// </summary>
+        public HistogramFilterGen display_mode(int display_mode) => this.SetOptionRange("display_mode", display_mode, 0, 2);
+        /// <summary>
         ///  set levels mode (from 0 to 1) (default linear)
         /// </summary>
         public HistogramFilterGen levels_mode(HistogramFilterGenLevels_mode levels_mode) => this.SetOption("levels_mode", levels_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         ///  set levels mode (from 0 to 1) (default linear)
         /// </summary>
+        public HistogramFilterGen levels_mode(int levels_mode) => this.SetOptionRange("levels_mode", levels_mode, 0, 1);
+        /// <summary>
+        ///  set levels mode (from 0 to 1) (default linear)
+        /// </summary>
         public HistogramFilterGen m(HistogramFilterGenM m) => this.SetOption("m", m.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set levels mode (from 0 to 1) (default linear)
+        /// </summary>
+        public HistogramFilterGen m(int m) => this.SetOptionRange("m", m, 0, 1);
         /// <summary>
         ///  set color components to display (from 1 to 15) (default 7)
         /// </summary>
@@ -49,7 +61,15 @@
         /// <summary>
         ///  set colors mode (from 0 to 9) (default whiteonblack)
         /// </summary>
+        public HistogramFilterGen colors_mode(int colors_mode) => this.SetOptionRange("colors_mode", colors_mode, 0, 9);
+        /// <summary>
+        ///  set colors mode (from 0 to 9) (default whiteonblack)
+        /// </summary>
         public HistogramFilterGen l(HistogramFilterGenL l) => this.SetOption("l", l.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set colors mode (from 0 to 9) (default whiteonblack)
+        /// </summary>
+        public HistogramFilterGen l(int l) => this.SetOptionRange("l", l, 0, 9);
     }
 
     /// <summary>

@@ -27,6 +27,10 @@
         /// </summary>
         public HeadphoneFilterGen type(HeadphoneFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set processing (from 0 to 1) (default freq)
+        /// </summary>
+        public HeadphoneFilterGen type(int type) => this.SetOptionRange("type", type, 0, 1);
+        /// <summary>
         ///  set frame size (from 1024 to 96000) (default 1024)
         /// </summary>
         public HeadphoneFilterGen size(int size) => this.SetOptionRange("size", size, 1024, 96000);
@@ -34,6 +38,10 @@
         ///  set hrir format (from 0 to 1) (default stereo)
         /// </summary>
         public HeadphoneFilterGen hrir(HeadphoneFilterGenHrir hrir) => this.SetOption("hrir", hrir.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set hrir format (from 0 to 1) (default stereo)
+        /// </summary>
+        public HeadphoneFilterGen hrir(int hrir) => this.SetOptionRange("hrir", hrir, 0, 1);
     }
 
     /// <summary>

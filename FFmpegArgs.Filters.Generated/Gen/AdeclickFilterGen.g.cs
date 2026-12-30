@@ -34,6 +34,10 @@
         ///  set overlap method (from 0 to 1) (default add)
         /// </summary>
         public AdeclickFilterGen method(AdeclickFilterGenMethod method) => this.SetOption("method", method.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set overlap method (from 0 to 1) (default add)
+        /// </summary>
+        public AdeclickFilterGen method(int method) => this.SetOptionRange("method", method, 0, 1);
     }
 
     /// <summary>

@@ -21,15 +21,15 @@
         /// <summary>
         ///  set number of samples for cross fade duration (from 1 to 2.14748e+08) (default 44100)
         /// </summary>
-        public AcrossfadeFilterGen nb_samples(long nb_samples) => this.SetOptionRange("nb_samples", nb_samples, 1, 2.14748e+08);
+        public AcrossfadeFilterGen nb_samples(long nb_samples) => this.SetOptionRange("nb_samples", nb_samples, 1, 214748000);
         /// <summary>
         ///  set number of samples for cross fade duration (from 1 to 2.14748e+08) (default 44100)
         /// </summary>
-        public AcrossfadeFilterGen ns(long ns) => this.SetOptionRange("ns", ns, 1, 2.14748e+08);
+        public AcrossfadeFilterGen ns(long ns) => this.SetOptionRange("ns", ns, 1, 214748000);
         /// <summary>
         ///  set cross fade duration (default 0)
         /// </summary>
-        public AcrossfadeFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public AcrossfadeFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.FromSeconds(60));
         /// <summary>
         ///  overlap 1st stream end with 2nd stream start (default true)
         /// </summary>
@@ -41,7 +41,15 @@
         /// <summary>
         ///  set fade curve type for 1st stream (from -1 to 22) (default tri)
         /// </summary>
+        public AcrossfadeFilterGen curve1(int curve1) => this.SetOptionRange("curve1", curve1, -1, 22);
+        /// <summary>
+        ///  set fade curve type for 1st stream (from -1 to 22) (default tri)
+        /// </summary>
         public AcrossfadeFilterGen c1(AcrossfadeFilterGenC1 c1) => this.SetOption("c1", c1.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set fade curve type for 1st stream (from -1 to 22) (default tri)
+        /// </summary>
+        public AcrossfadeFilterGen c1(int c1) => this.SetOptionRange("c1", c1, -1, 22);
         /// <summary>
         ///  set fade curve type for 2nd stream (from -1 to 22) (default tri)
         /// </summary>
@@ -49,7 +57,15 @@
         /// <summary>
         ///  set fade curve type for 2nd stream (from -1 to 22) (default tri)
         /// </summary>
+        public AcrossfadeFilterGen curve2(int curve2) => this.SetOptionRange("curve2", curve2, -1, 22);
+        /// <summary>
+        ///  set fade curve type for 2nd stream (from -1 to 22) (default tri)
+        /// </summary>
         public AcrossfadeFilterGen c2(AcrossfadeFilterGenC2 c2) => this.SetOption("c2", c2.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set fade curve type for 2nd stream (from -1 to 22) (default tri)
+        /// </summary>
+        public AcrossfadeFilterGen c2(int c2) => this.SetOptionRange("c2", c2, -1, 22);
     }
 
     /// <summary>

@@ -18,6 +18,10 @@
         ///  set type (from 0 to 3) (default dc)
         /// </summary>
         public AdenormFilterGen type(AdenormFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set type (from 0 to 3) (default dc)
+        /// </summary>
+        public AdenormFilterGen type(int type) => this.SetOptionRange("type", type, 0, 3);
     }
 
     /// <summary>

@@ -15,13 +15,21 @@
         /// </summary>
         public CiescopeFilterGen system(CiescopeFilterGenSystem system) => this.SetOption("system", system.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set color system (from 0 to 9) (default hdtv)
+        /// </summary>
+        public CiescopeFilterGen system(int system) => this.SetOptionRange("system", system, 0, 9);
+        /// <summary>
         ///  set cie system (from 0 to 2) (default xyy)
         /// </summary>
         public CiescopeFilterGen cie(CiescopeFilterGenCie cie) => this.SetOption("cie", cie.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set cie system (from 0 to 2) (default xyy)
+        /// </summary>
+        public CiescopeFilterGen cie(int cie) => this.SetOptionRange("cie", cie, 0, 2);
+        /// <summary>
         ///  set what gamuts to draw (default 0)
         /// </summary>
-        public CiescopeFilterGen gamuts(CiescopeFilterGenGamuts gamuts) => this.SetOption("gamuts", gamuts.GetEnumAttribute<NameAttribute>().Name);
+        public CiescopeFilterGen gamuts(CiescopeFilterGenGamuts gamuts) => this.SetOption("gamuts", gamuts.ToFlagNames());
         /// <summary>
         ///  set ciescope size (from 256 to 8192) (default 512)
         /// </summary>
@@ -154,78 +162,79 @@
     /// <summary>
     ///  set what gamuts to draw (default 0)
     /// </summary>
+    [Flags]
     public enum CiescopeFilterGenGamuts
     {
         /// <summary>
         /// ntsc                         ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("ntsc")]
-        ntsc,
+        ntsc = 1,
         /// <summary>
         /// 470m                         ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("470m")]
-        _470m,
+        _470m = 2,
         /// <summary>
         /// ebu                          ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("ebu")]
-        ebu,
+        ebu = 4,
         /// <summary>
         /// 470bg                        ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("470bg")]
-        _470bg,
+        _470bg = 8,
         /// <summary>
         /// smpte                        ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("smpte")]
-        smpte,
+        smpte = 16,
         /// <summary>
         /// 240m                         ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("240m")]
-        _240m,
+        _240m = 32,
         /// <summary>
         /// apple                        ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("apple")]
-        apple,
+        apple = 64,
         /// <summary>
         /// widergb                      ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("widergb")]
-        widergb,
+        widergb = 128,
         /// <summary>
         /// cie1931                      ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("cie1931")]
-        cie1931,
+        cie1931 = 256,
         /// <summary>
         /// hdtv                         ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("hdtv")]
-        hdtv,
+        hdtv = 512,
         /// <summary>
         /// rec709                       ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("rec709")]
-        rec709,
+        rec709 = 1024,
         /// <summary>
         /// uhdtv                        ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("uhdtv")]
-        uhdtv,
+        uhdtv = 2048,
         /// <summary>
         /// rec2020                      ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("rec2020")]
-        rec2020,
+        rec2020 = 4096,
         /// <summary>
         /// dcip3                        ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("dcip3")]
-        dcip3
+        dcip3 = 8192
     }
 
     public static partial class FilterGeneratedExtensions

@@ -15,6 +15,10 @@
         /// </summary>
         public PaletteuseFilterGen dither(PaletteuseFilterGenDither dither) => this.SetOption("dither", dither.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select dithering mode (from 0 to 8) (default sierra2_4a)
+        /// </summary>
+        public PaletteuseFilterGen dither(int dither) => this.SetOptionRange("dither", dither, 0, 8);
+        /// <summary>
         ///  set scale for bayer dithering (from 0 to 5) (default 2)
         /// </summary>
         public PaletteuseFilterGen bayer_scale(int bayer_scale) => this.SetOptionRange("bayer_scale", bayer_scale, 0, 5);
@@ -22,6 +26,10 @@
         ///  set frame difference mode (from 0 to 1) (default 0)
         /// </summary>
         public PaletteuseFilterGen diff_mode(PaletteuseFilterGenDiff_mode diff_mode) => this.SetOption("diff_mode", diff_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set frame difference mode (from 0 to 1) (default 0)
+        /// </summary>
+        public PaletteuseFilterGen diff_mode(int diff_mode) => this.SetOptionRange("diff_mode", diff_mode, 0, 1);
         /// <summary>
         ///  take new palette for each output frame (default false)
         /// </summary>

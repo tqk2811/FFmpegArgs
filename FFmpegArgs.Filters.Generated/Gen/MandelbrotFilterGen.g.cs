@@ -63,9 +63,17 @@
         /// </summary>
         public MandelbrotFilterGen outer(MandelbrotFilterGenOuter outer) => this.SetOption("outer", outer.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set outer coloring mode (from 0 to INT_MAX) (default normalized_iteration_count)
+        /// </summary>
+        public MandelbrotFilterGen outer(int outer) => this.SetOptionRange("outer", outer, 0, INT_MAX);
+        /// <summary>
         ///  set inner coloring mode (from 0 to INT_MAX) (default mincol)
         /// </summary>
         public MandelbrotFilterGen inner(MandelbrotFilterGenInner inner) => this.SetOption("inner", inner.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set inner coloring mode (from 0 to INT_MAX) (default mincol)
+        /// </summary>
+        public MandelbrotFilterGen inner(int inner) => this.SetOptionRange("inner", inner, 0, INT_MAX);
     }
 
     /// <summary>

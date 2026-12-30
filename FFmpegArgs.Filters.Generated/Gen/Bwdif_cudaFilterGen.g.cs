@@ -15,13 +15,25 @@
         /// </summary>
         public Bwdif_cudaFilterGen mode(Bwdif_cudaFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the interlacing mode (from 0 to 3) (default send_frame)
+        /// </summary>
+        public Bwdif_cudaFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 3);
+        /// <summary>
         ///  specify the assumed picture field parity (from -1 to 1) (default auto)
         /// </summary>
         public Bwdif_cudaFilterGen parity(Bwdif_cudaFilterGenParity parity) => this.SetOption("parity", parity.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the assumed picture field parity (from -1 to 1) (default auto)
+        /// </summary>
+        public Bwdif_cudaFilterGen parity(int parity) => this.SetOptionRange("parity", parity, -1, 1);
+        /// <summary>
         ///  specify which frames to deinterlace (from 0 to 1) (default all)
         /// </summary>
         public Bwdif_cudaFilterGen deint(Bwdif_cudaFilterGenDeint deint) => this.SetOption("deint", deint.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify which frames to deinterlace (from 0 to 1) (default all)
+        /// </summary>
+        public Bwdif_cudaFilterGen deint(int deint) => this.SetOptionRange("deint", deint, 0, 1);
     }
 
     /// <summary>

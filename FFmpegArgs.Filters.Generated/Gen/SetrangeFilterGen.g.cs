@@ -14,6 +14,10 @@
         ///  select color range (from -1 to 2) (default auto)
         /// </summary>
         public SetrangeFilterGen range(SetrangeFilterGenRange range) => this.SetOption("range", range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select color range (from -1 to 2) (default auto)
+        /// </summary>
+        public SetrangeFilterGen range(int range) => this.SetOptionRange("range", range, -1, 2);
     }
 
     /// <summary>

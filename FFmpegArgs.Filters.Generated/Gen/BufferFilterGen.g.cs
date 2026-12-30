@@ -47,13 +47,25 @@
         /// </summary>
         public BufferFilterGen colorspace(BufferFilterGenColorspace colorspace) => this.SetOption("colorspace", colorspace.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select colorspace (from 0 to 17) (default unknown)
+        /// </summary>
+        public BufferFilterGen colorspace(int colorspace) => this.SetOptionRange("colorspace", colorspace, 0, 17);
+        /// <summary>
         ///  select color range (from 0 to 2) (default unspecified)
         /// </summary>
         public BufferFilterGen range(BufferFilterGenRange range) => this.SetOption("range", range.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select color range (from 0 to 2) (default unspecified)
+        /// </summary>
+        public BufferFilterGen range(int range) => this.SetOptionRange("range", range, 0, 2);
+        /// <summary>
         ///  select alpha mode (from 0 to 2) (default unspecified)
         /// </summary>
         public BufferFilterGen alpha_mode(BufferFilterGenAlpha_mode alpha_mode) => this.SetOption("alpha_mode", alpha_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select alpha mode (from 0 to 2) (default unspecified)
+        /// </summary>
+        public BufferFilterGen alpha_mode(int alpha_mode) => this.SetOptionRange("alpha_mode", alpha_mode, 0, 2);
     }
 
     /// <summary>

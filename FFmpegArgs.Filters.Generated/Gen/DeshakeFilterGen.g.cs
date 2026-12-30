@@ -39,6 +39,10 @@
         /// </summary>
         public DeshakeFilterGen edge(DeshakeFilterGenEdge edge) => this.SetOption("edge", edge.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set edge mode (from 0 to 3) (default mirror)
+        /// </summary>
+        public DeshakeFilterGen edge(int edge) => this.SetOptionRange("edge", edge, 0, 3);
+        /// <summary>
         ///  set motion search blocksize (from 4 to 128) (default 8)
         /// </summary>
         public DeshakeFilterGen blocksize(int blocksize) => this.SetOptionRange("blocksize", blocksize, 4, 128);
@@ -50,6 +54,10 @@
         ///  set search strategy (from 0 to 1) (default exhaustive)
         /// </summary>
         public DeshakeFilterGen search(DeshakeFilterGenSearch search) => this.SetOption("search", search.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set search strategy (from 0 to 1) (default exhaustive)
+        /// </summary>
+        public DeshakeFilterGen search(int search) => this.SetOptionRange("search", search, 0, 1);
         /// <summary>
         ///  set motion search detailed log file name
         /// </summary>

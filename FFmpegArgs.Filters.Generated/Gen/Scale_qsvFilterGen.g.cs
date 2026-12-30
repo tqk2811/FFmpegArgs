@@ -26,6 +26,10 @@
         ///  scaling &amp; format conversion mode (mode compute(3), vd(4) and ve(5) are only available on some platforms) (from 0 to 5) (default 0)
         /// </summary>
         public Scale_qsvFilterGen mode(Scale_qsvFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  scaling &amp; format conversion mode (mode compute(3), vd(4) and ve(5) are only available on some platforms) (from 0 to 5) (default 0)
+        /// </summary>
+        public Scale_qsvFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 5);
     }
 
     /// <summary>

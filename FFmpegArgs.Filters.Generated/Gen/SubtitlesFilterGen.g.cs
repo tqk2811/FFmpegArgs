@@ -50,6 +50,10 @@
         ///  set shaping engine (from -1 to 1) (default auto)
         /// </summary>
         public SubtitlesFilterGen shaping(SubtitlesFilterGenShaping shaping) => this.SetOption("shaping", shaping.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set shaping engine (from -1 to 1) (default auto)
+        /// </summary>
+        public SubtitlesFilterGen shaping(int shaping) => this.SetOptionRange("shaping", shaping, -1, 1);
     }
 
     /// <summary>

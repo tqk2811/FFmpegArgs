@@ -13,19 +13,19 @@
         /// <summary>
         ///  set 1st plane threshold (from 3e-05 to 0.5) (default 0.02)
         /// </summary>
-        public DebandFilterGen _1thr(float _1thr) => this.SetOptionRange("1thr", _1thr, 3e-05, 0.5);
+        public DebandFilterGen _1thr(float _1thr) => this.SetOptionRange("1thr", _1thr, 3e-05f, 0.5f);
         /// <summary>
         ///  set 2nd plane threshold (from 3e-05 to 0.5) (default 0.02)
         /// </summary>
-        public DebandFilterGen _2thr(float _2thr) => this.SetOptionRange("2thr", _2thr, 3e-05, 0.5);
+        public DebandFilterGen _2thr(float _2thr) => this.SetOptionRange("2thr", _2thr, 3e-05f, 0.5f);
         /// <summary>
         ///  set 3rd plane threshold (from 3e-05 to 0.5) (default 0.02)
         /// </summary>
-        public DebandFilterGen _3thr(float _3thr) => this.SetOptionRange("3thr", _3thr, 3e-05, 0.5);
+        public DebandFilterGen _3thr(float _3thr) => this.SetOptionRange("3thr", _3thr, 3e-05f, 0.5f);
         /// <summary>
         ///  set 4th plane threshold (from 3e-05 to 0.5) (default 0.02)
         /// </summary>
-        public DebandFilterGen _4thr(float _4thr) => this.SetOptionRange("4thr", _4thr, 3e-05, 0.5);
+        public DebandFilterGen _4thr(float _4thr) => this.SetOptionRange("4thr", _4thr, 3e-05f, 0.5f);
         /// <summary>
         ///  set range (from INT_MIN to INT_MAX) (default 16)
         /// </summary>
@@ -33,7 +33,7 @@
         /// <summary>
         ///  set direction (from -6.28319 to 6.28319) (default 6.28319)
         /// </summary>
-        public DebandFilterGen direction(float direction) => this.SetOptionRange("direction", direction, -6.28319, 6.28319);
+        public DebandFilterGen direction(float direction) => this.SetOptionRange("direction", direction, -6.28319f, 6.28319f);
         /// <summary>
         ///  set blur (default true)
         /// </summary>

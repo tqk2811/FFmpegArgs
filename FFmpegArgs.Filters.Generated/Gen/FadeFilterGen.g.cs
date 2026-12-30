@@ -15,6 +15,10 @@
         /// </summary>
         public FadeFilterGen type(FadeFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the fade direction (from 0 to 1) (default in)
+        /// </summary>
+        public FadeFilterGen type(int type) => this.SetOptionRange("type", type, 0, 1);
+        /// <summary>
         ///  Number of the first frame to which to apply the effect. (from 0 to INT_MAX) (default 0)
         /// </summary>
         public FadeFilterGen start_frame(int start_frame) => this.SetOptionRange("start_frame", start_frame, 0, INT_MAX);

@@ -79,6 +79,10 @@
         /// </summary>
         public ColorchannelmixerFilterGen pc(ColorchannelmixerFilterGenPc pc) => this.SetOption("pc", pc.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the preserve color mode (from 0 to 6) (default none)
+        /// </summary>
+        public ColorchannelmixerFilterGen pc(int pc) => this.SetOptionRange("pc", pc, 0, 6);
+        /// <summary>
         ///  set the preserve color amount (from 0 to 1) (default 0)
         /// </summary>
         public ColorchannelmixerFilterGen pa(double pa) => this.SetOptionRange("pa", pa, 0, 1);

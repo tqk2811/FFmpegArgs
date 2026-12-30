@@ -19,10 +19,6 @@
         /// </summary>
         public SetdarFilterGen ratio(String ratio) => this.SetOption("ratio", ratio.ToString());
         /// <summary>
-        ///  set display aspect ratio (default &quot;0&quot;)
-        /// </summary>
-        public SetdarFilterGen r(String r) => this.SetOption("r", r.ToString());
-        /// <summary>
         ///  set max value for nominator or denominator in the ratio (from 1 to INT_MAX) (default 100)
         /// </summary>
         public SetdarFilterGen max(int max) => this.SetOptionRange("max", max, 1, INT_MAX);

@@ -47,13 +47,25 @@
         /// </summary>
         public PerspectiveFilterGen interpolation(PerspectiveFilterGenInterpolation interpolation) => this.SetOption("interpolation", interpolation.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set interpolation (from 0 to 1) (default linear)
+        /// </summary>
+        public PerspectiveFilterGen interpolation(int interpolation) => this.SetOptionRange("interpolation", interpolation, 0, 1);
+        /// <summary>
         ///  specify the sense of the coordinates (from 0 to 1) (default source)
         /// </summary>
         public PerspectiveFilterGen sense(PerspectiveFilterGenSense sense) => this.SetOption("sense", sense.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the sense of the coordinates (from 0 to 1) (default source)
+        /// </summary>
+        public PerspectiveFilterGen sense(int sense) => this.SetOptionRange("sense", sense, 0, 1);
+        /// <summary>
         ///  specify when to evaluate expressions (from 0 to 1) (default init)
         /// </summary>
         public PerspectiveFilterGen eval(PerspectiveFilterGenEval eval) => this.SetOption("eval", eval.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify when to evaluate expressions (from 0 to 1) (default init)
+        /// </summary>
+        public PerspectiveFilterGen eval(int eval) => this.SetOptionRange("eval", eval, 0, 1);
     }
 
     /// <summary>

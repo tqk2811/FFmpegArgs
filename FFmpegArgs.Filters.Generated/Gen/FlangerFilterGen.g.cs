@@ -35,6 +35,10 @@
         /// </summary>
         public FlangerFilterGen shape(FlangerFilterGenShape shape) => this.SetOption("shape", shape.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  swept wave shape (from 0 to 1) (default sinusoidal)
+        /// </summary>
+        public FlangerFilterGen shape(int shape) => this.SetOptionRange("shape", shape, 0, 1);
+        /// <summary>
         ///  swept wave percentage phase-shift for multi-channel (from 0 to 100) (default 25)
         /// </summary>
         public FlangerFilterGen phase(double phase) => this.SetOptionRange("phase", phase, 0, 100);
@@ -42,6 +46,10 @@
         ///  delay-line interpolation (from 0 to 1) (default linear)
         /// </summary>
         public FlangerFilterGen interp(FlangerFilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  delay-line interpolation (from 0 to 1) (default linear)
+        /// </summary>
+        public FlangerFilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 1);
     }
 
     /// <summary>

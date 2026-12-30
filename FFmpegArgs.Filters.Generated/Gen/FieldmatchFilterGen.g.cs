@@ -15,9 +15,17 @@
         /// </summary>
         public FieldmatchFilterGen order(FieldmatchFilterGenOrder order) => this.SetOption("order", order.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the assumed field order (from -1 to 1) (default auto)
+        /// </summary>
+        public FieldmatchFilterGen order(int order) => this.SetOptionRange("order", order, -1, 1);
+        /// <summary>
         ///  set the matching mode or strategy to use (from 0 to 5) (default pc_n)
         /// </summary>
         public FieldmatchFilterGen mode(FieldmatchFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the matching mode or strategy to use (from 0 to 5) (default pc_n)
+        /// </summary>
+        public FieldmatchFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 5);
         /// <summary>
         ///  mark main input as a pre-processed input and activate clean source input stream (default false)
         /// </summary>
@@ -26,6 +34,10 @@
         ///  set the field to match from (from -1 to 1) (default auto)
         /// </summary>
         public FieldmatchFilterGen field(FieldmatchFilterGenField field) => this.SetOption("field", field.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the field to match from (from -1 to 1) (default auto)
+        /// </summary>
+        public FieldmatchFilterGen field(int field) => this.SetOptionRange("field", field, -1, 1);
         /// <summary>
         ///  set whether or not chroma is included during the match comparisons (default true)
         /// </summary>
@@ -47,9 +59,17 @@
         /// </summary>
         public FieldmatchFilterGen combmatch(FieldmatchFilterGenCombmatch combmatch) => this.SetOption("combmatch", combmatch.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set combmatching mode (from 0 to 2) (default sc)
+        /// </summary>
+        public FieldmatchFilterGen combmatch(int combmatch) => this.SetOptionRange("combmatch", combmatch, 0, 2);
+        /// <summary>
         ///  enable comb debug (from 0 to 2) (default none)
         /// </summary>
         public FieldmatchFilterGen combdbg(FieldmatchFilterGenCombdbg combdbg) => this.SetOption("combdbg", combdbg.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  enable comb debug (from 0 to 2) (default none)
+        /// </summary>
+        public FieldmatchFilterGen combdbg(int combdbg) => this.SetOptionRange("combdbg", combdbg, 0, 2);
         /// <summary>
         ///  set the area combing threshold used for combed frame detection (from -1 to 255) (default 9)
         /// </summary>

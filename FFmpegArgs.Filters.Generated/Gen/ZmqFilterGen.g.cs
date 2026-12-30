@@ -11,9 +11,9 @@
         }
 
         /// <summary>
-        ///  Maximum send/read packet size (from -1 to INT_MAX) (default 131072)
+        ///  set bind address (default &quot;tcp://*:5555&quot;)
         /// </summary>
-        public ZmqFilterGen pkt_size(int pkt_size) => this.SetOptionRange("pkt_size", pkt_size, -1, INT_MAX);
+        public ZmqFilterGen bind_address(String bind_address) => this.SetOption("bind_address", bind_address.ToString());
     }
 
     public static partial class FilterGeneratedExtensions

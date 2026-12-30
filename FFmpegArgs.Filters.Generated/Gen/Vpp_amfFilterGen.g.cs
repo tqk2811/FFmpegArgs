@@ -27,37 +27,73 @@
         /// </summary>
         public Vpp_amfFilterGen scale_type(Vpp_amfFilterGenScale_type scale_type) => this.SetOption("scale_type", scale_type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Scale type (from 0 to 1) (default bilinear)
+        /// </summary>
+        public Vpp_amfFilterGen scale_type(int scale_type) => this.SetOptionRange("scale_type", scale_type, 0, 1);
+        /// <summary>
         ///  Color profile (from -1 to 8) (default -1)
         /// </summary>
         public Vpp_amfFilterGen color_profile(Vpp_amfFilterGenColor_profile color_profile) => this.SetOption("color_profile", color_profile.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Color profile (from -1 to 8) (default -1)
+        /// </summary>
+        public Vpp_amfFilterGen color_profile(int color_profile) => this.SetOptionRange("color_profile", color_profile, -1, 8);
         /// <summary>
         ///  Input color range (from 0 to 2) (default 0)
         /// </summary>
         public Vpp_amfFilterGen in_color_range(Vpp_amfFilterGenIn_color_range in_color_range) => this.SetOption("in_color_range", in_color_range.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Input color range (from 0 to 2) (default 0)
+        /// </summary>
+        public Vpp_amfFilterGen in_color_range(int in_color_range) => this.SetOptionRange("in_color_range", in_color_range, 0, 2);
+        /// <summary>
         ///  Output color range (from 0 to 2) (default 0)
         /// </summary>
         public Vpp_amfFilterGen out_color_range(Vpp_amfFilterGenOut_color_range out_color_range) => this.SetOption("out_color_range", out_color_range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output color range (from 0 to 2) (default 0)
+        /// </summary>
+        public Vpp_amfFilterGen out_color_range(int out_color_range) => this.SetOptionRange("out_color_range", out_color_range, 0, 2);
         /// <summary>
         ///  Input color primaries (from 0 to 22) (default 0)
         /// </summary>
         public Vpp_amfFilterGen in_primaries(Vpp_amfFilterGenIn_primaries in_primaries) => this.SetOption("in_primaries", in_primaries.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Input color primaries (from 0 to 22) (default 0)
+        /// </summary>
+        public Vpp_amfFilterGen in_primaries(int in_primaries) => this.SetOptionRange("in_primaries", in_primaries, 0, 22);
+        /// <summary>
         ///  Output color primaries (from 0 to 22) (default 0)
         /// </summary>
         public Vpp_amfFilterGen out_primaries(Vpp_amfFilterGenOut_primaries out_primaries) => this.SetOption("out_primaries", out_primaries.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output color primaries (from 0 to 22) (default 0)
+        /// </summary>
+        public Vpp_amfFilterGen out_primaries(int out_primaries) => this.SetOptionRange("out_primaries", out_primaries, 0, 22);
         /// <summary>
         ///  Input transfer characteristics (from 0 to 18) (default 0)
         /// </summary>
         public Vpp_amfFilterGen in_trc(Vpp_amfFilterGenIn_trc in_trc) => this.SetOption("in_trc", in_trc.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Input transfer characteristics (from 0 to 18) (default 0)
+        /// </summary>
+        public Vpp_amfFilterGen in_trc(int in_trc) => this.SetOptionRange("in_trc", in_trc, 0, 18);
+        /// <summary>
         ///  Output transfer characteristics (from 0 to 18) (default 0)
         /// </summary>
         public Vpp_amfFilterGen out_trc(Vpp_amfFilterGenOut_trc out_trc) => this.SetOption("out_trc", out_trc.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Output transfer characteristics (from 0 to 18) (default 0)
+        /// </summary>
+        public Vpp_amfFilterGen out_trc(int out_trc) => this.SetOptionRange("out_trc", out_trc, 0, 18);
+        /// <summary>
         ///  decrease or increase w/h if necessary to keep the original AR (from 0 to 2) (default disable)
         /// </summary>
         public Vpp_amfFilterGen force_original_aspect_ratio(Vpp_amfFilterGenForce_original_aspect_ratio force_original_aspect_ratio) => this.SetOption("force_original_aspect_ratio", force_original_aspect_ratio.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  decrease or increase w/h if necessary to keep the original AR (from 0 to 2) (default disable)
+        /// </summary>
+        public Vpp_amfFilterGen force_original_aspect_ratio(int force_original_aspect_ratio) => this.SetOptionRange("force_original_aspect_ratio", force_original_aspect_ratio, 0, 2);
         /// <summary>
         ///  enforce that the output resolution is divisible by a defined integer when force_original_aspect_ratio is used (from 1 to 256) (default 1)
         /// </summary>

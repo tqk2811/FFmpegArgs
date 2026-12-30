@@ -53,8 +53,8 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Ngày ghi: 2026-11-30
 
 ### [Vừa] TimeSpan từ 1 ngày trở lên format thành "d.hh:mm:ss" mà ffmpeg không parse được, và range cấm giá trị âm
-- Vấn đề: `SetOptionRange(TimeSpan)` -> `SetOption(object)` -> `TimeSpan.ToString(null, Invariant)` ("c") cho ra `1.02:00:00` khi từ 24h trở lên; ffmpeg (`av_parse_time`) cần `HH:MM:SS` (giờ được > 24) hoặc số giây. Range cho phép tới `TimeSpan.MaxValue`. Ở filter sinh tự động, option `<duration>` còn bị cứng range `TimeSpan.Zero..TimeSpan.MaxValue`, bỏ qua range thật và chặn duration âm hợp lệ (vd default -0.000001, trim start/end timestamp âm).
-- Vị trí: `FFmpegArgs.Cores/BaseOption.cs:136-138` và `FFmpegArgs.Cores/BaseOption.cs:299-314` (dùng bởi `-t`, `-ss`, `-to`, `-itsoffset`... ở `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`); bộ sinh `Autogens/Filter/FilterFunctionGen.cs:93-109`, 53 chỗ dùng, vd `FFmpegArgs.Filters.Generated/Gen/TrimFilterGen.g.cs:16`.
+- Vấn đề: `SetOptionRange(TimeSpan)` -> `SetOption(object)` -> `TimeSpan.ToString(null, Invariant)` ("c") cho ra `1.02:00:00` khi từ 24h trở lên; ffmpeg (`av_parse_time`) cần `HH:MM:SS` (giờ được > 24) hoặc số giây. Range cho phép tới `TimeSpan.MaxValue`.
+- Vị trí: `FFmpegArgs.Cores/BaseOption.cs:136-138` và `FFmpegArgs.Cores/BaseOption.cs:299-314` (dùng bởi `-t`, `-ss`, `-to`, `-itsoffset`... ở `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`).
 - Vì sao: `-t`/`-ss` và duration filter dài hơn 1 ngày sinh lệnh ffmpeg lỗi; không đặt được giá trị âm. Sửa: format TimeSpan riêng `TotalSeconds.ToString("0.######", Invariant)` hoặc `{(int)TotalHours}:mm:ss.ffffff`, bỏ chặn âm.
 - Ngày ghi: 2026-11-30
 
@@ -105,13 +105,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vấn đề: doc ghi "(from 0 to 1024)", còn code gọi `SetOptionRange("channel", channel, 0, 1)`, nên mọi kênh lớn hơn 1 bị ném exception.
 - Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/AiirFilter.cs:160`
 - Vì sao: không chọn được kênh IR thứ 3 trở đi. Sửa: đổi max thành 1024.
-- Ngày ghi: 2026-11-30
-
-### [Vừa] Option kiểu `<flags>` không ghép được nhiều cờ, và ghép bằng `|` gây NullReferenceException
-
-- Vấn đề: `<flags>` được sinh thành enum thường (không `[Flags]`, giá trị ngầm 0,1,2,... vì dòng con của flags không có cột số), method nhận đúng một giá trị và render `GetEnumAttribute<NameAttribute>().Name`. Ghép `A | B` cho ra giá trị không có member, `GetEnumAttribute` trả null nên NRE; ffmpeg cần dạng `a+b`.
-- Vị trí: `Autogens/Filter/FilterFunctionGen.cs:275-287`, `Autogens/Filter/FilterFunctionGen.cs:387-390`; mẫu `FFmpegArgs.Filters.Generated/Gen/DrawtextFilterGen.g.cs:160` (`ft_load_flags`).
-- Vì sao: không đặt được tổ hợp cờ (vd ft_load_flags, flags của nhiều filter). Sửa: sinh `[Flags]` với giá trị lũy thừa 2 và render bằng cách nối tên các bit đã bật bằng `+`, hoặc nhận `params TEnum[]`.
 - Ngày ghi: 2026-11-30
 
 ### [Vừa] Hằng `DBL_MIN` định nghĩa sai (= double.MinValue) nên range check bị nới
@@ -178,34 +171,6 @@ Ghi chú đã kiểm, không phải lỗi: định dạng số qua `SetOption(ob
 - Vì sao: thêm test đơn giản cho từng setter (gọi setter rồi assert chuỗi `name=value` sinh ra), hoặc test reflection so tên method với key option.
 - Ngày ghi: 2026-11-30
 
-### [Thấp] `<int>` có hằng con bị ép sang enum, mất khả năng truyền số
-
-- Vấn đề: hễ `<int>` có dòng con là sinh enum và method chỉ nhận enum; với option mà hằng chỉ là giá trị đặc biệt (vd `-1 auto`) thì không truyền được số khác trong range. Range `from..to` cũng bị bỏ.
-- Vị trí: `Autogens/Filter/FilterFunctionGen.cs:257-273`; mẫu `FFmpegArgs.Filters.Generated/Gen/AcrossfadeFilterGen.g.cs` (`c1`/`c2`, range -1..22).
-- Vì sao: thiếu tính năng; sửa bằng cách sinh thêm overload `int` dùng `SetOptionRange`.
-- Ngày ghi: 2026-11-30
-
-### [Thấp] Lọc alias chỉ xét nhóm đúng 2 phần tử; key trùng sau `FixNameRule` bị ghi đè im lặng
-
-- Vấn đề: `GroupBy(Description).Where(Count()==2)` bỏ sót alias nhóm 3+; còn có thể xoá nhầm 2 option khác nhau trùng mô tả nếu tên này là tiền tố tên kia. Trong `GenEnum`, `pairs[fieldName.FixNameRule()] = ...` ghi đè member khi hai hằng (vd `a-b` và `a_b`) cùng tên sau chuẩn hoá. `UpperFirst` dùng cho tên enum không qua `FixNameRule` (tên option có `-` sẽ sinh identifier lỗi).
-- Vị trí: `Autogens/Filter/FiltersGen.cs:139-145`, `Autogens/Filter/FilterFunctionGen.cs:362`, `Autogens/Filter/FilterFunctionGen.cs:396`.
-- Vì sao: hiện build qua nhưng dễ vỡ khi cập nhật ffmpeg; nên log cảnh báo khi trùng.
-- Ngày ghi: 2026-11-30
-
-### [Thấp] Generator dễ vỡ khi đọc output ffmpeg
-
-- Vấn đề: `GetDoc` dùng do/while nên `ReadLine()` có thể trả `null` vào danh sách (FormatsGen/CodecGen nhận null); không redirect/không đọc stderr, không `WaitForExit`, không kiểm exit code; `Skip(12)` header cố định; regex `[0-9A-z<>-]` (A-z gồm cả `[\]^_\``); `Min/Max` null (option số không có "from..to") làm `IdentifierName(null)` ném lỗi; file `.g.cs` cũ không bị xoá (đoạn xoá bị comment) nên filter đã bỏ khỏi ffmpeg vẫn còn; type lạ (`<dictionary>`, `<binary>`, `<uint>`, `<uint64>`) rơi về `string` chỉ với `Console.WriteLine`.
-- Vị trí: `Autogens/Program.cs:25-41`, `Autogens/Codec/CodecGen.cs:27`, `Autogens/Filter/FilterData.cs:21`, `Autogens/Filter/FiltersGen.cs:39-42`, `Autogens/Filter/FilterFunctionGen.cs:342-345`.
-- Vì sao: tái sinh với bản ffmpeg khác có thể ra code thiếu/sai mà không báo lỗi. Sửa: đọc tới `null`, xoá `Gen/*.g.cs` trước khi sinh, ném lỗi khi thiếu range.
-- Ngày ghi: 2026-11-30
-
-### [Thấp] Thiếu test cho FFmpegArgs.Filters.Generated
-
-- Vấn đề: Test và Test.Render có reference tới project Generated nhưng mới có test cho multi-input (`FFmpegArgs.Test/FFmpeg9Test.cs`); các mẫu rủi ro khác (flags, duration, range hằng) không được kiểm.
-- Vị trí: `FFmpegArgs.Test/FFmpegArgs.Test.csproj:35`, `FFmpegArgs.Test.Render/FFmpegArgs.Test.Render.csproj:35`.
-- Vì sao: lỗi generator lọt ra package mà không ai biết. Nên thêm vài test snapshot chuỗi filter cho drawtext flags, trim duration.
-- Ngày ghi: 2026-11-30
-
 ## Đợt rà toàn bộ code 2026-12-29 (master sau khi merge dev2.3)
 
 Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.
@@ -264,15 +229,15 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Sửa: phát tên thay cho số để không phụ thuộc phiên bản.
 - Ngày ghi: 2026-12-29
 
-### [Vừa] Bộ sinh filter đọc `-h full` nên lấy nhầm và bỏ sót
-- Vấn đề: `ZmqFilterGen` lấy option của protocol zmq; 88 filter bị bỏ sót (mục AVOptions dùng tên chung như "erosion/dilation", hoặc filter không có option); output lẫn audio/video (`ebur128`, `aphasemeter`, `aiir`, `anequalizer`, `avsynctest`) bị gán sai kiểu map.
-- Vị trí: `Autogens/Filter/FiltersGen.cs:53-57`, `:87-107`, `:180-212`.
-- Vì sao: Sửa: đọc `-h filter=<name>` cho từng filter.
-- Ngày ghi: 2026-12-29
+### [Thấp] 7 filter sinh tự động không có trong ffmpeg của gói NuGet
+- Vấn đề: `derain`, `dnn_classify`, `dnn_detect`, `dnn_processing`, `pp`, `sr`, `whisper` không có trong `ffmpeg -filters` của gói 9.0.2 nên bộ sinh không sinh lại được; file cũ được giữ nguyên, vẫn theo luật cũ (duration cứng `TimeSpan.Zero..MaxValue`, `<int>` có hằng con chỉ nhận enum).
+- Vị trí: `FFmpegArgs.Filters.Generated/Gen/`, bộ sinh in tên các file này ở cuối `Autogens/Filter/FiltersGen.cs`.
+- Vì sao: Chưa rõ filter nào ffmpeg đã bỏ hẳn (nên xoá hoặc `[Obsolete]`) và filter nào chỉ thiếu vì bản build không kèm thư viện (nên sinh từ bản build khác).
+- Ngày ghi: 2026-12-30
 
 ### [Thấp] Range và enum cũ hơn ffmpeg 8.0.1
-- Vấn đề: Nhiều range rộng hoặc hẹp hơn, enum thiếu giá trị mới (Xfade, Afade, Transform, PixFmt, ChannelLayout, NVENC/AMF); class sinh tự động thiếu option framesync; H264_nvenc RateControl dùng hằng deprecated.
-- Vị trí: Chủ yếu ở `FFmpegArgs.Filters.VideoFilters/Filters/`, `FFmpegArgs.Filters.AudioFilters/Filters/`, `FFmpegArgs.Codec/Encoders/Images/`, `FFmpegArgs.Filters.Generated/Gen/`.
+- Vấn đề: Nhiều range rộng hoặc hẹp hơn, enum thiếu giá trị mới (Xfade, Afade, Transform, PixFmt, ChannelLayout, NVENC/AMF); H264_nvenc RateControl dùng hằng deprecated.
+- Vị trí: Chủ yếu ở `FFmpegArgs.Filters.VideoFilters/Filters/`, `FFmpegArgs.Filters.AudioFilters/Filters/`, `FFmpegArgs.Codec/Encoders/Images/`.
 - Vì sao: Giá trị hợp lệ bị chặn, hoặc giá trị sai chỉ bị ffmpeg báo. Nên đối chiếu bằng script với `ffmpeg -h` và đưa thành test.
 - Ngày ghi: 2026-12-29
 

@@ -14,6 +14,10 @@
         ///  set deinterlace mode (from 1 to 2) (default advanced)
         /// </summary>
         public Deinterlace_qsvFilterGen mode(Deinterlace_qsvFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set deinterlace mode (from 1 to 2) (default advanced)
+        /// </summary>
+        public Deinterlace_qsvFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 1, 2);
     }
 
     /// <summary>

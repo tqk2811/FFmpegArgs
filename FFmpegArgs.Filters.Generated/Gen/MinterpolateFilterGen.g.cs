@@ -19,17 +19,33 @@
         /// </summary>
         public MinterpolateFilterGen mi_mode(MinterpolateFilterGenMi_mode mi_mode) => this.SetOption("mi_mode", mi_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  motion interpolation mode (from 0 to 2) (default mci)
+        /// </summary>
+        public MinterpolateFilterGen mi_mode(int mi_mode) => this.SetOptionRange("mi_mode", mi_mode, 0, 2);
+        /// <summary>
         ///  motion compensation mode (from 0 to 1) (default obmc)
         /// </summary>
         public MinterpolateFilterGen mc_mode(MinterpolateFilterGenMc_mode mc_mode) => this.SetOption("mc_mode", mc_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  motion compensation mode (from 0 to 1) (default obmc)
+        /// </summary>
+        public MinterpolateFilterGen mc_mode(int mc_mode) => this.SetOptionRange("mc_mode", mc_mode, 0, 1);
         /// <summary>
         ///  motion estimation mode (from 0 to 1) (default bilat)
         /// </summary>
         public MinterpolateFilterGen me_mode(MinterpolateFilterGenMe_mode me_mode) => this.SetOption("me_mode", me_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  motion estimation mode (from 0 to 1) (default bilat)
+        /// </summary>
+        public MinterpolateFilterGen me_mode(int me_mode) => this.SetOptionRange("me_mode", me_mode, 0, 1);
+        /// <summary>
         ///  motion estimation method (from 1 to 9) (default epzs)
         /// </summary>
         public MinterpolateFilterGen me(MinterpolateFilterGenMe me) => this.SetOption("me", me.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  motion estimation method (from 1 to 9) (default epzs)
+        /// </summary>
+        public MinterpolateFilterGen me(int me) => this.SetOptionRange("me", me, 1, 9);
         /// <summary>
         ///  macroblock size (from 4 to 16) (default 16)
         /// </summary>
@@ -46,6 +62,10 @@
         ///  scene change detection method (from 0 to 1) (default fdiff)
         /// </summary>
         public MinterpolateFilterGen scd(MinterpolateFilterGenScd scd) => this.SetOption("scd", scd.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  scene change detection method (from 0 to 1) (default fdiff)
+        /// </summary>
+        public MinterpolateFilterGen scd(int scd) => this.SetOptionRange("scd", scd, 0, 1);
         /// <summary>
         ///  scene change threshold (from 0 to 100) (default 10)
         /// </summary>

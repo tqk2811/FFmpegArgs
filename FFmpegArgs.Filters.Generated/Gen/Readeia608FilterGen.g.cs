@@ -21,7 +21,7 @@
         /// <summary>
         ///  set ratio of width reserved for sync code detection (from 0.1 to 0.7) (default 0.27)
         /// </summary>
-        public Readeia608FilterGen spw(float spw) => this.SetOptionRange("spw", spw, 0.1, 0.7);
+        public Readeia608FilterGen spw(float spw) => this.SetOptionRange("spw", spw, 0.1f, 0.7f);
         /// <summary>
         ///  check and apply parity bit (default false)
         /// </summary>

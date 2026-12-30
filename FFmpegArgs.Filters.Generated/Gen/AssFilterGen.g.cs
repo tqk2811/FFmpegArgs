@@ -30,6 +30,10 @@
         ///  set shaping engine (from -1 to 1) (default auto)
         /// </summary>
         public AssFilterGen shaping(AssFilterGenShaping shaping) => this.SetOption("shaping", shaping.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set shaping engine (from -1 to 1) (default auto)
+        /// </summary>
+        public AssFilterGen shaping(int shaping) => this.SetOptionRange("shaping", shaping, -1, 1);
     }
 
     /// <summary>

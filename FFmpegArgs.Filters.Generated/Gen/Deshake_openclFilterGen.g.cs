@@ -33,7 +33,7 @@
         /// <summary>
         ///  multiplier for number of frames to buffer for motion data (from 0.1 to 10) (default 2)
         /// </summary>
-        public Deshake_openclFilterGen smooth_window_multiplier(float smooth_window_multiplier) => this.SetOptionRange("smooth_window_multiplier", smooth_window_multiplier, 0.1, 10);
+        public Deshake_openclFilterGen smooth_window_multiplier(float smooth_window_multiplier) => this.SetOptionRange("smooth_window_multiplier", smooth_window_multiplier, 0.1f, 10);
     }
 
     public static partial class FilterGeneratedExtensions

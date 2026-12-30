@@ -14,6 +14,10 @@
         ///  output field order (from 0 to 1) (default tff)
         /// </summary>
         public FieldorderFilterGen order(FieldorderFilterGenOrder order) => this.SetOption("order", order.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  output field order (from 0 to 1) (default tff)
+        /// </summary>
+        public FieldorderFilterGen order(int order) => this.SetOptionRange("order", order, 0, 1);
     }
 
     /// <summary>

@@ -17,7 +17,7 @@
         /// <summary>
         ///  set minimum duration in seconds (default 2)
         /// </summary>
-        public SilencedetectFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public SilencedetectFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.FromSeconds(86400));
         /// <summary>
         ///  check each channel separately (default false)
         /// </summary>

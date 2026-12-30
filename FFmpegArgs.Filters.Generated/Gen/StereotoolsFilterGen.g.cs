@@ -51,6 +51,10 @@
         /// </summary>
         public StereotoolsFilterGen mode(StereotoolsFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set stereo mode (from 0 to 10) (default lr&gt;lr)
+        /// </summary>
+        public StereotoolsFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 10);
+        /// <summary>
         ///  set side level (from 0.015625 to 64) (default 1)
         /// </summary>
         public StereotoolsFilterGen slev(double slev) => this.SetOptionRange("slev", slev, 0.015625, 64);
@@ -87,9 +91,17 @@
         /// </summary>
         public StereotoolsFilterGen bmode_in(StereotoolsFilterGenBmode_in bmode_in) => this.SetOption("bmode_in", bmode_in.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set balance in mode (from 0 to 2) (default balance)
+        /// </summary>
+        public StereotoolsFilterGen bmode_in(int bmode_in) => this.SetOptionRange("bmode_in", bmode_in, 0, 2);
+        /// <summary>
         ///  set balance out mode (from 0 to 2) (default balance)
         /// </summary>
         public StereotoolsFilterGen bmode_out(StereotoolsFilterGenBmode_out bmode_out) => this.SetOption("bmode_out", bmode_out.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set balance out mode (from 0 to 2) (default balance)
+        /// </summary>
+        public StereotoolsFilterGen bmode_out(int bmode_out) => this.SetOptionRange("bmode_out", bmode_out, 0, 2);
     }
 
     /// <summary>

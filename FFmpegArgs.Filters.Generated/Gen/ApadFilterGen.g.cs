@@ -25,11 +25,11 @@
         /// <summary>
         ///  set duration of silence to add (default -0.000001)
         /// </summary>
-        public ApadFilterGen pad_dur(TimeSpan pad_dur) => this.SetOptionRange("pad_dur", pad_dur, TimeSpan.Zero, TimeSpan.MaxValue);
+        public ApadFilterGen pad_dur(TimeSpan pad_dur) => this.SetOptionRange("pad_dur", pad_dur, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
         /// <summary>
         ///  set minimum target duration in the audio stream (default -0.000001)
         /// </summary>
-        public ApadFilterGen whole_dur(TimeSpan whole_dur) => this.SetOptionRange("whole_dur", whole_dur, TimeSpan.Zero, TimeSpan.MaxValue);
+        public ApadFilterGen whole_dur(TimeSpan whole_dur) => this.SetOptionRange("whole_dur", whole_dur, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
     }
 
     public static partial class FilterGeneratedExtensions

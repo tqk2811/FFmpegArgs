@@ -15,17 +15,33 @@
         /// </summary>
         public W3fdifFilterGen filter(W3fdifFilterGenFilter filter) => this.SetOption("filter", filter.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the filter (from 0 to 1) (default complex)
+        /// </summary>
+        public W3fdifFilterGen filter(int filter) => this.SetOptionRange("filter", filter, 0, 1);
+        /// <summary>
         ///  specify the interlacing mode (from 0 to 1) (default field)
         /// </summary>
         public W3fdifFilterGen mode(W3fdifFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify the interlacing mode (from 0 to 1) (default field)
+        /// </summary>
+        public W3fdifFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
         /// <summary>
         ///  specify the assumed picture field parity (from -1 to 1) (default auto)
         /// </summary>
         public W3fdifFilterGen parity(W3fdifFilterGenParity parity) => this.SetOption("parity", parity.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify the assumed picture field parity (from -1 to 1) (default auto)
+        /// </summary>
+        public W3fdifFilterGen parity(int parity) => this.SetOptionRange("parity", parity, -1, 1);
+        /// <summary>
         ///  specify which frames to deinterlace (from 0 to 1) (default all)
         /// </summary>
         public W3fdifFilterGen deint(W3fdifFilterGenDeint deint) => this.SetOption("deint", deint.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify which frames to deinterlace (from 0 to 1) (default all)
+        /// </summary>
+        public W3fdifFilterGen deint(int deint) => this.SetOptionRange("deint", deint, 0, 1);
     }
 
     /// <summary>

@@ -21,7 +21,15 @@
         /// <summary>
         ///  set filter-width type (from 1 to 5) (default q)
         /// </summary>
+        public AllpassFilterGen width_type(int width_type) => this.SetOptionRange("width_type", width_type, 1, 5);
+        /// <summary>
+        ///  set filter-width type (from 1 to 5) (default q)
+        /// </summary>
         public AllpassFilterGen t(AllpassFilterGenT t) => this.SetOption("t", t.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set filter-width type (from 1 to 5) (default q)
+        /// </summary>
+        public AllpassFilterGen t(int t) => this.SetOptionRange("t", t, 1, 5);
         /// <summary>
         ///  set width (from 0 to 99999) (default 0.707)
         /// </summary>
@@ -49,7 +57,15 @@
         /// <summary>
         ///  set transform type (from 0 to 6) (default di)
         /// </summary>
+        public AllpassFilterGen transform(int transform) => this.SetOptionRange("transform", transform, 0, 6);
+        /// <summary>
+        ///  set transform type (from 0 to 6) (default di)
+        /// </summary>
         public AllpassFilterGen a(AllpassFilterGenA a) => this.SetOption("a", a.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set transform type (from 0 to 6) (default di)
+        /// </summary>
+        public AllpassFilterGen a(int a) => this.SetOptionRange("a", a, 0, 6);
         /// <summary>
         ///  set filtering precision (from -1 to 3) (default auto)
         /// </summary>
@@ -57,7 +73,15 @@
         /// <summary>
         ///  set filtering precision (from -1 to 3) (default auto)
         /// </summary>
+        public AllpassFilterGen precision(int precision) => this.SetOptionRange("precision", precision, -1, 3);
+        /// <summary>
+        ///  set filtering precision (from -1 to 3) (default auto)
+        /// </summary>
         public AllpassFilterGen r(AllpassFilterGenR r) => this.SetOption("r", r.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set filtering precision (from -1 to 3) (default auto)
+        /// </summary>
+        public AllpassFilterGen r(int r) => this.SetOptionRange("r", r, -1, 3);
     }
 
     /// <summary>

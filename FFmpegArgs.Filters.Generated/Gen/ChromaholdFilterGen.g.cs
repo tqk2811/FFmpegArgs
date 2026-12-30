@@ -17,7 +17,7 @@
         /// <summary>
         ///  set the chromahold similarity value (from 1e-05 to 1) (default 0.01)
         /// </summary>
-        public ChromaholdFilterGen similarity(float similarity) => this.SetOptionRange("similarity", similarity, 1e-05, 1);
+        public ChromaholdFilterGen similarity(float similarity) => this.SetOptionRange("similarity", similarity, 1e-05f, 1);
         /// <summary>
         ///  set the chromahold blend value (from 0 to 1) (default 0)
         /// </summary>

@@ -18,6 +18,10 @@
         ///  set thresholding mode (from 0 to 2) (default medium)
         /// </summary>
         public Pp7FilterGen mode(Pp7FilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set thresholding mode (from 0 to 2) (default medium)
+        /// </summary>
+        public Pp7FilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 2);
     }
 
     /// <summary>

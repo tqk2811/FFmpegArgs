@@ -46,6 +46,10 @@
         ///  set distance type (from 0 to 1) (default manhattan)
         /// </summary>
         public ChromanrFilterGen distance(ChromanrFilterGenDistance distance) => this.SetOption("distance", distance.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set distance type (from 0 to 1) (default manhattan)
+        /// </summary>
+        public ChromanrFilterGen distance(int distance) => this.SetOptionRange("distance", distance, 0, 1);
     }
 
     /// <summary>

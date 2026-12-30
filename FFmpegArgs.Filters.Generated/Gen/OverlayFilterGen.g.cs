@@ -23,9 +23,17 @@
         /// </summary>
         public OverlayFilterGen eof_action(OverlayFilterGenEof_action eof_action) => this.SetOption("eof_action", eof_action.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Action to take when encountering EOF from secondary input  (from 0 to 2) (default repeat)
+        /// </summary>
+        public OverlayFilterGen eof_action(int eof_action) => this.SetOptionRange("eof_action", eof_action, 0, 2);
+        /// <summary>
         ///  specify when to evaluate expressions (from 0 to 1) (default frame)
         /// </summary>
         public OverlayFilterGen eval(OverlayFilterGenEval eval) => this.SetOption("eval", eval.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify when to evaluate expressions (from 0 to 1) (default frame)
+        /// </summary>
+        public OverlayFilterGen eval(int eval) => this.SetOptionRange("eval", eval, 0, 1);
         /// <summary>
         ///  force termination when the shortest input terminates (default false)
         /// </summary>
@@ -35,6 +43,10 @@
         /// </summary>
         public OverlayFilterGen format(OverlayFilterGenFormat format) => this.SetOption("format", format.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set output format (from 0 to 8) (default yuv420)
+        /// </summary>
+        public OverlayFilterGen format(int format) => this.SetOptionRange("format", format, 0, 8);
+        /// <summary>
         ///  repeat overlay of the last overlay frame (default true)
         /// </summary>
         public OverlayFilterGen repeatlast(bool repeatlast) => this.SetOption("repeatlast", repeatlast.ToFFmpegFlag());
@@ -42,6 +54,18 @@
         ///  alpha format (from 0 to 2) (default auto)
         /// </summary>
         public OverlayFilterGen alpha(OverlayFilterGenAlpha alpha) => this.SetOption("alpha", alpha.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  alpha format (from 0 to 2) (default auto)
+        /// </summary>
+        public OverlayFilterGen alpha(int alpha) => this.SetOptionRange("alpha", alpha, 0, 2);
+        /// <summary>
+        ///  How strictly to sync streams based on secondary input timestamps (from 0 to 1) (default default)
+        /// </summary>
+        public OverlayFilterGen ts_sync_mode(OverlayFilterGenTs_sync_mode ts_sync_mode) => this.SetOption("ts_sync_mode", ts_sync_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  How strictly to sync streams based on secondary input timestamps (from 0 to 1) (default default)
+        /// </summary>
+        public OverlayFilterGen ts_sync_mode(int ts_sync_mode) => this.SetOptionRange("ts_sync_mode", ts_sync_mode, 0, 1);
     }
 
     /// <summary>
@@ -160,6 +184,23 @@
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("premultiplied")]
         premultiplied = 1
+    }
+
+    /// <summary>
+    ///  How strictly to sync streams based on secondary input timestamps (from 0 to 1) (default default)
+    /// </summary>
+    public enum OverlayFilterGenTs_sync_mode
+    {
+        /// <summary>
+        /// default         0            ..FV....... Frame from secondary input with the nearest lower or equal timestamp to the primary input frame
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("default")]
+        _default = 0,
+        /// <summary>
+        /// nearest         1            ..FV....... Frame from secondary input with the absolute nearest timestamp to the primary input frame
+        /// </summary>
+        [FFmpegArgs.Cores.Attributes.NameAttribute("nearest")]
+        nearest = 1
     }
 
     public static partial class FilterGeneratedExtensions

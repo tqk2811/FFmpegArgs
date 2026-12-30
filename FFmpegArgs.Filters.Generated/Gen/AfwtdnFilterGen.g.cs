@@ -23,6 +23,10 @@
         /// </summary>
         public AfwtdnFilterGen wavet(AfwtdnFilterGenWavet wavet) => this.SetOption("wavet", wavet.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set wavelet type (from 0 to 6) (default sym10)
+        /// </summary>
+        public AfwtdnFilterGen wavet(int wavet) => this.SetOptionRange("wavet", wavet, 0, 6);
+        /// <summary>
         ///  set percent of full denoising (from 0 to 100) (default 85)
         /// </summary>
         public AfwtdnFilterGen percent(double percent) => this.SetOptionRange("percent", percent, 0, 100);

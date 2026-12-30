@@ -61,7 +61,7 @@
         /// <summary>
         ///  set text alignment (default 0)
         /// </summary>
-        public DrawtextFilterGen text_align(DrawtextFilterGenText_align text_align) => this.SetOption("text_align", text_align.GetEnumAttribute<NameAttribute>().Name);
+        public DrawtextFilterGen text_align(DrawtextFilterGenText_align text_align) => this.SetOption("text_align", text_align.ToFlagNames());
         /// <summary>
         ///  set x expression (default &quot;0&quot;)
         /// </summary>
@@ -107,9 +107,17 @@
         /// </summary>
         public DrawtextFilterGen expansion(DrawtextFilterGenExpansion expansion) => this.SetOption("expansion", expansion.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the expansion mode (from 0 to 2) (default normal)
+        /// </summary>
+        public DrawtextFilterGen expansion(int expansion) => this.SetOptionRange("expansion", expansion, 0, 2);
+        /// <summary>
         ///  set the y alignment (from 0 to 2) (default text)
         /// </summary>
         public DrawtextFilterGen y_align(DrawtextFilterGenY_align y_align) => this.SetOption("y_align", y_align.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the y alignment (from 0 to 2) (default text)
+        /// </summary>
+        public DrawtextFilterGen y_align(int y_align) => this.SetOptionRange("y_align", y_align, 0, 2);
         /// <summary>
         ///  set initial timecode
         /// </summary>
@@ -122,10 +130,6 @@
         ///  set rate (timecode only) (from 0 to INT_MAX) (default 0/1)
         /// </summary>
         public DrawtextFilterGen timecode_rate(Rational timecode_rate) => this.SetOption("timecode_rate", timecode_rate.Check(0, INT_MAX));
-        /// <summary>
-        ///  set rate (timecode only) (from 0 to INT_MAX) (default 0/1)
-        /// </summary>
-        public DrawtextFilterGen r(Rational r) => this.SetOption("r", r.Check(0, INT_MAX));
         /// <summary>
         ///  set rate (timecode only) (from 0 to INT_MAX) (default 0/1)
         /// </summary>
@@ -157,74 +161,75 @@
         /// <summary>
         ///  set font loading flags for libfreetype (default 0)
         /// </summary>
-        public DrawtextFilterGen ft_load_flags(DrawtextFilterGenFt_load_flags ft_load_flags) => this.SetOption("ft_load_flags", ft_load_flags.GetEnumAttribute<NameAttribute>().Name);
+        public DrawtextFilterGen ft_load_flags(DrawtextFilterGenFt_load_flags ft_load_flags) => this.SetOption("ft_load_flags", ft_load_flags.ToFlagNames());
     }
 
     /// <summary>
     ///  set text alignment (default 0)
     /// </summary>
+    [Flags]
     public enum DrawtextFilterGenText_align
     {
         /// <summary>
         /// left                         ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("left")]
-        left,
+        left = 1,
         /// <summary>
         /// L                            ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("L")]
-        L,
+        L = 2,
         /// <summary>
         /// right                        ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("right")]
-        right,
+        right = 4,
         /// <summary>
         /// R                            ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("R")]
-        R,
+        R = 8,
         /// <summary>
         /// center                       ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("center")]
-        center,
+        center = 16,
         /// <summary>
         /// C                            ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("C")]
-        C,
+        C = 32,
         /// <summary>
         /// top                          ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("top")]
-        top,
+        top = 64,
         /// <summary>
         /// T                            ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("T")]
-        T,
+        T = 128,
         /// <summary>
         /// bottom                       ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("bottom")]
-        bottom,
+        bottom = 256,
         /// <summary>
         /// B                            ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("B")]
-        B,
+        B = 512,
         /// <summary>
         /// middle                       ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("middle")]
-        middle,
+        middle = 1024,
         /// <summary>
         /// M                            ..FV.....T.
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("M")]
-        M
+        M = 2048
     }
 
     /// <summary>
@@ -274,83 +279,84 @@
     /// <summary>
     ///  set font loading flags for libfreetype (default 0)
     /// </summary>
+    [Flags]
     public enum DrawtextFilterGenFt_load_flags
     {
         /// <summary>
         /// default                      ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("default")]
-        _default,
+        _default = 1,
         /// <summary>
         /// no_scale                     ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("no_scale")]
-        no_scale,
+        no_scale = 2,
         /// <summary>
         /// no_hinting                   ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("no_hinting")]
-        no_hinting,
+        no_hinting = 4,
         /// <summary>
         /// render                       ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("render")]
-        render,
+        render = 8,
         /// <summary>
         /// no_bitmap                    ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("no_bitmap")]
-        no_bitmap,
+        no_bitmap = 16,
         /// <summary>
         /// vertical_layout              ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("vertical_layout")]
-        vertical_layout,
+        vertical_layout = 32,
         /// <summary>
         /// force_autohint               ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("force_autohint")]
-        force_autohint,
+        force_autohint = 64,
         /// <summary>
         /// crop_bitmap                  ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("crop_bitmap")]
-        crop_bitmap,
+        crop_bitmap = 128,
         /// <summary>
         /// pedantic                     ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("pedantic")]
-        pedantic,
+        pedantic = 256,
         /// <summary>
         /// ignore_global_advance_width              ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("ignore_global_advance_width")]
-        ignore_global_advance_width,
+        ignore_global_advance_width = 512,
         /// <summary>
         /// no_recurse                   ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("no_recurse")]
-        no_recurse,
+        no_recurse = 1024,
         /// <summary>
         /// ignore_transform              ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("ignore_transform")]
-        ignore_transform,
+        ignore_transform = 2048,
         /// <summary>
         /// monochrome                   ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("monochrome")]
-        monochrome,
+        monochrome = 4096,
         /// <summary>
         /// linear_design                ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("linear_design")]
-        linear_design,
+        linear_design = 8192,
         /// <summary>
         /// no_autohint                  ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("no_autohint")]
-        no_autohint
+        no_autohint = 16384
     }
 
     public static partial class FilterGeneratedExtensions

@@ -42,6 +42,10 @@
         ///  transforms data file format (from 1 to 2) (default binary)
         /// </summary>
         public VidstabdetectFilterGen fileformat(VidstabdetectFilterGenFileformat fileformat) => this.SetOption("fileformat", fileformat.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  transforms data file format (from 1 to 2) (default binary)
+        /// </summary>
+        public VidstabdetectFilterGen fileformat(int fileformat) => this.SetOptionRange("fileformat", fileformat, 1, 2);
     }
 
     /// <summary>

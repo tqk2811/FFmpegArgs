@@ -13,7 +13,7 @@
         /// <summary>
         ///  set denoising strength (from 0 to 99999.9) (default 1)
         /// </summary>
-        public Bm3dFilterGen sigma(float sigma) => this.SetOptionRange("sigma", sigma, 0, 99999.9);
+        public Bm3dFilterGen sigma(float sigma) => this.SetOptionRange("sigma", sigma, 0, 99999.9f);
         /// <summary>
         ///  set size of local patch (from 8 to 64) (default 16)
         /// </summary>
@@ -46,6 +46,10 @@
         ///  set filtering estimation mode (from 0 to 1) (default basic)
         /// </summary>
         public Bm3dFilterGen estim(Bm3dFilterGenEstim estim) => this.SetOption("estim", estim.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set filtering estimation mode (from 0 to 1) (default basic)
+        /// </summary>
+        public Bm3dFilterGen estim(int estim) => this.SetOptionRange("estim", estim, 0, 1);
         /// <summary>
         ///  have reference stream (default false)
         /// </summary>

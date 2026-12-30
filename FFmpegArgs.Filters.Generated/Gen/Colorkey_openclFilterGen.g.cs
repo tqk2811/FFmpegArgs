@@ -17,7 +17,7 @@
         /// <summary>
         ///  set the colorkey similarity value (from 0.01 to 1) (default 0.01)
         /// </summary>
-        public Colorkey_openclFilterGen similarity(float similarity) => this.SetOptionRange("similarity", similarity, 0.01, 1);
+        public Colorkey_openclFilterGen similarity(float similarity) => this.SetOptionRange("similarity", similarity, 0.01f, 1);
         /// <summary>
         ///  set the colorkey key blend value (from 0 to 1) (default 0)
         /// </summary>

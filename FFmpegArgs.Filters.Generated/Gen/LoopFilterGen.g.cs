@@ -25,7 +25,7 @@
         /// <summary>
         ///  set the loop start time (default INT64_MAX)
         /// </summary>
-        public LoopFilterGen time(TimeSpan time) => this.SetOptionRange("time", time, TimeSpan.Zero, TimeSpan.MaxValue);
+        public LoopFilterGen time(TimeSpan time) => this.SetOption("time", time);
     }
 
     public static partial class FilterGeneratedExtensions

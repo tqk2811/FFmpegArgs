@@ -27,9 +27,17 @@
         /// </summary>
         public VignetteFilterGen mode(VignetteFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set forward/backward mode (from 0 to 1) (default forward)
+        /// </summary>
+        public VignetteFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  specify when to evaluate expressions (from 0 to 1) (default init)
         /// </summary>
         public VignetteFilterGen eval(VignetteFilterGenEval eval) => this.SetOption("eval", eval.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  specify when to evaluate expressions (from 0 to 1) (default init)
+        /// </summary>
+        public VignetteFilterGen eval(int eval) => this.SetOptionRange("eval", eval, 0, 1);
         /// <summary>
         ///  set dithering (default true)
         /// </summary>

@@ -17,7 +17,7 @@
         /// <summary>
         ///  set video duration (default -0.000001)
         /// </summary>
-        public ColorchartFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public ColorchartFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
         /// <summary>
         ///  set video sample aspect ratio (from 0 to INT_MAX) (default 1/1)
         /// </summary>
@@ -30,6 +30,10 @@
         ///  set the color checker chart preset (from 0 to 1) (default reference)
         /// </summary>
         public ColorchartFilterGen preset(ColorchartFilterGenPreset preset) => this.SetOption("preset", preset.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the color checker chart preset (from 0 to 1) (default reference)
+        /// </summary>
+        public ColorchartFilterGen preset(int preset) => this.SetOptionRange("preset", preset, 0, 1);
     }
 
     /// <summary>

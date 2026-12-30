@@ -14,6 +14,10 @@
         ///  select interlace mode (from -1 to 2) (default auto)
         /// </summary>
         public SetfieldFilterGen mode(SetfieldFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select interlace mode (from -1 to 2) (default auto)
+        /// </summary>
+        public SetfieldFilterGen mode(int mode) => this.SetOptionRange("mode", mode, -1, 2);
     }
 
     /// <summary>
