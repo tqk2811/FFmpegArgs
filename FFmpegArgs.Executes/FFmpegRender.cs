@@ -268,8 +268,21 @@
 
         #region Build
 
-        private static bool IsTooLong(FFmpegRenderConfig config, IEnumerable<string> args)
-            => config.ArgumentsMaxLength > 0 && args.Sum(x => x.Length) > config.ArgumentsMaxLength;
+        /// <summary>
+        /// Length of the command line that .NET builds: "binary" arguments
+        /// </summary>
+        private static int GetCommandLineLength(FFmpegRenderConfig config, string arguments)
+            => config.FFmpegBinaryPath.Length + 3 + arguments.Length;
+
+        private static bool IsTooLong(FFmpegRenderConfig config, string arguments)
+            => config.ArgumentsMaxLength > 0 && GetCommandLineLength(config, arguments) > config.ArgumentsMaxLength;
+
+        private static void ThrowIfTooLong(FFmpegRenderConfig config, string arguments)
+        {
+            if (IsTooLong(config, arguments))
+                throw new ProcessArgumentOutOfRangeException(
+                    FormattableString.Invariant($"ffmpeg command line too long: {GetCommandLineLength(config, arguments)} > {config.ArgumentsMaxLength}"));
+        }
 
         /// <summary>
         /// 
@@ -300,9 +313,12 @@
         {
             if (ffmpegArg == null) throw new ArgumentNullException(nameof(ffmpegArg));
             if (config == null) throw new ArgumentNullException(nameof(config));
+            Stream? stdIn = ffmpegArg.Inputs.FirstOrDefault(x => x.PipeStream != null)?.PipeStream;
+            string JoinArguments(IEnumerable<string> x) => CommandLineEscaper.Join(stdIn is null ? WithNoStdIn(x) : x);
+
             string[] args = ffmpegArg.GetFullCommandline(config.IsUseFilterChain).ToArray();
             FilterScriptFile? filterScript = null;
-            if (config.IsForceUseScript || IsTooLong(config, args))
+            if (config.IsForceUseScript || IsTooLong(config, JoinArguments(args)))
             {
                 string scripts = ffmpegArg.FilterGraph.GetFiltersArgs(true, config.IsUseFilterChain);
                 if (!string.IsNullOrWhiteSpace(scripts))
@@ -310,13 +326,12 @@
                     filterScript = new FilterScriptFile(scripts, config.FilterScriptName);
                     args = ffmpegArg.GetFullCommandlineWithFilterScript(filterScript.Name).ToArray();
                 }
-                if (IsTooLong(config, args))
-                    throw new ProcessArgumentOutOfRangeException($"{nameof(IFFmpegArg)} argument too long");
+                ThrowIfTooLong(config, JoinArguments(args));
             }
             FFmpegRender ffmpegBuild = new FFmpegRender(config, args);
             ffmpegBuild._isFromFFmpegArgs = true;
             ffmpegBuild._filterScript = filterScript;
-            ffmpegBuild.StdIn = ffmpegArg.Inputs.FirstOrDefault(x => x.PipeStream != null)?.PipeStream;
+            ffmpegBuild.StdIn = stdIn;
             ffmpegBuild.StdOut = ffmpegArg.Outputs.FirstOrDefault(x => x.PipeStream != null)?.PipeStream;
             return ffmpegBuild;
         }
@@ -333,8 +348,7 @@
         {
             if (string.IsNullOrWhiteSpace(commands)) throw new ArgumentNullException(nameof(commands));
             if (config == null) throw new ArgumentNullException(nameof(config));
-            if (config.ArgumentsMaxLength > 0 && commands.Length > config.ArgumentsMaxLength)
-                throw new ProcessArgumentOutOfRangeException($"{nameof(commands)} too long");
+            ThrowIfTooLong(config, WithNoStdIn(commands));
             return new FFmpegRender(config, commands);
         }
 
@@ -367,8 +381,7 @@
         {
             if (args is null || args.Length == 0 || args.Any(x => x is null)) throw new ArgumentNullException(nameof(args));
             if (config is null) throw new ArgumentNullException(nameof(config));
-            if (config.ArgumentsMaxLength > 0 && args.Sum(x => x.Length + 1) > config.ArgumentsMaxLength)
-                throw new ProcessArgumentOutOfRangeException($"{nameof(args)} too long");
+            ThrowIfTooLong(config, CommandLineEscaper.Join(WithNoStdIn(args)));
             return new FFmpegRender(config, args);
         }
         /// <summary>

@@ -8,6 +8,11 @@
         const int UnlimitedArgumentsLength = -1;
 
         /// <summary>
+        /// CreateProcess allows 32767 characters, including the terminating null
+        /// </summary>
+        const int WindowsArgumentsLength = 32766;
+
+        /// <summary>
         /// Default: ffmpeg<br></br>
         /// A name without directory is resolved from PATH, otherwise the file must exist.
         /// </summary>
@@ -62,9 +67,12 @@
         public string WorkingDirectory { get; set; } = Directory.GetCurrentDirectory();
 
         /// <summary>
-        /// Window default: 32766<br></br>
-        /// default: -1
+        /// Max length of the whole command line: <see cref="FFmpegBinaryPath"/> and the escaped arguments.
+        /// When it is exceeded the filter graph is loaded from a file, see <see cref="IsForceUseScript"/>.<br></br>
+        /// Default on Windows: 32766 (limit of the system)<br></br>
+        /// Default on other systems: -1 (unlimited)
         /// </summary>
+        /// <exception cref="InvalidDataException"></exception>
         public int ArgumentsMaxLength
         {
             get { return _ArgumentsMaxLength; }
@@ -74,7 +82,7 @@
                 else throw new InvalidDataException($"ArgumentsMaxLength should be > 10, or {UnlimitedArgumentsLength} (unlimited)");
             }
         }
-        int _ArgumentsMaxLength = UnlimitedArgumentsLength;
+        int _ArgumentsMaxLength = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? WindowsArgumentsLength : UnlimitedArgumentsLength;
 
 
         /// <inheritdoc cref="FFmpegBinaryPath"/>

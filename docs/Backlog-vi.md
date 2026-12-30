@@ -328,12 +328,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: giá trị hợp lệ bị chặn. Sửa: lấy range theo `ffmpeg -h full`, giữ khuyến nghị trong doc.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] Lệnh quá dài không tự chuyển sang filter script
-- Vấn đề: doc ghi "Window default: 32766" nhưng mặc định luôn là -1. Đã chạy thử 8000 filter với cấu hình mặc định: `Win32Exception: The filename or extension is too long`. Khi có đặt giới hạn thì phép đếm bỏ qua dấu cách và dấu nháy nên đếm thiếu.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:51-64`, `FFmpegArgs.Executes/FFmpegRender.cs:256`; cùng doc ở `FFplayArgs/FFplayRenderConfig.cs:60-73`.
-- Vì sao: code không làm như doc. Sửa: mặc định 32766 trên Windows, đo độ dài sau khi escape.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] Image2PatternType.glob_sequence không còn trong ffmpeg 9.0
 - Vấn đề: dump 9.0 chỉ còn `glob`, `sequence`, `none`; enum chưa `[Obsolete]`.
 - Vị trí: `FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs:57`.

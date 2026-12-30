@@ -59,6 +59,37 @@ namespace FFmpegArgs.Test
         }
 
         [TestMethod]
+        public void ArgumentsMaxLength_DefaultIsTheLimitOfTheSystem()
+        {
+            int expected = OperatingSystem.IsWindows() ? 32766 : -1;
+            Assert.AreEqual(expected, new FFmpegRenderConfig().ArgumentsMaxLength);
+            Assert.AreEqual(expected, new FFplayRenderConfig().ArgumentsMaxLength);
+        }
+
+        [TestMethod]
+        public void ArgumentsMaxLength_CountsBinaryPathSpacesAndQuotes()
+        {
+            string[] args = { "-nostdin", "-i", "a b", "c" };
+            int length = "\"ffmpeg\" -nostdin -i \"a b\" c".Length;
+            FFmpegRender.FromArgumentsList(x => x.ArgumentsMaxLength = length, args);
+            FFmpegRender.FromArguments("-nostdin -i \"a b\" c", x => x.ArgumentsMaxLength = length);
+            FFplayRender.FromArgumentsList(x => x.ArgumentsMaxLength = length, args);
+            Assert.ThrowsException<FFmpegArgs.Executes.Exceptions.ProcessArgumentOutOfRangeException>(
+                () => FFmpegRender.FromArgumentsList(x => x.ArgumentsMaxLength = length - 1, args));
+            Assert.ThrowsException<FFmpegArgs.Executes.Exceptions.ProcessArgumentOutOfRangeException>(
+                () => FFmpegRender.FromArguments("-nostdin -i \"a b\" c", x => x.ArgumentsMaxLength = length - 1));
+            Assert.ThrowsException<FFplayArgs.ProcessArgumentOutOfRangeException>(
+                () => FFplayRender.FromArgumentsList(x => x.ArgumentsMaxLength = length - 1, args));
+        }
+
+        [TestMethod]
+        public void ArgumentsMaxLength_FallsBackToScript()
+        {
+            FFmpegRender render = NewArg(new string('a', 40000)).Render(x => x.ArgumentsMaxLength = 32766);
+            Assert.IsTrue(Path.IsPathRooted(GetScriptPath(render)));
+        }
+
+        [TestMethod]
         public void NullArguments_Throw()
         {
             FFmpegRenderConfig config = new FFmpegRenderConfig();

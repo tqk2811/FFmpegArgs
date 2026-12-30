@@ -22,6 +22,20 @@ namespace FFmpegArgs.Test.ProcessTest
         }
 
         [TestMethod]
+        public void LongFilterGraph_WithDefaultConfig_UsesScript()
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg();
+            ImageMap image = ffmpegArg.AddImagesInput(new ImageFilterGraphInput(x => x.ColorFilter().Duration(TimeSpan.FromSeconds(0.04)))).First();
+            for (int i = 0; i < 2000; i++) image = image.FpsFilter().Fps(25).Round(FpsRound.near).MapOut;
+            ffmpegArg.AddOutput(new ImageFileOutput("-", image).Format(MuxingFileFormat._null));
+
+            FFmpegRender render = ffmpegArg.Render();
+
+            AssertSuccess(HardTimeout.Execute(render, false));
+            Assert.IsFalse(File.Exists(GetScriptPath(render)));
+        }
+
+        [TestMethod]
         public void TemporaryScript_ParallelRunsOfOneRender_Succeed()
         {
             FFmpegRender render = CreateRender(1, x => { }, out _);
