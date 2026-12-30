@@ -58,7 +58,7 @@
                 .. GetFlagArgs(),
                 .. GetOptionArgs(),
                 .. GetAVStreamArgs(),
-                _url.ToString()
+                GetUrlArg(_url)
             ];
             return args;
         }

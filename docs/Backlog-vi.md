@@ -291,12 +291,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: chặn đường làm `-metadata`, `-map` nhiều lần. Sửa: thêm kho option lặp giữ thứ tự (vd `AddOption(key, value)`), `InitHwDevice` dùng kho này.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] URL input/output bị đổi vì dùng Uri.ToString()
-- Vấn đề: `Uri.ToString()` bỏ escape. Đã chạy thử trên .NET 8: `http://h/a%20b/...` thành `http://h/a b/...`. Trên .NET Framework cả `%2B`, `%3D`, `%2F` cũng bị giải mã, làm hỏng URL có chữ ký.
-- Vị trí: `FFmpegArgs.Inputs/VideoUrlInput.cs:32`, `FFmpegArgs.Outputs/AudioUrlOutput.cs:56`, `FFmpegArgs.Outputs/ImageUrlOutput.cs:56`, `FFmpegArgs.Outputs/VideoUrlOutput.cs:61`.
-- Vì sao: ffmpeg nhận URL khác URL người dùng đưa. Sửa: dùng `AbsoluteUri`.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] ErrorDatas của FFmpegRender hỏng chữ có dấu
 - Vấn đề: không đặt `StandardErrorEncoding`, nên .NET giải mã theo code page console trong khi ffmpeg ghi UTF-8. Đã chạy thử với code page 437: tên file `không có.mkv` bị hỏng; với 65001 thì đúng. `FFplayArgs/FFplayRender.cs:66` đã đặt đúng.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:45`.

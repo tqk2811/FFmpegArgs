@@ -29,7 +29,7 @@
                 .. GetOptionArgs(),
                 .. GetAVStreamArgs(),
                 "-i",
-                _url.ToString()
+                GetUrlArg(_url)
             ];
             return args;
         }
