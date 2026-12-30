@@ -8,6 +8,11 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [2.3.0]
 
+- *(docs)* Move .docs and .other into docs
+- *(docs)* **(options)** Mark long option names as aliases of the CLI names
+- *(refactor)* **(options)** Rename FrameRateMode to FpsMode and HardwareAccel to Hwaccel
+- *(docs)* **(backlog)** Add public API audit findings
+- *(docs)* Update changelog
 - *(build)* **(autogen)** Sync codec and format enums to ffmpeg n9.0
 - *(docs)* Update changelog
 - *(build)* **(autogen)** Sync generated filters and dumps to ffmpeg n9.0
