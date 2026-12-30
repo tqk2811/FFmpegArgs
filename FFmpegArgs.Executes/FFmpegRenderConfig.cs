@@ -5,16 +5,24 @@
     /// </summary>
     public class FFmpegRenderConfig
     {
+        const int UnlimitedArgumentsLength = -1;
+
         /// <summary>
-        /// Default: ffmpeg
+        /// Default: ffmpeg<br></br>
+        /// A name without directory is resolved from PATH, otherwise the file must exist.
         /// </summary>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="FileNotFoundException"></exception>
         public string FFmpegBinaryPath
         {
             get { return _FFmpegBinaryPath; }
             set
             {
-                if (File.Exists(value)) _FFmpegBinaryPath = value;
-                else throw new FileNotFoundException(value);
+                if (string.IsNullOrWhiteSpace(value)) throw new ArgumentNullException(nameof(value));
+                bool isNameOnly = string.Equals(Path.GetFileName(value), value, StringComparison.Ordinal);
+                if (!isNameOnly && !File.Exists(value)) throw new FileNotFoundException($"ffmpeg not found: {value}", value);
+                // Full path: does not depend on WorkingDirectory
+                _FFmpegBinaryPath = isNameOnly ? value : Path.GetFullPath(value);
             }
         }
         string _FFmpegBinaryPath = "ffmpeg";
@@ -62,20 +70,17 @@
             get { return _ArgumentsMaxLength; }
             set
             {
-                if (value > 10) _ArgumentsMaxLength = value;
-                else throw new InvalidDataException($"ArgumentsMaxLength should be > 10");
+                if (value > 10 || value == UnlimitedArgumentsLength) _ArgumentsMaxLength = value;
+                else throw new InvalidDataException($"ArgumentsMaxLength should be > 10, or {UnlimitedArgumentsLength} (unlimited)");
             }
         }
-        int _ArgumentsMaxLength = -1;
+        int _ArgumentsMaxLength = UnlimitedArgumentsLength;
 
 
-        /// <summary>
-        /// Default: ffmpeg
-        /// </summary>
+        /// <inheritdoc cref="FFmpegBinaryPath"/>
         public FFmpegRenderConfig WithFFmpegBinaryPath(string filePath)
         {
-            if (File.Exists(filePath)) FFmpegBinaryPath = filePath;
-            else throw new FileNotFoundException(filePath);
+            FFmpegBinaryPath = filePath;
             return this;
         }
         /// <summary>

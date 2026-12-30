@@ -1,11 +1,5 @@
 # Backlog FFmpegArgs
 
-### [Thấp] Kiểm tra cấu hình chưa nhất quán
-- Vấn đề: `FromArgumentsList(Action<FFmpegRenderConfig>, ...)` không kiểm `config` null (NRE thay vì `ArgumentNullException`); `ArgumentsMaxLength` không đặt lại được về -1 (không giới hạn); `FFmpegBinaryPath` mặc định `"ffmpeg"` (tra PATH) nhưng setter đòi `File.Exists` nên không gán lại được tên trong PATH.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:339-344`, `FFmpegArgs.Executes/FFmpegRenderConfig.cs` (setter `ArgumentsMaxLength`, `FFmpegBinaryPath`).
-- Vì sao: API khó dùng, lỗi khó hiểu.
-- Ngày: 2026-11-30
-
 ## Đợt rà sâu 2026-11-30 (theo nhánh dev2.4, commit 2b06b6e)
 
 Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.

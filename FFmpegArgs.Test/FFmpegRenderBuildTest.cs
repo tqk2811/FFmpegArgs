@@ -34,6 +34,52 @@ namespace FFmpegArgs.Test
             return args[args.IndexOf("-/filter_complex") + 1];
         }
 
+        #region Config
+        [TestMethod]
+        public void Config_BinaryPath()
+        {
+            FFmpegRenderConfig config = new FFmpegRenderConfig();
+            Assert.AreEqual("ffmpeg", config.FFmpegBinaryPath);
+            string file = typeof(FFmpegRenderBuildTest).Assembly.Location;
+            Assert.AreEqual(file, config.WithFFmpegBinaryPath(file).FFmpegBinaryPath);
+            Assert.AreEqual("ffmpeg", config.WithFFmpegBinaryPath("ffmpeg").FFmpegBinaryPath);
+            Assert.ThrowsException<FileNotFoundException>(() => config.WithFFmpegBinaryPath("./not_exist/ffmpeg"));
+            Assert.ThrowsException<ArgumentNullException>(() => config.FFmpegBinaryPath = " ");
+            Assert.ThrowsException<ArgumentNullException>(() => config.WithFFmpegBinaryPath(null!));
+        }
+
+        [TestMethod]
+        public void Config_ArgumentsMaxLength_CanBeResetToUnlimited()
+        {
+            FFmpegRenderConfig config = new FFmpegRenderConfig() { ArgumentsMaxLength = 100 };
+            config.ArgumentsMaxLength = -1;
+            Assert.AreEqual(-1, config.ArgumentsMaxLength);
+            Assert.ThrowsException<InvalidDataException>(() => config.ArgumentsMaxLength = 10);
+            Assert.ThrowsException<InvalidDataException>(() => config.ArgumentsMaxLength = -2);
+        }
+
+        [TestMethod]
+        public void NullArguments_Throw()
+        {
+            FFmpegRenderConfig config = new FFmpegRenderConfig();
+            Action[] actions =
+            {
+                () => FFmpegRender.FromArguments((IFFmpegArg)null!, config),
+                () => FFmpegRender.FromArguments(NewArg(), (FFmpegRenderConfig)null!),
+                () => FFmpegRender.FromArguments(NewArg(), (Action<FFmpegRenderConfig>)null!),
+                () => FFmpegRender.FromArguments((string)null!, config),
+                () => FFmpegRender.FromArguments("-version", (FFmpegRenderConfig)null!),
+                () => FFmpegRender.FromArguments("-version", (Action<FFmpegRenderConfig>)null!),
+                () => FFmpegRender.FromArgumentsList((FFmpegRenderConfig)null!, "-version"),
+                () => FFmpegRender.FromArgumentsList((Action<FFmpegRenderConfig>)null!, "-version"),
+                () => FFmpegRender.FromArgumentsList((Action<FFmpegRenderConfig>)null!, new List<string>() { "-version" }),
+                () => FFmpegRender.FromArgumentsList(config, "-version", null!),
+            };
+            for (int i = 0; i < actions.Length; i++)
+                Assert.ThrowsException<ArgumentNullException>(actions[i], $"action {i}");
+        }
+        #endregion
+
         #region Filter script
         [TestMethod]
         public void FilterScriptName_ValidatesTheNewValue()

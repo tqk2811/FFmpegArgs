@@ -367,6 +367,7 @@
         /// <exception cref="ProcessArgumentOutOfRangeException"></exception>
         public static FFmpegRender FromArgumentsList(Action<FFmpegRenderConfig> config, params string[] args)
         {
+            if (config is null) throw new ArgumentNullException(nameof(config));
             FFmpegRenderConfig buildConfig = new FFmpegRenderConfig();
             config.Invoke(buildConfig);
             return FromArgumentsList(buildConfig, args);
