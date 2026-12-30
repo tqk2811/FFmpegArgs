@@ -8,6 +8,8 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(fix)* **(inputs)** Remove Input() which wrote a second -i [**breaking**]
+- *(docs)* Update changelog
 - *(docs)* Add the guide for upgrading from 2.2 to 3.0
 - *(fix)* **(filters)** Accept the times and rates that ffmpeg accepts
 - *(fix)* **(options)** Keep the urls of ffmpeg protocols and the stream indexes
