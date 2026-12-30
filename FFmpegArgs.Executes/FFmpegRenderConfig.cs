@@ -20,7 +20,9 @@
         string _FFmpegBinaryPath = "ffmpeg";
 
         /// <summary>
-        /// Default: False
+        /// Load the filter graph from a file (requires ffmpeg 7.0 or newer), see <see cref="FilterScriptName"/>.
+        /// Ignored when there is no filter.<br></br>
+        /// Default: False (only when <see cref="ArgumentsMaxLength"/> is exceeded)
         /// </summary>
         public bool IsForceUseScript { get; set; } = false;
 
@@ -30,18 +32,21 @@
         public bool IsUseFilterChain { get; set; } = true;
 
         /// <summary>
-        /// Default: FS.txt
+        /// Name of the filter script file in <see cref="WorkingDirectory"/> (or a full path). It is written by each Execute and kept;
+        /// renders running at the same time must not share it.<br></br>
+        /// Default: null, a unique file in the temp directory which is deleted after ffmpeg exits
         /// </summary>
-        public string FilterScriptName
+        /// <exception cref="ArgumentException">The name is empty</exception>
+        public string? FilterScriptName
         {
             get { return _FilterScriptName; }
             set
             {
-                if (string.IsNullOrWhiteSpace(FilterScriptName)) throw new ArgumentNullException(nameof(value));
-                else _FilterScriptName = value;
+                if (value != null && string.IsNullOrWhiteSpace(value)) throw new ArgumentException("The name must not be empty", nameof(value));
+                _FilterScriptName = value;
             }
         }
-        string _FilterScriptName = "FS.txt";
+        string? _FilterScriptName;
 
         /// <summary>
         /// Default: Directory.GetCurrentDirectory()
@@ -74,8 +79,11 @@
             return this;
         }
         /// <summary>
-        /// Default: FS.txt
+        /// Use this filter script file instead of a temporary one, see <see cref="FilterScriptName"/>
         /// </summary>
+        /// <param name="scriptName"></param>
+        /// <param name="forceUseScript">See <see cref="IsForceUseScript"/></param>
+        /// <exception cref="ArgumentNullException"></exception>
         public FFmpegRenderConfig WithFilterScriptName(string scriptName, bool forceUseScript = false)
         {
             if (string.IsNullOrWhiteSpace(scriptName)) throw new ArgumentNullException(nameof(scriptName));

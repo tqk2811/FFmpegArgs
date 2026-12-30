@@ -1,17 +1,5 @@
 # Backlog FFmpegArgs
 
-### [Vừa] Setter FilterScriptName kiểm giá trị cũ thay vì value
-- Vấn đề: `if (string.IsNullOrWhiteSpace(FilterScriptName))` kiểm thuộc tính hiện tại (luôn là "FS.txt") chứ không kiểm `value`, nên gán null/rỗng vẫn lọt và sau đó `Path.Combine` lỗi.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRenderConfig.cs:40` (setter `FilterScriptName`).
-- Vì sao: validation vô hiệu; sửa thành kiểm `value`.
-- Ngày: 2026-11-30
-
-### [Vừa] File filter script dùng tên cố định, render song song ghi đè nhau
-- Vấn đề: `FromArguments(IFFmpegArg, ...)` ghi script vào `WorkingDirectory/FilterScriptName` (mặc định `FS.txt` ở thư mục hiện tại) và không bao giờ xoá. Hai render cùng lúc dùng cấu hình mặc định ghi đè file của nhau trước khi ffmpeg đọc.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:256-264`.
-- Vì sao: render ra kết quả sai filter khi chạy song song; file rác tồn đọng. Nên dùng tên tạm duy nhất và xoá sau khi tiến trình thoát.
-- Ngày: 2026-11-30
-
 ### [Thấp] Execute(onEncodingProgress) cộng dồn handler mỗi lần gọi
 - Vấn đề: overload nhận callback `+=` vào event và không bao giờ gỡ; gọi lại trên cùng `FFmpegRender` thì callback cũ vẫn chạy.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:160`, `FFmpegArgs.Executes/FFmpegRender.cs:195`.
@@ -22,12 +10,6 @@
 - Vấn đề: `FromArgumentsList(Action<FFmpegRenderConfig>, ...)` không kiểm `config` null (NRE thay vì `ArgumentNullException`); `ArgumentsMaxLength` không đặt lại được về -1 (không giới hạn); `FFmpegBinaryPath` mặc định `"ffmpeg"` (tra PATH) nhưng setter đòi `File.Exists` nên không gán lại được tên trong PATH.
 - Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:339-344`, `FFmpegArgs.Executes/FFmpegRenderConfig.cs` (setter `ArgumentsMaxLength`, `FFmpegBinaryPath`).
 - Vì sao: API khó dùng, lỗi khó hiểu.
-- Ngày: 2026-11-30
-
-### [Thấp] Thiếu test cho FFmpegRender
-- Vấn đề: chưa có test cho filter script (pipe stdin/stdout và huỷ bằng token đã có `FFmpegArgs.Test.Render/ProcessTest/FFmpegRenderPipeTest.cs`, RenderProgress dưới culture khác đã có `FFmpegArgs.Test/CultureIndependenceTest.cs`).
-- Vị trí: `FFmpegArgs.Test/`.
-- Vì sao: lỗi filter script ở trên không được test chặn.
 - Ngày: 2026-11-30
 
 ## Đợt rà sâu 2026-11-30 (theo nhánh dev2.4, commit 2b06b6e)
@@ -277,8 +259,8 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] Lỗi nhỏ ở phần lõi và phần chạy
-- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; mất progress khi speed từ 1000x; `IsForceUseScript` khi không có filter báo sai "argument too long"; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
-- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/FFmpegRender.cs:308-311`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
+- Vấn đề: Trùng map trong cùng một lời gọi không bị chặn; mất progress khi speed từ 1000x; `LogLevel.level`/`repeat` không có tác dụng; huỷ khi không có pipe trả ExitCode -1 thay vì `OperationCanceledException`.
+- Vị trí: `FFmpegArgs.Cores/Outputs/BaseOutput.cs:37`, `FFmpegArgs.Cores/Filters/BaseFilter.cs:48`, `FFmpegArgs.Executes/RenderProgress.cs:9`, `FFmpegArgs.Executes/ProcessPipeRunner.cs`, `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:30`.
 - Vì sao: Sai trong trường hợp ít gặp.
 - Ngày ghi: 2026-12-29
 
@@ -452,12 +434,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vấn đề: để lọt giá trị ffmpeg từ chối: `FilterThreads(-1)`, `Ar(-1)`, `FrameSize(-1)`, `StatsPeriod(0)`, `B(-5)`, `Bufsize` trên INT_MAX, `Threads(-1)` của filter; `AVSampleFormat.AV_SAMPLE_FMT_NB`/`_NONE` không phải format dùng được. Resampler: `CenterMixLevel`/`SurroundMixLevel`/`LfeMixLevel` nhận `int` và `DitherScale` nhận `bool` trong khi ffmpeg dùng float; `PhaseShift` 0..30 (thật 0..24); `FirstPts` cấm số âm.
 - Vị trí: `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs:79`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs:83`, `FFmpegArgs.Extensions/StreamSpecifiers/Codecs/AudioCodecOptionsExtension.cs:64`, `:96`, `CodecOptionsExtension.cs:45-52`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`, `:64`, `FFmpegArgs.Filters/Interfaces/ISliceThreading.cs:22`, `FFmpegArgs.Filters/Interfaces/IResamplerOptions.cs:68-153`.
 - Vì sao: lỗi chỉ lộ khi chạy ffmpeg. Lấy range theo `ffmpeg -h full`.
-- Ngày ghi: 2026-12-30
-
-### [Thấp] UseFilterChain(false) bị bỏ qua khi dùng filter script
-- Vấn đề: nhánh ghi script gọi cứng `GetFiltersArgs(true, true)`. Đã chạy thử: script vẫn là `[0:v:0]hflip,vflip[f_1]`.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRender.cs:258`.
-- Vì sao: cấu hình không có tác dụng. Sửa: truyền `config.IsUseFilterChain`.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Flag đặt trên một stream mất stream specifier

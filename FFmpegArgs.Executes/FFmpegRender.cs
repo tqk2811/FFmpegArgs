@@ -25,6 +25,7 @@
         private Stream? StdIn { get; set; }
         private Stream? StdOut { get; set; }
         private bool _isFromFFmpegArgs = false;
+        private FilterScriptFile? _filterScript;
 
         private FFmpegRender(FFmpegRenderConfig config, IReadOnlyList<string> argumentList)
         {
@@ -171,15 +172,23 @@
         public FFmpegRenderResult Execute(CancellationToken token = default)
         {
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
-            using Process process = this.BuildProcess(renderResult);
-            if (!process.Start())
+            try
             {
-                throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
-                    "This could mean that the target executable doesn't exist or that execute permission is missing.");
+                this._filterScript?.Acquire(this.Config.WorkingDirectory);
+                using Process process = this.BuildProcess(renderResult);
+                if (!process.Start())
+                {
+                    throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
+                        "This could mean that the target executable doesn't exist or that execute permission is missing.");
+                }
+                new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).Run();
+                renderResult.ExitCode = process.ExitCode;
+                return renderResult;
             }
-            new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).Run();
-            renderResult.ExitCode = process.ExitCode;
-            return renderResult;
+            finally
+            {
+                this._filterScript?.Release();
+            }
         }
 
         /// <summary>
@@ -206,15 +215,23 @@
         public async Task<FFmpegRenderResult> ExecuteAsync(CancellationToken token = default)
         {
             FFmpegRenderResult renderResult = new FFmpegRenderResult();
-            using Process process = this.BuildProcess(renderResult);
-            if (!process.Start())
+            try
             {
-                throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
-                    "This could mean that the target executable doesn't exist or that execute permission is missing.");
+                this._filterScript?.Acquire(this.Config.WorkingDirectory);
+                using Process process = this.BuildProcess(renderResult);
+                if (!process.Start())
+                {
+                    throw new InvalidOperationException("Failed to obtain the handle when starting a process. " +
+                        "This could mean that the target executable doesn't exist or that execute permission is missing.");
+                }
+                await new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).RunAsync().ConfigureAwait(false);
+                renderResult.ExitCode = process.ExitCode;
+                return renderResult;
             }
-            await new ProcessPipeRunner(process, this.StdIn, this.StdOut, token).RunAsync().ConfigureAwait(false);
-            renderResult.ExitCode = process.ExitCode;
-            return renderResult;
+            finally
+            {
+                this._filterScript?.Release();
+            }
         }
 
         #endregion
@@ -222,6 +239,9 @@
 
 
         #region Build
+
+        private static bool IsTooLong(FFmpegRenderConfig config, IEnumerable<string> args)
+            => config.ArgumentsMaxLength > 0 && args.Sum(x => x.Length) > config.ArgumentsMaxLength;
 
         /// <summary>
         /// 
@@ -253,17 +273,21 @@
             if (ffmpegArg == null) throw new ArgumentNullException(nameof(ffmpegArg));
             if (config == null) throw new ArgumentNullException(nameof(config));
             string[] args = ffmpegArg.GetFullCommandline(config.IsUseFilterChain).ToArray();
-            if (config.IsForceUseScript || (config.ArgumentsMaxLength > 0 && args.Sum(x => x.Length) > config.ArgumentsMaxLength))
+            FilterScriptFile? filterScript = null;
+            if (config.IsForceUseScript || IsTooLong(config, args))
             {
-                string scripts = ffmpegArg.FilterGraph.GetFiltersArgs(true, true);
-                if (string.IsNullOrWhiteSpace(scripts)) throw new ProcessArgumentOutOfRangeException($"{nameof(IFFmpegArg)} argument too long");
-                File.WriteAllText(Path.Combine(config.WorkingDirectory, config.FilterScriptName), scripts);
-                args = ffmpegArg.GetFullCommandlineWithFilterScript(config.FilterScriptName).ToArray();
-                if (config.ArgumentsMaxLength > 0 && args.Sum(x => x.Length) > config.ArgumentsMaxLength)
+                string scripts = ffmpegArg.FilterGraph.GetFiltersArgs(true, config.IsUseFilterChain);
+                if (!string.IsNullOrWhiteSpace(scripts))
+                {
+                    filterScript = new FilterScriptFile(scripts, config.FilterScriptName);
+                    args = ffmpegArg.GetFullCommandlineWithFilterScript(filterScript.Name).ToArray();
+                }
+                if (IsTooLong(config, args))
                     throw new ProcessArgumentOutOfRangeException($"{nameof(IFFmpegArg)} argument too long");
             }
             FFmpegRender ffmpegBuild = new FFmpegRender(config, args);
             ffmpegBuild._isFromFFmpegArgs = true;
+            ffmpegBuild._filterScript = filterScript;
             ffmpegBuild.StdIn = ffmpegArg.Inputs.FirstOrDefault(x => x.PipeStream != null)?.PipeStream;
             ffmpegBuild.StdOut = ffmpegArg.Outputs.FirstOrDefault(x => x.PipeStream != null)?.PipeStream;
             return ffmpegBuild;

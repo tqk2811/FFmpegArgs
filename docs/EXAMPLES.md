@@ -167,7 +167,7 @@ using FFmpegArgs.Executes;
 
 // ffmpeg (default config resolves "ffmpeg" from PATH)
 FFmpegRenderResult result = ffmpegArg
-    .Render(b => b.WithFilterScriptName("fs.txt").UseFilterChain(true))
+    .Render()
     .Execute();
 if (result.ExitCode != 0) { /* inspect result error data */ }
 ```
