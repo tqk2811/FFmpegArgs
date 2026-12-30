@@ -41,8 +41,8 @@
 
         public override IEnumerable<string> GetAllArgs()
         {
+            if (!FilterGraph.Filters.Any()) throw new InvalidOperationException($"{nameof(AudioFilterGraphInput)}.{nameof(FilterGraph)} is empty");
             string filter = FilterGraph.GetFiltersInputArgs();
-            if (string.IsNullOrWhiteSpace(filter)) throw new NullReferenceException($"{nameof(ImageFilterGraphInput)}.{nameof(FilterGraph)} is empty");
 
             List<string> args =
             [

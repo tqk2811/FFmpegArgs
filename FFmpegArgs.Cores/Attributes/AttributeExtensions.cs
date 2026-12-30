@@ -14,9 +14,10 @@
         public static TAttribute GetEnumAttribute<TAttribute>(this Enum value) where TAttribute : Attribute
         {
             var enumType = value.GetType();
-            var name = Enum.GetName(enumType, value)!;
+            var name = Enum.GetName(enumType, value)
+                ?? throw new ArgumentOutOfRangeException(nameof(value), value, $"The value is not a member of {enumType.Name}");
             return enumType.GetField(name)?.GetCustomAttributes(false).OfType<TAttribute>().SingleOrDefault()
-                ?? throw new InvalidOperationException($"this enum not contain {enumType.Name}");
+                ?? throw new InvalidOperationException($"{enumType.Name}.{name} has no {typeof(TAttribute).Name}");
         }
     }
 }
