@@ -32,7 +32,7 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
         /// <param name="similarity"></param>
         /// <returns></returns>
         public ColorkeyOpenclFilter Similarity(float similarity)
-            => this.SetOptionRange("similarity", similarity, 0.01, 1);
+            => this.SetOptionRange("similarity", similarity, 0.01f, 1);
 
         /// <summary>
         /// Blend percentage.<br>

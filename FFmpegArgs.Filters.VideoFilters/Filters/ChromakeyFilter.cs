@@ -1,7 +1,7 @@
 ﻿/*
 chromakey AVOptions:
   color             <color>      ..FV.....T. set the chromakey key color (default "black")
-  similarity        <float>      ..FV.....T. set the chromakey similarity value (from 0.01 to 1) (default 0.01)
+  similarity        <float>      ..FV.....T. set the chromakey similarity value (from 1e-05 to 1) (default 0.01)
   blend             <float>      ..FV.....T. set the chromakey key blend value (from 0 to 1) (default 0)
   yuv               <boolean>    ..FV.....T. color parameter is in yuv instead of rgb (default false)
  */
@@ -26,11 +26,11 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <summary>
         /// Similarity percentage with the key color.<br></br>
         /// 0.01 matches only the exact key color, while 1.0 matches everything.<br></br>
-        /// (from 0.01 to 1) (default 0.01)
+        /// (from 1e-05 to 1) (default 0.01)
         /// </summary>
         /// <param name="similarity"></param>
         /// <returns></returns>
-        public ChromakeyFilter Similarity(float similarity) => this.SetOptionRange("similarity", similarity, 0.01f, 1);
+        public ChromakeyFilter Similarity(float similarity) => this.SetOptionRange("similarity", similarity, 0.00001f, 1);
         /// <summary>
         /// Blend percentage.<br></br>
         /// 0.0 makes pixels either fully transparent, or not transparent at all.<br></br>

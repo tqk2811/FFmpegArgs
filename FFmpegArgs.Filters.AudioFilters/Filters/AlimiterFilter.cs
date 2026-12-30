@@ -1,13 +1,14 @@
 ﻿/*
 alimiter AVOptions:
-  level_in          <double>     ..F.A...... set input level (from 0.015625 to 64) (default 1)
-  level_out         <double>     ..F.A...... set output level (from 0.015625 to 64) (default 1)
-  limit             <double>     ..F.A...... set limit (from 0.0625 to 1) (default 1)
-  attack            <double>     ..F.A...... set attack (from 0.1 to 80) (default 5)
-  release           <double>     ..F.A...... set release (from 1 to 8000) (default 50)
-  asc               <boolean>    ..F.A...... enable asc (default false)
-  asc_level         <double>     ..F.A...... set asc level (from 0 to 1) (default 0.5)
-  level             <boolean>    ..F.A...... auto level (default true)
+  level_in          <double>     ..F.A....T. set input level (from 0.015625 to 64) (default 1)
+  level_out         <double>     ..F.A....T. set output level (from 0.015625 to 64) (default 1)
+  limit             <double>     ..F.A....T. set limit (from 0.0625 to 1) (default 1)
+  attack            <double>     ..F.A....T. set attack (from 0.1 to 80) (default 5)
+  release           <double>     ..F.A....T. set release (from 1 to 8000) (default 50)
+  asc               <boolean>    ..F.A....T. enable asc (default false)
+  asc_level         <double>     ..F.A....T. set asc level (from 0 to 1) (default 0.5)
+  level             <boolean>    ..F.A....T. auto level (default true)
+  latency           <boolean>    ..F.A....T. compensate delay (default false)
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -15,7 +16,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     ///  ... alimiter          A->A       Audio lookahead limiter.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#alimiter
     /// </summary>
-    public class AlimiterFilter : AudioToAudioFilter
+    public class AlimiterFilter : AudioToAudioFilter, ITimelineSupport
     {
         internal AlimiterFilter(AudioMap audioMap) : base("alimiter", audioMap)
         {
@@ -52,7 +53,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="attack"></param>
         /// <returns></returns>
         public AlimiterFilter Attack(double attack)
-            => this.SetOptionRange("attack", attack, 0.01, 80);
+            => this.SetOptionRange("attack", attack, 0.1, 80);
 
         /// <summary>
         /// Come back from limiting to attenuation 1.0 in this amount of milliseconds (from 1 to 8000) (default 50)

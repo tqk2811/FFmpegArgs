@@ -72,13 +72,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Vì sao: header ghi `-rc_mode (from -1 to 3)`; sửa max thành 3.
 - Ngày ghi: 2026-11-30
 
-### [Vừa] AiirFilter.Channel chặn khoảng 0..1 thay vì 0..1024
-
-- Vấn đề: doc ghi "(from 0 to 1024)", còn code gọi `SetOptionRange("channel", channel, 0, 1)`, nên mọi kênh lớn hơn 1 bị ném exception.
-- Vị trí: `FFmpegArgs.Filters.AudioFilters/Filters/AiirFilter.cs:160`
-- Vì sao: không chọn được kênh IR thứ 3 trở đi. Sửa: đổi max thành 1024.
-- Ngày ghi: 2026-11-30
-
 ### [Vừa] Option kiểu `<flags>` không ghép được nhiều cờ, và ghép bằng `|` gây NullReferenceException
 
 - Vấn đề: `<flags>` được sinh thành enum thường (không `[Flags]`, giá trị ngầm 0,1,2,... vì dòng con của flags không có cột số), method nhận đúng một giá trị và render `GetEnumAttribute<NameAttribute>().Name`. Ghép `A | B` cho ra giá trị không có member, `GetEnumAttribute` trả null nên NRE; ffmpeg cần dạng `a+b`.
@@ -135,13 +128,6 @@ Vị trí dòng trong các mục dưới tính theo nhánh dev2.4.
 - Ngày ghi: 2026-11-30
 
 Ghi chú đã kiểm, không phải lỗi: định dạng số qua `SetOption(object)` đã dùng InvariantCulture (FFmpegArgs.Cores/BaseOption.cs); mọi enum đều ép `(int)` trước khi set, trừ Preset/Tune/Profile của libx264 (tên enum khớp chuỗi ffmpeg) và Sei của vaapi (dùng `[Name]`, không có member 0); giá trị enum khớp các hằng trong header (đã so tự động).
-
-### [Thấp] Khoảng kiểm tra lệch doc: BitplanenoiseFilter.Bitplane, AlimiterFilter.Attack
-
-- Vấn đề: Bitplane doc ghi 1..16 nhưng code cho phép 0, nên giá trị 0 lọt qua rồi FFmpeg mới báo lỗi. Attack doc ghi 0.1..80 nhưng code cho 0.01.
-- Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/BitplanenoiseFilter.cs:20`, `FFmpegArgs.Filters.AudioFilters/Filters/AlimiterFilter.cs:55`
-- Vì sao: bước kiểm tra phía C# không chặn được giá trị sai. Sửa: chỉnh min theo doc (1 và 0.1).
-- Ngày ghi: 2026-11-30
 
 ### [Thấp] `<int>` có hằng con bị ép sang enum, mất khả năng truyền số
 
@@ -218,8 +204,8 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] Range và enum cũ hơn ffmpeg 8.0.1
-- Vấn đề: Nhiều range rộng hoặc hẹp hơn, enum thiếu giá trị mới (Xfade, Afade, Transform, PixFmt, ChannelLayout, NVENC/AMF); class sinh tự động thiếu option framesync; H264_nvenc RateControl dùng hằng deprecated.
-- Vị trí: Chủ yếu ở `FFmpegArgs.Filters.VideoFilters/Filters/`, `FFmpegArgs.Filters.AudioFilters/Filters/`, `FFmpegArgs.Codec/Encoders/Images/`, `FFmpegArgs.Filters.Generated/Gen/`.
+- Vấn đề: Nhiều range rộng hoặc hẹp hơn, enum thiếu giá trị mới (PixFmt, ChannelLayout, NVENC/AMF); class sinh tự động thiếu option framesync; H264_nvenc RateControl dùng hằng deprecated.
+- Vị trí: Chủ yếu ở `FFmpegArgs.Codec/Encoders/Images/`, `FFmpegArgs.Filters.Generated/Gen/`, `FFmpegArgs.Cores/Enums/`. Filter viết tay đã có `FFmpegArgs.Test/FilterOptions/HandwrittenFilterOptionTest.cs` chặn.
 - Vì sao: Giá trị hợp lệ bị chặn, hoặc giá trị sai chỉ bị ffmpeg báo. Nên đối chiếu bằng script với `ffmpeg -h` và đưa thành test.
 - Ngày ghi: 2026-12-29
 

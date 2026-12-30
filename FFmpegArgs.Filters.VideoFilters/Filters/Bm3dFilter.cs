@@ -4,7 +4,7 @@
     /// TS. bm3d              N->V       Block-Matching 3D denoiser.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#bm3d
     /// </summary>
-    public class Bm3dFilter : ImageToImageFilter
+    public class Bm3dFilter : ImageToImageFilter, ITimelineSupport, ISliceThreading
     {
         internal Bm3dFilter(ImageMap imageMap) : base("bm3d", imageMap)
         {
@@ -16,13 +16,13 @@
             this.SetOption("ref", true.ToFFmpegFlag());
         }
         /// <summary>
-        /// Set denoising strength. Default value is 1. Allowed range is from 0 to 999.9.<br>
+        /// Set denoising strength. Default value is 1. Allowed range is from 0 to 99999.9.<br>
         /// </br> The denoising algorithm is very sensitive to sigma, so adjust it according to the source.
         /// </summary>
         /// <param name="sigma"></param>
         /// <returns></returns>
         public Bm3dFilter Sigma(float sigma)
-          => this.SetOptionRange("sigma", sigma, 0, 999.9f);
+          => this.SetOptionRange("sigma", sigma, 0, 99999.9f);
         /// <summary>
         /// Set local patch size. This sets dimensions in 2D. (from 8 to 64) (default 16)
         /// </summary>
@@ -90,7 +90,7 @@
         /// <param name="planes"></param>
         /// <returns></returns>
         public Bm3dFilter Planes(int planes)
-          => this.SetOptionRange("planes", planes, 0, int.MaxValue);
+          => this.SetOptionRange("planes", planes, 0, 15);
     }
     public static class Bm3dFilterExtensions
     {

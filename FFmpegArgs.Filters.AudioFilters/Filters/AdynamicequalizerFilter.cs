@@ -5,17 +5,35 @@ adynamicequalizer AVOptions:
    dqfactor          <double>     ..F.A....T. set detection Q factor (from 0.001 to 1000) (default 1)
    tfrequency        <double>     ..F.A....T. set target frequency (from 2 to 1e+06) (default 1000)
    tqfactor          <double>     ..F.A....T. set target Q factor (from 0.001 to 1000) (default 1)
-   attack            <double>     ..F.A....T. set attack duration (from 1 to 2000) (default 20)
-   release           <double>     ..F.A....T. set release duration (from 1 to 2000) (default 200)
-   knee              <double>     ..F.A....T. set knee factor (from 0 to 8) (default 1)
-   ratio             <double>     ..F.A....T. set ratio factor (from 1 to 20) (default 1)
-   makeup            <double>     ..F.A....T. set makeup gain (from 0 to 30) (default 0)
-   range             <double>     ..F.A....T. set max gain (from 0 to 200) (default 0)
-   slew              <double>     ..F.A....T. set slew factor (from 1 to 200) (default 1)
-   mode              <int>        ..F.A....T. set mode (from -1 to 1) (default cut)
+   attack            <double>     ..F.A....T. set detection attack duration (from 0.01 to 2000) (default 20)
+   release           <double>     ..F.A....T. set detection release duration (from 0.01 to 2000) (default 200)
+   ratio             <double>     ..F.A....T. set ratio factor (from 0 to 30) (default 1)
+   makeup            <double>     ..F.A....T. set makeup gain (from 0 to 1000) (default 0)
+   range             <double>     ..F.A....T. set max gain (from 1 to 2000) (default 50)
+   mode              <int>        ..F.A....T. set mode (from -1 to 3) (default cutbelow)
      listen          -1           ..F.A....T.
-     cut             0            ..F.A....T.
-     boost           1            ..F.A....T.
+     cutbelow        0            ..F.A....T.
+     cutabove        1            ..F.A....T.
+     boostbelow      2            ..F.A....T.
+     boostabove      3            ..F.A....T.
+   dftype            <int>        ..F.A....T. set detection filter type (from 0 to 3) (default bandpass)
+     bandpass        0            ..F.A....T.
+     lowpass         1            ..F.A....T.
+     highpass        2            ..F.A....T.
+     peak            3            ..F.A....T.
+   tftype            <int>        ..F.A....T. set target filter type (from 0 to 2) (default bell)
+     bell            0            ..F.A....T.
+     lowshelf        1            ..F.A....T.
+     highshelf       2            ..F.A....T.
+   auto              <int>        ..F.A....T. set auto threshold (from 1 to 4) (default off)
+     disabled        1            ..F.A....T.
+     off             2            ..F.A....T.
+     on              3            ..F.A....T.
+     adaptive        4            ..F.A....T.
+   precision         <int>        ..F.A...... set processing precision (from 0 to 2) (default auto)
+     auto            0            ..F.A...... set auto processing precision
+     float           1            ..F.A...... set single-floating point processing precision
+     double          2            ..F.A...... set double-floating point processing precision
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -70,37 +88,37 @@ namespace FFmpegArgs.Filters.AudioFilters
           => this.SetOptionRange("tqfactor", tqfactor, 0.001, 1000);
 
         /// <summary>
-        /// Set the amount of milliseconds the signal from detection has to rise above the detection threshold before equalization starts. Default is 20. Allowed range is between 1 and 2000.
+        /// Set the amount of milliseconds the signal from detection has to rise above the detection threshold before equalization starts. Default is 20. Allowed range is between 0.01 and 2000.
         /// </summary>
         /// <param name="attack"></param>
         /// <returns></returns>
         public AdynamicequalizerFilter Attack(double attack)
-          => this.SetOptionRange("attack", attack, 1, 2000);
+          => this.SetOptionRange("attack", attack, 0.01, 2000);
 
         /// <summary>
-        /// Set the amount of milliseconds the signal from detection has to fall below the detection threshold before equalization ends. Default is 200. Allowed range is between 1 and 2000.
+        /// Set the amount of milliseconds the signal from detection has to fall below the detection threshold before equalization ends. Default is 200. Allowed range is between 0.01 and 2000.
         /// </summary>
         /// <param name="release"></param>
         /// <returns></returns>
         public AdynamicequalizerFilter Release(double release)
-          => this.SetOptionRange("release", release, 1, 2000);
+          => this.SetOptionRange("release", release, 0.01, 2000);
 
 
         /// <summary>
-        /// Set the ratio by which the equalization gain is raised. Default is 1. Allowed range is between 1 and 20.
+        /// Set the ratio by which the equalization gain is raised. Default is 1. Allowed range is between 0 and 30.
         /// </summary>
         /// <param name="ratio"></param>
         /// <returns></returns>
         public AdynamicequalizerFilter Ratio(double ratio)
-          => this.SetOptionRange("ratio", ratio, 1, 20);
+          => this.SetOptionRange("ratio", ratio, 0, 30);
 
         /// <summary>
-        /// Set the makeup offset in dB by which the equalization gain is raised. Default is 0. Allowed range is between 0 and 30.
+        /// Set the makeup offset in dB by which the equalization gain is raised. Default is 0. Allowed range is between 0 and 1000.
         /// </summary>
         /// <param name="makeup"></param>
         /// <returns></returns>
         public AdynamicequalizerFilter Makeup(double makeup)
-          => this.SetOptionRange("makeup", makeup, 0, 30);
+          => this.SetOptionRange("makeup", makeup, 0, 1000);
 
         /// <summary>
         /// Set the max allowed cut/boost amount in dB. Default is 50. Allowed range is from 1 to 2000.

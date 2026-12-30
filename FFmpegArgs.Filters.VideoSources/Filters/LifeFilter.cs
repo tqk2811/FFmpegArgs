@@ -36,13 +36,13 @@ namespace FFmpegArgs.Filters.VideoSources
         public LifeFilter RandomFillRatio(double ratio)
           => this.SetOptionRange("ratio", ratio, 0, 1);
         /// <summary>
-        /// Set the seed for filling the initial random grid, must be an integer included between 0 and UINT32_MAX.<br>
+        /// Set the seed for filling the initial random grid, must be an integer included between -1 and UINT32_MAX.<br>
         /// </br> If not specified, or if explicitly set to -1, the filter will try to use a good random seed on a best effort basis.
         /// </summary>
         /// <param name="seed"></param>
         /// <returns></returns>
         public LifeFilter RandomSeed(long seed)
-          => this.SetOptionRange("seed", seed, 0, uint.MaxValue);
+          => this.SetOptionRange("seed", seed, -1, uint.MaxValue);
         /// <summary>
         /// Set the life rule.<br></br>
         /// A rule can be specified with a code of the kind "SNS/BNB", where NS and NB are sequences of numbers in the range 0-8, NS specifies the number of alive neighbor cells which make a live cell stay alive, and NB the number of alive neighbor cells which make a dead cell to become alive(i.e.to "born"). "s" and "b" can be used in place of "S" and "B", respectively.<br></br>

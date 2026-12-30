@@ -17,7 +17,7 @@
         /// <param name="bitplane"></param>
         /// <returns></returns>
         public BitplanenoiseFilter Bitplane(int bitplane)
-          => this.SetOptionRange("bitplane", bitplane, 0, 16);
+          => this.SetOptionRange("bitplane", bitplane, 1, 16);
         /// <summary>
         /// Filter out noisy pixels from bitplane set above. Default is disabled.
         /// </summary>

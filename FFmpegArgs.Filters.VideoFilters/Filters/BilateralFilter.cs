@@ -4,7 +4,7 @@
     /// T.C bilateral         V->V       Apply Bilateral filter.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#bilateral
     /// </summary>
-    public class BilateralFilter : ImageToImageFilter, ITimelineSupport, ICommandSupport
+    public class BilateralFilter : ImageToImageFilter, ISliceThreading, ITimelineSupport, ICommandSupport
     {
         internal BilateralFilter(ImageMap imageMap) : base("bilateral", imageMap)
         {

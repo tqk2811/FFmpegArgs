@@ -1,9 +1,10 @@
 ﻿/*
 axcorrelate AVOptions:
-  size              <int>        ..F.A...... set segment size (from 2 to 131072) (default 256)
-  algo              <int>        ..F.A...... set alghorithm (from 0 to 1) (default slow)
+  size              <int>        ..F.A...... set the segment size (from 2 to 131072) (default 256)
+  algo              <int>        ..F.A...... set the algorithm (from 0 to 2) (default best)
      slow            0            ..F.A...... slow algorithm
      fast            1            ..F.A...... fast algorithm
+     best            2            ..F.A...... best algorithm
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -52,7 +53,11 @@ namespace FFmpegArgs.Filters.AudioFilters
     public enum AxcorrelateAlgo
     {
         slow,
-        fast
+        fast,
+        /// <summary>
+        /// best algorithm
+        /// </summary>
+        best
     }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
 }

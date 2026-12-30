@@ -37,12 +37,12 @@ namespace FFmpegArgs.Test.FilterOptions
         }
 
         /// <inheritdoc cref="CallWithSamples"/>
-        public IReadOnlyDictionary<string, string> Call(object argument)
+        public IReadOnlyDictionary<string, string> Call(params object[] arguments)
         {
             BaseFilter filter = CreateFilterWithoutOptions();
             try
             {
-                _method.Invoke(_method.IsStatic ? null : filter, _method.IsStatic ? new object[] { filter, argument } : new object[] { argument });
+                _method.Invoke(_method.IsStatic ? null : filter, _method.IsStatic ? new object[] { filter }.Concat(arguments).ToArray() : arguments);
             }
             catch (TargetInvocationException ex)
             {

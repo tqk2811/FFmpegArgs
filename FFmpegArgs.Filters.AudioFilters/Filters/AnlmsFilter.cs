@@ -1,14 +1,19 @@
 ﻿/*
-anlms AVOptions:
+anlm(f|s) AVOptions:
   order             <int>        ..F.A...... set the filter order (from 1 to 32767) (default 256)
   mu                <float>      ..F.A....T. set the filter mu (from 0 to 2) (default 0.75)
   eps               <float>      ..F.A....T. set the filter eps (from 0 to 1) (default 1)
   leakage           <float>      ..F.A....T. set the filter leakage (from 0 to 1) (default 0)
-  out_mode          <int>        ..F.A....T. set output mode (from 0 to 3) (default o)
+  out_mode          <int>        ..F.A....T. set output mode (from 0 to 4) (default o)
      i               0            ..F.A....T. input
      d               1            ..F.A....T. desired
      o               2            ..F.A....T. output
      n               3            ..F.A....T. noise
+     e               4            ..F.A....T. error
+  precision         <int>        ..F.A...... set processing precision (from 0 to 2) (default auto)
+     auto            0            ..F.A...... set auto processing precision
+     float           1            ..F.A...... set single-floating point processing precision
+     double          2            ..F.A...... set double-floating point processing precision
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -16,7 +21,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// .SC anlms             AA->A      Apply Normalized Least-Mean-Squares algorithm to first audio stream.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#anlmf_002c-anlms
     /// </summary>
-    public class AnlmsFilter : AudioToAudioFilter, ISliceThreading, ICommandSupport
+    public class AnlmsFilter : AudioToAudioFilter, ITimelineSupport, ISliceThreading, ICommandSupport
     {
         internal AnlmsFilter(AudioMap audioMap, AudioMap second) : base("anlms", audioMap, second)
         {
@@ -100,6 +105,11 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// 
         /// </summary>
         [Name("n")]
-        Noise = 3
+        Noise = 3,
+        /// <summary>
+        /// Pass the error, the difference between the desired and the filtered signal
+        /// </summary>
+        [Name("e")]
+        Error = 4
     }
 }

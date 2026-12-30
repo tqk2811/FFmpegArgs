@@ -7,7 +7,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// ... aintegral         A->A       Compute integral of input audio.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#aderivative_002c-aintegral
     /// </summary>
-    public class AintegralFilter : AudioToAudioFilter
+    public class AintegralFilter : AudioToAudioFilter, ITimelineSupport
     {
         internal AintegralFilter(AudioMap audioMap) : base("aintegral", audioMap)
         {

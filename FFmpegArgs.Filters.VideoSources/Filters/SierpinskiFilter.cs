@@ -34,12 +34,12 @@
         public SierpinskiFilter Rate(int r)
           => this.SetOptionRange("r", r, 1, int.MaxValue);
         /// <summary>
-        /// Set seed which is used for random panning.
+        /// Set seed which is used for random panning. (from -1 to UINT32_MAX) (default -1)
         /// </summary>
         /// <param name="seed"></param>
         /// <returns></returns>
-        public SierpinskiFilter Seed(int seed)
-          => this.SetOption("seed", (uint)seed);
+        public SierpinskiFilter Seed(long seed)
+          => this.SetOptionRange("seed", seed, -1, uint.MaxValue);
         /// <summary>
         /// Set max jump for single pan destination. Allowed range is from 1 to 10000.
         /// </summary>

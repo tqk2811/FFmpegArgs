@@ -1333,7 +1333,8 @@ F	scale	*	video	-
 	out_chroma_loc	int	0	6	auto=0,unknown=0,left=1,center=2,topleft=3,top=4,bottomleft=5,bottom=6
 	in_primaries	int	-1	22	auto=-1,bt709=1,bt470m=4,bt470bg=5,smpte170m=6,smpte240m=7,film=8,bt2020=9,smpte428=10,smpte431=11,smpte432=12,jedec-p22=22,ebu3213=22
 	out_primaries	int	-1	22	auto=-1,bt709=1,bt470m=4,bt470bg=5,smpte170m=6,smpte240m=7,film=8,bt2020=9,smpte428=10,smpte431=11,smpte432=12,jedec-p22=22,ebu3213=22
-	in_transfer|out_transfer	int	-1	18	auto=-1,bt709=1,bt470m=4,gamma22=4,bt470bg=5,gamma28=5,smpte170m=6,smpte240m=7,linear=8,iec61966-2-1=13,srgb=13,iec61966-2-4=11,xvycc=11,bt1361e=12,bt2020-10=14,bt2020-12=15,smpte2084=16,smpte428=17,arib-std-b67=18
+	in_transfer	int	-1	18	auto=-1,bt709=1,bt470m=4,gamma22=4,bt470bg=5,gamma28=5,smpte170m=6,smpte240m=7,linear=8,iec61966-2-1=13,srgb=13,iec61966-2-4=11,xvycc=11,bt1361e=12,bt2020-10=14,bt2020-12=15,smpte2084=16,smpte428=17,arib-std-b67=18
+	out_transfer	int	-1	18	auto=-1,bt709=1,bt470m=4,gamma22=4,bt470bg=5,gamma28=5,smpte170m=6,smpte240m=7,linear=8,iec61966-2-1=13,srgb=13,iec61966-2-4=11,xvycc=11,bt1361e=12,bt2020-10=14,bt2020-12=15,smpte2084=16,smpte428=17,arib-std-b67=18
 	in_v_chr_pos	int	-513	512
 	in_h_chr_pos	int	-513	512
 	out_v_chr_pos	int	-513	512

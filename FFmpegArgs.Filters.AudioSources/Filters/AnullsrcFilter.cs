@@ -1,9 +1,9 @@
 ﻿/*
 anullsrc AVOptions:
-  channel_layout    <string>     ..F.A...... set channel_layout (default "stereo")
-  cl                <string>     ..F.A...... set channel_layout (default "stereo")
-  sample_rate       <string>     ..F.A...... set sample rate (default "44100")
-  r                 <string>     ..F.A...... set sample rate (default "44100")
+  channel_layout    <channel_layout> ..F.A...... set channel_layout (default "stereo")
+  cl                <channel_layout> ..F.A...... set channel_layout (default "stereo")
+  sample_rate       <int>        ..F.A...... set sample rate (from 1 to INT_MAX) (default 44100)
+  r                 <int>        ..F.A...... set sample rate (from 1 to INT_MAX) (default 44100)
   nb_samples        <int>        ..F.A...... set the number of samples per requested frame (from 1 to 65535) (default 1024)
   n                 <int>        ..F.A...... set the number of samples per requested frame (from 1 to 65535) (default 1024)
   duration          <duration>   ..F.A...... set the audio duration (default -0.000001)
@@ -35,7 +35,7 @@ namespace FFmpegArgs.Filters.AudioSources
         /// <param name="r"></param>
         /// <returns></returns>
         public AnullsrcFilter SampleRate(int r)
-          => this.SetOptionRange("r", r, 0, int.MaxValue);
+          => this.SetOptionRange("r", r, 1, int.MaxValue);
         /// <summary>
         /// Set the number of samples per requested frames. (from 1 to 65535) (default 1024)
         /// </summary>

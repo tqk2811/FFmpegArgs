@@ -14,7 +14,7 @@ afade AVOptions:
   st                <duration>   ..F.A....T. set time to start fading (default 0)
   duration          <duration>   ..F.A....T. set fade duration (default 0)
   d                 <duration>   ..F.A....T. set fade duration (default 0)
-  curve             <int>        ..F.A....T. set fade curve type (from -1 to 18) (default tri)
+  curve             <int>        ..F.A....T. set fade curve type (from -1 to 22) (default tri)
      nofade          -1           ..F.A....T. no fade; keep audio as-is
      tri             0            ..F.A....T. linear slope
      qsin            1            ..F.A....T. quarter of sine wave
@@ -35,7 +35,11 @@ afade AVOptions:
      losi            16           ..F.A....T. logistic sigmoid
      sinc            17           ..F.A....T. sine cardinal function
      isinc           18           ..F.A....T. inverted sine cardinal function
-  c                 <int>        ..F.A....T. set fade curve type (from -1 to 18) (default tri)
+     quat            19           ..F.A....T. quartic
+     quatr           20           ..F.A....T. quartic root
+     qsin2           21           ..F.A....T. squared quarter of sine wave
+     hsin2           22           ..F.A....T. squared half of sine wave
+  c                 <int>        ..F.A....T. set fade curve type (from -1 to 22) (default tri)
      nofade          -1           ..F.A....T. no fade; keep audio as-is
      tri             0            ..F.A....T. linear slope
      qsin            1            ..F.A....T. quarter of sine wave
@@ -56,6 +60,12 @@ afade AVOptions:
      losi            16           ..F.A....T. logistic sigmoid
      sinc            17           ..F.A....T. sine cardinal function
      isinc           18           ..F.A....T. inverted sine cardinal function
+     quat            19           ..F.A....T. quartic
+     quatr           20           ..F.A....T. quartic root
+     qsin2           21           ..F.A....T. squared quarter of sine wave
+     hsin2           22           ..F.A....T. squared half of sine wave
+  silence           <double>     ..F.A....T. set the silence gain (from 0 to 1) (default 0)
+  unity             <double>     ..F.A....T. set the unity gain (from 0 to 1) (default 1)
  */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -229,5 +239,21 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// no fade applied
         /// </summary>
         nofade,
+        /// <summary>
+        /// quartic
+        /// </summary>
+        quat,
+        /// <summary>
+        /// quartic root
+        /// </summary>
+        quatr,
+        /// <summary>
+        /// squared quarter of sine wave
+        /// </summary>
+        qsin2,
+        /// <summary>
+        /// squared half of sine wave
+        /// </summary>
+        hsin2
     }
 }

@@ -24,7 +24,7 @@ namespace FFmpegArgs.Filters.VideoFilters
     /// TS. fade              V->V       Fade in/out input video.<br>
     /// </br>https://ffmpeg.org/ffmpeg-filters.html#fade
     /// </summary>
-    public class FadeFilter : ImageToImageFilter
+    public class FadeFilter : ImageToImageFilter, ITimelineSupport, ISliceThreading
     {
         internal FadeFilter(ImageMap imageMap) : base("fade", imageMap)
         {

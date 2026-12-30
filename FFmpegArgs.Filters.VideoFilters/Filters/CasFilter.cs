@@ -11,12 +11,12 @@
             AddMapOut();
         }
         /// <summary>
-        /// Set the sharpening strength. Default value is 0.
+        /// Set the sharpening strength. (from 0 to 1) (default 0)
         /// </summary>
         /// <param name="strength"></param>
         /// <returns></returns>
         public CasFilter Strength(double strength)
-          => this.SetOptionRange("strength", strength, 0, double.MaxValue);
+          => this.SetOptionRange("strength", strength, 0, 1);
         /// <summary>
         /// Set planes to filter. Default value is to filter all planes except alpha plane.<br>
         /// </br>flags ..FV.....T. set what planes to filter (default 7)

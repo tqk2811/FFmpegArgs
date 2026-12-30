@@ -38,7 +38,7 @@
         /// <param name="m"></param>
         /// <returns></returns>
         public MptestsrcFilter MaxFrames(long m)
-          => this.SetOptionRange("m", m, 1, int.MaxValue);
+          => this.SetOptionRange("m", m, 1, long.MaxValue);
     }
     public static class MptestsrcFilterExtensions
     {

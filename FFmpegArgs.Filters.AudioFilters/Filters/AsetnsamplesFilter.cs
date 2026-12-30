@@ -1,9 +1,9 @@
 ﻿/*
 asetnsamples AVOptions:
-  nb_out_samples    <int>        ..F.A...... set the number of per-frame output samples (from 1 to INT_MAX) (default 1024)
-  n                 <int>        ..F.A...... set the number of per-frame output samples (from 1 to INT_MAX) (default 1024)
-  pad               <boolean>    ..F.A...... pad last frame with zeros (default true)
-  p                 <boolean>    ..F.A...... pad last frame with zeros (default true)
+  nb_out_samples    <int>        ..F.A....T. set the number of per-frame output samples (from 1 to INT_MAX) (default 1024)
+  n                 <int>        ..F.A....T. set the number of per-frame output samples (from 1 to INT_MAX) (default 1024)
+  pad               <boolean>    ..F.A....T. pad last frame with zeros (default true)
+  p                 <boolean>    ..F.A....T. pad last frame with zeros (default true)
 */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -11,7 +11,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     ///  ... asetnsamples      A->A       Set the number of samples for each output audio frames.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#asetnsamples
     /// </summary>
-    public class AsetnsamplesFilter : AudioToAudioFilter
+    public class AsetnsamplesFilter : AudioToAudioFilter, ITimelineSupport
     {
         internal AsetnsamplesFilter(AudioMap audioMap) : base("asetnsamples", audioMap)
         {

@@ -3,7 +3,7 @@ afftfilt AVOptions:
   real              <string>     ..F.A...... set channels real expressions (default "re")
   imag              <string>     ..F.A...... set channels imaginary expressions (default "im")
   win_size          <int>        ..F.A...... set window size (from 16 to 131072) (default 4096)
-  win_func          <int>        ..F.A...... set window function (from 0 to 19) (default hann)
+  win_func          <int>        ..F.A...... set window function (from 0 to 20) (default hann)
      rect            0            ..F.A...... Rectangular
      bartlett        4            ..F.A...... Bartlett
      hann            1            ..F.A...... Hann
@@ -25,6 +25,7 @@ afftfilt AVOptions:
      parzen          17           ..F.A...... Parzen
      poisson         18           ..F.A...... Poisson
      bohman          19           ..F.A...... Bohman
+     kaiser          20           ..F.A...... Kaiser
   overlap           <float>      ..F.A...... set window overlap (from 0 to 1) (default 0.75)
  */
 namespace FFmpegArgs.Filters.AudioFilters
@@ -33,7 +34,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     /// ... afftfilt          A->A       Apply arbitrary expressions to samples in frequency domain.<br>
     /// </br>https://ffmpeg.org/ffmpeg-filters.html#afftfilt
     /// </summary>
-    public class AfftfiltFilter : AudioToAudioFilter
+    public class AfftfiltFilter : AudioToAudioFilter, ITimelineSupport, ISliceThreading
     {
         static readonly IEnumerable<string> _variables = new List<string>()
         {
@@ -198,6 +199,10 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <summary>
         /// Bohman
         /// </summary>
-        bohman
+        bohman,
+        /// <summary>
+        /// Kaiser
+        /// </summary>
+        kaiser
     }
 }

@@ -19,12 +19,12 @@
           => this.SetOption("color", color.ToHexStringRGBA());
         /// <summary>
         /// Similarity percentage with the key color.<br></br>
-        /// 0.01 matches only the exact key color, while 1.0 matches everything. (from 0.01 to 1) (default 0.01)
+        /// 0.00001 matches only the exact key color, while 1.0 matches everything. (from 1e-05 to 1) (default 0.01)
         /// </summary>
         /// <param name="similarity"></param>
         /// <returns></returns>
         public ColorKeyFilter Similarity(float similarity)
-          => this.SetOptionRange("similarity", similarity, 0.01, 1);
+          => this.SetOptionRange("similarity", similarity, 0.00001f, 1);
         /// <summary>
         /// Blend percentage.<br>
         /// </br>0.0 makes pixels either fully transparent, or not transparent at all.<br>

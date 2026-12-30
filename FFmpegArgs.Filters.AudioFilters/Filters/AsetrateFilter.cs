@@ -21,7 +21,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="r"></param>
         /// <returns></returns>
         public AsetrateFilter SampleRate(int r)
-            => this.SetOptionRange("r", r, 0, INT_MAX);
+            => this.SetOptionRange("r", r, 1, INT_MAX);
     }
     /// <summary>
     /// 

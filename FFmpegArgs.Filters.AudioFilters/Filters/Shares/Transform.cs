@@ -20,7 +20,18 @@
         /// <summary>
         /// lattice-ladder form
         /// </summary>
-        latt
-
+        latt,
+        /// <summary>
+        /// transposed direct form I
+        /// </summary>
+        tdi,
+        /// <summary>
+        /// state variable filter form
+        /// </summary>
+        svf,
+        /// <summary>
+        /// zero-delay filter form
+        /// </summary>
+        zdf
     }
 }

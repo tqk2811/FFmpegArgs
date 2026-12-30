@@ -36,6 +36,14 @@ namespace FFmpegArgs.Test.FilterOptions
         }
 
         [TestMethod]
+        public void Afirsrc_TakesFractions()
+        {
+            AfirsrcFilter filter = _graph.AfirsrcFilter().Frequency(0, 0.25, 1).Magnitude(1, 0.5, 0);
+
+            Assert.AreEqual("f=0 0.25 1:m=1 0.5 0", filter.GetFilterOptions());
+        }
+
+        [TestMethod]
         public void Codecview_WritesTheNamesOfFFmpeg()
         {
             CodecviewFilter filter = Image().CodecviewFilter().MV(CodecviewMotionVector.bf).FrameType(CodecviewFrameType._if);

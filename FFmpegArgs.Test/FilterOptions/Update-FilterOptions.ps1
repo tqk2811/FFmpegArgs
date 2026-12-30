@@ -63,9 +63,9 @@ foreach ($name in $names) {
             if ($text -match '\(from (\S+) to (\S+)\)') { $min = $Matches[1]; $max = $Matches[2] }
             $previous = if ($options.Count -gt 0) { $options[$options.Count - 1] } else { $null }
             # An alias is printed right after its option, with the same type and the same description.
-            # Options such as 0m and 1m differ only by a number and are not aliases.
-            $isNumbered = $previous -and ($previous.Names[0] -replace '\d', '#') -ceq ($option -replace '\d', '#')
-            if ($previous -and -not $isNumbered -and $previous.Type -eq $type -and $previous.Text -eq $text -and $text -match '^[^(]') {
+            # Options such as 0m and 1m, or in_transfer and out_transfer, share a description but are not aliases.
+            $isSibling = $previous -and ($previous.Names[0] -replace '\d|^in_|^out_', '#') -ceq ($option -replace '\d|^in_|^out_', '#')
+            if ($previous -and -not $isSibling -and $previous.Type -eq $type -and $previous.Text -eq $text -and $text -match '^[^(]') {
                 $previous.Names += $option
                 continue
             }

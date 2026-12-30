@@ -4,7 +4,7 @@
     /// TSC chromanr          V->V       Reduce chrominance noise.<br></br>
     /// https://ffmpeg.org/ffmpeg-filters.html#chromanr
     /// </summary>
-    public class ChromanrFilter : ImageToImageFilter
+    public class ChromanrFilter : ImageToImageFilter, ITimelineSupport, ISliceThreading
     {
         internal ChromanrFilter(ImageMap imageMap) : base("chromanr", imageMap)
         {

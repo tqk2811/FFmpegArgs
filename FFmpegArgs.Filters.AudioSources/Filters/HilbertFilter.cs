@@ -6,9 +6,10 @@ hilbert AVOptions:
   t                 <int>        ..F.A...... set number of taps (from 11 to 65535) (default 22051)
   nb_samples        <int>        ..F.A...... set the number of samples per requested frame (from 1 to INT_MAX) (default 1024)
   n                 <int>        ..F.A...... set the number of samples per requested frame (from 1 to INT_MAX) (default 1024)
-  win_func          <int>        ..F.A...... set window function (from 0 to 19) (default blackman)
+  win_func          <int>        ..F.A...... set window function (from 0 to 20) (default blackman)
      rect            0            ..F.A...... Rectangular
      bartlett        4            ..F.A...... Bartlett
+     hann            1            ..F.A...... Hann
      hanning         1            ..F.A...... Hanning
      hamming         2            ..F.A...... Hamming
      blackman        3            ..F.A...... Blackman
@@ -27,9 +28,11 @@ hilbert AVOptions:
      parzen          17           ..F.A...... Parzen
      poisson         18           ..F.A...... Poisson
      bohman          19           ..F.A...... Bohman
-  w                 <int>        ..F.A...... set window function (from 0 to 19) (default blackman)
+     kaiser          20           ..F.A...... Kaiser
+  w                 <int>        ..F.A...... set window function (from 0 to 20) (default blackman)
      rect            0            ..F.A...... Rectangular
      bartlett        4            ..F.A...... Bartlett
+     hann            1            ..F.A...... Hann
      hanning         1            ..F.A...... Hanning
      hamming         2            ..F.A...... Hamming
      blackman        3            ..F.A...... Blackman
@@ -48,6 +51,7 @@ hilbert AVOptions:
      parzen          17           ..F.A...... Parzen
      poisson         18           ..F.A...... Poisson
      bohman          19           ..F.A...... Bohman
+     kaiser          20           ..F.A...... Kaiser
  */
 namespace FFmpegArgs.Filters.AudioSources
 {
@@ -189,6 +193,10 @@ namespace FFmpegArgs.Filters.AudioSources
         /// <summary>
         /// Bohman
         /// </summary>
-        bohman
+        bohman,
+        /// <summary>
+        /// Kaiser
+        /// </summary>
+        kaiser
     }
 }

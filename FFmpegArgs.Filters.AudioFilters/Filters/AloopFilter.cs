@@ -2,7 +2,8 @@
 aloop AVOptions:
   loop              <int>        ..F.A...... number of loops (from -1 to INT_MAX) (default 0)
   size              <int64>      ..F.A...... max number of samples to loop (from 0 to INT_MAX) (default 0)
-  start             <int64>      ..F.A...... set the loop start sample (from 0 to I64_MAX) (default 0)
+  start             <int64>      ..F.A...... set the loop start sample (from -1 to I64_MAX) (default 0)
+  time              <duration>   ..F.A...... set the loop start time (default INT64_MAX)
  */
 namespace FFmpegArgs.Filters.AudioFilters
 {
@@ -29,11 +30,11 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <returns></returns>
         public AloopFilter Size(long size) => this.SetOptionRange("size", size, 0, INT_MAX);
         /// <summary>
-        /// Set first sample of loop. (from 0 to I64_MAX) (default 0)
+        /// Set first sample of loop. (from -1 to I64_MAX) (default 0)
         /// </summary>
         /// <param name="start"></param>
         /// <returns></returns>
-        public AloopFilter Start(long start) => this.SetOptionRange("start", start, 0, I64_MAX);
+        public AloopFilter Start(long start) => this.SetOptionRange("start", start, -1, I64_MAX);
     }
     /// <summary>
     /// 

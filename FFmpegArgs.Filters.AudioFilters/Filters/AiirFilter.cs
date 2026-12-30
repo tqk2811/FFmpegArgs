@@ -158,7 +158,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// <param name="channel"></param>
         /// <returns></returns>
         public AiirFilter Channel(int channel)
-           => this.SetOptionRange("channel", channel, 0, 1);
+           => this.SetOptionRange("channel", channel, 0, 1024);
 
         /// <summary>
         /// Set video stream size. This option is used only when response is enabled. (default "hd720")

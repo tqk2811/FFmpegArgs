@@ -110,7 +110,7 @@ namespace FFmpegArgs.Filters.OpenCLVideoFilters
         /// <param name="param"></param>
         /// <returns></returns>
         public TonemapOpenclFilter Param(double param)
-            => this.SetOptionRange("param", param, DBL_MIN, DBL_MAX);
+            => this.SetOptionRange("param", param, 2.2250738585072014E-308, DBL_MAX);
         /// <summary>
         /// Apply desaturation for highlights that exceed this level of brightness. The higher the parameter, the more color information will be preserved. This setting helps prevent unnaturally blown-out colors for super-highlights, by (smoothly) turning into white instead. This makes images feel more natural, at the cost of reducing information about out-of-range colors.<br>
         /// </br>The default value is 0.5, and the algorithm here is a little different from the cpu version tonemap currently.A setting of 0.0 disables this option.<br>
