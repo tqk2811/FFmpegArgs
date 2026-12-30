@@ -19,6 +19,10 @@
         /// </summary>
         public AcrossoverFilterGen order(AcrossoverFilterGenOrder order) => this.SetOption("order", order.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set filter order (from 0 to 9) (default 4th)
+        /// </summary>
+        public AcrossoverFilterGen order(int order) => this.SetOptionRange("order", order, 0, 9);
+        /// <summary>
         ///  set input gain (from 0 to 1) (default 1)
         /// </summary>
         public AcrossoverFilterGen level(float level) => this.SetOptionRange("level", level, 0, 1);
@@ -30,6 +34,10 @@
         ///  set processing precision (from 0 to 2) (default auto)
         /// </summary>
         public AcrossoverFilterGen precision(AcrossoverFilterGenPrecision precision) => this.SetOption("precision", precision.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set processing precision (from 0 to 2) (default auto)
+        /// </summary>
+        public AcrossoverFilterGen precision(int precision) => this.SetOptionRange("precision", precision, 0, 2);
     }
 
     /// <summary>

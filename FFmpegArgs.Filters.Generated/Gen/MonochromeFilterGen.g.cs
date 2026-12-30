@@ -21,7 +21,7 @@
         /// <summary>
         ///  set the color filter size (from 0.1 to 10) (default 1)
         /// </summary>
-        public MonochromeFilterGen size(float size) => this.SetOptionRange("size", size, 0.1, 10);
+        public MonochromeFilterGen size(float size) => this.SetOptionRange("size", size, 0.1f, 10);
         /// <summary>
         ///  set the highlights strength (from 0 to 1) (default 0)
         /// </summary>

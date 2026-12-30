@@ -17,7 +17,7 @@
         /// <summary>
         ///  set amount of denoising (from 0.01 to 1) (default 1)
         /// </summary>
-        public FftdnoizFilterGen amount(float amount) => this.SetOptionRange("amount", amount, 0.01, 1);
+        public FftdnoizFilterGen amount(float amount) => this.SetOptionRange("amount", amount, 0.01f, 1);
         /// <summary>
         ///  set block size (from 8 to 256) (default 32)
         /// </summary>
@@ -25,11 +25,15 @@
         /// <summary>
         ///  set block overlap (from 0.2 to 0.8) (default 0.5)
         /// </summary>
-        public FftdnoizFilterGen overlap(float overlap) => this.SetOptionRange("overlap", overlap, 0.2, 0.8);
+        public FftdnoizFilterGen overlap(float overlap) => this.SetOptionRange("overlap", overlap, 0.2f, 0.8f);
         /// <summary>
         ///  set method of denoising (from 0 to 1) (default wiener)
         /// </summary>
         public FftdnoizFilterGen method(FftdnoizFilterGenMethod method) => this.SetOption("method", method.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set method of denoising (from 0 to 1) (default wiener)
+        /// </summary>
+        public FftdnoizFilterGen method(int method) => this.SetOptionRange("method", method, 0, 1);
         /// <summary>
         ///  set number of previous frames for temporal denoising (from 0 to 1) (default 0)
         /// </summary>
@@ -46,6 +50,10 @@
         ///  set window function (from 0 to 20) (default hann)
         /// </summary>
         public FftdnoizFilterGen window(FftdnoizFilterGenWindow window) => this.SetOption("window", window.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set window function (from 0 to 20) (default hann)
+        /// </summary>
+        public FftdnoizFilterGen window(int window) => this.SetOptionRange("window", window, 0, 20);
     }
 
     /// <summary>

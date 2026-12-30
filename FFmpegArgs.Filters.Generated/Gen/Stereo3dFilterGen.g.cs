@@ -15,9 +15,17 @@
         /// </summary>
         public Stereo3dFilterGen _in(Stereo3dFilterGenIn _in) => this.SetOption("in", _in.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set input format (from 16 to 32) (default sbsl)
+        /// </summary>
+        public Stereo3dFilterGen _in(int _in) => this.SetOptionRange("in", _in, 16, 32);
+        /// <summary>
         ///  set output format (from 0 to 32) (default arcd)
         /// </summary>
         public Stereo3dFilterGen _out(Stereo3dFilterGenOut _out) => this.SetOption("out", _out.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set output format (from 0 to 32) (default arcd)
+        /// </summary>
+        public Stereo3dFilterGen _out(int _out) => this.SetOptionRange("out", _out, 0, 32);
     }
 
     /// <summary>

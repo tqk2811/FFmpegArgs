@@ -13,7 +13,7 @@
         /// <summary>
         ///  set filtering mode (default dotcrawl+rainbows)
         /// </summary>
-        public DedotFilterGen m(DedotFilterGenM m) => this.SetOption("m", m.GetEnumAttribute<NameAttribute>().Name);
+        public DedotFilterGen m(DedotFilterGenM m) => this.SetOption("m", m.ToFlagNames());
         /// <summary>
         ///  set spatial luma threshold (from 0 to 1) (default 0.079)
         /// </summary>
@@ -35,18 +35,19 @@
     /// <summary>
     ///  set filtering mode (default dotcrawl+rainbows)
     /// </summary>
+    [Flags]
     public enum DedotFilterGenM
     {
         /// <summary>
         /// dotcrawl                     ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("dotcrawl")]
-        dotcrawl,
+        dotcrawl = 1,
         /// <summary>
         /// rainbows                     ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("rainbows")]
-        rainbows
+        rainbows = 2
     }
 
     public static partial class FilterGeneratedExtensions

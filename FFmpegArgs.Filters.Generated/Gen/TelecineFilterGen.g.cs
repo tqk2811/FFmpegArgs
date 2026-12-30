@@ -15,6 +15,10 @@
         /// </summary>
         public TelecineFilterGen first_field(TelecineFilterGenFirst_field first_field) => this.SetOption("first_field", first_field.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select first field (from 0 to 1) (default top)
+        /// </summary>
+        public TelecineFilterGen first_field(int first_field) => this.SetOptionRange("first_field", first_field, 0, 1);
+        /// <summary>
         ///  pattern that describe for how many fields a frame is to be displayed (default &quot;23&quot;)
         /// </summary>
         public TelecineFilterGen pattern(String pattern) => this.SetOption("pattern", pattern.ToString());

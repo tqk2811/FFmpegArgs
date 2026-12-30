@@ -15,6 +15,10 @@
         /// </summary>
         public WaveformFilterGen mode(WaveformFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from 0 to 1) (default column)
+        /// </summary>
+        public WaveformFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  set intensity (from 0 to 1) (default 0.04)
         /// </summary>
         public WaveformFilterGen intensity(float intensity) => this.SetOptionRange("intensity", intensity, 0, 1);
@@ -31,6 +35,10 @@
         /// </summary>
         public WaveformFilterGen display(WaveformFilterGenDisplay display) => this.SetOption("display", display.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set display mode (from 0 to 2) (default stack)
+        /// </summary>
+        public WaveformFilterGen display(int display) => this.SetOptionRange("display", display, 0, 2);
+        /// <summary>
         ///  set components to display (from 1 to 15) (default 1)
         /// </summary>
         public WaveformFilterGen components(int components) => this.SetOptionRange("components", components, 1, 15);
@@ -39,13 +47,25 @@
         /// </summary>
         public WaveformFilterGen envelope(WaveformFilterGenEnvelope envelope) => this.SetOption("envelope", envelope.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set envelope to display (from 0 to 3) (default none)
+        /// </summary>
+        public WaveformFilterGen envelope(int envelope) => this.SetOptionRange("envelope", envelope, 0, 3);
+        /// <summary>
         ///  set filter (from 0 to 7) (default lowpass)
         /// </summary>
         public WaveformFilterGen filter(WaveformFilterGenFilter filter) => this.SetOption("filter", filter.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set filter (from 0 to 7) (default lowpass)
+        /// </summary>
+        public WaveformFilterGen filter(int filter) => this.SetOptionRange("filter", filter, 0, 7);
+        /// <summary>
         ///  set graticule (from 0 to 3) (default none)
         /// </summary>
         public WaveformFilterGen graticule(WaveformFilterGenGraticule graticule) => this.SetOption("graticule", graticule.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set graticule (from 0 to 3) (default none)
+        /// </summary>
+        public WaveformFilterGen graticule(int graticule) => this.SetOptionRange("graticule", graticule, 0, 3);
         /// <summary>
         ///  set graticule opacity (from 0 to 1) (default 0.75)
         /// </summary>
@@ -53,11 +73,15 @@
         /// <summary>
         ///  set graticule flags (default numbers)
         /// </summary>
-        public WaveformFilterGen flags(WaveformFilterGenFlags flags) => this.SetOption("flags", flags.GetEnumAttribute<NameAttribute>().Name);
+        public WaveformFilterGen flags(WaveformFilterGenFlags flags) => this.SetOption("flags", flags.ToFlagNames());
         /// <summary>
         ///  set scale (from 0 to 2) (default digital)
         /// </summary>
         public WaveformFilterGen scale(WaveformFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set scale (from 0 to 2) (default digital)
+        /// </summary>
+        public WaveformFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 2);
         /// <summary>
         ///  set background opacity (from 0 to 1) (default 0.75)
         /// </summary>
@@ -85,11 +109,23 @@
         /// <summary>
         ///  set fit mode (from 0 to 1) (default none)
         /// </summary>
+        public WaveformFilterGen fitmode(int fitmode) => this.SetOptionRange("fitmode", fitmode, 0, 1);
+        /// <summary>
+        ///  set fit mode (from 0 to 1) (default none)
+        /// </summary>
         public WaveformFilterGen fm(WaveformFilterGenFm fm) => this.SetOption("fm", fm.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set fit mode (from 0 to 1) (default none)
+        /// </summary>
+        public WaveformFilterGen fm(int fm) => this.SetOptionRange("fm", fm, 0, 1);
         /// <summary>
         ///  set input formats selection (from 0 to 1) (default first)
         /// </summary>
         public WaveformFilterGen input(WaveformFilterGenInput input) => this.SetOption("input", input.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set input formats selection (from 0 to 1) (default first)
+        /// </summary>
+        public WaveformFilterGen input(int input) => this.SetOptionRange("input", input, 0, 1);
     }
 
     /// <summary>
@@ -235,18 +271,19 @@
     /// <summary>
     ///  set graticule flags (default numbers)
     /// </summary>
+    [Flags]
     public enum WaveformFilterGenFlags
     {
         /// <summary>
         /// numbers                      ..FV.....T. draw numbers
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("numbers")]
-        numbers,
+        numbers = 1,
         /// <summary>
         /// dots                         ..FV.....T. draw dots instead of lines
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("dots")]
-        dots
+        dots = 2
     }
 
     /// <summary>

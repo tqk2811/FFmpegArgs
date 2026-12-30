@@ -18,6 +18,10 @@
         ///  set hint mode (from 0 to 2) (default absolute)
         /// </summary>
         public FieldhintFilterGen mode(FieldhintFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set hint mode (from 0 to 2) (default absolute)
+        /// </summary>
+        public FieldhintFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 2);
     }
 
     /// <summary>

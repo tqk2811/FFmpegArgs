@@ -25,7 +25,7 @@
         /// <summary>
         ///  set colors range (default r+y+g+c+b+m+a)
         /// </summary>
-        public HuesaturationFilterGen colors(HuesaturationFilterGenColors colors) => this.SetOption("colors", colors.GetEnumAttribute<NameAttribute>().Name);
+        public HuesaturationFilterGen colors(HuesaturationFilterGenColors colors) => this.SetOption("colors", colors.ToFlagNames());
         /// <summary>
         ///  set the filtering strength (from 0 to 100) (default 1)
         /// </summary>
@@ -51,43 +51,44 @@
     /// <summary>
     ///  set colors range (default r+y+g+c+b+m+a)
     /// </summary>
+    [Flags]
     public enum HuesaturationFilterGenColors
     {
         /// <summary>
         /// r                            ..FV.....T. set reds
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("r")]
-        r,
+        r = 1,
         /// <summary>
         /// y                            ..FV.....T. set yellows
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("y")]
-        y,
+        y = 2,
         /// <summary>
         /// g                            ..FV.....T. set greens
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("g")]
-        g,
+        g = 4,
         /// <summary>
         /// c                            ..FV.....T. set cyans
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("c")]
-        c,
+        c = 8,
         /// <summary>
         /// b                            ..FV.....T. set blues
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("b")]
-        b,
+        b = 16,
         /// <summary>
         /// m                            ..FV.....T. set magentas
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("m")]
-        m,
+        m = 32,
         /// <summary>
         /// a                            ..FV.....T. set all colors
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a
+        a = 64
     }
 
     public static partial class FilterGeneratedExtensions

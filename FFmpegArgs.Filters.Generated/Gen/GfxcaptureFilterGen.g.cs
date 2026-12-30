@@ -27,6 +27,10 @@
         /// </summary>
         public GfxcaptureFilterGen monitor_idx(GfxcaptureFilterGenMonitor_idx monitor_idx) => this.SetOption("monitor_idx", monitor_idx.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  index of the monitor to capture (from -2 to INT_MAX) (default -2)
+        /// </summary>
+        public GfxcaptureFilterGen monitor_idx(int monitor_idx) => this.SetOptionRange("monitor_idx", monitor_idx, -2, INT_MAX);
+        /// <summary>
         ///  capture mouse cursor (default true)
         /// </summary>
         public GfxcaptureFilterGen capture_cursor(bool capture_cursor) => this.SetOption("capture_cursor", capture_cursor.ToFFmpegFlag());
@@ -45,11 +49,11 @@
         /// <summary>
         ///  pre-existing HWND handle (from 0 to 1.84467e+19) (default 0)
         /// </summary>
-        public GfxcaptureFilterGen hwnd(String hwnd) => this.SetOption("hwnd", hwnd.ToString());
+        public GfxcaptureFilterGen hwnd(ulong hwnd) => this.SetOption("hwnd", hwnd);
         /// <summary>
         ///  pre-existing HMONITOR handle (from 0 to 1.84467e+19) (default 0)
         /// </summary>
-        public GfxcaptureFilterGen hmonitor(String hmonitor) => this.SetOption("hmonitor", hmonitor.ToString());
+        public GfxcaptureFilterGen hmonitor(ulong hmonitor) => this.SetOption("hmonitor", hmonitor);
         /// <summary>
         ///  force width of the output frames, negative values round down the width to the nearest multiple of that number (from INT_MIN to INT_MAX) (default 0)
         /// </summary>
@@ -83,13 +87,25 @@
         /// </summary>
         public GfxcaptureFilterGen resize_mode(GfxcaptureFilterGenResize_mode resize_mode) => this.SetOption("resize_mode", resize_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  capture source resize behavior (from 0 to 2) (default crop)
+        /// </summary>
+        public GfxcaptureFilterGen resize_mode(int resize_mode) => this.SetOptionRange("resize_mode", resize_mode, 0, 2);
+        /// <summary>
         ///  scaling algorithm (from 0 to 2) (default bilinear)
         /// </summary>
         public GfxcaptureFilterGen scale_mode(GfxcaptureFilterGenScale_mode scale_mode) => this.SetOption("scale_mode", scale_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  scaling algorithm (from 0 to 2) (default bilinear)
+        /// </summary>
+        public GfxcaptureFilterGen scale_mode(int scale_mode) => this.SetOptionRange("scale_mode", scale_mode, 0, 2);
+        /// <summary>
         ///  desired output format (from 0 to INT_MAX) (default 8bit)
         /// </summary>
         public GfxcaptureFilterGen output_fmt(GfxcaptureFilterGenOutput_fmt output_fmt) => this.SetOption("output_fmt", output_fmt.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  desired output format (from 0 to INT_MAX) (default 8bit)
+        /// </summary>
+        public GfxcaptureFilterGen output_fmt(int output_fmt) => this.SetOptionRange("output_fmt", output_fmt, 0, INT_MAX);
     }
 
     /// <summary>

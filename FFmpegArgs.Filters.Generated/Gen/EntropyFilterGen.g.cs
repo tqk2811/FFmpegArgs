@@ -14,6 +14,10 @@
         ///  set kind of histogram entropy measurement (from 0 to 1) (default normal)
         /// </summary>
         public EntropyFilterGen mode(EntropyFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set kind of histogram entropy measurement (from 0 to 1) (default normal)
+        /// </summary>
+        public EntropyFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
     }
 
     /// <summary>

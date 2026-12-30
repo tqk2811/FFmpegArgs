@@ -13,7 +13,7 @@
         /// <summary>
         ///  Frame mapping mode (default read+write)
         /// </summary>
-        public HwmapFilterGen mode(HwmapFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        public HwmapFilterGen mode(HwmapFilterGenMode mode) => this.SetOption("mode", mode.ToFlagNames());
         /// <summary>
         ///  Derive a new device of this type
         /// </summary>
@@ -27,28 +27,29 @@
     /// <summary>
     ///  Frame mapping mode (default read+write)
     /// </summary>
+    [Flags]
     public enum HwmapFilterGenMode
     {
         /// <summary>
         /// read                         ..FV....... Mapping should be readable
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("read")]
-        read,
+        read = 1,
         /// <summary>
         /// write                        ..FV....... Mapping should be writeable
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("write")]
-        write,
+        write = 2,
         /// <summary>
         /// overwrite                    ..FV....... Mapping will always overwrite the entire frame
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("overwrite")]
-        overwrite,
+        overwrite = 4,
         /// <summary>
         /// direct                       ..FV....... Mapping should not involve any copying
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("direct")]
-        direct
+        direct = 8
     }
 
     public static partial class FilterGeneratedExtensions

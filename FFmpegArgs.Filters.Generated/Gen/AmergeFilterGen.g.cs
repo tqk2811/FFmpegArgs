@@ -18,6 +18,10 @@
         ///  method used to determine the output channel layout (from 0 to 2) (default legacy)
         /// </summary>
         public AmergeFilterGen layout_mode(AmergeFilterGenLayout_mode layout_mode) => this.SetOption("layout_mode", layout_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  method used to determine the output channel layout (from 0 to 2) (default legacy)
+        /// </summary>
+        public AmergeFilterGen layout_mode(int layout_mode) => this.SetOptionRange("layout_mode", layout_mode, 0, 2);
     }
 
     /// <summary>

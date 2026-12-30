@@ -31,6 +31,10 @@
         /// </summary>
         public FillbordersFilterGen mode(FillbordersFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the fill borders mode (from 0 to 6) (default smear)
+        /// </summary>
+        public FillbordersFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 6);
+        /// <summary>
         ///  set the color for the fixed/fade mode (default &quot;black&quot;)
         /// </summary>
         public FillbordersFilterGen color(Color color) => this.SetOption("color", color.ToHexStringRGBA());

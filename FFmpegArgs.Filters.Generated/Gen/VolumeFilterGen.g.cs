@@ -19,13 +19,25 @@
         /// </summary>
         public VolumeFilterGen precision(VolumeFilterGenPrecision precision) => this.SetOption("precision", precision.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select mathematical precision (from 0 to 2) (default float)
+        /// </summary>
+        public VolumeFilterGen precision(int precision) => this.SetOptionRange("precision", precision, 0, 2);
+        /// <summary>
         ///  specify when to evaluate expressions (from 0 to 1) (default once)
         /// </summary>
         public VolumeFilterGen eval(VolumeFilterGenEval eval) => this.SetOption("eval", eval.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify when to evaluate expressions (from 0 to 1) (default once)
+        /// </summary>
+        public VolumeFilterGen eval(int eval) => this.SetOptionRange("eval", eval, 0, 1);
+        /// <summary>
         ///  Apply replaygain side data when present (from 0 to 3) (default drop)
         /// </summary>
         public VolumeFilterGen replaygain(VolumeFilterGenReplaygain replaygain) => this.SetOption("replaygain", replaygain.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Apply replaygain side data when present (from 0 to 3) (default drop)
+        /// </summary>
+        public VolumeFilterGen replaygain(int replaygain) => this.SetOptionRange("replaygain", replaygain, 0, 3);
         /// <summary>
         ///  Apply replaygain pre-amplification (from -15 to 15) (default 0)
         /// </summary>

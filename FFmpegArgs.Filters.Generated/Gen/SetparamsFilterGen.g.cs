@@ -15,29 +15,57 @@
         /// </summary>
         public SetparamsFilterGen field_mode(SetparamsFilterGenField_mode field_mode) => this.SetOption("field_mode", field_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select interlace mode (from -1 to 2) (default auto)
+        /// </summary>
+        public SetparamsFilterGen field_mode(int field_mode) => this.SetOptionRange("field_mode", field_mode, -1, 2);
+        /// <summary>
         ///  select color range (from -1 to 2) (default auto)
         /// </summary>
         public SetparamsFilterGen range(SetparamsFilterGenRange range) => this.SetOption("range", range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select color range (from -1 to 2) (default auto)
+        /// </summary>
+        public SetparamsFilterGen range(int range) => this.SetOptionRange("range", range, -1, 2);
         /// <summary>
         ///  select color primaries (from -1 to 256) (default auto)
         /// </summary>
         public SetparamsFilterGen color_primaries(SetparamsFilterGenColor_primaries color_primaries) => this.SetOption("color_primaries", color_primaries.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select color primaries (from -1 to 256) (default auto)
+        /// </summary>
+        public SetparamsFilterGen color_primaries(int color_primaries) => this.SetOptionRange("color_primaries", color_primaries, -1, 256);
+        /// <summary>
         ///  select color transfer (from -1 to 256) (default auto)
         /// </summary>
         public SetparamsFilterGen color_trc(SetparamsFilterGenColor_trc color_trc) => this.SetOption("color_trc", color_trc.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select color transfer (from -1 to 256) (default auto)
+        /// </summary>
+        public SetparamsFilterGen color_trc(int color_trc) => this.SetOptionRange("color_trc", color_trc, -1, 256);
         /// <summary>
         ///  select colorspace (from -1 to 17) (default auto)
         /// </summary>
         public SetparamsFilterGen colorspace(SetparamsFilterGenColorspace colorspace) => this.SetOption("colorspace", colorspace.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select colorspace (from -1 to 17) (default auto)
+        /// </summary>
+        public SetparamsFilterGen colorspace(int colorspace) => this.SetOptionRange("colorspace", colorspace, -1, 17);
+        /// <summary>
         ///  select chroma sample location (from -1 to 6) (default auto)
         /// </summary>
         public SetparamsFilterGen chroma_location(SetparamsFilterGenChroma_location chroma_location) => this.SetOption("chroma_location", chroma_location.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select chroma sample location (from -1 to 6) (default auto)
+        /// </summary>
+        public SetparamsFilterGen chroma_location(int chroma_location) => this.SetOptionRange("chroma_location", chroma_location, -1, 6);
+        /// <summary>
         ///  select alpha moda (from -1 to 2) (default auto)
         /// </summary>
         public SetparamsFilterGen alpha_mode(SetparamsFilterGenAlpha_mode alpha_mode) => this.SetOption("alpha_mode", alpha_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select alpha moda (from -1 to 2) (default auto)
+        /// </summary>
+        public SetparamsFilterGen alpha_mode(int alpha_mode) => this.SetOptionRange("alpha_mode", alpha_mode, -1, 2);
     }
 
     /// <summary>

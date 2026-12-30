@@ -25,7 +25,7 @@
         /// <summary>
         ///  set video duration (default -0.000001)
         /// </summary>
-        public ColorFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public ColorFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
         /// <summary>
         ///  set video sample aspect ratio (from 0 to INT_MAX) (default 1/1)
         /// </summary>

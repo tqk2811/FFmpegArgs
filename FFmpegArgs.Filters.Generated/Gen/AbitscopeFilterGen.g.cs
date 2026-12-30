@@ -26,6 +26,10 @@
         ///  set output mode (from 0 to 1) (default bars)
         /// </summary>
         public AbitscopeFilterGen mode(AbitscopeFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set output mode (from 0 to 1) (default bars)
+        /// </summary>
+        public AbitscopeFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
     }
 
     /// <summary>

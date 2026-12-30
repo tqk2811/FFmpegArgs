@@ -39,6 +39,10 @@
         /// </summary>
         public DdagrabFilterGen output_fmt(DdagrabFilterGenOutput_fmt output_fmt) => this.SetOption("output_fmt", output_fmt.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  desired output format (from 0 to INT_MAX) (default 8bit)
+        /// </summary>
+        public DdagrabFilterGen output_fmt(int output_fmt) => this.SetOptionRange("output_fmt", output_fmt, 0, INT_MAX);
+        /// <summary>
         ///  don&#39;t error on fallback to default 8 Bit format (default false)
         /// </summary>
         public DdagrabFilterGen allow_fallback(bool allow_fallback) => this.SetOption("allow_fallback", allow_fallback.ToFFmpegFlag());

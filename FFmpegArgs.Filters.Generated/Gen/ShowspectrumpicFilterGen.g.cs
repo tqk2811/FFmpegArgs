@@ -19,17 +19,33 @@
         /// </summary>
         public ShowspectrumpicFilterGen mode(ShowspectrumpicFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set channel display mode (from 0 to 1) (default combined)
+        /// </summary>
+        public ShowspectrumpicFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  set channel coloring (from 0 to 14) (default intensity)
         /// </summary>
         public ShowspectrumpicFilterGen color(ShowspectrumpicFilterGenColor color) => this.SetOption("color", color.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set channel coloring (from 0 to 14) (default intensity)
+        /// </summary>
+        public ShowspectrumpicFilterGen color(int color) => this.SetOptionRange("color", color, 0, 14);
         /// <summary>
         ///  set display scale (from 0 to 5) (default log)
         /// </summary>
         public ShowspectrumpicFilterGen scale(ShowspectrumpicFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set display scale (from 0 to 5) (default log)
+        /// </summary>
+        public ShowspectrumpicFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 5);
+        /// <summary>
         ///  set frequency scale (from 0 to 1) (default lin)
         /// </summary>
         public ShowspectrumpicFilterGen fscale(ShowspectrumpicFilterGenFscale fscale) => this.SetOption("fscale", fscale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set frequency scale (from 0 to 1) (default lin)
+        /// </summary>
+        public ShowspectrumpicFilterGen fscale(int fscale) => this.SetOptionRange("fscale", fscale, 0, 1);
         /// <summary>
         ///  color saturation multiplier (from -10 to 10) (default 1)
         /// </summary>
@@ -39,9 +55,17 @@
         /// </summary>
         public ShowspectrumpicFilterGen win_func(ShowspectrumpicFilterGenWin_func win_func) => this.SetOption("win_func", win_func.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set window function (from 0 to 20) (default hann)
+        /// </summary>
+        public ShowspectrumpicFilterGen win_func(int win_func) => this.SetOptionRange("win_func", win_func, 0, 20);
+        /// <summary>
         ///  set orientation (from 0 to 1) (default vertical)
         /// </summary>
         public ShowspectrumpicFilterGen orientation(ShowspectrumpicFilterGenOrientation orientation) => this.SetOption("orientation", orientation.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set orientation (from 0 to 1) (default vertical)
+        /// </summary>
+        public ShowspectrumpicFilterGen orientation(int orientation) => this.SetOptionRange("orientation", orientation, 0, 1);
         /// <summary>
         ///  set scale gain (from 0 to 128) (default 1)
         /// </summary>

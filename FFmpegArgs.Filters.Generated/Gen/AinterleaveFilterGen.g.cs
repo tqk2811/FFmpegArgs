@@ -18,6 +18,10 @@
         ///  how to determine the end-of-stream (from 0 to 2) (default longest)
         /// </summary>
         public AinterleaveFilterGen duration(AinterleaveFilterGenDuration duration) => this.SetOption("duration", duration.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  how to determine the end-of-stream (from 0 to 2) (default longest)
+        /// </summary>
+        public AinterleaveFilterGen duration(int duration) => this.SetOptionRange("duration", duration, 0, 2);
     }
 
     /// <summary>

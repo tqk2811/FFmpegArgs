@@ -31,6 +31,10 @@
         /// </summary>
         public LenscorrectionFilterGen i(LenscorrectionFilterGenI i) => this.SetOption("i", i.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set interpolation type (from 0 to 64) (default nearest)
+        /// </summary>
+        public LenscorrectionFilterGen i(int i) => this.SetOptionRange("i", i, 0, 64);
+        /// <summary>
         ///  set the color of the unmapped pixels (default &quot;black@0&quot;)
         /// </summary>
         public LenscorrectionFilterGen fc(Color fc) => this.SetOption("fc", fc.ToHexStringRGBA());

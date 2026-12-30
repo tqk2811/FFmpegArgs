@@ -14,6 +14,10 @@
         ///  select interlace mode (from 0 to 7) (default merge)
         /// </summary>
         public TinterlaceFilterGen mode(TinterlaceFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select interlace mode (from 0 to 7) (default merge)
+        /// </summary>
+        public TinterlaceFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 7);
     }
 
     /// <summary>

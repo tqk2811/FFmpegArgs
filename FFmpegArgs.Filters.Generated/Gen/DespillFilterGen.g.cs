@@ -15,6 +15,10 @@
         /// </summary>
         public DespillFilterGen type(DespillFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the screen type (from 0 to 1) (default green)
+        /// </summary>
+        public DespillFilterGen type(int type) => this.SetOptionRange("type", type, 0, 1);
+        /// <summary>
         ///  set the spillmap mix (from 0 to 1) (default 0.5)
         /// </summary>
         public DespillFilterGen mix(float mix) => this.SetOptionRange("mix", mix, 0, 1);

@@ -19,13 +19,17 @@
         /// </summary>
         public AspectralstatsFilterGen win_func(AspectralstatsFilterGenWin_func win_func) => this.SetOption("win_func", win_func.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set window function (from 0 to 20) (default hann)
+        /// </summary>
+        public AspectralstatsFilterGen win_func(int win_func) => this.SetOptionRange("win_func", win_func, 0, 20);
+        /// <summary>
         ///  set window overlap (from 0 to 1) (default 0.5)
         /// </summary>
         public AspectralstatsFilterGen overlap(float overlap) => this.SetOptionRange("overlap", overlap, 0, 1);
         /// <summary>
         ///  select the parameters which are measured (default all+mean+variance+centroid+spread+skewness+kurtosis+entropy+flatness+crest+flux+slope+decrease+rolloff)
         /// </summary>
-        public AspectralstatsFilterGen measure(AspectralstatsFilterGenMeasure measure) => this.SetOption("measure", measure.GetEnumAttribute<NameAttribute>().Name);
+        public AspectralstatsFilterGen measure(AspectralstatsFilterGenMeasure measure) => this.SetOption("measure", measure.ToFlagNames());
     }
 
     /// <summary>
@@ -148,83 +152,84 @@
     /// <summary>
     ///  select the parameters which are measured (default all+mean+variance+centroid+spread+skewness+kurtosis+entropy+flatness+crest+flux+slope+decrease+rolloff)
     /// </summary>
+    [Flags]
     public enum AspectralstatsFilterGenMeasure
     {
         /// <summary>
         /// none                         ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("none")]
-        none,
+        none = 0,
         /// <summary>
         /// all                          ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("all")]
-        all,
+        all = 1,
         /// <summary>
         /// mean                         ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("mean")]
-        mean,
+        mean = 2,
         /// <summary>
         /// variance                     ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("variance")]
-        variance,
+        variance = 4,
         /// <summary>
         /// centroid                     ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("centroid")]
-        centroid,
+        centroid = 8,
         /// <summary>
         /// spread                       ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("spread")]
-        spread,
+        spread = 16,
         /// <summary>
         /// skewness                     ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("skewness")]
-        skewness,
+        skewness = 32,
         /// <summary>
         /// kurtosis                     ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("kurtosis")]
-        kurtosis,
+        kurtosis = 64,
         /// <summary>
         /// entropy                      ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("entropy")]
-        entropy,
+        entropy = 128,
         /// <summary>
         /// flatness                     ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("flatness")]
-        flatness,
+        flatness = 256,
         /// <summary>
         /// crest                        ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("crest")]
-        crest,
+        crest = 512,
         /// <summary>
         /// flux                         ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("flux")]
-        flux,
+        flux = 1024,
         /// <summary>
         /// slope                        ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("slope")]
-        slope,
+        slope = 2048,
         /// <summary>
         /// decrease                     ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("decrease")]
-        decrease,
+        decrease = 4096,
         /// <summary>
         /// rolloff                      ..F.A......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("rolloff")]
-        rolloff
+        rolloff = 8192
     }
 
     public static partial class FilterGeneratedExtensions

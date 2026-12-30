@@ -13,49 +13,50 @@
         /// <summary>
         ///  set planes (default r)
         /// </summary>
-        public ExtractplanesFilterGen planes(ExtractplanesFilterGenPlanes planes) => this.SetOption("planes", planes.GetEnumAttribute<NameAttribute>().Name);
+        public ExtractplanesFilterGen planes(ExtractplanesFilterGenPlanes planes) => this.SetOption("planes", planes.ToFlagNames());
     }
 
     /// <summary>
     ///  set planes (default r)
     /// </summary>
+    [Flags]
     public enum ExtractplanesFilterGenPlanes
     {
         /// <summary>
         /// y                            ..FV....... set luma plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("y")]
-        y,
+        y = 1,
         /// <summary>
         /// u                            ..FV....... set u plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u,
+        u = 2,
         /// <summary>
         /// v                            ..FV....... set v plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("v")]
-        v,
+        v = 4,
         /// <summary>
         /// r                            ..FV....... set red plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("r")]
-        r,
+        r = 8,
         /// <summary>
         /// g                            ..FV....... set green plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("g")]
-        g,
+        g = 16,
         /// <summary>
         /// b                            ..FV....... set blue plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("b")]
-        b,
+        b = 32,
         /// <summary>
         /// a                            ..FV....... set alpha plane
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a
+        a = 64
     }
 
     public static partial class FilterGeneratedExtensions

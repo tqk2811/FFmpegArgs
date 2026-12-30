@@ -38,6 +38,10 @@
         ///  Scaling algorithm (from -1 to 4) (default -1)
         /// </summary>
         public Sr_amfFilterGen algorithm(Sr_amfFilterGenAlgorithm algorithm) => this.SetOption("algorithm", algorithm.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Scaling algorithm (from -1 to 4) (default -1)
+        /// </summary>
+        public Sr_amfFilterGen algorithm(int algorithm) => this.SetOptionRange("algorithm", algorithm, -1, 4);
     }
 
     /// <summary>

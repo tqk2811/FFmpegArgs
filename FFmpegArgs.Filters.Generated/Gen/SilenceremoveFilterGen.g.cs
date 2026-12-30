@@ -17,7 +17,7 @@
         /// <summary>
         ///  set start duration of non-silence part (default 0)
         /// </summary>
-        public SilenceremoveFilterGen start_duration(TimeSpan start_duration) => this.SetOptionRange("start_duration", start_duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public SilenceremoveFilterGen start_duration(TimeSpan start_duration) => this.SetOptionRange("start_duration", start_duration, TimeSpan.Zero, TimeSpan.FromTicks(21474800000));
         /// <summary>
         ///  set threshold for start silence detection (from 0 to DBL_MAX) (default 0)
         /// </summary>
@@ -25,11 +25,15 @@
         /// <summary>
         ///  set start duration of silence part to keep (default 0)
         /// </summary>
-        public SilenceremoveFilterGen start_silence(TimeSpan start_silence) => this.SetOptionRange("start_silence", start_silence, TimeSpan.Zero, TimeSpan.MaxValue);
+        public SilenceremoveFilterGen start_silence(TimeSpan start_silence) => this.SetOptionRange("start_silence", start_silence, TimeSpan.Zero, TimeSpan.FromTicks(21474800000));
         /// <summary>
         ///  set which channel will trigger trimming from start (from 0 to 1) (default any)
         /// </summary>
         public SilenceremoveFilterGen start_mode(SilenceremoveFilterGenStart_mode start_mode) => this.SetOption("start_mode", start_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set which channel will trigger trimming from start (from 0 to 1) (default any)
+        /// </summary>
+        public SilenceremoveFilterGen start_mode(int start_mode) => this.SetOptionRange("start_mode", start_mode, 0, 1);
         /// <summary>
         ///  set periods of silence parts to skip from end (from -9000 to 9000) (default 0)
         /// </summary>
@@ -37,7 +41,7 @@
         /// <summary>
         ///  set stop duration of silence part (default 0)
         /// </summary>
-        public SilenceremoveFilterGen stop_duration(TimeSpan stop_duration) => this.SetOptionRange("stop_duration", stop_duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public SilenceremoveFilterGen stop_duration(TimeSpan stop_duration) => this.SetOptionRange("stop_duration", stop_duration, TimeSpan.Zero, TimeSpan.FromTicks(21474800000));
         /// <summary>
         ///  set threshold for stop silence detection (from 0 to DBL_MAX) (default 0)
         /// </summary>
@@ -45,23 +49,35 @@
         /// <summary>
         ///  set stop duration of silence part to keep (default 0)
         /// </summary>
-        public SilenceremoveFilterGen stop_silence(TimeSpan stop_silence) => this.SetOptionRange("stop_silence", stop_silence, TimeSpan.Zero, TimeSpan.MaxValue);
+        public SilenceremoveFilterGen stop_silence(TimeSpan stop_silence) => this.SetOptionRange("stop_silence", stop_silence, TimeSpan.Zero, TimeSpan.FromTicks(21474800000));
         /// <summary>
         ///  set which channel will trigger trimming from end (from 0 to 1) (default all)
         /// </summary>
         public SilenceremoveFilterGen stop_mode(SilenceremoveFilterGenStop_mode stop_mode) => this.SetOption("stop_mode", stop_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set which channel will trigger trimming from end (from 0 to 1) (default all)
+        /// </summary>
+        public SilenceremoveFilterGen stop_mode(int stop_mode) => this.SetOptionRange("stop_mode", stop_mode, 0, 1);
+        /// <summary>
         ///  set how silence is detected (from 0 to 5) (default rms)
         /// </summary>
         public SilenceremoveFilterGen detection(SilenceremoveFilterGenDetection detection) => this.SetOption("detection", detection.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set how silence is detected (from 0 to 5) (default rms)
+        /// </summary>
+        public SilenceremoveFilterGen detection(int detection) => this.SetOptionRange("detection", detection, 0, 5);
+        /// <summary>
         ///  set duration of window for silence detection (default 0.02)
         /// </summary>
-        public SilenceremoveFilterGen window(TimeSpan window) => this.SetOptionRange("window", window, TimeSpan.Zero, TimeSpan.MaxValue);
+        public SilenceremoveFilterGen window(TimeSpan window) => this.SetOptionRange("window", window, TimeSpan.Zero, TimeSpan.FromSeconds(100));
         /// <summary>
         ///  set how every output frame timestamp is processed (from 0 to 1) (default write)
         /// </summary>
         public SilenceremoveFilterGen timestamp(SilenceremoveFilterGenTimestamp timestamp) => this.SetOption("timestamp", timestamp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set how every output frame timestamp is processed (from 0 to 1) (default write)
+        /// </summary>
+        public SilenceremoveFilterGen timestamp(int timestamp) => this.SetOptionRange("timestamp", timestamp, 0, 1);
     }
 
     /// <summary>

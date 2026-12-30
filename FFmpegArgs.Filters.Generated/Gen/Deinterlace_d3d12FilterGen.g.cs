@@ -15,13 +15,25 @@
         /// </summary>
         public Deinterlace_d3d12FilterGen method(Deinterlace_d3d12FilterGenMethod method) => this.SetOption("method", method.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Deinterlacing method (from 0 to 2) (default default)
+        /// </summary>
+        public Deinterlace_d3d12FilterGen method(int method) => this.SetOptionRange("method", method, 0, 2);
+        /// <summary>
         ///  Specify the interlacing mode (from 0 to 1) (default frame)
         /// </summary>
         public Deinterlace_d3d12FilterGen mode(Deinterlace_d3d12FilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Specify the interlacing mode (from 0 to 1) (default frame)
+        /// </summary>
+        public Deinterlace_d3d12FilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  Specify which frames to deinterlace (from 0 to 1) (default all)
         /// </summary>
         public Deinterlace_d3d12FilterGen deint(Deinterlace_d3d12FilterGenDeint deint) => this.SetOption("deint", deint.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Specify which frames to deinterlace (from 0 to 1) (default all)
+        /// </summary>
+        public Deinterlace_d3d12FilterGen deint(int deint) => this.SetOptionRange("deint", deint, 0, 1);
     }
 
     /// <summary>

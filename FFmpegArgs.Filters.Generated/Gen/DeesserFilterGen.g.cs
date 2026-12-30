@@ -26,6 +26,10 @@
         ///  set output mode (from 0 to 2) (default o)
         /// </summary>
         public DeesserFilterGen s(DeesserFilterGenS s) => this.SetOption("s", s.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set output mode (from 0 to 2) (default o)
+        /// </summary>
+        public DeesserFilterGen s(int s) => this.SetOptionRange("s", s, 0, 2);
     }
 
     /// <summary>

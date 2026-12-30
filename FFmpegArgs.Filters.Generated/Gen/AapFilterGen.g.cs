@@ -31,9 +31,17 @@
         /// </summary>
         public AapFilterGen out_mode(AapFilterGenOut_mode out_mode) => this.SetOption("out_mode", out_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set output mode (from 0 to 4) (default o)
+        /// </summary>
+        public AapFilterGen out_mode(int out_mode) => this.SetOptionRange("out_mode", out_mode, 0, 4);
+        /// <summary>
         ///  set processing precision (from 0 to 2) (default auto)
         /// </summary>
         public AapFilterGen precision(AapFilterGenPrecision precision) => this.SetOption("precision", precision.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set processing precision (from 0 to 2) (default auto)
+        /// </summary>
+        public AapFilterGen precision(int precision) => this.SetOptionRange("precision", precision, 0, 2);
     }
 
     /// <summary>

@@ -25,7 +25,7 @@
         /// <summary>
         ///  set video duration (default -0.000001)
         /// </summary>
-        public Color_vulkanFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public Color_vulkanFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
         /// <summary>
         ///  set video sample aspect ratio (from 0 to INT_MAX) (default 1/1)
         /// </summary>
@@ -38,6 +38,10 @@
         ///  Output colour range (from 0 to 2) (default 0) (from 0 to 2) (default 0)
         /// </summary>
         public Color_vulkanFilterGen out_range(Color_vulkanFilterGenOut_range out_range) => this.SetOption("out_range", out_range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Output colour range (from 0 to 2) (default 0) (from 0 to 2) (default 0)
+        /// </summary>
+        public Color_vulkanFilterGen out_range(int out_range) => this.SetOptionRange("out_range", out_range, 0, 2);
     }
 
     /// <summary>

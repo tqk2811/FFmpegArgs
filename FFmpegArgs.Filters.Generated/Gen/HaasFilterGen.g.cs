@@ -27,6 +27,10 @@
         /// </summary>
         public HaasFilterGen middle_source(HaasFilterGenMiddle_source middle_source) => this.SetOption("middle_source", middle_source.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set middle source (from 0 to 3) (default mid)
+        /// </summary>
+        public HaasFilterGen middle_source(int middle_source) => this.SetOptionRange("middle_source", middle_source, 0, 3);
+        /// <summary>
         ///  set middle phase (default false)
         /// </summary>
         public HaasFilterGen middle_phase(bool middle_phase) => this.SetOption("middle_phase", middle_phase.ToFFmpegFlag());

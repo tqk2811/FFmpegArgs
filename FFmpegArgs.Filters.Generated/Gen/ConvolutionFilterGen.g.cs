@@ -63,17 +63,33 @@
         /// </summary>
         public ConvolutionFilterGen _0mode(ConvolutionFilterGen_0mode _0mode) => this.SetOption("0mode", _0mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set matrix mode for 1st plane (from 0 to 2) (default square)
+        /// </summary>
+        public ConvolutionFilterGen _0mode(int _0mode) => this.SetOptionRange("0mode", _0mode, 0, 2);
+        /// <summary>
         ///  set matrix mode for 2nd plane (from 0 to 2) (default square)
         /// </summary>
         public ConvolutionFilterGen _1mode(ConvolutionFilterGen_1mode _1mode) => this.SetOption("1mode", _1mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set matrix mode for 2nd plane (from 0 to 2) (default square)
+        /// </summary>
+        public ConvolutionFilterGen _1mode(int _1mode) => this.SetOptionRange("1mode", _1mode, 0, 2);
         /// <summary>
         ///  set matrix mode for 3rd plane (from 0 to 2) (default square)
         /// </summary>
         public ConvolutionFilterGen _2mode(ConvolutionFilterGen_2mode _2mode) => this.SetOption("2mode", _2mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set matrix mode for 3rd plane (from 0 to 2) (default square)
+        /// </summary>
+        public ConvolutionFilterGen _2mode(int _2mode) => this.SetOptionRange("2mode", _2mode, 0, 2);
+        /// <summary>
         ///  set matrix mode for 4th plane (from 0 to 2) (default square)
         /// </summary>
         public ConvolutionFilterGen _3mode(ConvolutionFilterGen_3mode _3mode) => this.SetOption("3mode", _3mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set matrix mode for 4th plane (from 0 to 2) (default square)
+        /// </summary>
+        public ConvolutionFilterGen _3mode(int _3mode) => this.SetOptionRange("3mode", _3mode, 0, 2);
     }
 
     /// <summary>

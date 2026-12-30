@@ -13,11 +13,11 @@
         /// <summary>
         ///  set luma radius (from 0.1 to 5) (default 1)
         /// </summary>
-        public SmartblurFilterGen luma_radius(float luma_radius) => this.SetOptionRange("luma_radius", luma_radius, 0.1, 5);
+        public SmartblurFilterGen luma_radius(float luma_radius) => this.SetOptionRange("luma_radius", luma_radius, 0.1f, 5);
         /// <summary>
         ///  set luma radius (from 0.1 to 5) (default 1)
         /// </summary>
-        public SmartblurFilterGen lr(float lr) => this.SetOptionRange("lr", lr, 0.1, 5);
+        public SmartblurFilterGen lr(float lr) => this.SetOptionRange("lr", lr, 0.1f, 5);
         /// <summary>
         ///  set luma strength (from -1 to 1) (default 1)
         /// </summary>
@@ -37,11 +37,11 @@
         /// <summary>
         ///  set chroma radius (from -0.9 to 5) (default -0.9)
         /// </summary>
-        public SmartblurFilterGen chroma_radius(float chroma_radius) => this.SetOptionRange("chroma_radius", chroma_radius, -0.9, 5);
+        public SmartblurFilterGen chroma_radius(float chroma_radius) => this.SetOptionRange("chroma_radius", chroma_radius, -0.9f, 5);
         /// <summary>
         ///  set chroma radius (from -0.9 to 5) (default -0.9)
         /// </summary>
-        public SmartblurFilterGen cr(float cr) => this.SetOptionRange("cr", cr, -0.9, 5);
+        public SmartblurFilterGen cr(float cr) => this.SetOptionRange("cr", cr, -0.9f, 5);
         /// <summary>
         ///  set chroma strength (from -2 to 1) (default -2)
         /// </summary>
@@ -61,11 +61,11 @@
         /// <summary>
         ///  set alpha radius (from -0.9 to 5) (default -0.9)
         /// </summary>
-        public SmartblurFilterGen alpha_radius(float alpha_radius) => this.SetOptionRange("alpha_radius", alpha_radius, -0.9, 5);
+        public SmartblurFilterGen alpha_radius(float alpha_radius) => this.SetOptionRange("alpha_radius", alpha_radius, -0.9f, 5);
         /// <summary>
         ///  set alpha radius (from -0.9 to 5) (default -0.9)
         /// </summary>
-        public SmartblurFilterGen ar(float ar) => this.SetOptionRange("ar", ar, -0.9, 5);
+        public SmartblurFilterGen ar(float ar) => this.SetOptionRange("ar", ar, -0.9f, 5);
         /// <summary>
         ///  set alpha strength (from -2 to 1) (default -2)
         /// </summary>

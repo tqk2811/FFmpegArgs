@@ -19,6 +19,10 @@
         /// </summary>
         public DeflickerFilterGen mode(DeflickerFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set how to smooth luminance (from 0 to 6) (default am)
+        /// </summary>
+        public DeflickerFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 6);
+        /// <summary>
         ///  leave frames unchanged (default false)
         /// </summary>
         public DeflickerFilterGen bypass(bool bypass) => this.SetOption("bypass", bypass.ToFFmpegFlag());

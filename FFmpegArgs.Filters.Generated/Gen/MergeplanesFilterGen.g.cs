@@ -13,7 +13,7 @@
         /// <summary>
         ///  set input to output plane mapping (from -1 to 8.58993e+08) (default -1)
         /// </summary>
-        public MergeplanesFilterGen mapping(int mapping) => this.SetOptionRange("mapping", mapping, -1, 8.58993e+08);
+        public MergeplanesFilterGen mapping(int mapping) => this.SetOptionRange("mapping", mapping, -1, 858993000);
         /// <summary>
         ///  set output pixel format (default yuva444p)
         /// </summary>

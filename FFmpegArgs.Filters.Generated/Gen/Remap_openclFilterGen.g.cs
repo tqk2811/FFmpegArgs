@@ -15,6 +15,10 @@
         /// </summary>
         public Remap_openclFilterGen interp(Remap_openclFilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set interpolation method (from 0 to 1) (default linear)
+        /// </summary>
+        public Remap_openclFilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 1);
+        /// <summary>
         ///  set the color of the unmapped pixels (default &quot;black&quot;)
         /// </summary>
         public Remap_openclFilterGen fill(Color fill) => this.SetOption("fill", fill.ToHexStringRGBA());

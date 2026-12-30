@@ -25,11 +25,11 @@
         /// <summary>
         ///  set component #0 flags (default 0)
         /// </summary>
-        public NoiseFilterGen all_flags(NoiseFilterGenAll_flags all_flags) => this.SetOption("all_flags", all_flags.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen all_flags(NoiseFilterGenAll_flags all_flags) => this.SetOption("all_flags", all_flags.ToFlagNames());
         /// <summary>
         ///  set component #0 flags (default 0)
         /// </summary>
-        public NoiseFilterGen allf(NoiseFilterGenAllf allf) => this.SetOption("allf", allf.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen allf(NoiseFilterGenAllf allf) => this.SetOption("allf", allf.ToFlagNames());
         /// <summary>
         ///  set component #0 noise seed (from -1 to INT_MAX) (default -1)
         /// </summary>
@@ -45,11 +45,11 @@
         /// <summary>
         ///  set component #0 flags (default 0)
         /// </summary>
-        public NoiseFilterGen c0_flags(NoiseFilterGenC0_flags c0_flags) => this.SetOption("c0_flags", c0_flags.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen c0_flags(NoiseFilterGenC0_flags c0_flags) => this.SetOption("c0_flags", c0_flags.ToFlagNames());
         /// <summary>
         ///  set component #0 flags (default 0)
         /// </summary>
-        public NoiseFilterGen c0f(NoiseFilterGenC0f c0f) => this.SetOption("c0f", c0f.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen c0f(NoiseFilterGenC0f c0f) => this.SetOption("c0f", c0f.ToFlagNames());
         /// <summary>
         ///  set component #1 noise seed (from -1 to INT_MAX) (default -1)
         /// </summary>
@@ -65,11 +65,11 @@
         /// <summary>
         ///  set component #1 flags (default 0)
         /// </summary>
-        public NoiseFilterGen c1_flags(NoiseFilterGenC1_flags c1_flags) => this.SetOption("c1_flags", c1_flags.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen c1_flags(NoiseFilterGenC1_flags c1_flags) => this.SetOption("c1_flags", c1_flags.ToFlagNames());
         /// <summary>
         ///  set component #1 flags (default 0)
         /// </summary>
-        public NoiseFilterGen c1f(NoiseFilterGenC1f c1f) => this.SetOption("c1f", c1f.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen c1f(NoiseFilterGenC1f c1f) => this.SetOption("c1f", c1f.ToFlagNames());
         /// <summary>
         ///  set component #2 noise seed (from -1 to INT_MAX) (default -1)
         /// </summary>
@@ -85,11 +85,11 @@
         /// <summary>
         ///  set component #2 flags (default 0)
         /// </summary>
-        public NoiseFilterGen c2_flags(NoiseFilterGenC2_flags c2_flags) => this.SetOption("c2_flags", c2_flags.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen c2_flags(NoiseFilterGenC2_flags c2_flags) => this.SetOption("c2_flags", c2_flags.ToFlagNames());
         /// <summary>
         ///  set component #2 flags (default 0)
         /// </summary>
-        public NoiseFilterGen c2f(NoiseFilterGenC2f c2f) => this.SetOption("c2f", c2f.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen c2f(NoiseFilterGenC2f c2f) => this.SetOption("c2f", c2f.ToFlagNames());
         /// <summary>
         ///  set component #3 noise seed (from -1 to INT_MAX) (default -1)
         /// </summary>
@@ -105,281 +105,291 @@
         /// <summary>
         ///  set component #3 flags (default 0)
         /// </summary>
-        public NoiseFilterGen c3_flags(NoiseFilterGenC3_flags c3_flags) => this.SetOption("c3_flags", c3_flags.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen c3_flags(NoiseFilterGenC3_flags c3_flags) => this.SetOption("c3_flags", c3_flags.ToFlagNames());
         /// <summary>
         ///  set component #3 flags (default 0)
         /// </summary>
-        public NoiseFilterGen c3f(NoiseFilterGenC3f c3f) => this.SetOption("c3f", c3f.GetEnumAttribute<NameAttribute>().Name);
+        public NoiseFilterGen c3f(NoiseFilterGenC3f c3f) => this.SetOption("c3f", c3f.ToFlagNames());
     }
 
     /// <summary>
     ///  set component #0 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenAll_flags
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #0 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenAllf
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #0 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenC0_flags
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #0 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenC0f
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #1 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenC1_flags
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #1 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenC1f
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #2 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenC2_flags
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #2 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenC2f
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #3 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenC3_flags
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     /// <summary>
     ///  set component #3 flags (default 0)
     /// </summary>
+    [Flags]
     public enum NoiseFilterGenC3f
     {
         /// <summary>
         /// a                            ..FV....... averaged noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("a")]
-        a,
+        a = 1,
         /// <summary>
         /// p                            ..FV....... (semi)regular pattern
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("p")]
-        p,
+        p = 2,
         /// <summary>
         /// t                            ..FV....... temporal noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("t")]
-        t,
+        t = 4,
         /// <summary>
         /// u                            ..FV....... uniform noise
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("u")]
-        u
+        u = 8
     }
 
     public static partial class FilterGeneratedExtensions

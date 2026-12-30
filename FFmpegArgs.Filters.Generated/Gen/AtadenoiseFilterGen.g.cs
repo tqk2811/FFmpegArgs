@@ -13,7 +13,7 @@
         /// <summary>
         ///  set threshold A for 1st plane (from 0 to 0.3) (default 0.02)
         /// </summary>
-        public AtadenoiseFilterGen _0a(float _0a) => this.SetOptionRange("0a", _0a, 0, 0.3);
+        public AtadenoiseFilterGen _0a(float _0a) => this.SetOptionRange("0a", _0a, 0, 0.3f);
         /// <summary>
         ///  set threshold B for 1st plane (from 0 to 5) (default 0.04)
         /// </summary>
@@ -21,7 +21,7 @@
         /// <summary>
         ///  set threshold A for 2nd plane (from 0 to 0.3) (default 0.02)
         /// </summary>
-        public AtadenoiseFilterGen _1a(float _1a) => this.SetOptionRange("1a", _1a, 0, 0.3);
+        public AtadenoiseFilterGen _1a(float _1a) => this.SetOptionRange("1a", _1a, 0, 0.3f);
         /// <summary>
         ///  set threshold B for 2nd plane (from 0 to 5) (default 0.04)
         /// </summary>
@@ -29,7 +29,7 @@
         /// <summary>
         ///  set threshold A for 3rd plane (from 0 to 0.3) (default 0.02)
         /// </summary>
-        public AtadenoiseFilterGen _2a(float _2a) => this.SetOptionRange("2a", _2a, 0, 0.3);
+        public AtadenoiseFilterGen _2a(float _2a) => this.SetOptionRange("2a", _2a, 0, 0.3f);
         /// <summary>
         ///  set threshold B for 3rd plane (from 0 to 5) (default 0.04)
         /// </summary>
@@ -46,6 +46,10 @@
         ///  set variant of algorithm (from 0 to 1) (default p)
         /// </summary>
         public AtadenoiseFilterGen a(AtadenoiseFilterGenA a) => this.SetOption("a", a.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set variant of algorithm (from 0 to 1) (default p)
+        /// </summary>
+        public AtadenoiseFilterGen a(int a) => this.SetOptionRange("a", a, 0, 1);
         /// <summary>
         ///  set sigma for 1st plane (from 0 to 32767) (default 32767)
         /// </summary>

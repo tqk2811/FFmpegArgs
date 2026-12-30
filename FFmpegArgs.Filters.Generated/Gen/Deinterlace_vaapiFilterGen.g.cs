@@ -15,9 +15,17 @@
         /// </summary>
         public Deinterlace_vaapiFilterGen mode(Deinterlace_vaapiFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Deinterlacing mode (from 0 to 4) (default default)
+        /// </summary>
+        public Deinterlace_vaapiFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 4);
+        /// <summary>
         ///  Generate output at frame rate or field rate (from 1 to 2) (default frame)
         /// </summary>
         public Deinterlace_vaapiFilterGen rate(Deinterlace_vaapiFilterGenRate rate) => this.SetOption("rate", rate.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Generate output at frame rate or field rate (from 1 to 2) (default frame)
+        /// </summary>
+        public Deinterlace_vaapiFilterGen rate(int rate) => this.SetOptionRange("rate", rate, 1, 2);
         /// <summary>
         ///  Only deinterlace fields, passing frames through unchanged (from 0 to 1) (default 0)
         /// </summary>

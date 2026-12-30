@@ -33,11 +33,15 @@
         /// <summary>
         ///  set noise color (from 0 to 5) (default white)
         /// </summary>
+        public AnoisesrcFilterGen color(int color) => this.SetOptionRange("color", color, 0, 5);
+        /// <summary>
+        ///  set noise color (from 0 to 5) (default white)
+        /// </summary>
         public AnoisesrcFilterGen colour(AnoisesrcFilterGenColour colour) => this.SetOption("colour", colour.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         ///  set noise color (from 0 to 5) (default white)
         /// </summary>
-        public AnoisesrcFilterGen c(AnoisesrcFilterGenC c) => this.SetOption("c", c.GetEnumAttribute<NameAttribute>().Name);
+        public AnoisesrcFilterGen colour(int colour) => this.SetOptionRange("colour", colour, 0, 5);
         /// <summary>
         ///  set random seed (from -1 to UINT32_MAX) (default -1)
         /// </summary>
@@ -93,43 +97,6 @@
     ///  set noise color (from 0 to 5) (default white)
     /// </summary>
     public enum AnoisesrcFilterGenColour
-    {
-        /// <summary>
-        /// white           0            ..F.A......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("white")]
-        white = 0,
-        /// <summary>
-        /// pink            1            ..F.A......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("pink")]
-        pink = 1,
-        /// <summary>
-        /// brown           2            ..F.A......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("brown")]
-        brown = 2,
-        /// <summary>
-        /// blue            3            ..F.A......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("blue")]
-        blue = 3,
-        /// <summary>
-        /// violet          4            ..F.A......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("violet")]
-        violet = 4,
-        /// <summary>
-        /// velvet          5            ..F.A......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("velvet")]
-        velvet = 5
-    }
-
-    /// <summary>
-    ///  set noise color (from 0 to 5) (default white)
-    /// </summary>
-    public enum AnoisesrcFilterGenC
     {
         /// <summary>
         /// white           0            ..F.A......

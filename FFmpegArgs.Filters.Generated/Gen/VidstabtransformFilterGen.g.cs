@@ -23,6 +23,10 @@
         /// </summary>
         public VidstabtransformFilterGen optalgo(VidstabtransformFilterGenOptalgo optalgo) => this.SetOption("optalgo", optalgo.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set camera path optimization algo (from 0 to 2) (default opt)
+        /// </summary>
+        public VidstabtransformFilterGen optalgo(int optalgo) => this.SetOptionRange("optalgo", optalgo, 0, 2);
+        /// <summary>
         ///  set maximal number of pixels to translate image (from -1 to 500) (default -1)
         /// </summary>
         public VidstabtransformFilterGen maxshift(int maxshift) => this.SetOptionRange("maxshift", maxshift, -1, 500);
@@ -34,6 +38,10 @@
         ///  set cropping mode (from 0 to 1) (default keep)
         /// </summary>
         public VidstabtransformFilterGen crop(VidstabtransformFilterGenCrop crop) => this.SetOption("crop", crop.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set cropping mode (from 0 to 1) (default keep)
+        /// </summary>
+        public VidstabtransformFilterGen crop(int crop) => this.SetOptionRange("crop", crop, 0, 1);
         /// <summary>
         ///  invert transforms (from 0 to 1) (default 0)
         /// </summary>
@@ -58,6 +66,10 @@
         ///  set type of interpolation (from 0 to 3) (default bilinear)
         /// </summary>
         public VidstabtransformFilterGen interpol(VidstabtransformFilterGenInterpol interpol) => this.SetOption("interpol", interpol.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set type of interpolation (from 0 to 3) (default bilinear)
+        /// </summary>
+        public VidstabtransformFilterGen interpol(int interpol) => this.SetOptionRange("interpol", interpol, 0, 3);
         /// <summary>
         ///  enable virtual tripod mode (same as relative=0:smoothing=0) (default false)
         /// </summary>

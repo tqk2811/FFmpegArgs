@@ -3,17 +3,16 @@
     /// <summary>
     /// .. ebur128           A-&gt;N       EBU R128 scanner.
     /// </summary>
-    public class Ebur128FilterGen : AudioToAudioFilter
+    public class Ebur128FilterGen : MixedOutputFilter<AudioMap>
     {
-        internal Ebur128FilterGen(AudioMap input, int outputCount) : base("ebur128", input)
+        internal Ebur128FilterGen(AudioMap input, bool video) : base("ebur128", input)
         {
-            AddMultiMapOut(outputCount);
+            this.SetOption("video", video.ToFFmpegFlag());
+            if (video)
+                AddImageMapOut();
+            AddAudioMapOut();
         }
 
-        /// <summary>
-        ///  set video output (default false)
-        /// </summary>
-        public Ebur128FilterGen video(bool video) => this.SetOption("video", video.ToFFmpegFlag());
         /// <summary>
         ///  set video size (default &quot;640x480&quot;)
         /// </summary>
@@ -27,13 +26,17 @@
         /// </summary>
         public Ebur128FilterGen framelog(Ebur128FilterGenFramelog framelog) => this.SetOption("framelog", framelog.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  force frame logging level (from INT_MIN to INT_MAX) (default -1)
+        /// </summary>
+        public Ebur128FilterGen framelog(int framelog) => this.SetOptionRange("framelog", framelog, INT_MIN, INT_MAX);
+        /// <summary>
         ///  inject metadata in the filtergraph (default false)
         /// </summary>
         public Ebur128FilterGen metadata(bool metadata) => this.SetOption("metadata", metadata.ToFFmpegFlag());
         /// <summary>
         ///  set peak mode (default 0)
         /// </summary>
-        public Ebur128FilterGen peak(Ebur128FilterGenPeak peak) => this.SetOption("peak", peak.GetEnumAttribute<NameAttribute>().Name);
+        public Ebur128FilterGen peak(Ebur128FilterGenPeak peak) => this.SetOption("peak", peak.ToFlagNames());
         /// <summary>
         ///  treat mono input files as dual-mono (default false)
         /// </summary>
@@ -51,33 +54,17 @@
         /// </summary>
         public Ebur128FilterGen gauge(Ebur128FilterGenGauge gauge) => this.SetOption("gauge", gauge.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set gauge display type (from 0 to 1) (default momentary)
+        /// </summary>
+        public Ebur128FilterGen gauge(int gauge) => this.SetOptionRange("gauge", gauge, 0, 1);
+        /// <summary>
         ///  sets display method for the stats (from 0 to 1) (default absolute)
         /// </summary>
         public Ebur128FilterGen scale(Ebur128FilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
-        ///  integrated loudness (LUFS) (from -DBL_MAX to DBL_MAX) (default 0)
+        ///  sets display method for the stats (from 0 to 1) (default absolute)
         /// </summary>
-        public Ebur128FilterGen integrated(double integrated) => this.SetOptionRange("integrated", integrated, -DBL_MAX, DBL_MAX);
-        /// <summary>
-        ///  loudness range (LU) (from -DBL_MAX to DBL_MAX) (default 0)
-        /// </summary>
-        public Ebur128FilterGen range(double range) => this.SetOptionRange("range", range, -DBL_MAX, DBL_MAX);
-        /// <summary>
-        ///  LRA low (LUFS) (from -DBL_MAX to DBL_MAX) (default 0)
-        /// </summary>
-        public Ebur128FilterGen lra_low(double lra_low) => this.SetOptionRange("lra_low", lra_low, -DBL_MAX, DBL_MAX);
-        /// <summary>
-        ///  LRA high (LUFS) (from -DBL_MAX to DBL_MAX) (default 0)
-        /// </summary>
-        public Ebur128FilterGen lra_high(double lra_high) => this.SetOptionRange("lra_high", lra_high, -DBL_MAX, DBL_MAX);
-        /// <summary>
-        ///  sample peak (dBFS) (from -DBL_MAX to DBL_MAX) (default 0)
-        /// </summary>
-        public Ebur128FilterGen sample_peak(double sample_peak) => this.SetOptionRange("sample_peak", sample_peak, -DBL_MAX, DBL_MAX);
-        /// <summary>
-        ///  true peak (dBFS) (from -DBL_MAX to DBL_MAX) (default 0)
-        /// </summary>
-        public Ebur128FilterGen true_peak(double true_peak) => this.SetOptionRange("true_peak", true_peak, -DBL_MAX, DBL_MAX);
+        public Ebur128FilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 1);
     }
 
     /// <summary>
@@ -105,23 +92,24 @@
     /// <summary>
     ///  set peak mode (default 0)
     /// </summary>
+    [Flags]
     public enum Ebur128FilterGenPeak
     {
         /// <summary>
         /// none                         ..F.A...... disable any peak mode
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("none")]
-        none,
+        none = 0,
         /// <summary>
         /// sample                       ..F.A...... enable peak-sample mode
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("sample")]
-        sample,
+        sample = 1,
         /// <summary>
         /// true                         ..F.A...... enable true-peak mode
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("true")]
-        _true
+        _true = 2
     }
 
     /// <summary>
@@ -183,6 +171,6 @@
         /// <summary>
         /// EBU R128 scanner.
         /// </summary>
-        public static Ebur128FilterGen Ebur128FilterGen(this AudioMap input0, int outputCount) => new Ebur128FilterGen(input0, outputCount);
+        public static Ebur128FilterGen Ebur128FilterGen(this AudioMap input0, bool video = false) => new Ebur128FilterGen(input0, video);
     }
 }

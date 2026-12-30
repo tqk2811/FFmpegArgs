@@ -13,8 +13,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
-using System.Xml.Linq;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 
 namespace Autogens.Filter
@@ -32,13 +30,39 @@ namespace Autogens.Filter
                             {
                                         Argument(LiteralExpression(SyntaxKind.StringLiteralExpression, Literal(filterData.Name))),
                                         Argument(IdentifierName(paramName)),
-                                        Argument(IdentifierName(filterData.Min)),
-                                        Argument(IdentifierName(filterData.Max))
+                                        Argument(ParseExpression(ToBound(filterData.GetRange().Min, paramType))),
+                                        Argument(ParseExpression(ToBound(filterData.GetRange().Max, paramType)))
                             }))
                         )
                     )
                 )
                .WithSemicolonToken(Token(SyntaxKind.SemicolonToken));
+        }
+
+        /// <summary>
+        /// The bound as a literal of <paramref name="type"/>: ffmpeg prints 1000000 as 1e+06, and a double literal
+        /// would pick the double overload, which rejects 0.1f for a maximum of 0.1.
+        /// </summary>
+        static string ToBound(string bound, string type)
+        {
+            bool isNumber = decimal.TryParse(bound, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal number);
+            if (!isNumber) return bound;// constant of BaseOption
+            return type switch
+            {
+                "int" or "uint" or "long" => decimal.Truncate(number).ToString(CultureInfo.InvariantCulture),
+                "float" when number != decimal.Truncate(number) || bound.Contains('e', StringComparison.Ordinal) => $"{bound}f",
+                _ => bound,
+            };
+        }
+
+        //public <returnTypeName> <functionName>(<paramType> <paramName>) => <expression>;
+        static MethodDeclarationSyntax GenMethodExpression(this MethodDeclarationSyntax method, string paramName, string paramType, string expression, bool isParams = false)
+        {
+            ParameterSyntax parameter = Parameter(Identifier(paramName)).WithType(ParseTypeName(paramType));
+            if (isParams) parameter = parameter.WithModifiers(TokenList(Token(SyntaxKind.ParamsKeyword)));
+            return method.WithParameterList(ParameterList(SingletonSeparatedList(parameter)))
+                .WithExpressionBody(ArrowExpressionClause(ParseExpression(expression)))
+                .WithSemicolonToken(Token(SyntaxKind.SemicolonToken));
         }
 
         //public <returnTypeName> <functionName>(bool <paramName>) => this.SetOption("<filterData.Name>", <paramName>.ToFFmpegFlag());
@@ -90,23 +114,41 @@ namespace Autogens.Filter
                 .WithSemicolonToken(Token(SyntaxKind.SemicolonToken));
         }
 
-        //public <returnTypeName> <functionName>(Timespan <paramName>) => this.SetOptionRange("<filterData.Name>", <paramName>,Timespan.Zero,Timespan.MaxValue);
-        static MethodDeclarationSyntax GenMethodSetOption_Timespan(this MethodDeclarationSyntax method, string paramName, FilterData filterData)
+        //public <returnTypeName> <functionName>(TimeSpan <paramName>) => this.SetOptionRange("<filterData.Name>", <paramName>, <min>, <max>);
+        static MethodDeclarationSyntax GenMethodSetOption_Timespan(this MethodDeclarationSyntax method, string paramName, FilterData filterData, (double Min, double Max)? range)
         {
-            return method.WithParameterList(ParameterList(SingletonSeparatedList(Parameter(Identifier(paramName)).WithType(IdentifierName(nameof(System.TimeSpan))))))
-                .WithExpressionBody(
-                    ArrowExpressionClause(
-                        InvocationExpression(MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression, ThisExpression(), IdentifierName(nameof(BaseOptionExtension.SetOptionRange))))
-                        .WithArgumentList(ArgumentList(SeparatedList(new[]
-                        {
-                            Argument(LiteralExpression(SyntaxKind.StringLiteralExpression,Literal(filterData.Name))),
-                            Argument(IdentifierName(paramName)),
-                            Argument(MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression,IdentifierName(nameof(TimeSpan)),IdentifierName(nameof(TimeSpan.Zero)))),
-                            Argument(MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression,IdentifierName(nameof(TimeSpan)),IdentifierName(nameof(TimeSpan.MaxValue))))
-                        })))
-                    )
-                )
-                .WithSemicolonToken(Token(SyntaxKind.SemicolonToken));
+            string key = Literal(filterData.Name).ToString();
+            return method.GenMethodExpression(paramName, nameof(TimeSpan), range is null
+                ? $"this.SetOption({key}, {paramName})"
+                : $"this.SetOptionRange({key}, {paramName}, {ToTimeSpan(range.Value.Min)}, {ToTimeSpan(range.Value.Max)})");
+        }
+
+        static string ToTimeSpan(double seconds)
+        {
+            if (seconds == 0) return "TimeSpan.Zero";
+            if (seconds >= TimeSpan.MaxValue.TotalSeconds) return "TimeSpan.MaxValue";
+            if (seconds <= TimeSpan.MinValue.TotalSeconds) return "TimeSpan.MinValue";
+            long ticks = (long)Math.Round(seconds * TimeSpan.TicksPerSecond);
+            return ticks % TimeSpan.TicksPerSecond == 0
+                ? FormattableString.Invariant($"TimeSpan.FromSeconds({ticks / TimeSpan.TicksPerSecond})")
+                : FormattableString.Invariant($"TimeSpan.FromTicks({ticks})");
+        }
+
+        //public <returnTypeName> <functionName>(params <type>[] <paramName>) => this.SetOption("<filterData.Name>", <paramName>.ToArrayValue(x => <text of x>));
+        static MethodDeclarationSyntax GenMethodSetOption_Array(this MethodDeclarationSyntax method, string paramName, FilterData filterData)
+        {
+            // libavutil separates the items with ',' unless the option says otherwise, and "-h" only tells it in the description
+            if (!filterData.Description.Contains("'|'-separated", StringComparison.Ordinal))
+                throw new NotSupportedException($"Unknown separator: {filterData.Line}");
+            (string type, string getValue) = filterData.Type switch
+            {
+                "int" => ("int", "x.ToString(System.Globalization.CultureInfo.InvariantCulture)"),
+                "sample_fmt" => (nameof(AVSampleFormat), "x.GetEnumAttribute<NameAttribute>().Name"),
+                "channel_layout" => (nameof(ChannelLayout), "x.GetEnumAttribute<NameAttribute>().Name"),
+                _ => throw new NotSupportedException($"Unknown type of array: {filterData.Line}"),
+            };
+            return method.GenMethodExpression(paramName, $"{type}[]",
+                $"this.SetOption({Literal(filterData.Name)}, {paramName}.ToArrayValue(x => {getValue}))", isParams: true);
         }
 
         //public <returnTypeName> <functionName>(Color <paramName>) => this.SetOption("<filterData.Name>", <paramName>.ToHexStringRGBA());
@@ -172,8 +214,8 @@ namespace Autogens.Filter
                                     )
                                     .WithArgumentList(ArgumentList(SeparatedList(new[]
                                     {
-                                        Argument(IdentifierName(filterData.Min)),
-                                        Argument(IdentifierName(filterData.Max))
+                                        Argument(ParseExpression(filterData.GetRange().Min)),
+                                        Argument(ParseExpression(filterData.GetRange().Max))
                                     })))
                                 )
                             }))
@@ -237,7 +279,10 @@ namespace Autogens.Filter
                 .WithSemicolonToken(Token(SyntaxKind.SemicolonToken));
         }
 
-        internal static (MethodDeclarationSyntax?, EnumDeclarationSyntax?) GenMethodDeclarationSyntax(FilterData filterData, string returnTypeName)
+        internal static (List<MethodDeclarationSyntax>, EnumDeclarationSyntax?) GenMethodDeclarationSyntax(
+            FilterData filterData,
+            string returnTypeName,
+            Func<FilterData, (double Min, double Max)?> getDurationRange)
         {
             EnumDeclarationSyntax? enumDeclarationSyntax = null;
 
@@ -250,76 +295,73 @@ namespace Autogens.Filter
                     Comment($"/// {filterData.Description.FixSummaryRule()}"),
                     Comment("/// </summary>")
                 ));
+            if (filterData.IsArray) return ([method.GenMethodSetOption_Array(paramName, filterData)], null);
+
+            List<MethodDeclarationSyntax> overloads = new List<MethodDeclarationSyntax>();
             switch (filterData.Type)
             {
-                case "<double>":
+                case "double":
                     method = method.GenMethodSetOptionRange(paramName, "double", filterData);
                     break;
-                case "<int>":
-                    if (filterData.Function.ChildLines.Count == 0)
+                case "int":
                     {
+                        // The constants name some of the values, any other value of the range is valid too.
+                        (string? enumTypeName, enumDeclarationSyntax) = GenEnum(filterData, returnTypeName);
+                        if (enumTypeName is not null)
+                            overloads.Add(method.GenMethodSetOption_EnumNameAttribute(enumTypeName, paramName, filterData));
                         method = method.GenMethodSetOptionRange(paramName, "int", filterData);
                     }
-                    else
+                    break;
+                case "unsigned":
+                    method = method.GenMethodSetOptionRange(paramName, "uint", filterData);
+                    break;
+                case "uint64":
+                    if (filterData.GetRange() is not ("0", "1.84467e+19"))
+                        throw new NotSupportedException($"SetOptionRange has no ulong overload: {filterData.Line}");
+                    method = method.GenMethodExpression(paramName, "ulong", $"this.SetOption({Literal(filterData.Name)}, {paramName})");
+                    break;
+                case "flags":
                     {
                         (string? enumTypeName, enumDeclarationSyntax) = GenEnum(filterData, returnTypeName);
-                        if (enumDeclarationSyntax is null || string.IsNullOrWhiteSpace(enumTypeName))
-                        {
-                            method = method.GenMethodSetOption_ToString<string>(paramName, filterData);
-                        }
-                        else
-                        {
-                            method = method.GenMethodSetOption_EnumNameAttribute(enumTypeName, paramName, filterData);
-                        }
+                        method = enumTypeName is null
+                            ? method.GenMethodSetOption_ToString<string>(paramName, filterData)
+                            : method.GenMethodExpression(paramName, enumTypeName, $"this.SetOption({Literal(filterData.Name)}, {paramName}.ToFlagNames())");
                     }
                     break;
-                case "<flags>":
-                    {
-                        (string? enumTypeName, enumDeclarationSyntax) = GenEnum(filterData, returnTypeName);
-                        if (enumDeclarationSyntax is null || string.IsNullOrWhiteSpace(enumTypeName))
-                        {
-                            method = method.GenMethodSetOption_ToString<string>(paramName, filterData);
-                        }
-                        else
-                        {
-                            method = method.GenMethodSetOption_EnumNameAttribute(enumTypeName, paramName, filterData);
-                        }
-                    }
-                    break;
-                case "<int64>":
+                case "int64":
                     method = method.GenMethodSetOptionRange(paramName, "long", filterData);
                     break;
-                case "<float>":
+                case "float":
                     method = method.GenMethodSetOptionRange(paramName, "float", filterData);
                     break;
-                case "<boolean>":
+                case "boolean":
                     method = method.GenMethodSetOption_Boolean(paramName, filterData);
                     break;
-                case "<image_size>":
+                case "image_size":
                     method = method.GenMethodSetOption_Size(paramName, filterData);
                     break;
-                case "<duration>":
-                    method = method.GenMethodSetOption_Timespan(paramName, filterData);
+                case "duration":
+                    method = method.GenMethodSetOption_Timespan(paramName, filterData, getDurationRange(filterData));
                     break;
-                case "<color>":
+                case "color":
                     method = method.GenMethodSetOption_Color(paramName, filterData);
                     break;
-                case "<pix_fmt>":
+                case "pix_fmt":
                     method = method.GenMethodSetOption_ToString<PixFmt>(paramName, filterData);
                     break;
-                case "<video_rate>":
+                case "video_rate":
                     method = method.GenMethodSetOption_ToString<Rational>(paramName, filterData);
                     break;
-                case "<rational>":
+                case "rational":
                     method = method.GenMethodSetOption_RationalCheck(paramName, filterData);
                     break;
-                case "<channel_layout>":
+                case "channel_layout":
                     method = method.GenMethodSetOption_EnumNameAttribute<ChannelLayout>(paramName, filterData);
                     break;
-                case "<sample_fmt>":
+                case "sample_fmt":
                     method = method.GenMethodSetOption_EnumNameAttribute<AVSampleFormat>(paramName, filterData);
                     break;
-                case "<string>":
+                case "string":
                     // Nhan dien tham so kieu expression de dung ExpressionValue thay vi string.
                     // ExpressionValue co implicit-convert tu string (ExpressionValue.cs) nen mo rong
                     // heuristic la NON-BREAKING: caller cu truyen string van bien dich + render giong het.
@@ -338,33 +380,37 @@ namespace Autogens.Filter
                         method = method.GenMethodSetOption_ToString<string>(paramName, filterData);
                     }
                     break;
-                //dictionary
-                //binary
-                default:
+                case "dictionary":// key=value:key=value
+                case "binary":// hex digits
                     method = method.GenMethodSetOption_ToString<string>(paramName, filterData);
-                    Console.WriteLine($"{returnTypeName}: function error: {filterData.Function.LineData}");
                     break;
+                default:
+                    throw new NotSupportedException($"Unknown type of option: {filterData.Line}");
             }
+            overloads.Add(method);
 
-
-            return (method, enumDeclarationSyntax);
+            return (overloads, enumDeclarationSyntax);
         }
 
 
         static (string?, EnumDeclarationSyntax?) GenEnum(FilterData filterData, string returnTypeName)
         {
-            Dictionary<string, Match> pairs = new Dictionary<string, Match>();
-            foreach (var item in filterData.Function.ChildLines)
+            bool isFlags = filterData.Type == "flags";
+            Dictionary<string, FilterConst> pairs = new Dictionary<string, FilterConst>();
+            // ffmpeg declares some constants twice (rect of win_func), it takes the first one
+            foreach (var item in filterData.Consts.GroupBy(x => x.Name).Select(x => x.First()))
             {
-                Match match_enum = FilterData.regex_DocLineMethod.Match(item.LineData);
-                if (match_enum.Success)
+                string name = item.Name.FixNameRule();
+                string memberName = name;
+                for (int i = 2; pairs.TryGetValue(memberName, out FilterConst? used); i++)
                 {
-                    string fieldName = match_enum.Groups[1].Value;
-                    pairs[fieldName.FixNameRule()] = match_enum;
+                    memberName = $"{name}_{i}";
+                    Console.WriteLine($"{returnTypeName}: '{item.Name}' and '{used.Name}' of {filterData.Name} have the same name in C#, use {memberName}");
                 }
-                else Console.WriteLine($"enum {returnTypeName}{filterData.Name.UpperFirst()} error: {item.LineData}");
+                pairs[memberName] = item;
             }
 
+            int bit = 0;
             var enumMembers = new List<EnumMemberDeclarationSyntax>();
             foreach (var item in pairs)
             {
@@ -374,7 +420,7 @@ namespace Autogens.Filter
                     AttributeList(SingletonSeparatedList(
                         Attribute(IdentifierName(typeof(NameAttribute).FullName!))
                             .WithArgumentList(AttributeArgumentList(SingletonSeparatedList(
-                                AttributeArgument(LiteralExpression(SyntaxKind.StringLiteralExpression, Literal(item.Value.Groups[1].Value)))
+                                AttributeArgument(LiteralExpression(SyntaxKind.StringLiteralExpression, Literal(item.Value.Name)))
                             )))
                     ))
                 };
@@ -382,19 +428,22 @@ namespace Autogens.Filter
                     .WithAttributeLists(List(attributes))
                     .WithLeadingTrivia(TriviaList(
                         Comment("/// <summary>"),
-                        Comment($"/// {item.Value.Groups[0].Value.FixSummaryRule()}"),
+                        Comment($"/// {item.Value.Line.FixSummaryRule()}"),
                         Comment("/// </summary>")
                     ));
-                if (int.TryParse(item.Value.Groups[2].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int val))
-                {
-                    member = member.WithEqualsValue(EqualsValueClause(LiteralExpression(SyntaxKind.NumericLiteralExpression, Literal(val))));
-                }
+                // ffmpeg does not print the values of flags, but "none" is always 0. An option is sent by names, so the bits are free.
+                int? value = !isFlags ? item.Value.Value
+                    : item.Value.Name == "none" ? 0
+                    : checked(1 << bit++);
+                if (value is null || bit > 31)
+                    throw new InvalidOperationException($"No value for {item.Value.Line} of {filterData.Line}");
+                member = member.WithEqualsValue(EqualsValueClause(LiteralExpression(SyntaxKind.NumericLiteralExpression, Literal(value.Value))));
                 enumMembers.Add(member);
             }
             if (!enumMembers.Any())
                 return (null, null);
 
-            string enumName = $"{returnTypeName}{filterData.Name.UpperFirst()}";
+            string enumName = $"{returnTypeName}{filterData.Name.UpperFirst().FixNameRule()}";
             EnumDeclarationSyntax enumDeclarationSyntax = EnumDeclaration(enumName)
                 .WithModifiers(TokenList(Token(SyntaxKind.PublicKeyword)))
                 .WithMembers(SeparatedList(enumMembers))
@@ -403,7 +452,13 @@ namespace Autogens.Filter
                     Comment($"/// {filterData.Description.FixSummaryRule()}"),
                     Comment("/// </summary>")
                 ));
-
+            if (isFlags)
+            {
+                enumDeclarationSyntax = enumDeclarationSyntax
+                    .WithoutLeadingTrivia()
+                    .WithAttributeLists(SingletonList(AttributeList(SingletonSeparatedList(Attribute(IdentifierName("Flags"))))))
+                    .WithLeadingTrivia(enumDeclarationSyntax.GetLeadingTrivia());
+            }
 
             return (enumName, enumDeclarationSyntax);
         }

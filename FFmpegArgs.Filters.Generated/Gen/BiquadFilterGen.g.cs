@@ -53,7 +53,15 @@
         /// <summary>
         ///  set transform type (from 0 to 6) (default di)
         /// </summary>
+        public BiquadFilterGen transform(int transform) => this.SetOptionRange("transform", transform, 0, 6);
+        /// <summary>
+        ///  set transform type (from 0 to 6) (default di)
+        /// </summary>
         public BiquadFilterGen a(BiquadFilterGenA a) => this.SetOption("a", a.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set transform type (from 0 to 6) (default di)
+        /// </summary>
+        public BiquadFilterGen a(int a) => this.SetOptionRange("a", a, 0, 6);
         /// <summary>
         ///  set filtering precision (from -1 to 3) (default auto)
         /// </summary>
@@ -61,7 +69,15 @@
         /// <summary>
         ///  set filtering precision (from -1 to 3) (default auto)
         /// </summary>
+        public BiquadFilterGen precision(int precision) => this.SetOptionRange("precision", precision, -1, 3);
+        /// <summary>
+        ///  set filtering precision (from -1 to 3) (default auto)
+        /// </summary>
         public BiquadFilterGen r(BiquadFilterGenR r) => this.SetOption("r", r.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set filtering precision (from -1 to 3) (default auto)
+        /// </summary>
+        public BiquadFilterGen r(int r) => this.SetOptionRange("r", r, -1, 3);
         /// <summary>
         ///  set the block size (from 0 to 32768) (default 0)
         /// </summary>

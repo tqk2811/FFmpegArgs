@@ -29,24 +29,25 @@
         /// <summary>
         ///  set flags (default scene_change_detect+scd)
         /// </summary>
-        public FramerateFilterGen flags(FramerateFilterGenFlags flags) => this.SetOption("flags", flags.GetEnumAttribute<NameAttribute>().Name);
+        public FramerateFilterGen flags(FramerateFilterGenFlags flags) => this.SetOption("flags", flags.ToFlagNames());
     }
 
     /// <summary>
     ///  set flags (default scene_change_detect+scd)
     /// </summary>
+    [Flags]
     public enum FramerateFilterGenFlags
     {
         /// <summary>
         /// scene_change_detect              ..FV....... enable scene change detection
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("scene_change_detect")]
-        scene_change_detect,
+        scene_change_detect = 1,
         /// <summary>
         /// scd                          ..FV....... enable scene change detection
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("scd")]
-        scd
+        scd = 2
     }
 
     public static partial class FilterGeneratedExtensions

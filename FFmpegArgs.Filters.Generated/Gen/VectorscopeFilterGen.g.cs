@@ -15,6 +15,10 @@
         /// </summary>
         public VectorscopeFilterGen mode(VectorscopeFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set vectorscope mode (from 0 to 5) (default gray)
+        /// </summary>
+        public VectorscopeFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 5);
+        /// <summary>
         ///  set color component on X axis (from 0 to 2) (default 1)
         /// </summary>
         public VectorscopeFilterGen x(int x) => this.SetOptionRange("x", x, 0, 2);
@@ -31,9 +35,17 @@
         /// </summary>
         public VectorscopeFilterGen envelope(VectorscopeFilterGenEnvelope envelope) => this.SetOption("envelope", envelope.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set envelope (from 0 to 3) (default none)
+        /// </summary>
+        public VectorscopeFilterGen envelope(int envelope) => this.SetOptionRange("envelope", envelope, 0, 3);
+        /// <summary>
         ///  set graticule (from 0 to 3) (default none)
         /// </summary>
         public VectorscopeFilterGen graticule(VectorscopeFilterGenGraticule graticule) => this.SetOption("graticule", graticule.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set graticule (from 0 to 3) (default none)
+        /// </summary>
+        public VectorscopeFilterGen graticule(int graticule) => this.SetOptionRange("graticule", graticule, 0, 3);
         /// <summary>
         ///  set graticule opacity (from 0 to 1) (default 0.75)
         /// </summary>
@@ -41,7 +53,7 @@
         /// <summary>
         ///  set graticule flags (default name)
         /// </summary>
-        public VectorscopeFilterGen flags(VectorscopeFilterGenFlags flags) => this.SetOption("flags", flags.GetEnumAttribute<NameAttribute>().Name);
+        public VectorscopeFilterGen flags(VectorscopeFilterGenFlags flags) => this.SetOption("flags", flags.ToFlagNames());
         /// <summary>
         ///  set background opacity (from 0 to 1) (default 0.3)
         /// </summary>
@@ -58,6 +70,10 @@
         ///  set colorspace (from 0 to 2) (default auto)
         /// </summary>
         public VectorscopeFilterGen colorspace(VectorscopeFilterGenColorspace colorspace) => this.SetOption("colorspace", colorspace.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set colorspace (from 0 to 2) (default auto)
+        /// </summary>
+        public VectorscopeFilterGen colorspace(int colorspace) => this.SetOptionRange("colorspace", colorspace, 0, 2);
         /// <summary>
         ///  set 1st tint (from -1 to 1) (default 0)
         /// </summary>
@@ -175,23 +191,24 @@
     /// <summary>
     ///  set graticule flags (default name)
     /// </summary>
+    [Flags]
     public enum VectorscopeFilterGenFlags
     {
         /// <summary>
         /// white                        ..FV.....T. draw white point
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("white")]
-        white,
+        white = 1,
         /// <summary>
         /// black                        ..FV.....T. draw black point
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("black")]
-        black,
+        black = 2,
         /// <summary>
         /// name                         ..FV.....T. draw point name
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("name")]
-        name
+        name = 4
     }
 
     /// <summary>

@@ -15,9 +15,17 @@
         /// </summary>
         public V360_vulkanFilterGen input(V360_vulkanFilterGenInput input) => this.SetOption("input", input.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set input projection (from 0 to 24) (default e)
+        /// </summary>
+        public V360_vulkanFilterGen input(int input) => this.SetOptionRange("input", input, 0, 24);
+        /// <summary>
         ///  set output projection (from 0 to 24) (default flat)
         /// </summary>
         public V360_vulkanFilterGen output(V360_vulkanFilterGenOutput output) => this.SetOption("output", output.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set output projection (from 0 to 24) (default flat)
+        /// </summary>
+        public V360_vulkanFilterGen output(int output) => this.SetOptionRange("output", output, 0, 24);
         /// <summary>
         ///  output width (from 0 to 32767) (default 0)
         /// </summary>
@@ -45,19 +53,19 @@
         /// <summary>
         ///  set output horizontal FOV angle (from 1e-05 to 360) (default 90)
         /// </summary>
-        public V360_vulkanFilterGen h_fov(float h_fov) => this.SetOptionRange("h_fov", h_fov, 1e-05, 360);
+        public V360_vulkanFilterGen h_fov(float h_fov) => this.SetOptionRange("h_fov", h_fov, 1e-05f, 360);
         /// <summary>
         ///  set output vertical FOV angle (from 1e-05 to 360) (default 45)
         /// </summary>
-        public V360_vulkanFilterGen v_fov(float v_fov) => this.SetOptionRange("v_fov", v_fov, 1e-05, 360);
+        public V360_vulkanFilterGen v_fov(float v_fov) => this.SetOptionRange("v_fov", v_fov, 1e-05f, 360);
         /// <summary>
         ///  set input horizontal FOV angle (from 1e-05 to 360) (default 90)
         /// </summary>
-        public V360_vulkanFilterGen ih_fov(float ih_fov) => this.SetOptionRange("ih_fov", ih_fov, 1e-05, 360);
+        public V360_vulkanFilterGen ih_fov(float ih_fov) => this.SetOptionRange("ih_fov", ih_fov, 1e-05f, 360);
         /// <summary>
         ///  set input vertical FOV angle (from 1e-05 to 360) (default 45)
         /// </summary>
-        public V360_vulkanFilterGen iv_fov(float iv_fov) => this.SetOptionRange("iv_fov", iv_fov, 1e-05, 360);
+        public V360_vulkanFilterGen iv_fov(float iv_fov) => this.SetOptionRange("iv_fov", iv_fov, 1e-05f, 360);
     }
 
     /// <summary>

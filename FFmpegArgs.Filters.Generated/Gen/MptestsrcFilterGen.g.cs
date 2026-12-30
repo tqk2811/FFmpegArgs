@@ -17,11 +17,15 @@
         /// <summary>
         ///  set video duration (default -0.000001)
         /// </summary>
-        public MptestsrcFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public MptestsrcFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
         /// <summary>
         ///  set test to perform (from 0 to INT_MAX) (default all)
         /// </summary>
         public MptestsrcFilterGen test(MptestsrcFilterGenTest test) => this.SetOption("test", test.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set test to perform (from 0 to INT_MAX) (default all)
+        /// </summary>
+        public MptestsrcFilterGen test(int test) => this.SetOptionRange("test", test, 0, INT_MAX);
         /// <summary>
         ///  Set the maximum number of frames generated for each test (from 1 to I64_MAX) (default 30)
         /// </summary>

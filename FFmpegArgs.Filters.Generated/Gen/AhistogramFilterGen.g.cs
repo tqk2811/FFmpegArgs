@@ -15,6 +15,10 @@
         /// </summary>
         public AhistogramFilterGen dmode(AhistogramFilterGenDmode dmode) => this.SetOption("dmode", dmode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set method to display channels (from 0 to 1) (default single)
+        /// </summary>
+        public AhistogramFilterGen dmode(int dmode) => this.SetOptionRange("dmode", dmode, 0, 1);
+        /// <summary>
         ///  set video rate (default &quot;25&quot;)
         /// </summary>
         public AhistogramFilterGen rate(Rational rate) => this.SetOption("rate", rate.ToString());
@@ -27,9 +31,17 @@
         /// </summary>
         public AhistogramFilterGen scale(AhistogramFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set display scale (from 0 to 4) (default log)
+        /// </summary>
+        public AhistogramFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 4);
+        /// <summary>
         ///  set amplitude scale (from 0 to 1) (default log)
         /// </summary>
         public AhistogramFilterGen ascale(AhistogramFilterGenAscale ascale) => this.SetOption("ascale", ascale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set amplitude scale (from 0 to 1) (default log)
+        /// </summary>
+        public AhistogramFilterGen ascale(int ascale) => this.SetOptionRange("ascale", ascale, 0, 1);
         /// <summary>
         ///  how much frames to accumulate (from -1 to 100) (default 1)
         /// </summary>
@@ -43,9 +55,17 @@
         /// </summary>
         public AhistogramFilterGen slide(AhistogramFilterGenSlide slide) => this.SetOption("slide", slide.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set sonogram sliding (from 0 to 1) (default replace)
+        /// </summary>
+        public AhistogramFilterGen slide(int slide) => this.SetOptionRange("slide", slide, 0, 1);
+        /// <summary>
         ///  set histograms mode (from 0 to 1) (default abs)
         /// </summary>
         public AhistogramFilterGen hmode(AhistogramFilterGenHmode hmode) => this.SetOption("hmode", hmode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set histograms mode (from 0 to 1) (default abs)
+        /// </summary>
+        public AhistogramFilterGen hmode(int hmode) => this.SetOptionRange("hmode", hmode, 0, 1);
     }
 
     /// <summary>

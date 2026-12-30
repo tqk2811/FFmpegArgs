@@ -43,6 +43,10 @@
         /// </summary>
         public SurroundFilterGen lfe_mode(SurroundFilterGenLfe_mode lfe_mode) => this.SetOption("lfe_mode", lfe_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set LFE channel mode (from 0 to 1) (default add)
+        /// </summary>
+        public SurroundFilterGen lfe_mode(int lfe_mode) => this.SetOptionRange("lfe_mode", lfe_mode, 0, 1);
+        /// <summary>
         ///  set temporal smoothness strength (from 0 to 1) (default 0)
         /// </summary>
         public SurroundFilterGen smooth(float smooth) => this.SetOptionRange("smooth", smooth, 0, 1);
@@ -137,67 +141,67 @@
         /// <summary>
         ///  set front center channel x spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen fcx(float fcx) => this.SetOptionRange("fcx", fcx, 0.06, 15);
+        public SurroundFilterGen fcx(float fcx) => this.SetOptionRange("fcx", fcx, 0.06f, 15);
         /// <summary>
         ///  set front left channel x spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen flx(float flx) => this.SetOptionRange("flx", flx, 0.06, 15);
+        public SurroundFilterGen flx(float flx) => this.SetOptionRange("flx", flx, 0.06f, 15);
         /// <summary>
         ///  set front right channel x spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen frx(float frx) => this.SetOptionRange("frx", frx, 0.06, 15);
+        public SurroundFilterGen frx(float frx) => this.SetOptionRange("frx", frx, 0.06f, 15);
         /// <summary>
         ///  set back left channel x spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen blx(float blx) => this.SetOptionRange("blx", blx, 0.06, 15);
+        public SurroundFilterGen blx(float blx) => this.SetOptionRange("blx", blx, 0.06f, 15);
         /// <summary>
         ///  set back right channel x spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen brx(float brx) => this.SetOptionRange("brx", brx, 0.06, 15);
+        public SurroundFilterGen brx(float brx) => this.SetOptionRange("brx", brx, 0.06f, 15);
         /// <summary>
         ///  set side left channel x spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen slx(float slx) => this.SetOptionRange("slx", slx, 0.06, 15);
+        public SurroundFilterGen slx(float slx) => this.SetOptionRange("slx", slx, 0.06f, 15);
         /// <summary>
         ///  set side right channel x spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen srx(float srx) => this.SetOptionRange("srx", srx, 0.06, 15);
+        public SurroundFilterGen srx(float srx) => this.SetOptionRange("srx", srx, 0.06f, 15);
         /// <summary>
         ///  set back center channel x spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen bcx(float bcx) => this.SetOptionRange("bcx", bcx, 0.06, 15);
+        public SurroundFilterGen bcx(float bcx) => this.SetOptionRange("bcx", bcx, 0.06f, 15);
         /// <summary>
         ///  set front center channel y spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen fcy(float fcy) => this.SetOptionRange("fcy", fcy, 0.06, 15);
+        public SurroundFilterGen fcy(float fcy) => this.SetOptionRange("fcy", fcy, 0.06f, 15);
         /// <summary>
         ///  set front left channel y spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen fly(float fly) => this.SetOptionRange("fly", fly, 0.06, 15);
+        public SurroundFilterGen fly(float fly) => this.SetOptionRange("fly", fly, 0.06f, 15);
         /// <summary>
         ///  set front right channel y spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen fry(float fry) => this.SetOptionRange("fry", fry, 0.06, 15);
+        public SurroundFilterGen fry(float fry) => this.SetOptionRange("fry", fry, 0.06f, 15);
         /// <summary>
         ///  set back left channel y spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen bly(float bly) => this.SetOptionRange("bly", bly, 0.06, 15);
+        public SurroundFilterGen bly(float bly) => this.SetOptionRange("bly", bly, 0.06f, 15);
         /// <summary>
         ///  set back right channel y spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen bry(float bry) => this.SetOptionRange("bry", bry, 0.06, 15);
+        public SurroundFilterGen bry(float bry) => this.SetOptionRange("bry", bry, 0.06f, 15);
         /// <summary>
         ///  set side left channel y spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen sly(float sly) => this.SetOptionRange("sly", sly, 0.06, 15);
+        public SurroundFilterGen sly(float sly) => this.SetOptionRange("sly", sly, 0.06f, 15);
         /// <summary>
         ///  set side right channel y spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen sry(float sry) => this.SetOptionRange("sry", sry, 0.06, 15);
+        public SurroundFilterGen sry(float sry) => this.SetOptionRange("sry", sry, 0.06f, 15);
         /// <summary>
         ///  set back center channel y spread (from 0.06 to 15) (default 0.5)
         /// </summary>
-        public SurroundFilterGen bcy(float bcy) => this.SetOptionRange("bcy", bcy, 0.06, 15);
+        public SurroundFilterGen bcy(float bcy) => this.SetOptionRange("bcy", bcy, 0.06f, 15);
         /// <summary>
         ///  set window size (from 1024 to 65536) (default 4096)
         /// </summary>
@@ -206,6 +210,10 @@
         ///  set window function (from 0 to 20) (default hann)
         /// </summary>
         public SurroundFilterGen win_func(SurroundFilterGenWin_func win_func) => this.SetOption("win_func", win_func.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set window function (from 0 to 20) (default hann)
+        /// </summary>
+        public SurroundFilterGen win_func(int win_func) => this.SetOptionRange("win_func", win_func, 0, 20);
         /// <summary>
         ///  set window overlap (from 0 to 1) (default 0.5)
         /// </summary>

@@ -15,6 +15,10 @@
         /// </summary>
         public Frc_amfFilterGen engine_type(Frc_amfFilterGenEngine_type engine_type) => this.SetOption("engine_type", engine_type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Engine type (from -1 to 3) (default -1)
+        /// </summary>
+        public Frc_amfFilterGen engine_type(int engine_type) => this.SetOptionRange("engine_type", engine_type, -1, 3);
+        /// <summary>
         ///  Enable FRC (default true)
         /// </summary>
         public Frc_amfFilterGen enable(bool enable) => this.SetOption("enable", enable.ToFFmpegFlag());
@@ -22,6 +26,10 @@
         ///  Fallback behavior in case of low interpolation confidence (from 0 to 1) (default blend)
         /// </summary>
         public Frc_amfFilterGen fallback_mode(Frc_amfFilterGenFallback_mode fallback_mode) => this.SetOption("fallback_mode", fallback_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Fallback behavior in case of low interpolation confidence (from 0 to 1) (default blend)
+        /// </summary>
+        public Frc_amfFilterGen fallback_mode(int fallback_mode) => this.SetOptionRange("fallback_mode", fallback_mode, 0, 1);
         /// <summary>
         ///  Show FRC indicator square in the top left corner of the video. (default false)
         /// </summary>
@@ -31,9 +39,17 @@
         /// </summary>
         public Frc_amfFilterGen profile(Frc_amfFilterGenProfile profile) => this.SetOption("profile", profile.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  Level of hierarchical motion search (from 0 to 2) (default high)
+        /// </summary>
+        public Frc_amfFilterGen profile(int profile) => this.SetOptionRange("profile", profile, 0, 2);
+        /// <summary>
         ///  Performance mode of the motion search (from 0 to 1) (default native)
         /// </summary>
         public Frc_amfFilterGen mv_search_mode(Frc_amfFilterGenMv_search_mode mv_search_mode) => this.SetOption("mv_search_mode", mv_search_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  Performance mode of the motion search (from 0 to 1) (default native)
+        /// </summary>
+        public Frc_amfFilterGen mv_search_mode(int mv_search_mode) => this.SetOptionRange("mv_search_mode", mv_search_mode, 0, 1);
         /// <summary>
         ///  Enable dependency on future frame, improves quality for the cost of latency (default true)
         /// </summary>

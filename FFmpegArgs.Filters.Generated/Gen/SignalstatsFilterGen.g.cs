@@ -13,11 +13,15 @@
         /// <summary>
         ///  set statistics filters (default 0)
         /// </summary>
-        public SignalstatsFilterGen stat(SignalstatsFilterGenStat stat) => this.SetOption("stat", stat.GetEnumAttribute<NameAttribute>().Name);
+        public SignalstatsFilterGen stat(SignalstatsFilterGenStat stat) => this.SetOption("stat", stat.ToFlagNames());
         /// <summary>
         ///  set video filter (from -1 to 2) (default -1)
         /// </summary>
         public SignalstatsFilterGen _out(SignalstatsFilterGenOut _out) => this.SetOption("out", _out.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set video filter (from -1 to 2) (default -1)
+        /// </summary>
+        public SignalstatsFilterGen _out(int _out) => this.SetOptionRange("out", _out, -1, 2);
         /// <summary>
         ///  set highlight color (default &quot;yellow&quot;)
         /// </summary>
@@ -27,23 +31,24 @@
     /// <summary>
     ///  set statistics filters (default 0)
     /// </summary>
+    [Flags]
     public enum SignalstatsFilterGenStat
     {
         /// <summary>
         /// tout                         ..FV....... analyze pixels for temporal outliers
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("tout")]
-        tout,
+        tout = 1,
         /// <summary>
         /// vrep                         ..FV....... analyze video lines for vertical line repetition
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("vrep")]
-        vrep,
+        vrep = 2,
         /// <summary>
         /// brng                         ..FV....... analyze for pixels outside of broadcast range
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("brng")]
-        brng
+        brng = 4
     }
 
     /// <summary>

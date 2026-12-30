@@ -23,9 +23,17 @@
         /// </summary>
         public ColormapFilterGen type(ColormapFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the target type used (from 0 to 1) (default absolute)
+        /// </summary>
+        public ColormapFilterGen type(int type) => this.SetOptionRange("type", type, 0, 1);
+        /// <summary>
         ///  set the kernel used for measuring color difference (from 0 to 1) (default euclidean)
         /// </summary>
         public ColormapFilterGen kernel(ColormapFilterGenKernel kernel) => this.SetOption("kernel", kernel.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the kernel used for measuring color difference (from 0 to 1) (default euclidean)
+        /// </summary>
+        public ColormapFilterGen kernel(int kernel) => this.SetOptionRange("kernel", kernel, 0, 1);
     }
 
     /// <summary>

@@ -46,6 +46,10 @@
         ///  set edge operation (from 0 to 1) (default smear)
         /// </summary>
         public RgbashiftFilterGen edge(RgbashiftFilterGenEdge edge) => this.SetOption("edge", edge.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set edge operation (from 0 to 1) (default smear)
+        /// </summary>
+        public RgbashiftFilterGen edge(int edge) => this.SetOptionRange("edge", edge, 0, 1);
     }
 
     /// <summary>

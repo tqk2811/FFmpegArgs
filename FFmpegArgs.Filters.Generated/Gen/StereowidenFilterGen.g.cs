@@ -17,11 +17,11 @@
         /// <summary>
         ///  set feedback gain (from 0 to 0.9) (default 0.3)
         /// </summary>
-        public StereowidenFilterGen feedback(float feedback) => this.SetOptionRange("feedback", feedback, 0, 0.9);
+        public StereowidenFilterGen feedback(float feedback) => this.SetOptionRange("feedback", feedback, 0, 0.9f);
         /// <summary>
         ///  set cross feed (from 0 to 0.8) (default 0.3)
         /// </summary>
-        public StereowidenFilterGen crossfeed(float crossfeed) => this.SetOptionRange("crossfeed", crossfeed, 0, 0.8);
+        public StereowidenFilterGen crossfeed(float crossfeed) => this.SetOptionRange("crossfeed", crossfeed, 0, 0.8f);
         /// <summary>
         ///  set dry-mix (from 0 to 1) (default 0.8)
         /// </summary>

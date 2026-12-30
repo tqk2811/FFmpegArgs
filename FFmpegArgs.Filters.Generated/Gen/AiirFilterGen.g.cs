@@ -3,11 +3,14 @@
     /// <summary>
     /// .S aiir              A-&gt;N       Apply Infinite Impulse Response filter with supplied coefficients.
     /// </summary>
-    public class AiirFilterGen : AudioToAudioFilter, ISliceThreading
+    public class AiirFilterGen : MixedOutputFilter<AudioMap>, ISliceThreading
     {
-        internal AiirFilterGen(AudioMap input, int outputCount) : base("aiir", input)
+        internal AiirFilterGen(AudioMap input, bool response) : base("aiir", input)
         {
-            AddMultiMapOut(outputCount);
+            this.SetOption("response", response.ToFFmpegFlag());
+            AddAudioMapOut();
+            if (response)
+                AddImageMapOut();
         }
 
         /// <summary>
@@ -39,21 +42,41 @@
         /// </summary>
         public AiirFilterGen format(AiirFilterGenFormat format) => this.SetOption("format", format.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set coefficients format (from -2 to 4) (default zp)
+        /// </summary>
+        public AiirFilterGen format(int format) => this.SetOptionRange("format", format, -2, 4);
+        /// <summary>
         ///  set kind of processing (from 0 to 2) (default s)
         /// </summary>
         public AiirFilterGen process(AiirFilterGenProcess process) => this.SetOption("process", process.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         ///  set kind of processing (from 0 to 2) (default s)
         /// </summary>
+        public AiirFilterGen process(int process) => this.SetOptionRange("process", process, 0, 2);
+        /// <summary>
+        ///  set kind of processing (from 0 to 2) (default s)
+        /// </summary>
         public AiirFilterGen r(AiirFilterGenR r) => this.SetOption("r", r.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set kind of processing (from 0 to 2) (default s)
+        /// </summary>
+        public AiirFilterGen r(int r) => this.SetOptionRange("r", r, 0, 2);
         /// <summary>
         ///  set filtering precision (from 0 to 3) (default dbl)
         /// </summary>
         public AiirFilterGen precision(AiirFilterGenPrecision precision) => this.SetOption("precision", precision.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set filtering precision (from 0 to 3) (default dbl)
+        /// </summary>
+        public AiirFilterGen precision(int precision) => this.SetOptionRange("precision", precision, 0, 3);
+        /// <summary>
         ///  set precision (from 0 to 3) (default dbl)
         /// </summary>
         public AiirFilterGen e(AiirFilterGenE e) => this.SetOption("e", e.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set precision (from 0 to 3) (default dbl)
+        /// </summary>
+        public AiirFilterGen e(int e) => this.SetOptionRange("e", e, 0, 3);
         /// <summary>
         ///  normalize coefficients (default true)
         /// </summary>
@@ -62,10 +85,6 @@
         ///  set mix (from 0 to 1) (default 1)
         /// </summary>
         public AiirFilterGen mix(double mix) => this.SetOptionRange("mix", mix, 0, 1);
-        /// <summary>
-        ///  show IR frequency response (default false)
-        /// </summary>
-        public AiirFilterGen response(bool response) => this.SetOption("response", response.ToFFmpegFlag());
         /// <summary>
         ///  set IR channel to display frequency response (from 0 to 1024) (default 0)
         /// </summary>
@@ -225,6 +244,6 @@
         /// <summary>
         /// Apply Infinite Impulse Response filter with supplied coefficients.
         /// </summary>
-        public static AiirFilterGen AiirFilterGen(this AudioMap input0, int outputCount) => new AiirFilterGen(input0, outputCount);
+        public static AiirFilterGen AiirFilterGen(this AudioMap input0, bool response = false) => new AiirFilterGen(input0, response);
     }
 }

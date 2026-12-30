@@ -3,11 +3,12 @@
     /// <summary>
     /// .. avsynctest        |-&gt;AV      Generate an Audio Video Sync Test.
     /// </summary>
-    public class AvsynctestFilterGen : SourceToAudioFilter
+    public class AvsynctestFilterGen : MixedOutputFilter<BaseMap>
     {
-        internal AvsynctestFilterGen(IAudioFilterGraph input) : base("avsynctest", input)
+        internal AvsynctestFilterGen(IFilterGraph input) : base("avsynctest", new AudioMap(input, string.Empty))
         {
-            AddMapOut();
+            AddAudioMapOut();
+            AddImageMapOut();
         }
 
         /// <summary>
@@ -69,6 +70,6 @@
         /// <summary>
         /// Generate an Audio Video Sync Test.
         /// </summary>
-        public static AvsynctestFilterGen AvsynctestFilterGen(this IAudioFilterGraph input) => new AvsynctestFilterGen(input);
+        public static AvsynctestFilterGen AvsynctestFilterGen(this IFilterGraph input) => new AvsynctestFilterGen(input);
     }
 }

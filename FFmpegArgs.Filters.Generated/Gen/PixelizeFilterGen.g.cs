@@ -23,6 +23,10 @@
         /// </summary>
         public PixelizeFilterGen mode(PixelizeFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set the pixelize mode (from 0 to 2) (default avg)
+        /// </summary>
+        public PixelizeFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 2);
+        /// <summary>
         ///  set what planes to filter (default F)
         /// </summary>
         public PixelizeFilterGen planes(String planes) => this.SetOption("planes", planes.ToString());

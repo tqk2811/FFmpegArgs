@@ -19,6 +19,10 @@
         /// </summary>
         public VaguedenoiserFilterGen method(VaguedenoiserFilterGenMethod method) => this.SetOption("method", method.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set filtering method (from 0 to 2) (default garrote)
+        /// </summary>
+        public VaguedenoiserFilterGen method(int method) => this.SetOptionRange("method", method, 0, 2);
+        /// <summary>
         ///  set number of steps (from 1 to 32) (default 6)
         /// </summary>
         public VaguedenoiserFilterGen nsteps(int nsteps) => this.SetOptionRange("nsteps", nsteps, 1, 32);
@@ -34,6 +38,10 @@
         ///  set threshold type (from 0 to 1) (default universal)
         /// </summary>
         public VaguedenoiserFilterGen type(VaguedenoiserFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set threshold type (from 0 to 1) (default universal)
+        /// </summary>
+        public VaguedenoiserFilterGen type(int type) => this.SetOptionRange("type", type, 0, 1);
     }
 
     /// <summary>

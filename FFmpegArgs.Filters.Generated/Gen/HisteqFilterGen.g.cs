@@ -22,6 +22,10 @@
         ///  set the antibanding level (from 0 to 2) (default none)
         /// </summary>
         public HisteqFilterGen antibanding(HisteqFilterGenAntibanding antibanding) => this.SetOption("antibanding", antibanding.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the antibanding level (from 0 to 2) (default none)
+        /// </summary>
+        public HisteqFilterGen antibanding(int antibanding) => this.SetOptionRange("antibanding", antibanding, 0, 2);
     }
 
     /// <summary>

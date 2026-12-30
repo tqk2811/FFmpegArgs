@@ -17,7 +17,7 @@
         /// <summary>
         ///  set the chromakey similarity value (from 1e-05 to 1) (default 0.01)
         /// </summary>
-        public ChromakeyFilterGen similarity(float similarity) => this.SetOptionRange("similarity", similarity, 1e-05, 1);
+        public ChromakeyFilterGen similarity(float similarity) => this.SetOptionRange("similarity", similarity, 1e-05f, 1);
         /// <summary>
         ///  set the chromakey key blend value (from 0 to 1) (default 0)
         /// </summary>

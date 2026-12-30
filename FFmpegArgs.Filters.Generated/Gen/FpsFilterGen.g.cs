@@ -23,9 +23,17 @@
         /// </summary>
         public FpsFilterGen round(FpsFilterGenRound round) => this.SetOption("round", round.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set rounding method for timestamps (from 0 to 5) (default near)
+        /// </summary>
+        public FpsFilterGen round(int round) => this.SetOptionRange("round", round, 0, 5);
+        /// <summary>
         ///  action performed for last frame (from 0 to 1) (default round)
         /// </summary>
         public FpsFilterGen eof_action(FpsFilterGenEof_action eof_action) => this.SetOption("eof_action", eof_action.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  action performed for last frame (from 0 to 1) (default round)
+        /// </summary>
+        public FpsFilterGen eof_action(int eof_action) => this.SetOptionRange("eof_action", eof_action, 0, 1);
     }
 
     /// <summary>

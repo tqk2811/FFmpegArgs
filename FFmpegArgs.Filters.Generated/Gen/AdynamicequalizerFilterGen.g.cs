@@ -55,21 +55,41 @@
         /// </summary>
         public AdynamicequalizerFilterGen mode(AdynamicequalizerFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from -1 to 3) (default cutbelow)
+        /// </summary>
+        public AdynamicequalizerFilterGen mode(int mode) => this.SetOptionRange("mode", mode, -1, 3);
+        /// <summary>
         ///  set detection filter type (from 0 to 3) (default bandpass)
         /// </summary>
         public AdynamicequalizerFilterGen dftype(AdynamicequalizerFilterGenDftype dftype) => this.SetOption("dftype", dftype.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set detection filter type (from 0 to 3) (default bandpass)
+        /// </summary>
+        public AdynamicequalizerFilterGen dftype(int dftype) => this.SetOptionRange("dftype", dftype, 0, 3);
         /// <summary>
         ///  set target filter type (from 0 to 2) (default bell)
         /// </summary>
         public AdynamicequalizerFilterGen tftype(AdynamicequalizerFilterGenTftype tftype) => this.SetOption("tftype", tftype.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set target filter type (from 0 to 2) (default bell)
+        /// </summary>
+        public AdynamicequalizerFilterGen tftype(int tftype) => this.SetOptionRange("tftype", tftype, 0, 2);
+        /// <summary>
         ///  set auto threshold (from 1 to 4) (default off)
         /// </summary>
         public AdynamicequalizerFilterGen auto(AdynamicequalizerFilterGenAuto auto) => this.SetOption("auto", auto.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set auto threshold (from 1 to 4) (default off)
+        /// </summary>
+        public AdynamicequalizerFilterGen auto(int auto) => this.SetOptionRange("auto", auto, 1, 4);
+        /// <summary>
         ///  set processing precision (from 0 to 2) (default auto)
         /// </summary>
         public AdynamicequalizerFilterGen precision(AdynamicequalizerFilterGenPrecision precision) => this.SetOption("precision", precision.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set processing precision (from 0 to 2) (default auto)
+        /// </summary>
+        public AdynamicequalizerFilterGen precision(int precision) => this.SetOptionRange("precision", precision, 0, 2);
     }
 
     /// <summary>

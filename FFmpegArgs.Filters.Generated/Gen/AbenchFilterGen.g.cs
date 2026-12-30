@@ -14,6 +14,10 @@
         ///  set action (from 0 to 1) (default start)
         /// </summary>
         public AbenchFilterGen action(AbenchFilterGenAction action) => this.SetOption("action", action.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set action (from 0 to 1) (default start)
+        /// </summary>
+        public AbenchFilterGen action(int action) => this.SetOptionRange("action", action, 0, 1);
     }
 
     /// <summary>

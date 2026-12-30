@@ -27,6 +27,10 @@
         /// </summary>
         public DatascopeFilterGen mode(DatascopeFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set scope mode (from 0 to 2) (default mono)
+        /// </summary>
+        public DatascopeFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 2);
+        /// <summary>
         ///  draw column/row numbers (default false)
         /// </summary>
         public DatascopeFilterGen axis(bool axis) => this.SetOption("axis", axis.ToFFmpegFlag());
@@ -38,6 +42,10 @@
         ///  set display number format (from 0 to 1) (default hex)
         /// </summary>
         public DatascopeFilterGen format(DatascopeFilterGenFormat format) => this.SetOption("format", format.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set display number format (from 0 to 1) (default hex)
+        /// </summary>
+        public DatascopeFilterGen format(int format) => this.SetOptionRange("format", format, 0, 1);
         /// <summary>
         ///  set components to display (from 1 to 15) (default 15)
         /// </summary>

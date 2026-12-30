@@ -13,11 +13,11 @@
         /// <summary>
         ///  set the noise reduction (from 0.01 to 97) (default 12)
         /// </summary>
-        public AfftdnFilterGen noise_reduction(float noise_reduction) => this.SetOptionRange("noise_reduction", noise_reduction, 0.01, 97);
+        public AfftdnFilterGen noise_reduction(float noise_reduction) => this.SetOptionRange("noise_reduction", noise_reduction, 0.01f, 97);
         /// <summary>
         ///  set the noise reduction (from 0.01 to 97) (default 12)
         /// </summary>
-        public AfftdnFilterGen nr(float nr) => this.SetOptionRange("nr", nr, 0.01, 97);
+        public AfftdnFilterGen nr(float nr) => this.SetOptionRange("nr", nr, 0.01f, 97);
         /// <summary>
         ///  set the noise floor (from -80 to -20) (default -50)
         /// </summary>
@@ -33,7 +33,15 @@
         /// <summary>
         ///  set the noise type (from 0 to 3) (default white)
         /// </summary>
+        public AfftdnFilterGen noise_type(int noise_type) => this.SetOptionRange("noise_type", noise_type, 0, 3);
+        /// <summary>
+        ///  set the noise type (from 0 to 3) (default white)
+        /// </summary>
         public AfftdnFilterGen nt(AfftdnFilterGenNt nt) => this.SetOption("nt", nt.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the noise type (from 0 to 3) (default white)
+        /// </summary>
+        public AfftdnFilterGen nt(int nt) => this.SetOptionRange("nt", nt, 0, 3);
         /// <summary>
         ///  set the custom bands noise
         /// </summary>
@@ -69,7 +77,15 @@
         /// <summary>
         ///  set output mode (from 0 to 2) (default output)
         /// </summary>
+        public AfftdnFilterGen output_mode(int output_mode) => this.SetOptionRange("output_mode", output_mode, 0, 2);
+        /// <summary>
+        ///  set output mode (from 0 to 2) (default output)
+        /// </summary>
         public AfftdnFilterGen om(AfftdnFilterGenOm om) => this.SetOption("om", om.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set output mode (from 0 to 2) (default output)
+        /// </summary>
+        public AfftdnFilterGen om(int om) => this.SetOptionRange("om", om, 0, 2);
         /// <summary>
         ///  set adaptivity factor (from 0 to 1) (default 0.5)
         /// </summary>
@@ -89,15 +105,23 @@
         /// <summary>
         ///  set the noise floor link (from 0 to 3) (default min)
         /// </summary>
+        public AfftdnFilterGen noise_link(int noise_link) => this.SetOptionRange("noise_link", noise_link, 0, 3);
+        /// <summary>
+        ///  set the noise floor link (from 0 to 3) (default min)
+        /// </summary>
         public AfftdnFilterGen nl(AfftdnFilterGenNl nl) => this.SetOption("nl", nl.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
-        ///  set band multiplier (from 0.2 to 5) (default 1.25)
+        ///  set the noise floor link (from 0 to 3) (default min)
         /// </summary>
-        public AfftdnFilterGen band_multiplier(float band_multiplier) => this.SetOptionRange("band_multiplier", band_multiplier, 0.2, 5);
+        public AfftdnFilterGen nl(int nl) => this.SetOptionRange("nl", nl, 0, 3);
         /// <summary>
         ///  set band multiplier (from 0.2 to 5) (default 1.25)
         /// </summary>
-        public AfftdnFilterGen bm(float bm) => this.SetOptionRange("bm", bm, 0.2, 5);
+        public AfftdnFilterGen band_multiplier(float band_multiplier) => this.SetOptionRange("band_multiplier", band_multiplier, 0.2f, 5);
+        /// <summary>
+        ///  set band multiplier (from 0.2 to 5) (default 1.25)
+        /// </summary>
+        public AfftdnFilterGen bm(float bm) => this.SetOptionRange("bm", bm, 0.2f, 5);
         /// <summary>
         ///  set sample noise mode (from 0 to 2) (default none)
         /// </summary>
@@ -105,7 +129,15 @@
         /// <summary>
         ///  set sample noise mode (from 0 to 2) (default none)
         /// </summary>
+        public AfftdnFilterGen sample_noise(int sample_noise) => this.SetOptionRange("sample_noise", sample_noise, 0, 2);
+        /// <summary>
+        ///  set sample noise mode (from 0 to 2) (default none)
+        /// </summary>
         public AfftdnFilterGen sn(AfftdnFilterGenSn sn) => this.SetOption("sn", sn.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set sample noise mode (from 0 to 2) (default none)
+        /// </summary>
+        public AfftdnFilterGen sn(int sn) => this.SetOptionRange("sn", sn, 0, 2);
         /// <summary>
         ///  set gain smooth radius (from 0 to 50) (default 0)
         /// </summary>

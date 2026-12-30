@@ -37,15 +37,15 @@
         /// <summary>
         ///  set camera zoom (from 0.01 to 10) (default 1)
         /// </summary>
-        public A3dscopeFilterGen xzoom(float xzoom) => this.SetOptionRange("xzoom", xzoom, 0.01, 10);
+        public A3dscopeFilterGen xzoom(float xzoom) => this.SetOptionRange("xzoom", xzoom, 0.01f, 10);
         /// <summary>
         ///  set camera zoom (from 0.01 to 10) (default 1)
         /// </summary>
-        public A3dscopeFilterGen yzoom(float yzoom) => this.SetOptionRange("yzoom", yzoom, 0.01, 10);
+        public A3dscopeFilterGen yzoom(float yzoom) => this.SetOptionRange("yzoom", yzoom, 0.01f, 10);
         /// <summary>
         ///  set camera zoom (from 0.01 to 10) (default 1)
         /// </summary>
-        public A3dscopeFilterGen zzoom(float zzoom) => this.SetOptionRange("zzoom", zzoom, 0.01, 10);
+        public A3dscopeFilterGen zzoom(float zzoom) => this.SetOptionRange("zzoom", zzoom, 0.01f, 10);
         /// <summary>
         ///  set camera position (from -60 to 60) (default 0)
         /// </summary>

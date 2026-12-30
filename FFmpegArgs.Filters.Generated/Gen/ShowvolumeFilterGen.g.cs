@@ -55,6 +55,10 @@
         /// </summary>
         public ShowvolumeFilterGen o(ShowvolumeFilterGenO o) => this.SetOption("o", o.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set orientation (from 0 to 1) (default h)
+        /// </summary>
+        public ShowvolumeFilterGen o(int o) => this.SetOptionRange("o", o, 0, 1);
+        /// <summary>
         ///  set step size (from 0 to 5) (default 0)
         /// </summary>
         public ShowvolumeFilterGen s(int s) => this.SetOptionRange("s", s, 0, 5);
@@ -67,9 +71,17 @@
         /// </summary>
         public ShowvolumeFilterGen m(ShowvolumeFilterGenM m) => this.SetOption("m", m.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from 0 to 1) (default p)
+        /// </summary>
+        public ShowvolumeFilterGen m(int m) => this.SetOptionRange("m", m, 0, 1);
+        /// <summary>
         ///  set display scale (from 0 to 1) (default lin)
         /// </summary>
         public ShowvolumeFilterGen ds(ShowvolumeFilterGenDs ds) => this.SetOption("ds", ds.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set display scale (from 0 to 1) (default lin)
+        /// </summary>
+        public ShowvolumeFilterGen ds(int ds) => this.SetOptionRange("ds", ds, 0, 1);
     }
 
     /// <summary>

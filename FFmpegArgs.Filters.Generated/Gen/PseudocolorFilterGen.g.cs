@@ -35,6 +35,10 @@
         /// </summary>
         public PseudocolorFilterGen preset(PseudocolorFilterGenPreset preset) => this.SetOption("preset", preset.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set preset (from -1 to 20) (default none)
+        /// </summary>
+        public PseudocolorFilterGen preset(int preset) => this.SetOptionRange("preset", preset, -1, 20);
+        /// <summary>
         ///  set pseudocolor opacity (from 0 to 1) (default 1)
         /// </summary>
         public PseudocolorFilterGen opacity(float opacity) => this.SetOptionRange("opacity", opacity, 0, 1);

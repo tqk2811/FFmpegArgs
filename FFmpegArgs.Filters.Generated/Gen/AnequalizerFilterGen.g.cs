@@ -3,21 +3,20 @@
     /// <summary>
     /// TS anequalizer       A-&gt;N       Apply high-order audio parametric multi band equalizer.
     /// </summary>
-    public class AnequalizerFilterGen : AudioToAudioFilter, ITimelineSupport, ISliceThreading
+    public class AnequalizerFilterGen : MixedOutputFilter<AudioMap>, ITimelineSupport, ISliceThreading
     {
-        internal AnequalizerFilterGen(AudioMap input, int outputCount) : base("anequalizer", input)
+        internal AnequalizerFilterGen(AudioMap input, bool curves) : base("anequalizer", input)
         {
-            AddMultiMapOut(outputCount);
+            this.SetOption("curves", curves.ToFFmpegFlag());
+            AddAudioMapOut();
+            if (curves)
+                AddImageMapOut();
         }
 
         /// <summary>
         ///  (default &quot;&quot;)
         /// </summary>
         public AnequalizerFilterGen _params(String _params) => this.SetOption("params", _params.ToString());
-        /// <summary>
-        ///  draw frequency response curves (default false)
-        /// </summary>
-        public AnequalizerFilterGen curves(bool curves) => this.SetOption("curves", curves.ToFFmpegFlag());
         /// <summary>
         ///  set video size (default &quot;hd720&quot;)
         /// </summary>
@@ -30,6 +29,10 @@
         ///  set frequency scale (from 0 to 1) (default log)
         /// </summary>
         public AnequalizerFilterGen fscale(AnequalizerFilterGenFscale fscale) => this.SetOption("fscale", fscale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set frequency scale (from 0 to 1) (default log)
+        /// </summary>
+        public AnequalizerFilterGen fscale(int fscale) => this.SetOptionRange("fscale", fscale, 0, 1);
         /// <summary>
         ///  set channels curves colors (default &quot;red|green|blue|yellow|orange|lime|pink|magenta|brown&quot;)
         /// </summary>
@@ -58,6 +61,6 @@
         /// <summary>
         /// Apply high-order audio parametric multi band equalizer.
         /// </summary>
-        public static AnequalizerFilterGen AnequalizerFilterGen(this AudioMap input0, int outputCount) => new AnequalizerFilterGen(input0, outputCount);
+        public static AnequalizerFilterGen AnequalizerFilterGen(this AudioMap input0, bool curves = false) => new AnequalizerFilterGen(input0, curves);
     }
 }

@@ -34,6 +34,10 @@
         ///  set the analyze mode (from 0 to 3) (default manual)
         /// </summary>
         public ColorcorrectFilterGen analyze(ColorcorrectFilterGenAnalyze analyze) => this.SetOption("analyze", analyze.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set the analyze mode (from 0 to 3) (default manual)
+        /// </summary>
+        public ColorcorrectFilterGen analyze(int analyze) => this.SetOptionRange("analyze", analyze, 0, 3);
     }
 
     /// <summary>

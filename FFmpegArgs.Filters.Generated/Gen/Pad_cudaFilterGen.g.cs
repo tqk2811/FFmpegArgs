@@ -35,6 +35,10 @@
         /// </summary>
         public Pad_cudaFilterGen eval(Pad_cudaFilterGenEval eval) => this.SetOption("eval", eval.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  specify when to evaluate expressions (from 0 to 1) (default init)
+        /// </summary>
+        public Pad_cudaFilterGen eval(int eval) => this.SetOptionRange("eval", eval, 0, 1);
+        /// <summary>
         ///  pad to fit an aspect instead of a resolution (from 0 to DBL_MAX) (default 0/1)
         /// </summary>
         public Pad_cudaFilterGen aspect(Rational aspect) => this.SetOption("aspect", aspect.Check(0, DBL_MAX));

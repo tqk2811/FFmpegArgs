@@ -15,9 +15,17 @@
         /// </summary>
         public InterlaceFilterGen scan(InterlaceFilterGenScan scan) => this.SetOption("scan", scan.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  scanning mode (from 0 to 1) (default tff)
+        /// </summary>
+        public InterlaceFilterGen scan(int scan) => this.SetOptionRange("scan", scan, 0, 1);
+        /// <summary>
         ///  set vertical low-pass filter (from 0 to 2) (default linear)
         /// </summary>
         public InterlaceFilterGen lowpass(InterlaceFilterGenLowpass lowpass) => this.SetOption("lowpass", lowpass.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set vertical low-pass filter (from 0 to 2) (default linear)
+        /// </summary>
+        public InterlaceFilterGen lowpass(int lowpass) => this.SetOptionRange("lowpass", lowpass, 0, 2);
     }
 
     /// <summary>

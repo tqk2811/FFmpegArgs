@@ -19,6 +19,10 @@
         /// </summary>
         public ShowwavesFilterGen mode(ShowwavesFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select display mode (from 0 to 3) (default point)
+        /// </summary>
+        public ShowwavesFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 3);
+        /// <summary>
         ///  set how many samples to show in the same point (from 0 to INT_MAX) (default 0/1)
         /// </summary>
         public ShowwavesFilterGen n(Rational n) => this.SetOption("n", n.Check(0, INT_MAX));
@@ -39,9 +43,17 @@
         /// </summary>
         public ShowwavesFilterGen scale(ShowwavesFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set amplitude scale (from 0 to 3) (default lin)
+        /// </summary>
+        public ShowwavesFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 3);
+        /// <summary>
         ///  set draw mode (from 0 to 1) (default scale)
         /// </summary>
         public ShowwavesFilterGen draw(ShowwavesFilterGenDraw draw) => this.SetOption("draw", draw.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set draw mode (from 0 to 1) (default scale)
+        /// </summary>
+        public ShowwavesFilterGen draw(int draw) => this.SetOptionRange("draw", draw, 0, 1);
     }
 
     /// <summary>

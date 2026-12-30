@@ -30,6 +30,10 @@
         ///  set interpolation (from 0 to 1) (default bilinear)
         /// </summary>
         public ShearFilterGen interp(ShearFilterGenInterp interp) => this.SetOption("interp", interp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set interpolation (from 0 to 1) (default bilinear)
+        /// </summary>
+        public ShearFilterGen interp(int interp) => this.SetOptionRange("interp", interp, 0, 1);
     }
 
     /// <summary>

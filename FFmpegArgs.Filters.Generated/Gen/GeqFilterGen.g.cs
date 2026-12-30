@@ -42,6 +42,10 @@
         ///  set interpolation method (from 0 to 1) (default bilinear)
         /// </summary>
         public GeqFilterGen interpolation(GeqFilterGenInterpolation interpolation) => this.SetOption("interpolation", interpolation.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set interpolation method (from 0 to 1) (default bilinear)
+        /// </summary>
+        public GeqFilterGen interpolation(int interpolation) => this.SetOptionRange("interpolation", interpolation, 0, 1);
     }
 
     /// <summary>

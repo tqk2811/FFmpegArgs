@@ -23,9 +23,17 @@
         /// </summary>
         public ShowcwtFilterGen scale(ShowcwtFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set frequency scale (from 0 to 8) (default linear)
+        /// </summary>
+        public ShowcwtFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 8);
+        /// <summary>
         ///  set intensity scale (from 0 to 4) (default log)
         /// </summary>
         public ShowcwtFilterGen iscale(ShowcwtFilterGenIscale iscale) => this.SetOption("iscale", iscale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set intensity scale (from 0 to 4) (default log)
+        /// </summary>
+        public ShowcwtFilterGen iscale(int iscale) => this.SetOptionRange("iscale", iscale, 0, 4);
         /// <summary>
         ///  set minimum frequency (from 1 to 192000) (default 20)
         /// </summary>
@@ -59,13 +67,25 @@
         /// </summary>
         public ShowcwtFilterGen mode(ShowcwtFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set output mode (from 0 to 4) (default magnitude)
+        /// </summary>
+        public ShowcwtFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 4);
+        /// <summary>
         ///  set slide mode (from 0 to 2) (default replace)
         /// </summary>
         public ShowcwtFilterGen slide(ShowcwtFilterGenSlide slide) => this.SetOption("slide", slide.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set slide mode (from 0 to 2) (default replace)
+        /// </summary>
+        public ShowcwtFilterGen slide(int slide) => this.SetOptionRange("slide", slide, 0, 2);
+        /// <summary>
         ///  set direction mode (from 0 to 3) (default lr)
         /// </summary>
         public ShowcwtFilterGen direction(ShowcwtFilterGenDirection direction) => this.SetOption("direction", direction.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set direction mode (from 0 to 3) (default lr)
+        /// </summary>
+        public ShowcwtFilterGen direction(int direction) => this.SetOptionRange("direction", direction, 0, 3);
         /// <summary>
         ///  set bargraph ratio (from 0 to 1) (default 0)
         /// </summary>

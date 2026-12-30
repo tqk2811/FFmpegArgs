@@ -15,6 +15,10 @@
         /// </summary>
         public AsoftclipFilterGen type(AsoftclipFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set softclip type (from -1 to 7) (default tanh)
+        /// </summary>
+        public AsoftclipFilterGen type(int type) => this.SetOptionRange("type", type, -1, 7);
+        /// <summary>
         ///  set softclip threshold (from 1e-06 to 1) (default 1)
         /// </summary>
         public AsoftclipFilterGen threshold(double threshold) => this.SetOptionRange("threshold", threshold, 1e-06, 1);

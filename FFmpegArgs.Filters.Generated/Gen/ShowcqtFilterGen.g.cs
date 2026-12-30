@@ -23,10 +23,6 @@
         /// </summary>
         public ShowcqtFilterGen rate(Rational rate) => this.SetOption("rate", rate.ToString());
         /// <summary>
-        ///  set video rate (default &quot;25&quot;)
-        /// </summary>
-        public ShowcqtFilterGen r(Rational r) => this.SetOption("r", r.ToString());
-        /// <summary>
         ///  set bargraph height (from -1 to INT_MAX) (default -1)
         /// </summary>
         public ShowcqtFilterGen bar_h(int bar_h) => this.SetOptionRange("bar_h", bar_h, -1, INT_MAX);
@@ -101,7 +97,7 @@
         /// <summary>
         ///  set coeffclamp (from 0.1 to 10) (default 1)
         /// </summary>
-        public ShowcqtFilterGen coeffclamp(float coeffclamp) => this.SetOptionRange("coeffclamp", coeffclamp, 0.1, 10);
+        public ShowcqtFilterGen coeffclamp(float coeffclamp) => this.SetOptionRange("coeffclamp", coeffclamp, 0.1f, 10);
         /// <summary>
         ///  set tlength (default &quot;384*tc/(384+tc*f)&quot;)
         /// </summary>
@@ -142,6 +138,10 @@
         ///  set color space (from 0 to INT_MAX) (default unspecified)
         /// </summary>
         public ShowcqtFilterGen csp(ShowcqtFilterGenCsp csp) => this.SetOption("csp", csp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set color space (from 0 to INT_MAX) (default unspecified)
+        /// </summary>
+        public ShowcqtFilterGen csp(int csp) => this.SetOptionRange("csp", csp, 0, INT_MAX);
         /// <summary>
         ///  set color scheme (default &quot;1|0.5|0|0|0.5|1&quot;)
         /// </summary>

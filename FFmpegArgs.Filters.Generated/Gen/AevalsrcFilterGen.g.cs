@@ -25,7 +25,7 @@
         /// <summary>
         ///  set audio duration (default -0.000001)
         /// </summary>
-        public AevalsrcFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public AevalsrcFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
         /// <summary>
         ///  set channel layout
         /// </summary>

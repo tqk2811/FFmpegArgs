@@ -34,6 +34,10 @@
         ///  set metric plane (from 0 to 2) (default y)
         /// </summary>
         public PullupFilterGen mp(PullupFilterGenMp mp) => this.SetOption("mp", mp.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set metric plane (from 0 to 2) (default y)
+        /// </summary>
+        public PullupFilterGen mp(int mp) => this.SetOptionRange("mp", mp, 0, 2);
     }
 
     /// <summary>

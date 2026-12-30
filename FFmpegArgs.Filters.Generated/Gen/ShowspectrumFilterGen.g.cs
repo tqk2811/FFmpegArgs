@@ -19,21 +19,41 @@
         /// </summary>
         public ShowspectrumFilterGen slide(ShowspectrumFilterGenSlide slide) => this.SetOption("slide", slide.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set sliding mode (from 0 to 4) (default replace)
+        /// </summary>
+        public ShowspectrumFilterGen slide(int slide) => this.SetOptionRange("slide", slide, 0, 4);
+        /// <summary>
         ///  set channel display mode (from 0 to 1) (default combined)
         /// </summary>
         public ShowspectrumFilterGen mode(ShowspectrumFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set channel display mode (from 0 to 1) (default combined)
+        /// </summary>
+        public ShowspectrumFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
         /// <summary>
         ///  set channel coloring (from 0 to 14) (default channel)
         /// </summary>
         public ShowspectrumFilterGen color(ShowspectrumFilterGenColor color) => this.SetOption("color", color.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set channel coloring (from 0 to 14) (default channel)
+        /// </summary>
+        public ShowspectrumFilterGen color(int color) => this.SetOptionRange("color", color, 0, 14);
+        /// <summary>
         ///  set display scale (from 0 to 5) (default sqrt)
         /// </summary>
         public ShowspectrumFilterGen scale(ShowspectrumFilterGenScale scale) => this.SetOption("scale", scale.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set display scale (from 0 to 5) (default sqrt)
+        /// </summary>
+        public ShowspectrumFilterGen scale(int scale) => this.SetOptionRange("scale", scale, 0, 5);
+        /// <summary>
         ///  set frequency scale (from 0 to 1) (default lin)
         /// </summary>
         public ShowspectrumFilterGen fscale(ShowspectrumFilterGenFscale fscale) => this.SetOption("fscale", fscale.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set frequency scale (from 0 to 1) (default lin)
+        /// </summary>
+        public ShowspectrumFilterGen fscale(int fscale) => this.SetOptionRange("fscale", fscale, 0, 1);
         /// <summary>
         ///  color saturation multiplier (from -10 to 10) (default 1)
         /// </summary>
@@ -43,9 +63,17 @@
         /// </summary>
         public ShowspectrumFilterGen win_func(ShowspectrumFilterGenWin_func win_func) => this.SetOption("win_func", win_func.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set window function (from 0 to 20) (default hann)
+        /// </summary>
+        public ShowspectrumFilterGen win_func(int win_func) => this.SetOptionRange("win_func", win_func, 0, 20);
+        /// <summary>
         ///  set orientation (from 0 to 1) (default vertical)
         /// </summary>
         public ShowspectrumFilterGen orientation(ShowspectrumFilterGenOrientation orientation) => this.SetOption("orientation", orientation.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set orientation (from 0 to 1) (default vertical)
+        /// </summary>
+        public ShowspectrumFilterGen orientation(int orientation) => this.SetOptionRange("orientation", orientation, 0, 1);
         /// <summary>
         ///  set window overlap (from 0 to 1) (default 0)
         /// </summary>
@@ -58,6 +86,10 @@
         ///  set data mode (from 0 to 2) (default magnitude)
         /// </summary>
         public ShowspectrumFilterGen data(ShowspectrumFilterGenData data) => this.SetOption("data", data.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set data mode (from 0 to 2) (default magnitude)
+        /// </summary>
+        public ShowspectrumFilterGen data(int data) => this.SetOptionRange("data", data, 0, 2);
         /// <summary>
         ///  color rotation (from -1 to 1) (default 0)
         /// </summary>

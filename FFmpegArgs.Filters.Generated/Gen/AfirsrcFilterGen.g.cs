@@ -42,6 +42,10 @@
         ///  set window function (from 0 to 20) (default blackman)
         /// </summary>
         public AfirsrcFilterGen win_func(AfirsrcFilterGenWin_func win_func) => this.SetOption("win_func", win_func.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set window function (from 0 to 20) (default blackman)
+        /// </summary>
+        public AfirsrcFilterGen win_func(int win_func) => this.SetOptionRange("win_func", win_func, 0, 20);
     }
 
     /// <summary>

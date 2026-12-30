@@ -23,6 +23,10 @@
         /// </summary>
         public GuidedFilterGen mode(GuidedFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set filtering mode (0: basic mode; 1: fast mode) (from 0 to 1) (default basic)
+        /// </summary>
+        public GuidedFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  subsampling ratio for fast mode (from 2 to 64) (default 4)
         /// </summary>
         public GuidedFilterGen sub(int sub) => this.SetOptionRange("sub", sub, 2, 64);
@@ -30,6 +34,10 @@
         ///  set guidance mode (0: off mode; 1: on mode) (from 0 to 1) (default off)
         /// </summary>
         public GuidedFilterGen guidance(GuidedFilterGenGuidance guidance) => this.SetOption("guidance", guidance.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set guidance mode (0: off mode; 1: on mode) (from 0 to 1) (default off)
+        /// </summary>
+        public GuidedFilterGen guidance(int guidance) => this.SetOptionRange("guidance", guidance, 0, 1);
         /// <summary>
         ///  set planes to filter (from 0 to 15) (default 1)
         /// </summary>

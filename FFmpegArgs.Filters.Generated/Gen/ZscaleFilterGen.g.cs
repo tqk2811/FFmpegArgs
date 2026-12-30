@@ -27,9 +27,17 @@
         /// </summary>
         public ZscaleFilterGen dither(ZscaleFilterGenDither dither) => this.SetOption("dither", dither.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set dither type (from 0 to 3) (default none)
+        /// </summary>
+        public ZscaleFilterGen dither(int dither) => this.SetOptionRange("dither", dither, 0, 3);
+        /// <summary>
         ///  set filter type (from 0 to 6) (default bilinear)
         /// </summary>
         public ZscaleFilterGen filter(ZscaleFilterGenFilter filter) => this.SetOption("filter", filter.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set filter type (from 0 to 6) (default bilinear)
+        /// </summary>
+        public ZscaleFilterGen filter(int filter) => this.SetOptionRange("filter", filter, 0, 6);
         /// <summary>
         ///  set color range (from -1 to 1) (default input)
         /// </summary>
@@ -37,23 +45,39 @@
         /// <summary>
         ///  set color range (from -1 to 1) (default input)
         /// </summary>
+        public ZscaleFilterGen out_range(int out_range) => this.SetOptionRange("out_range", out_range, -1, 1);
+        /// <summary>
+        ///  set color range (from -1 to 1) (default input)
+        /// </summary>
         public ZscaleFilterGen range(ZscaleFilterGenRange range) => this.SetOption("range", range.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         ///  set color range (from -1 to 1) (default input)
         /// </summary>
-        public ZscaleFilterGen r(ZscaleFilterGenR r) => this.SetOption("r", r.GetEnumAttribute<NameAttribute>().Name);
+        public ZscaleFilterGen range(int range) => this.SetOptionRange("range", range, -1, 1);
         /// <summary>
         ///  set color primaries (from -1 to INT_MAX) (default input)
         /// </summary>
         public ZscaleFilterGen primaries(ZscaleFilterGenPrimaries primaries) => this.SetOption("primaries", primaries.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set color primaries (from -1 to INT_MAX) (default input)
+        /// </summary>
+        public ZscaleFilterGen primaries(int primaries) => this.SetOptionRange("primaries", primaries, -1, INT_MAX);
+        /// <summary>
         ///  set transfer characteristic (from -1 to INT_MAX) (default input)
         /// </summary>
         public ZscaleFilterGen transfer(ZscaleFilterGenTransfer transfer) => this.SetOption("transfer", transfer.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set transfer characteristic (from -1 to INT_MAX) (default input)
+        /// </summary>
+        public ZscaleFilterGen transfer(int transfer) => this.SetOptionRange("transfer", transfer, -1, INT_MAX);
+        /// <summary>
         ///  set colorspace matrix (from -1 to INT_MAX) (default input)
         /// </summary>
         public ZscaleFilterGen matrix(ZscaleFilterGenMatrix matrix) => this.SetOption("matrix", matrix.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set colorspace matrix (from -1 to INT_MAX) (default input)
+        /// </summary>
+        public ZscaleFilterGen matrix(int matrix) => this.SetOptionRange("matrix", matrix, -1, INT_MAX);
         /// <summary>
         ///  set input color range (from -1 to 1) (default input)
         /// </summary>
@@ -61,11 +85,23 @@
         /// <summary>
         ///  set input color range (from -1 to 1) (default input)
         /// </summary>
+        public ZscaleFilterGen in_range(int in_range) => this.SetOptionRange("in_range", in_range, -1, 1);
+        /// <summary>
+        ///  set input color range (from -1 to 1) (default input)
+        /// </summary>
         public ZscaleFilterGen rangein(ZscaleFilterGenRangein rangein) => this.SetOption("rangein", rangein.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         ///  set input color range (from -1 to 1) (default input)
         /// </summary>
+        public ZscaleFilterGen rangein(int rangein) => this.SetOptionRange("rangein", rangein, -1, 1);
+        /// <summary>
+        ///  set input color range (from -1 to 1) (default input)
+        /// </summary>
         public ZscaleFilterGen rin(ZscaleFilterGenRin rin) => this.SetOption("rin", rin.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set input color range (from -1 to 1) (default input)
+        /// </summary>
+        public ZscaleFilterGen rin(int rin) => this.SetOptionRange("rin", rin, -1, 1);
         /// <summary>
         ///  set input color primaries (from -1 to INT_MAX) (default input)
         /// </summary>
@@ -73,7 +109,15 @@
         /// <summary>
         ///  set input color primaries (from -1 to INT_MAX) (default input)
         /// </summary>
+        public ZscaleFilterGen primariesin(int primariesin) => this.SetOptionRange("primariesin", primariesin, -1, INT_MAX);
+        /// <summary>
+        ///  set input color primaries (from -1 to INT_MAX) (default input)
+        /// </summary>
         public ZscaleFilterGen pin(ZscaleFilterGenPin pin) => this.SetOption("pin", pin.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set input color primaries (from -1 to INT_MAX) (default input)
+        /// </summary>
+        public ZscaleFilterGen pin(int pin) => this.SetOptionRange("pin", pin, -1, INT_MAX);
         /// <summary>
         ///  set input transfer characteristic (from -1 to INT_MAX) (default input)
         /// </summary>
@@ -81,7 +125,15 @@
         /// <summary>
         ///  set input transfer characteristic (from -1 to INT_MAX) (default input)
         /// </summary>
+        public ZscaleFilterGen transferin(int transferin) => this.SetOptionRange("transferin", transferin, -1, INT_MAX);
+        /// <summary>
+        ///  set input transfer characteristic (from -1 to INT_MAX) (default input)
+        /// </summary>
         public ZscaleFilterGen tin(ZscaleFilterGenTin tin) => this.SetOption("tin", tin.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set input transfer characteristic (from -1 to INT_MAX) (default input)
+        /// </summary>
+        public ZscaleFilterGen tin(int tin) => this.SetOptionRange("tin", tin, -1, INT_MAX);
         /// <summary>
         ///  set input colorspace matrix (from -1 to INT_MAX) (default input)
         /// </summary>
@@ -89,11 +141,23 @@
         /// <summary>
         ///  set input colorspace matrix (from -1 to INT_MAX) (default input)
         /// </summary>
+        public ZscaleFilterGen matrixin(int matrixin) => this.SetOptionRange("matrixin", matrixin, -1, INT_MAX);
+        /// <summary>
+        ///  set input colorspace matrix (from -1 to INT_MAX) (default input)
+        /// </summary>
         public ZscaleFilterGen min(ZscaleFilterGenMin min) => this.SetOption("min", min.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set input colorspace matrix (from -1 to INT_MAX) (default input)
+        /// </summary>
+        public ZscaleFilterGen min(int min) => this.SetOptionRange("min", min, -1, INT_MAX);
         /// <summary>
         ///  set output chroma location (from -1 to 5) (default input)
         /// </summary>
         public ZscaleFilterGen chromal(ZscaleFilterGenChromal chromal) => this.SetOption("chromal", chromal.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set output chroma location (from -1 to 5) (default input)
+        /// </summary>
+        public ZscaleFilterGen chromal(int chromal) => this.SetOptionRange("chromal", chromal, -1, 5);
         /// <summary>
         ///  set input chroma location (from -1 to 5) (default input)
         /// </summary>
@@ -101,7 +165,15 @@
         /// <summary>
         ///  set input chroma location (from -1 to 5) (default input)
         /// </summary>
+        public ZscaleFilterGen chromalin(int chromalin) => this.SetOptionRange("chromalin", chromalin, -1, 5);
+        /// <summary>
+        ///  set input chroma location (from -1 to 5) (default input)
+        /// </summary>
         public ZscaleFilterGen cin(ZscaleFilterGenCin cin) => this.SetOption("cin", cin.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set input chroma location (from -1 to 5) (default input)
+        /// </summary>
+        public ZscaleFilterGen cin(int cin) => this.SetOptionRange("cin", cin, -1, 5);
         /// <summary>
         ///  set nominal peak luminance (from 0 to DBL_MAX) (default nan)
         /// </summary>
@@ -230,43 +302,6 @@
     ///  set color range (from -1 to 1) (default input)
     /// </summary>
     public enum ZscaleFilterGenRange
-    {
-        /// <summary>
-        /// input           -1           ..FV.......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("input")]
-        input = -1,
-        /// <summary>
-        /// limited         0            ..FV.......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("limited")]
-        limited = 0,
-        /// <summary>
-        /// full            1            ..FV.......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("full")]
-        full = 1,
-        /// <summary>
-        /// unknown         -1           ..FV.......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("unknown")]
-        unknown = -1,
-        /// <summary>
-        /// tv              0            ..FV.......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("tv")]
-        tv = 0,
-        /// <summary>
-        /// pc              1            ..FV.......
-        /// </summary>
-        [FFmpegArgs.Cores.Attributes.NameAttribute("pc")]
-        pc = 1
-    }
-
-    /// <summary>
-    ///  set color range (from -1 to 1) (default input)
-    /// </summary>
-    public enum ZscaleFilterGenR
     {
         /// <summary>
         /// input           -1           ..FV.......

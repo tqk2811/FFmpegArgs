@@ -77,7 +77,7 @@
         /// <summary>
         ///  set video duration (default -0.000001)
         /// </summary>
-        public GradientsFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public GradientsFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.FromTicks(-10), TimeSpan.MaxValue);
         /// <summary>
         ///  set gradients rotation speed (from 0 to 1) (default 0.01)
         /// </summary>
@@ -86,6 +86,10 @@
         ///  set gradient type (from 0 to 4) (default linear)
         /// </summary>
         public GradientsFilterGen type(GradientsFilterGenType type) => this.SetOption("type", type.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set gradient type (from 0 to 4) (default linear)
+        /// </summary>
+        public GradientsFilterGen type(int type) => this.SetOptionRange("type", type, 0, 4);
     }
 
     /// <summary>

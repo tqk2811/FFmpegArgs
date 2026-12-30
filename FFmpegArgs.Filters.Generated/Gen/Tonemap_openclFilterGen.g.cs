@@ -15,21 +15,41 @@
         /// </summary>
         public Tonemap_openclFilterGen tonemap(Tonemap_openclFilterGenTonemap tonemap) => this.SetOption("tonemap", tonemap.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  tonemap algorithm selection (from 0 to 6) (default none)
+        /// </summary>
+        public Tonemap_openclFilterGen tonemap(int tonemap) => this.SetOptionRange("tonemap", tonemap, 0, 6);
+        /// <summary>
         ///  set transfer characteristic (from -1 to INT_MAX) (default bt709)
         /// </summary>
         public Tonemap_openclFilterGen transfer(Tonemap_openclFilterGenTransfer transfer) => this.SetOption("transfer", transfer.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set transfer characteristic (from -1 to INT_MAX) (default bt709)
+        /// </summary>
+        public Tonemap_openclFilterGen transfer(int transfer) => this.SetOptionRange("transfer", transfer, -1, INT_MAX);
         /// <summary>
         ///  set colorspace matrix (from -1 to INT_MAX) (default -1)
         /// </summary>
         public Tonemap_openclFilterGen matrix(Tonemap_openclFilterGenMatrix matrix) => this.SetOption("matrix", matrix.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set colorspace matrix (from -1 to INT_MAX) (default -1)
+        /// </summary>
+        public Tonemap_openclFilterGen matrix(int matrix) => this.SetOptionRange("matrix", matrix, -1, INT_MAX);
+        /// <summary>
         ///  set color primaries (from -1 to INT_MAX) (default -1)
         /// </summary>
         public Tonemap_openclFilterGen primaries(Tonemap_openclFilterGenPrimaries primaries) => this.SetOption("primaries", primaries.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set color primaries (from -1 to INT_MAX) (default -1)
+        /// </summary>
+        public Tonemap_openclFilterGen primaries(int primaries) => this.SetOptionRange("primaries", primaries, -1, INT_MAX);
+        /// <summary>
         ///  set color range (from -1 to INT_MAX) (default -1)
         /// </summary>
         public Tonemap_openclFilterGen range(Tonemap_openclFilterGenRange range) => this.SetOption("range", range.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  set color range (from -1 to INT_MAX) (default -1)
+        /// </summary>
+        public Tonemap_openclFilterGen range(int range) => this.SetOptionRange("range", range, -1, INT_MAX);
         /// <summary>
         ///  output pixel format (default none)
         /// </summary>

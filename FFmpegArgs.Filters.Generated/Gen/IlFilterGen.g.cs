@@ -15,13 +15,25 @@
         /// </summary>
         public IlFilterGen luma_mode(IlFilterGenLuma_mode luma_mode) => this.SetOption("luma_mode", luma_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select luma mode (from 0 to 2) (default none)
+        /// </summary>
+        public IlFilterGen luma_mode(int luma_mode) => this.SetOptionRange("luma_mode", luma_mode, 0, 2);
+        /// <summary>
         ///  select chroma mode (from 0 to 2) (default none)
         /// </summary>
         public IlFilterGen chroma_mode(IlFilterGenChroma_mode chroma_mode) => this.SetOption("chroma_mode", chroma_mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  select chroma mode (from 0 to 2) (default none)
+        /// </summary>
+        public IlFilterGen chroma_mode(int chroma_mode) => this.SetOptionRange("chroma_mode", chroma_mode, 0, 2);
+        /// <summary>
         ///  select alpha mode (from 0 to 2) (default none)
         /// </summary>
         public IlFilterGen alpha_mode(IlFilterGenAlpha_mode alpha_mode) => this.SetOption("alpha_mode", alpha_mode.GetEnumAttribute<NameAttribute>().Name);
+        /// <summary>
+        ///  select alpha mode (from 0 to 2) (default none)
+        /// </summary>
+        public IlFilterGen alpha_mode(int alpha_mode) => this.SetOptionRange("alpha_mode", alpha_mode, 0, 2);
         /// <summary>
         ///  swap luma fields (default false)
         /// </summary>

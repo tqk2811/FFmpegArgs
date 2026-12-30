@@ -3,11 +3,14 @@
     /// <summary>
     /// .. aphasemeter       A-&gt;N       Convert input audio to phase meter video output.
     /// </summary>
-    public class AphasemeterFilterGen : AudioToAudioFilter
+    public class AphasemeterFilterGen : MixedOutputFilter<AudioMap>
     {
-        internal AphasemeterFilterGen(AudioMap input, int outputCount) : base("aphasemeter", input)
+        internal AphasemeterFilterGen(AudioMap input, bool video) : base("aphasemeter", input)
         {
-            AddMultiMapOut(outputCount);
+            this.SetOption("video", video.ToFFmpegFlag());
+            AddAudioMapOut();
+            if (video)
+                AddImageMapOut();
         }
 
         /// <summary>
@@ -35,10 +38,6 @@
         /// </summary>
         public AphasemeterFilterGen mpc(String mpc) => this.SetOption("mpc", mpc.ToString());
         /// <summary>
-        ///  set video output (default true)
-        /// </summary>
-        public AphasemeterFilterGen video(bool video) => this.SetOption("video", video.ToFFmpegFlag());
-        /// <summary>
         ///  set mono and out-of-phase detection output (default false)
         /// </summary>
         public AphasemeterFilterGen phasing(bool phasing) => this.SetOption("phasing", phasing.ToFFmpegFlag());
@@ -53,7 +52,7 @@
         /// <summary>
         ///  set minimum mono or out-of-phase duration in seconds (default 2)
         /// </summary>
-        public AphasemeterFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.MaxValue);
+        public AphasemeterFilterGen duration(TimeSpan duration) => this.SetOptionRange("duration", duration, TimeSpan.Zero, TimeSpan.FromSeconds(86400));
     }
 
     public static partial class FilterGeneratedExtensions
@@ -61,6 +60,6 @@
         /// <summary>
         /// Convert input audio to phase meter video output.
         /// </summary>
-        public static AphasemeterFilterGen AphasemeterFilterGen(this AudioMap input0, int outputCount) => new AphasemeterFilterGen(input0, outputCount);
+        public static AphasemeterFilterGen AphasemeterFilterGen(this AudioMap input0, bool video = true) => new AphasemeterFilterGen(input0, video);
     }
 }

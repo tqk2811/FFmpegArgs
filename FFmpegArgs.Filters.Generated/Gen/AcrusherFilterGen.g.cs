@@ -31,6 +31,10 @@
         /// </summary>
         public AcrusherFilterGen mode(AcrusherFilterGenMode mode) => this.SetOption("mode", mode.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
+        ///  set mode (from 0 to 1) (default lin)
+        /// </summary>
+        public AcrusherFilterGen mode(int mode) => this.SetOptionRange("mode", mode, 0, 1);
+        /// <summary>
         ///  set DC (from 0.25 to 4) (default 1)
         /// </summary>
         public AcrusherFilterGen dc(double dc) => this.SetOptionRange("dc", dc, 0.25, 4);
