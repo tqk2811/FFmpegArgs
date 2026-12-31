@@ -7,6 +7,7 @@
     {
         internal JoinFilterGen(params AudioMap[] inputs) : base("join", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 1, INT_MAX);
             AddMapOut();
         }
 

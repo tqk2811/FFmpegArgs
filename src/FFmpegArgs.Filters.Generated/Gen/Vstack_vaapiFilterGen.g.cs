@@ -7,6 +7,7 @@
     {
         internal Vstack_vaapiFilterGen(params ImageMap[] inputs) : base("vstack_vaapi", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 2, 65535);
             AddMapOut();
         }
 

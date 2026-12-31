@@ -7,6 +7,7 @@
     {
         internal AmergeFilterGen(params AudioMap[] inputs) : base("amerge", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 1, 64);
             AddMapOut();
         }
 

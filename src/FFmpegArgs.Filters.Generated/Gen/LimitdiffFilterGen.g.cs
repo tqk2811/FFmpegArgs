@@ -7,6 +7,8 @@
     {
         internal LimitdiffFilterGen(params ImageMap[] inputs) : base("limitdiff", inputs)
         {
+            if (inputs.Length > 2)
+                this.SetOption("reference", true.ToFFmpegFlag());
             AddMapOut();
         }
 

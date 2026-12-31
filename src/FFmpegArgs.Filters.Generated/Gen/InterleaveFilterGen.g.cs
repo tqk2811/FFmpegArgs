@@ -7,6 +7,7 @@
     {
         internal InterleaveFilterGen(params ImageMap[] inputs) : base("interleave", inputs)
         {
+            this.SetOptionRange("nb_inputs", inputs.Length, 1, INT_MAX);
             AddMapOut();
         }
 

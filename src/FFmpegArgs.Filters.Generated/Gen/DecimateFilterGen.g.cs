@@ -7,6 +7,8 @@
     {
         internal DecimateFilterGen(params ImageMap[] inputs) : base("decimate", inputs)
         {
+            if (inputs.Length > 1)
+                this.SetOption("ppsrc", true.ToFFmpegFlag());
             AddMapOut();
         }
 

@@ -7,6 +7,8 @@
     {
         internal AcrossfadeFilterGen(params AudioMap[] inputs) : base("acrossfade", inputs)
         {
+            if (inputs.Length != 2)
+                this.SetOptionRange("inputs", inputs.Length, 1, INT_MAX);
             AddMapOut();
         }
 

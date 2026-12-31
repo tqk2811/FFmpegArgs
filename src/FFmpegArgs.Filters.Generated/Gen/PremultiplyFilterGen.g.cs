@@ -7,6 +7,8 @@
     {
         internal PremultiplyFilterGen(params ImageMap[] inputs) : base("premultiply", inputs)
         {
+            if (inputs.Length == 1)
+                this.SetOption("inplace", true.ToFFmpegFlag());
             AddMapOut();
         }
 

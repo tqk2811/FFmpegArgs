@@ -7,6 +7,7 @@
     {
         internal XstackFilterGen(params ImageMap[] inputs) : base("xstack", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 2, INT_MAX);
             AddMapOut();
         }
 

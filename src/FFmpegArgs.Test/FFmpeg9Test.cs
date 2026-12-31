@@ -33,22 +33,22 @@ namespace FFmpegArgs.Test
         }
 
         [TestMethod]
-        [DataRow(1)]
-        [DataRow(2)]
-        [DataRow(3)]
-        public void GeneratedFilter_DynamicInputs_TakesEveryInput(int count)
+        [DataRow(1, "=inputs=1")]
+        [DataRow(2, "[")]// the default is not written, ffmpeg 8.0 has no option inputs
+        [DataRow(3, "=inputs=3")]
+        public void GeneratedFilter_DynamicInputs_TakesEveryInput(int count, string expected)
         {
             FFmpegArg ffmpegArg = new FFmpegArg();
             AudioMap[] maps = Enumerable.Range(0, count)
                 .Select(x => ffmpegArg.AddInput(new AudioFileInput($"{x}.mp3")).First())
                 .ToArray();
 
-            AudioMap map = maps[0].AcrossfadeFilterGen(maps.Skip(1).ToArray()).n(count).MapOut;
+            AudioMap map = maps[0].AcrossfadeFilterGen(maps.Skip(1).ToArray()).MapOut;
             ffmpegArg.AddOutput(new AudioFileOutput("out.mp3", map));
 
             string args = string.Join(" ", ffmpegArg.GetFullCommandline(false));
             string inputs = string.Concat(Enumerable.Range(0, count).Select(x => $"[{x}:a:0]"));
-            StringAssert.Contains(args, $"{inputs}acrossfade=n={count}");
+            StringAssert.Contains(args, $"{inputs}acrossfade{expected}");
         }
     }
 }

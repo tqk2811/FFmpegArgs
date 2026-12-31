@@ -7,6 +7,7 @@
     {
         internal Xstack_qsvFilterGen(params ImageMap[] inputs) : base("xstack_qsv", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 2, 65535);
             AddMapOut();
         }
 

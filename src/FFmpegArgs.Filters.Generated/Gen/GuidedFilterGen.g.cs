@@ -7,6 +7,8 @@
     {
         internal GuidedFilterGen(params ImageMap[] inputs) : base("guided", inputs)
         {
+            if (inputs.Length > 1)
+                this.SetOption("guidance", "on");
             AddMapOut();
         }
 

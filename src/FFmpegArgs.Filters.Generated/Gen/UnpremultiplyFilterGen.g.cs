@@ -7,6 +7,8 @@
     {
         internal UnpremultiplyFilterGen(params ImageMap[] inputs) : base("unpremultiply", inputs)
         {
+            if (inputs.Length == 1)
+                this.SetOption("inplace", true.ToFFmpegFlag());
             AddMapOut();
         }
 

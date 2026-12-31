@@ -7,6 +7,7 @@
     {
         internal SignatureFilterGen(params ImageMap[] inputs) : base("signature", inputs)
         {
+            this.SetOptionRange("nb_inputs", inputs.Length, 1, INT_MAX);
             AddMapOut();
         }
 

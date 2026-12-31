@@ -22,11 +22,11 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: test đối chiếu bảng `-h` không bắt được. Nên thêm test render cho ffmpeg đọc từng cặp option=giá trị (lượt quét của review mất khoảng 1,5 phút, chia song song được).
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Filter sinh tự động nhiều input không tự đặt số input
-- Vấn đề: `HstackFilterGen(a, b, c)` không ghi `inputs=3`; `amix`, `xstack`, `afir` (`nbirs`), `bm3d` (`ref`), `decimate` (`ppsrc`) cũng vậy, người dùng phải tự gọi. Filter viết tay thì tự đặt.
-- Vị trí: `src/Autogens/Filter/FiltersGen.cs`, `src/FFmpegArgs.Filters.Generated/Gen/`.
-- Vì sao: hai họ filter lệch nhau. Sửa: cho bộ sinh một bảng "option đếm input".
-- Ngày ghi: 2026-12-30
+### [Thấp] 3 filter sinh tự động nhiều input vẫn phải tự khai báo input
+- Vấn đề: `HeadphoneFilterGen`, `Lv2FilterGen`, `MergeplanesFilterGen` nhận nhiều input nhưng số input do giá trị option khác quyết định (`map`/`hrir`; plugin; `mapping` hoặc `map0s`..`map3s`), nên bộ sinh không tự đặt được. Các filter N input khác đã tự ghi.
+- Vị trí: `_inputsByOtherOptions` trong `src/Autogens/Filter/FiltersGen.cs`.
+- Vì sao: đặt thiếu option thì ffmpeg báo sai số input. Muốn tiện hơn thì viết tay lớp riêng.
+- Ngày ghi: 2026-12-31
 
 ### [Thấp] FFplayRender và FFmpegRender là hai phần chạy tiến trình riêng
 - Vấn đề: cùng việc chép stdin, đọc stderr, kill khi huỷ, escape tham số nhưng viết hai lần.

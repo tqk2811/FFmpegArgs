@@ -7,6 +7,7 @@
     {
         internal AinterleaveFilterGen(params AudioMap[] inputs) : base("ainterleave", inputs)
         {
+            this.SetOptionRange("nb_inputs", inputs.Length, 1, INT_MAX);
             AddMapOut();
         }
 

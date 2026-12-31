@@ -7,6 +7,7 @@
     {
         internal AfirFilterGen(params AudioMap[] inputs) : base("afir", inputs)
         {
+            this.SetOptionRange("nbirs", inputs.Length - 1, 1, 32);
             AddMapOut();
         }
 

@@ -7,6 +7,7 @@
     {
         internal MixFilterGen(params ImageMap[] inputs) : base("mix", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 2, 32767);
             AddMapOut();
         }
 

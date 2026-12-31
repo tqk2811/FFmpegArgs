@@ -7,6 +7,7 @@
     {
         internal AmixFilterGen(params AudioMap[] inputs) : base("amix", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 1, 32767);
             AddMapOut();
         }
 

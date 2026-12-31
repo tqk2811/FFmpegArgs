@@ -38,6 +38,45 @@ namespace Autogens.Filter
             ["aphasemeter"] = new OptionalVideoOutput("video", Default: true, IsVideoFirst: false),
             ["ebur128"] = new OptionalVideoOutput("video", Default: false, IsVideoFirst: true),
         };
+        /// <summary>
+        /// The filters with N inputs. ffmpeg does not print which option adds the inputs, see the calls of ff_append_inpad in the source of each filter.
+        /// </summary>
+        static readonly IReadOnlyDictionary<string, InputOption> _inputOptions = new Dictionary<string, InputOption>
+        {
+            ["acrossfade"] = InputOption.YoungCount("inputs", 2),// not in ffmpeg 8.0
+            ["afir"] = new InputOption("nbirs", "inputs.Length - 1"),
+            ["ainterleave"] = InputOption.Count("nb_inputs"),
+            ["amerge"] = InputOption.Count("inputs"),
+            ["amix"] = InputOption.Count("inputs"),
+            ["bm3d"] = InputOption.Switch("ref"),
+            ["decimate"] = InputOption.Switch("ppsrc"),
+            ["fieldmatch"] = InputOption.Switch("ppsrc"),
+            ["guided"] = InputOption.Switch("guidance", value: "\"on\""),
+            ["hstack"] = InputOption.Count("inputs"),
+            ["hstack_qsv"] = InputOption.Count("inputs"),
+            ["hstack_vaapi"] = InputOption.Count("inputs"),
+            ["interleave"] = InputOption.Count("nb_inputs"),
+            ["join"] = InputOption.Count("inputs"),
+            ["libplacebo"] = InputOption.YoungCount("inputs", 1),// not in ffmpeg 6.0
+            ["limitdiff"] = InputOption.Switch("reference", requiredInputs: 2),
+            ["mix"] = InputOption.Count("inputs"),
+            ["premultiply"] = new InputOption("inplace", "true.ToFFmpegFlag()", "inputs.Length == 1"),// without the alpha input
+            ["program_opencl"] = InputOption.Count("inputs"),
+            ["signature"] = InputOption.Count("nb_inputs"),
+            ["unpremultiply"] = new InputOption("inplace", "true.ToFFmpegFlag()", "inputs.Length == 1"),
+            ["vstack"] = InputOption.Count("inputs"),
+            ["vstack_qsv"] = InputOption.Count("inputs"),
+            ["vstack_vaapi"] = InputOption.Count("inputs"),
+            ["xmedian"] = InputOption.Count("inputs"),
+            ["xstack"] = InputOption.Count("inputs"),
+            ["xstack_qsv"] = InputOption.Count("inputs"),
+            ["xstack_vaapi"] = InputOption.Count("inputs"),
+        };
+        /// <summary>
+        /// Filters with N inputs whose number follows from the value of other options, so only the caller knows them:
+        /// map and hrir of headphone, the plugin of lv2, mapping or map0s..map3s of mergeplanes.
+        /// </summary>
+        static readonly IEnumerable<string> _inputsByOtherOptions = new string[] { "headphone", "lv2", "mergeplanes" };
         static Regex regex_filter { get; } = new Regex("^ ([TS.]{2}) +([a-z0-9_]+) +([AVN|]+->[AVN|]+) +(.+)$");
         static readonly Regex regex_parseTypeConvert = new Regex("^(\\||N|V+|A+)->(\\||N|V+|A+|AV)$");
 
@@ -93,6 +132,15 @@ namespace Autogens.Filter
                         if (option.Type != "boolean" || !option.Description.Contains($"(default {(optionalVideo.Default ? "true" : "false")})", StringComparison.Ordinal))
                             throw new InvalidOperationException($"{name}: the option of the video output changed: {option.Line}");
                         filterFunctions.Remove(option);
+                    }
+
+                    string? inputStatement = null;
+                    if (type.StartsWith("N->", StringComparison.Ordinal) && !_inputsByOtherOptions.Contains(name))
+                    {
+                        // a new filter: look up its option, or its extra inputs do not work
+                        if (!_inputOptions.TryGetValue(name, out InputOption? inputOption))
+                            throw new InvalidOperationException($"{name}: the option of the inputs is unknown, add it to {nameof(_inputOptions)}");
+                        inputStatement = GetInputStatement(inputOption, filterFunctions.Single(x => x.Name == inputOption.Name));
                     }
 
                     string className = $"{name.UpperFirst()}FilterGen";
@@ -236,6 +284,7 @@ namespace Autogens.Filter
                             };
 
                             List<StatementSyntax> ctorStatements = [ctorBody];
+                            if (inputStatement is not null) ctorStatements.Insert(0, ParseStatement(inputStatement));
                             if (isMixed)
                             {
                                 ctorStatements = [ParseStatement("AddAudioMapOut();")];
@@ -411,6 +460,17 @@ namespace Autogens.Filter
             foreach (string file in Directory.GetFiles(genDir, "*.g.cs").Select(x => Path.GetFileName(x)).Where(x => !files.ContainsKey(x)))
                 Console.WriteLine($"{"Filters.Gen not in this ffmpeg, kept as is",-40}: {file}");
             Console.WriteLine($"Filters.Gen: {files.Count} filters");
+        }
+
+        static string GetInputStatement(InputOption inputOption, FilterData option)
+        {
+            bool isCount = inputOption.Value.StartsWith("inputs.Length", StringComparison.Ordinal);
+            if (isCount != (option.Type == "int" && option.Consts.Count == 0))
+                throw new InvalidOperationException($"The option of the inputs changed: {option.Line}");
+            string statement = isCount
+                ? $"this.SetOptionRange(\"{option.Name}\", {inputOption.Value}, {option.GetRange().Min}, {option.GetRange().Max});"
+                : $"this.SetOption(\"{option.Name}\", {inputOption.Value});";
+            return inputOption.Condition is null ? statement : $"if ({inputOption.Condition}) {statement}";
         }
 
         static IEnumerable<Type> GetFilterInterface(string support)

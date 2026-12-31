@@ -7,6 +7,7 @@
     {
         internal Program_openclFilterGen(params ImageMap[] inputs) : base("program_opencl", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 1, INT_MAX);
             AddMapOut();
         }
 

@@ -7,6 +7,7 @@
     {
         internal XmedianFilterGen(params ImageMap[] inputs) : base("xmedian", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 3, 255);
             AddMapOut();
         }
 

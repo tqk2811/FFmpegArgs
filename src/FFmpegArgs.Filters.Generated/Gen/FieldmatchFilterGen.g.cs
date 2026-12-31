@@ -7,6 +7,8 @@
     {
         internal FieldmatchFilterGen(params ImageMap[] inputs) : base("fieldmatch", inputs)
         {
+            if (inputs.Length > 1)
+                this.SetOption("ppsrc", true.ToFFmpegFlag());
             AddMapOut();
         }
 

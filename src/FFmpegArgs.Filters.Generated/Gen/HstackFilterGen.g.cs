@@ -7,6 +7,7 @@
     {
         internal HstackFilterGen(params ImageMap[] inputs) : base("hstack", inputs)
         {
+            this.SetOptionRange("inputs", inputs.Length, 2, INT_MAX);
             AddMapOut();
         }
 

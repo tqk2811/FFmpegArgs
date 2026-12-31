@@ -7,6 +7,8 @@
     {
         internal LibplaceboFilterGen(params ImageMap[] inputs) : base("libplacebo", inputs)
         {
+            if (inputs.Length != 1)
+                this.SetOptionRange("inputs", inputs.Length, 1, INT_MAX);
             AddMapOut();
         }
 
