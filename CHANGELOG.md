@@ -8,6 +8,11 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(refactor)* **(codec)** Return the class from the libx265 encoder methods [**breaking**]
+- *(refactor)* **(enums)** Rename VideoSizeUtils to VideoSizeName [**breaking**]
+- *(refactor)* **(executes)** Rename FFmpegRenderException.OutputDatas to ErrorDatas [**breaking**]
+- *(fix)* **(options)** Accept more than 2 GiB in MaxAlloc [**breaking**]
+- *(docs)* Update changelog
 - *(fix)* **(filters)** Write numbers of interpolated expressions with a dot on every culture
 - *(docs)* Update changelog
 - *(fix)* **(options)** Move Threads from FFmpegArg to the streams [**breaking**]
