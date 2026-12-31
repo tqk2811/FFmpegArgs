@@ -8,6 +8,8 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(build)* **(nuget)** Release the FFplayArgs package
+- *(docs)* Update changelog
 - *(fix)* **(subtitle)** Reject outputs with only optional maps
 - *(docs)* **(subtitle)** Describe the typed subtitle streams
 - *(test)* **(subtitle)** Render typed subtitle streams with ffmpeg
