@@ -101,7 +101,7 @@ namespace FFmpegArgs.Filters.AudioSources
     {
         /// <summary>
         /// Generate odd-tap Hilbert transform FIR coefficients.<br></br>
-        /// The resulting stream can be used with <see cref="AfirFilter"/> for phase-shifting the signal by 90 degrees.<br></br>
+        /// The resulting stream can be used with <c>AfirFilter</c> of FFmpegArgs.Filters.AudioFilters for phase-shifting the signal by 90 degrees.<br></br>
         /// This is used in many matrix coding schemes and for analytic signal generation.The process is often written as a multiplication by i(or j), the imaginary unit.
         /// </summary>
         /// <param name="filterGraph"></param>

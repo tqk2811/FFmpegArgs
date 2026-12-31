@@ -44,7 +44,7 @@ namespace FFmpegArgs.Filters.AudioFilters
     public static class AcueFilterExtension
     {
         /// <summary>
-        /// Delay audio filtering until a given wallclock timestamp. See the <see cref="CueFilter"/>.
+        /// Delay audio filtering until a given wallclock timestamp. See the <c>CueFilter</c> of FFmpegArgs.Filters.VideoFilters.
         /// </summary>
         /// <param name="audioMap"></param>
         /// <returns></returns>

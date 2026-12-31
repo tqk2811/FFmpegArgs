@@ -96,7 +96,7 @@ namespace FFmpegArgs.Filters.VideoFilters
     public static class ZoompanFilterExtensions
     {
         /// <summary>
-        /// Apply Zoom & Pan effect.
+        /// Apply Zoom &amp; Pan effect.
         /// </summary>
         public static ZoompanFilter ZoompanFilter(this ImageMap imageMap)
           => new ZoompanFilter(imageMap);

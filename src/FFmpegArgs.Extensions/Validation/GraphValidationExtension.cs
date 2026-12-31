@@ -6,7 +6,7 @@ namespace FFmpegArgs
     /// <remarks>
     /// <para>
     /// Nothing here runs automatically: <c>Render</c>/<c>GetAllArgs</c>/<c>GetFullCommandline</c>
-    /// are completely unaffected. The caller must explicitly call <see cref="Validate(FFmpegArg)"/>.
+    /// are completely unaffected. The caller must explicitly call <see cref="Validate(IFFmpegArg)"/>.
     /// The validator never mutates the graph and never changes when/whether building throws — it only
     /// <em>reads</em> the already-built graph and returns a list of <see cref="GraphValidationIssue"/>.
     /// </para>

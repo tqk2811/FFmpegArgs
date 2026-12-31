@@ -104,7 +104,7 @@ namespace FFmpegArgs.Filters.AudioSources
     {
         /// <summary>
         /// Generate a sinc kaiser-windowed low-pass, high-pass, band-pass, or band-reject FIR coefficients.<br></br>
-        /// The resulting stream can be used with <see cref="AfirFilter"/> for filtering the audio signal.
+        /// The resulting stream can be used with <c>AfirFilter</c> of FFmpegArgs.Filters.AudioFilters for filtering the audio signal.
         /// </summary>
         /// <param name="filterGraph"></param>
         /// <returns></returns>
