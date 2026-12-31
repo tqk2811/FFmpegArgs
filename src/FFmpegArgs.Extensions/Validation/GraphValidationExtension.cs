@@ -54,6 +54,7 @@ namespace FFmpegArgs
             List<IFilter> filters = arg.FilterGraph.Filters.ToList();
 
             ValidateInputsOutputs(inputs, outputs, issues);
+            ValidateInputMaps(inputs, outputs, filters, issues);
             ValidateDanglingFilterOutputs(arg, filters, issues);
 
             return issues
@@ -85,6 +86,32 @@ namespace FFmpegArgs
                     GraphValidationSeverity.Error,
                     "NoOutput",
                     "No output was added. Building the command throws \"Output is empty\"."));
+            }
+        }
+
+        /// <summary>
+        /// Maps of an input which was not added. Their index is -1: ffmpeg reads <c>-map -1:s:0</c> as a map to remove,
+        /// so it may leave the stream out without an error.
+        /// </summary>
+        static void ValidateInputMaps(
+            List<BaseInput> inputs,
+            List<BaseOutput> outputs,
+            List<IFilter> filters,
+            List<GraphValidationIssue> issues)
+        {
+            IEnumerable<BaseMap> usedMaps = filters.SelectMany(x => x.MapsIn)
+                .Concat(outputs.SelectMany(x => x.Streams).Select(x => x.BaseMap))
+                .Distinct();
+            foreach (BaseMap map in usedMaps)
+            {
+                if (map.InputAVStream == null || inputs.Contains(map.InputAVStream.BaseInput)) continue;
+
+                issues.Add(new GraphValidationIssue(
+                    GraphValidationSeverity.Error,
+                    "InputNotAdded",
+                    $"The map [{map.MapName}] is used, but its input was not added. " +
+                    "Add the input with AddInput and use the maps which it returns.",
+                    map.MapName));
             }
         }
 

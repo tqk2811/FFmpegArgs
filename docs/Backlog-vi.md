@@ -38,12 +38,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: giữ font đính kèm của mkv (`0:t`) hoặc map cả file phải dùng chuỗi thô. Đường né hiện có: `AddOption("-map", "0:t")` gọi nhiều lần được.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Map của input chưa thêm vào FFmpegArg ghi ra `-map -1:s:0`
-- Vấn đề: tự tạo `SubtitleMap`/`AudioMap` từ input chưa `Add...Input` thì `IndexOfInput` là -1, ffmpeg hiểu là map trừ: có thể exit 0 mà thiếu stream. `Validate()` không báo.
-- Vị trí: `src/FFmpegArgs.Cores/Maps/`, `src/FFmpegArgs.Extensions/Validation/GraphValidationExtension.cs`.
-- Vì sao: `Validate()` nên báo khi `IndexOfInput < 0`.
-- Ngày ghi: 2026-12-31
-
 ### [Thấp] `Codec(Codecs.srt)` và `Codec(Codecs.ssa)` bị từ chối trên subtitle output
 - Vấn đề: bảng `-codecs` không gắn cờ encoder cho hai tên này nên ném lỗi, dù `Codec("srt")` chạy được. Dùng `Codecs.subrip`/`Codecs.ass` hoặc chuỗi.
 - Vị trí: `src/FFmpegArgs.Extensions/StreamSpecifiers/Codecs/CodecOptionsExtension.cs`.

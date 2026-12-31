@@ -115,6 +115,26 @@ namespace FFmpegArgs.Test
                                           && x.Severity == GraphValidationSeverity.Info));
         }
 
+        // ---- map of an input which was not added ----
+
+        [TestMethod]
+        public void MapOfAnInputWhichWasNotAdded_IsReportedAsError()
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg();
+            VideoMap videoMap = ffmpegArg.AddVideoInput(new VideoFileInput("in.mp4"));
+            ImageMap image = new ImageMap(ffmpegArg, ffmpegArg.FilterGraph, new ImageFileInput("a.png").ImageStreams.First());
+            SubtitleMap subtitle = new SubtitleMap(ffmpegArg, ffmpegArg.FilterGraph, new SubtitleFileInput("a.srt").SubtitleStream);
+            ImageMap overlay = videoMap.ImageMaps.First().OverlayFilterOn(image).MapOut;
+            ffmpegArg.AddOutput(new VideoFileOutput("out.mkv", overlay, videoMap.AudioMaps.First(), subtitle));
+            ffmpegArg.AddOutput(new SubtitleFileOutput("out.srt", subtitle));
+
+            GraphValidationIssue[] issues = ffmpegArg.Validate().ToArray();
+
+            Assert.AreEqual("InputNotAdded, InputNotAdded", string.Join(", ", issues.Select(x => x.Code)));
+            Assert.IsTrue(issues.All(x => x.Severity == GraphValidationSeverity.Error));
+            CollectionAssert.AreEquivalent(new[] { "-1:v:0", "-1:s:0" }, issues.Select(x => x.Context).ToArray());
+        }
+
         // ---- empty input / output ----
 
         [TestMethod]
