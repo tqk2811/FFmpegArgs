@@ -136,6 +136,7 @@ namespace FFmpegArgs.Cores
             string? text = val switch
             {
                 TimeSpan timeSpan => timeSpan.ToFFmpegDuration(),
+                PixFmt pixFmt => pixFmt.ToFFmpegName(),
                 IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
                 _ => val.ToString(),
             };

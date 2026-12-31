@@ -197,11 +197,11 @@
         /// <summary>
         ///  source format (default yuv420p)
         /// </summary>
-        public Scale2refFilterGen src_format(PixFmt src_format) => this.SetOption("src_format", src_format.ToString());
+        public Scale2refFilterGen src_format(PixFmt src_format) => this.SetOption("src_format", src_format.ToFFmpegName());
         /// <summary>
         ///  destination format (default yuv420p)
         /// </summary>
-        public Scale2refFilterGen dst_format(PixFmt dst_format) => this.SetOption("dst_format", dst_format.ToString());
+        public Scale2refFilterGen dst_format(PixFmt dst_format) => this.SetOption("dst_format", dst_format.ToFFmpegName());
         /// <summary>
         ///  source is full range (default false)
         /// </summary>
@@ -334,6 +334,7 @@
         /// auto            -1           ..FV.......
         /// </summary>
         [FFmpegArgs.Cores.Attributes.NameAttribute("auto")]
+        [Obsolete("ffmpeg lists this value but rejects it, it is out of the range 0 to 17 of out_color_matrix. Some older versions accept it. To use the default value, do not set the option.")]
         auto = -1,
         /// <summary>
         /// bt601           5            ..FV.......

@@ -27,7 +27,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// <returns></returns>
         public static FormatFilter FormatFilter(this ImageMap imageMap, params PixFmt[] pixFmts)
         {
-            return new FormatFilter(pixFmts.Select(x => x.ToString()), imageMap);
+            return new FormatFilter(pixFmts.Select(x => x.ToFFmpegName()), imageMap);
         }
         /// <summary>
         /// Convert the input video to one of the specified pixel formats. Libavfilter will try to pick one that is suitable as input to the next filter.

@@ -358,7 +358,7 @@ namespace Autogens.Filter
                     method = method.GenMethodSetOption_Color(paramName, filterData);
                     break;
                 case "pix_fmt":
-                    method = method.GenMethodSetOption_ToString<PixFmt>(paramName, filterData);
+                    method = method.GenMethodExpression(paramName, nameof(PixFmt), $"this.SetOption({Literal(filterData.Name)}, {paramName}.{nameof(PixFmtExtensions.ToFFmpegName)}())");
                     break;
                 case "video_rate":
                     method = method.GenMethodSetOption_ToString<Rational>(paramName, filterData);
@@ -435,6 +435,17 @@ namespace Autogens.Filter
                             )))
                     ))
                 };
+                if (IsOutOfRange(filterData, item.Value))
+                {
+                    string message = $"ffmpeg lists this value but rejects it, it is out of the range {filterData.Min} to {filterData.Max} of {filterData.Name}. "
+                        + "Some older versions accept it. To use the default value, do not set the option.";
+                    attributes.Add(AttributeList(SingletonSeparatedList(
+                        Attribute(IdentifierName("Obsolete"))
+                            .WithArgumentList(AttributeArgumentList(SingletonSeparatedList(
+                                AttributeArgument(LiteralExpression(SyntaxKind.StringLiteralExpression, Literal(message)))
+                            )))
+                    )));
+                }
                 var member = EnumMemberDeclaration(Identifier(item.Key))
                     .WithAttributeLists(List(attributes))
                     .WithLeadingTrivia(TriviaList(
@@ -474,5 +485,11 @@ namespace Autogens.Filter
             return (enumName, enumDeclarationSyntax);
         }
 
+        /// <summary>
+        /// ffmpeg checks the range of an option for its constants too: "auto" (-1) of out_color_matrix (0 to 17) is always an error.
+        /// </summary>
+        static bool IsOutOfRange(FilterData filterData, FilterConst filterConst)
+            => (int.TryParse(filterData.Min, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int min) && filterConst.Value < min)
+                || (int.TryParse(filterData.Max, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int max) && filterConst.Value > max);
     }
 }

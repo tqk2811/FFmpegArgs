@@ -29,7 +29,7 @@
         /// <summary>
         ///  Output video pixel format (default none)
         /// </summary>
-        public Scale_cudaFilterGen format(PixFmt format) => this.SetOption("format", format.ToString());
+        public Scale_cudaFilterGen format(PixFmt format) => this.SetOption("format", format.ToFFmpegName());
         /// <summary>
         ///  Do not process frames at all if parameters match (default true)
         /// </summary>

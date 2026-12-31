@@ -256,7 +256,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// This allows the autodetected value to be overridden as well as allows forcing a specific value used for the output and encoder.<br></br>
         /// If not specified, the color space type depends on the pixel format.
         /// </summary>
-        /// <param name="colorMatrix"></param>
+        /// <param name="colorMatrix">Not <see cref="ScaleColorMatrix.auto"/>: ffmpeg 7.0 and later reject it here. To use the default value, do not call this method.</param>
         /// <returns></returns>
         public ScaleFilter OutColorMatrix(ScaleColorMatrix colorMatrix)
           => this.SetOption("out_color_matrix", colorMatrix);

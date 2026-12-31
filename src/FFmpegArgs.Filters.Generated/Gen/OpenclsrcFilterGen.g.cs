@@ -25,7 +25,7 @@
         /// <summary>
         ///  Video format (default none)
         /// </summary>
-        public OpenclsrcFilterGen format(PixFmt format) => this.SetOption("format", format.ToString());
+        public OpenclsrcFilterGen format(PixFmt format) => this.SetOption("format", format.ToFFmpegName());
         /// <summary>
         ///  Video frame rate (default &quot;25&quot;)
         /// </summary>

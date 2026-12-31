@@ -1,7 +1,8 @@
 ﻿namespace FFmpegArgs.Cores.Enums
 {
     /// <summary>
-    /// ffmpeg -pix_fmts
+    /// ffmpeg -pix_fmts<br></br>
+    /// A name which starts with a digit has the prefix '_': <see cref="_0rgb"/> is written as 0rgb, see <see cref="PixFmtExtensions.ToFFmpegName(PixFmt)"/>.
     /// </summary>
     public enum PixFmt
     {
@@ -157,6 +158,7 @@
         bayer_gbrg16be,
         bayer_grbg16le,
         bayer_grbg16be,
+        [Obsolete("XvMC was removed in ffmpeg 7.0, only older versions have this format. Use another hardware format such as vaapi instead.")]
         xvmc,
         yuv440p10le,
         yuv440p10be,
@@ -211,7 +213,71 @@
         p216be,
         p216le,
         p416be,
-        p416le
+        p416le,
+        _0rgb,
+        _0bgr,
+        vuya,
+        rgbaf16be,
+        rgbaf16le,
+        vuyx,
+        p012le,
+        p012be,
+        y212be,
+        y212le,
+        xv30be,
+        xv30le,
+        xv36be,
+        xv36le,
+        rgbf32be,
+        rgbf32le,
+        rgbaf32be,
+        rgbaf32le,
+        p212be,
+        p212le,
+        p412be,
+        p412le,
+        gbrap14be,
+        gbrap14le,
+        d3d12,
+        ayuv,
+        uyva,
+        vyu444,
+        v30xbe,
+        v30xle,
+        rgbf16be,
+        rgbf16le,
+        rgba128be,
+        rgba128le,
+        rgb96be,
+        rgb96le,
+        y216be,
+        y216le,
+        xv48be,
+        xv48le,
+        gbrpf16be,
+        gbrpf16le,
+        gbrapf16be,
+        gbrapf16le,
+        grayf16be,
+        grayf16le,
+        amf,
+        gray32be,
+        gray32le,
+        yaf32be,
+        yaf32le,
+        yaf16be,
+        yaf16le,
+        gbrap32be,
+        gbrap32le,
+        yuv444p10msbbe,
+        yuv444p10msble,
+        yuv444p12msbbe,
+        yuv444p12msble,
+        gbrp10msbbe,
+        gbrp10msble,
+        gbrp12msbbe,
+        gbrp12msble,
+        ohcodec
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
 }

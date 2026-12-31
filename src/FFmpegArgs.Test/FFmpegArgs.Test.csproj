@@ -50,6 +50,7 @@
 	<ItemGroup>
 		<EmbeddedResource Include="FilterOptions\FilterOptions.txt" LogicalName="FilterOptions.txt" />
 		<EmbeddedResource Include="CodecTest\Fixtures\*.txt" LogicalName="CodecHelp/%(Filename)" WithCulture="false" />
+		<EmbeddedResource Include="CoreTest\Fixtures\*.txt" LogicalName="CoreEnums/%(Filename)" WithCulture="false" />
 	</ItemGroup>
 
 	<ItemGroup>

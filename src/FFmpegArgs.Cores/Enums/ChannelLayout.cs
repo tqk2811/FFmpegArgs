@@ -222,6 +222,94 @@
         /// <summary>
         /// 
         /// </summary>
-        [Name("22.2")] AV_CH_LAYOUT_22POINT2
+        [Name("22.2")] AV_CH_LAYOUT_22POINT2,
+        /// <summary>
+        /// top side left
+        /// </summary>
+        [Name("TSL")] TSL,
+        /// <summary>
+        /// top side right
+        /// </summary>
+        [Name("TSR")] TSR,
+        /// <summary>
+        /// bottom front center
+        /// </summary>
+        [Name("BFC")] BFC,
+        /// <summary>
+        /// bottom front left
+        /// </summary>
+        [Name("BFL")] BFL,
+        /// <summary>
+        /// bottom front right
+        /// </summary>
+        [Name("BFR")] BFR,
+        /// <summary>
+        /// side surround left
+        /// </summary>
+        [Name("SSL")] SSL,
+        /// <summary>
+        /// side surround right
+        /// </summary>
+        [Name("SSR")] SSR,
+        /// <summary>
+        /// top surround left
+        /// </summary>
+        [Name("TTL")] TTL,
+        /// <summary>
+        /// top surround right
+        /// </summary>
+        [Name("TTR")] TTR,
+        /// <summary>
+        /// binaural left
+        /// </summary>
+        [Name("BIL")] BIL,
+        /// <summary>
+        /// binaural right
+        /// </summary>
+        [Name("BIR")] BIR,
+        /// <summary>
+        /// FL+FR+FC+LFE+TFL+TFR
+        /// </summary>
+        [Name("3.1.2")] AV_CH_LAYOUT_3POINT1POINT2,
+        /// <summary>
+        /// FL+FR+FC+LFE+SL+SR+TFL+TFR
+        /// </summary>
+        [Name("5.1.2")] AV_CH_LAYOUT_5POINT1POINT2,
+        /// <summary>
+        /// FL+FR+FC+LFE+BL+BR+TFL+TFR
+        /// </summary>
+        [Name("5.1.2(back)")] AV_CH_LAYOUT_5POINT1POINT2_BACK,
+        /// <summary>
+        /// FL+FR+BL+BR+TFL+TFR+TBL+TBR
+        /// </summary>
+        [Name("cube")] AV_CH_LAYOUT_CUBE,
+        /// <summary>
+        /// FL+FR+FC+LFE+SL+SR+TFL+TFR+TBL+TBR
+        /// </summary>
+        [Name("5.1.4")] AV_CH_LAYOUT_5POINT1POINT4_BACK,
+        /// <summary>
+        /// FL+FR+FC+LFE+BL+BR+SL+SR+TFL+TFR
+        /// </summary>
+        [Name("7.1.2")] AV_CH_LAYOUT_7POINT1POINT2,
+        /// <summary>
+        /// FL+FR+FC+LFE+BL+BR+SL+SR+TFL+TFR+TBL+TBR
+        /// </summary>
+        [Name("7.1.4")] AV_CH_LAYOUT_7POINT1POINT4_BACK,
+        /// <summary>
+        /// FL+FR+FC+LFE+BL+BR+SL+SR+TFL+TFR+TBC+LFE2
+        /// </summary>
+        [Name("7.2.3")] AV_CH_LAYOUT_7POINT2POINT3,
+        /// <summary>
+        /// FL+FR+FC+LFE+BL+BR+FLC+FRC+SL+SR+TFL+TFR+TBL+TBR
+        /// </summary>
+        [Name("9.1.4")] AV_CH_LAYOUT_9POINT1POINT4_BACK,
+        /// <summary>
+        /// FL+FR+FC+LFE+BL+BR+FLC+FRC+SL+SR+TFL+TFR+TBL+TBR+TSL+TSR
+        /// </summary>
+        [Name("9.1.6")] AV_CH_LAYOUT_9POINT1POINT6,
+        /// <summary>
+        /// BIL+BIR
+        /// </summary>
+        [Name("binaural")] AV_CH_LAYOUT_BINAURAL
     }
 }

@@ -16,15 +16,9 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: Chưa rõ filter nào ffmpeg đã bỏ hẳn (nên xoá hoặc `[Obsolete]`) và filter nào chỉ thiếu vì bản build không kèm thư viện (nên sinh từ bản build khác).
 - Ngày ghi: 2026-12-30
 
-### [Thấp] Enum ở Cores có thể thiếu giá trị mới của ffmpeg
-- Vấn đề: `PixFmt`, `ChannelLayout` chưa được đối chiếu với ffmpeg 9.0. Filter viết tay và encoder đã có test so với bảng option của ffmpeg.
-- Vị trí: `src/FFmpegArgs.Cores/Enums/`.
-- Vì sao: giá trị mới không chọn được bằng enum.
-- Ngày ghi: 2026-12-29
-
-### [Thấp] Giá trị `ffmpeg -h` có liệt kê nhưng ffmpeg vẫn từ chối
-- Vấn đề: review đã chạy thử với 9.0: `out_color_matrix=auto` (scale, scale2ref) luôn báo out of range; biên `float.MaxValue` (idet), ±DBL_MAX (`param0`/`param1` của scale), ±6.28319 (deband, biên thật là 2π), 2147483648 (`dither_scale`) bị từ chối vì làm tròn lên; `PixFmt.xvmc` không còn.
-- Vị trí: `src/FFmpegArgs.Filters.VideoFilters/Filters/ScaleFilter.cs:261`, `src/FFmpegArgs.Filters.VideoFilters/Filters/DebandFilter.cs:35`, `src/FFmpegArgs.Filters.Generated/Gen/`, `src/FFmpegArgs.Cores/Enums/`.
+### [Thấp] Biên số `ffmpeg -h` in ra nhưng ffmpeg vẫn từ chối
+- Vấn đề: review đã chạy thử với 9.0: biên `float.MaxValue` (idet), ±DBL_MAX (`param0`/`param1` của scale), ±6.28319 (deband, biên thật là 2π), 2147483648 (`dither_scale`) bị từ chối vì làm tròn lên.
+- Vị trí: `src/FFmpegArgs.Filters.VideoFilters/Filters/DebandFilter.cs:35`, `src/FFmpegArgs.Filters.Generated/Gen/`.
 - Vì sao: test đối chiếu bảng `-h` không bắt được. Nên thêm test render cho ffmpeg đọc từng cặp option=giá trị (lượt quét của review mất khoảng 1,5 phút, chia song song được).
 - Ngày ghi: 2026-12-30
 

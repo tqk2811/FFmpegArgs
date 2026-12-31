@@ -53,7 +53,7 @@
         /// <summary>
         ///  output pixel format (default none)
         /// </summary>
-        public Tonemap_openclFilterGen format(PixFmt format) => this.SetOption("format", format.ToString());
+        public Tonemap_openclFilterGen format(PixFmt format) => this.SetOption("format", format.ToFFmpegName());
         /// <summary>
         ///  signal peak override (from 0 to DBL_MAX) (default 0)
         /// </summary>

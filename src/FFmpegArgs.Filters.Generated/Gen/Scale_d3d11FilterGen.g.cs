@@ -21,7 +21,7 @@
         /// <summary>
         ///  Output video pixel format (default none)
         /// </summary>
-        public Scale_d3d11FilterGen format(PixFmt format) => this.SetOption("format", format.ToString());
+        public Scale_d3d11FilterGen format(PixFmt format) => this.SetOption("format", format.ToFFmpegName());
     }
 
     public static partial class FilterGeneratedExtensions

@@ -20,7 +20,7 @@
         /// Set the input video pixel format. Default value is <see cref="PixFmt.yuv420p"/>.
         /// </summary>
         public RawvideoDemuxer PixelFormat(PixFmt pixel_format)
-            => this.SetOption("-pixel_format", pixel_format.ToString());
+            => this.SetOption("-pixel_format", pixel_format.ToFFmpegName());
         /// <summary>
         /// Set the input video size. This value must be specified explicitly.
         /// </summary>
