@@ -8,6 +8,8 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(build)* Move the projects and build scripts into src
+- *(docs)* Update changelog
 - *(build)* **(nuget)** Link the release notes from the packages
 - *(ci)* **(release)** Use the written release notes when they exist
 - *(docs)* Add the release notes of 3.0.0
