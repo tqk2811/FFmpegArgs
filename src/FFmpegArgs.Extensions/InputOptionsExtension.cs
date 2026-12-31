@@ -47,7 +47,8 @@ namespace FFmpegArgs
 
         /// <summary>
         /// -fflags<br></br>
-        /// Turn on flags of the demuxer, ex: <c>-fflags +genpts+igndts</c>. The other flags keep their value.
+        /// Turn on flags of the demuxer, ex: <c>-fflags +genpts+igndts</c>. The other flags keep the default of ffmpeg.<br></br>
+        /// A call replaces the flags of the call before it: combine them with |.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="input">The input</param>

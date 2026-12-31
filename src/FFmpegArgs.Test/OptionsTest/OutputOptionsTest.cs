@@ -47,13 +47,15 @@ namespace FFmpegArgs.Test.OptionsTest
 
             output.ImageStream.MapMetadata("-1");
             output.AudioStream.MapMetadata(second.AudioMaps.Last());
-            output.SubtitleStream.MapMetadata(output.SubtitleMap);
+            output.SubtitleStream.MapMetadata(second.SubtitleMaps.First());
 
             string args = string.Join(" ", output.GetAVStreamArgs());
             StringAssert.Contains(args, "-map_metadata:s:v:0 -1 ", StringComparison.Ordinal);
             StringAssert.Contains(args, "-map_metadata:s:a:0 1:s:a:1 ", StringComparison.Ordinal);
             StringAssert.Contains(args, "-map_metadata:s:s:0 1:s:s:0 ", StringComparison.Ordinal);
 
+            // ffmpeg fails when the stream is missing, -map_metadata has no "?"
+            Assert.ThrowsException<ArgumentException>(() => output.SubtitleStream.MapMetadata(output.SubtitleMap));
             Assert.ThrowsException<ArgumentNullException>(() => output.ImageStream.MapMetadata((BaseMap)null!));
             Assert.ThrowsException<ArgumentException>(() => output.ImageStream.MapMetadata(first.ImageMaps.First().ScaleFilter().W("1").H("1").MapOut));
             Assert.ThrowsException<InvalidOperationException>(() => _output.ImageStream.MapMetadata(first.ImageMaps.First()));

@@ -46,6 +46,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 - `IFFmpegArg` has the new members `AddSubtitlesInput` and `AddInput(SubtitleInput)`; only your own implementations of the interface are affected.
 - `new Rational()` is gone, use `Rational(num, den)`.
 - `F`, `Format` and the pipe and url constructors also take the format as a `string`, so the literal `default` in its place is ambiguous. Name the format instead.
+- New extension methods such as `Metadata`, `Tag`, `Bsf`, `Frames` and `Disposition`, and new enums such as `StreamType` and `ColorRange`, can clash with your own of the same name. Remove yours or write the full name.
 - `MaxAlloc` takes a `long`; -1 means no limit.
 - `Atag` only exists on outputs with audio. `Vtag` and `Stag` are for video and subtitles, `Tag` is for one stream.
 - The methods of `Hevc_libx265_CodecEncoder` return the class, so `SetOption` can follow them. The interface `IHevc_libx265_Encoder` is gone.

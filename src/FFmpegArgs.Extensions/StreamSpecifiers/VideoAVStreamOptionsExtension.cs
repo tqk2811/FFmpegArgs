@@ -195,7 +195,7 @@
 
         /// <summary>
         /// -q<br></br>
-        /// Encode the stream with a fixed quality (VBR), ex: <c>-q:v:0 3</c>. Same as <c>-qscale</c>. 1 (best) to 31 for mpeg4 and mjpeg. libx264 and libx265 ignore it, use their Crf.
+        /// Encode the stream with a fixed quality (VBR), ex: <c>-q:v:0 3</c>. Same as <c>-qscale</c>. 2 (best) to 31 for mpeg4 and mjpeg; 1 only differs from 2 together with <c>-qmin 1</c>. libx264 and libx265 ignore it, use their Crf.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>

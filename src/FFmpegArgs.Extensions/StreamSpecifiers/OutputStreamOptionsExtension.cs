@@ -53,7 +53,7 @@ namespace FFmpegArgs
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="stream">The output stream</param>
-        /// <param name="source">The map of the input stream</param>
+        /// <param name="source">The map of the input stream. Not an optional one: ffmpeg fails when the stream is missing.</param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="ArgumentException"></exception>
@@ -63,6 +63,7 @@ namespace FFmpegArgs
             if (stream is null) throw new ArgumentNullException(nameof(stream));
             if (source is null) throw new ArgumentNullException(nameof(source));
             if (!source.IsInput || source.IndexOfInput < 0) throw new ArgumentException("The map must come from an input, not from a filter", nameof(source));
+            if (source.IsOptional) throw new ArgumentException("The map must not be optional, ffmpeg fails when the stream of -map_metadata is missing", nameof(source));
             if (source.FilterGraph != stream.BaseMap.FilterGraph) throw new InvalidOperationException("The stream and the map are not of the same FFmpegArg");
             string name = source.MapName;// 0:a:0
             int separator = name.IndexOf(":", StringComparison.Ordinal);
@@ -76,7 +77,7 @@ namespace FFmpegArgs
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="stream">The output stream</param>
-        /// <param name="source">The input and the place in it: <c>0:g</c> file, <c>0:s:a:0</c> first audio stream, <c>0:c:0</c> first chapter, or <c>-1</c> for no metadata</param>
+        /// <param name="source">The input and the place in it: <c>0:g</c> file (the file of the output then gets no metadata by itself either), <c>0:s:a:0</c> first audio stream, <c>0:c:0</c> first chapter, or <c>-1</c> for no metadata</param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         public static T MapMetadata<T>(this T stream, string source) where T : OutputAVStream // (output,per-stream)
@@ -98,7 +99,8 @@ namespace FFmpegArgs
         /// <summary>
         /// -bsf<br></br>
         /// Set the bitstream filters of the stream, ex: <c>-bsf:v:0 h264_mp4toannexb,h264_metadata=aud=insert</c><br></br>
-        /// They change the encoded packets, so they work with stream copy too. <c>ffmpeg -bsfs</c> lists them.
+        /// They change the encoded packets, so they work with stream copy too. <c>ffmpeg -bsfs</c> lists them.<br></br>
+        /// A call replaces the filters of the call before it.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="stream">The output stream</param>

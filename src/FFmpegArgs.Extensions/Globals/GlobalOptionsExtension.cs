@@ -102,6 +102,7 @@ namespace FFmpegArgs
 
         /// <summary>
         /// -nostats<br></br>
+        /// Wins over a <see cref="Stats{T}(T)"/> which was called before it, also when Stats is called again.<br></br>
         /// Do not print the progress during encoding, only once at the end. OnEncodingProgress of FFmpegRender reads these lines, so it is raised only once then.
         /// </summary>
         /// <typeparam name="T"></typeparam>

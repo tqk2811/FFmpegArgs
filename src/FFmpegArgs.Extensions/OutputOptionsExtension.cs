@@ -15,7 +15,7 @@ namespace FFmpegArgs
         /// <typeparam name="T"></typeparam>
         /// <param name="output">The output</param>
         /// <param name="type">The type of the streams</param>
-        /// <param name="count">The number of frames of each stream</param>
+        /// <param name="count">The number of frames of each stream. With 0 ffmpeg can fail when the output has other streams to encode.</param>
         /// <returns></returns>
         /// <exception cref="InvalidRangeException"></exception>
         public static T Frames<T>(this T output, StreamType type, long count) where T : BaseOutput
@@ -39,7 +39,7 @@ namespace FFmpegArgs
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="output">The output</param>
-        /// <param name="tag">Four characters such as <c>text</c>, or a number such as <c>0x31637668</c>. ffmpeg ignores what follows the fourth character.</param>
+        /// <param name="tag">Four characters such as <c>tx3g</c> (mp4) or <c>text</c> (mov), or their number. ffmpeg ignores what follows the fourth character.</param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         public static T Stag<T>(this T output, string tag) where T : BaseOutput, ISubtitle
@@ -74,7 +74,8 @@ namespace FFmpegArgs
 
         /// <summary>
         /// -map_metadata<br></br>
-        /// Copy metadata to the metadata of the file from any place of an input.
+        /// Copy metadata to the metadata of the file from any place of an input.<br></br>
+        /// From a stream, ffmpeg then no longer copies the metadata of the streams of the output by itself.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="output">The output</param>
