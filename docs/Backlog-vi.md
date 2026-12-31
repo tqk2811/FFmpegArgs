@@ -50,10 +50,10 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 
 Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy thật và bản dump 9.0 trong `docs/dump/`. Không quét `FFmpegArgs.Filters.*`. Mục ghi "đã chạy thử" là đã kiểm bằng API thật hoặc lệnh ffmpeg thật. Chưa quét kỹ: từng member enum và XML doc của `FFmpegArgs.Codec`, encoder phần cứng, phần chạy tiến trình của `FFplayArgs`, target `netstandard2.0`/`net6.0`, Linux, ffmpeg 9.0 thật.
 
-### [Vừa] Không map được subtitle/data/attachment, và `-map` chỉ có một dạng
-- Vấn đề: chỉ có `ImageMap`/`AudioMap`, sinh `n:v:i`/`n:a:i`. Thiếu `n:s:i`, `n:d`, `n:t`, map cả file (`0`), map tuỳ chọn (`0:a:0?`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
-- Vị trí: `src/FFmpegArgs.Cores/Maps/ImageMap.cs:33`, `src/FFmpegArgs.Cores/Maps/AudioMap.cs:31`, `src/FFmpegArgs.Cores/Outputs/BaseOutput.cs:34`.
-- Vì sao: thiếu sót được cả hai lượt quét xếp cần dùng nhiều nhất. Lưu ý `docs/ROADMAP-vi.md` mục Subtitle đang ghi HOÃN vì là thay đổi kiến trúc lớn, nên cần chủ dự án quyết. Đường né hiện có: `AddOption("-map", "0:s:0")` gọi nhiều lần được.
+### [Vừa] Không map được data/attachment, và `-map` chỉ có một dạng
+- Vấn đề: chỉ có `ImageMap`/`AudioMap`/`SubtitleMap`, sinh `n:v:i`/`n:a:i`/`n:s:i`. Thiếu `n:d`, `n:t`, map cả file (`0`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`; map tuỳ chọn (`0:s:0?`) mới có cho subtitle (`SubtitleMap.Optional()`), chưa có cho video/audio. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
+- Vị trí: `src/FFmpegArgs.Cores/Maps/`, `src/FFmpegArgs.Cores/Outputs/BaseOutput.cs:52`.
+- Vì sao: giữ font đính kèm của mkv (`0:t`) hoặc map cả file phải dùng chuỗi thô. Đường né hiện có: `AddOption("-map", "0:t")` gọi nhiều lần được.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option output và per-stream hay dùng
@@ -111,7 +111,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] API bất đối xứng
-- Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
+- Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; subtitle chỉ có bản file (`SubtitleFileInput`/`SubtitleFileOutput`), chưa có pipe/url; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
 - Vị trí: `src/FFmpegArgs.Inputs/`, `src/FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:17`, `:49`, `:74`, `src/FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:95`, `:107`, `src/FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:649`, `src/FFmpegArgs.Cores/Inputs/VideoInput.cs:17`, `src/FFmpegArgs.Cores/BaseOption.cs:75`.
 - Vì sao: có ở chỗ này thì người dùng chờ có ở chỗ song song.
 - Ngày ghi: 2026-12-30
