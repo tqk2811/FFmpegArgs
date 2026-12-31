@@ -11,6 +11,7 @@ big picture. Every snippet below only *builds the argument string*; add a `Rende
 ## Table of contents
 - [Filter graph](#filter-graph)
 - [lavfi string input](#lavfi-string-input)
+- [Streams of a video input](#streams-of-a-video-input)
 - [Sink filters & auto‑sink](#sink-filters--auto-sink)
 - [Audio encoders](#audio-encoders)
 - [Hardware video encoders](#hardware-video-encoders)
@@ -54,6 +55,16 @@ FFmpegArg ffmpegArg = new FFmpegArg();
 FilterStringInput input = new FilterStringInput("color=c=red:s=1280x720");
 ffmpegArg.AddInput(input);
 // -> -f lavfi -i color=c=red:s=1280x720   (emitted as a single raw token; quoting is handled by the runner)
+```
+
+## Streams of a video input
+
+A `VideoInput` has one video and one audio stream by default. Tell it when the file has no audio:
+
+```csharp
+VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput("silent.mp4", audioStreamCount: 0));
+ffmpegArg.AddOutput(new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps));   // video.AudioMaps is empty
+// -> -i silent.mp4 -map 0:v:0 out.mkv
 ```
 
 ## Sink filters & auto‑sink

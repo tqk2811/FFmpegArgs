@@ -12,7 +12,7 @@ namespace FFmpegArgs.Inputs
         /// </summary>
         /// <param name="filter">The filtergraph string passed to the lavfi input device.</param>
         /// <param name="imageStreamCount">Number of image streams exposed by this input.</param>
-        /// <param name="audioStreamCount">Number of audio streams exposed by this input.</param>
+        /// <param name="audioStreamCount">Number of audio streams exposed by this input, 0 when the filtergraph has no audio.</param>
         /// <exception cref="ArgumentNullException"><paramref name="filter"/> is null or empty.</exception>
         public FilterStringInput(
             string filter,

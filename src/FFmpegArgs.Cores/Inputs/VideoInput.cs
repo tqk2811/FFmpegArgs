@@ -15,7 +15,7 @@
         protected VideoInput(int imageStreamCount, int audioStreamCount, int subtitleCount = 0)
         {
             if (imageStreamCount < 1) throw new InvalidRangeException($"{nameof(imageStreamCount)} should large than 0");
-            if (audioStreamCount < 1) throw new InvalidRangeException($"{nameof(audioStreamCount)} should large than 0");
+            if (audioStreamCount < 0) throw new InvalidRangeException($"{nameof(audioStreamCount)} should not less than 0");
             if (subtitleCount < 0) throw new InvalidRangeException($"{nameof(subtitleCount)} should not less than 0");
 
             for (int i = 0; i < imageStreamCount; i++)
@@ -56,7 +56,8 @@
         /// <summary>
         /// 
         /// </summary>
-        public virtual AudioInputAVStream AudioStream => AudioStreams.First();
+        public virtual AudioInputAVStream AudioStream => AudioStreams.FirstOrDefault()
+            ?? throw new InvalidOperationException("The input has no audio stream: its audioStreamCount is 0");
 
         /// <inheritdoc/>
         public virtual IEnumerable<SubtitleInputAVStream> SubtitleStreams => _subtitleInputAVStreams;

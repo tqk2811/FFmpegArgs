@@ -12,7 +12,7 @@
         /// </summary>
         /// <param name="files"></param>
         /// <param name="imageStreamCount"></param>
-        /// <param name="audioStreamCount"></param>
+        /// <param name="audioStreamCount">Number of audio streams of the input to map, 0 when it has no audio</param>
         /// <param name="subtitleCount">Number of subtitle streams of the input to map, see <see cref="FFmpegArgs.Cores.Maps.VideoMap.SubtitleMaps"/></param>
         /// <returns></returns>
         public static VideoFilesConcatInput ConcatProtocol(IEnumerable<string> files, int imageStreamCount = 1, int audioStreamCount = 1, int subtitleCount = 0)
@@ -27,7 +27,7 @@
         /// <param name="safe"><see langword="true"/>: <c>-safe 1</c>, ffmpeg rejects the "unsafe" file names of the list, such as absolute paths.<br></br>
         /// <see langword="false"/> (default): <c>-safe 0</c>, any file name is accepted.</param>
         /// <param name="imageStreamCount"></param>
-        /// <param name="audioStreamCount"></param>
+        /// <param name="audioStreamCount">Number of audio streams of the input to map, 0 when it has no audio</param>
         /// <param name="subtitleCount">Number of subtitle streams of the input to map, see <see cref="FFmpegArgs.Cores.Maps.VideoMap.SubtitleMaps"/></param>
         /// <returns></returns>
         public static VideoFilesConcatInput ConcatDemuxer(string textFile, bool safe = false, int imageStreamCount = 1, int audioStreamCount = 1, int subtitleCount = 0)
@@ -43,7 +43,7 @@
         /// <param name="search">A numbered sequence, for example <c>imagename%04d.png</c>.<br></br>
         /// A glob such as <c>*.png</c> is not enabled by this method: ffmpeg looks for a file with that name and fails.
         /// Where the ffmpeg build supports globbing (not on Windows), also set <c>-f image2 -pattern_type glob</c>.</param>
-        /// <param name="audioStreamCount"></param>
+        /// <param name="audioStreamCount">Number of audio streams of the input to map, 0 when it has no audio</param>
         /// <param name="imageStreamCount"></param>
         /// <returns></returns>
         public static VideoFilesConcatInput FromFilesSearch(string search, int imageStreamCount = 1, int audioStreamCount = 1)
