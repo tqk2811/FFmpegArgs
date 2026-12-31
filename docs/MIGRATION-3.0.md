@@ -9,6 +9,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 |---|---|---|
 | Canceling `Execute`/`ExecuteAsync` | usually returned a result with a failing exit code | throws `OperationCanceledException` |
 | Backslash in a filter option (paths, text) | reached the filter doubled | reaches the filter unchanged; remove your workaround |
+| Spaces, tabs and new lines around a filter option | ffmpeg removed them | reach the filter, such as the padding of a `drawtext` text. Trim values that are names, numbers or paths |
 | `ConcatDemuxer(file, safe: true)` | wrote `-safe 0` | writes `-safe 1`, ffmpeg then rejects absolute paths. The default command is still `-safe 0` |
 | Filter script | always `FS.txt` in the working directory, written by `Render()`, never deleted | temporary file, written by `Execute`, deleted after ffmpeg exits. A name set with `WithFilterScriptName` is kept |
 | Long commands on Windows | failed with `Win32Exception` | the filter graph moves to a script automatically, with an option that needs ffmpeg 7 or later |

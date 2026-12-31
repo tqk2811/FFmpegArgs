@@ -25,7 +25,8 @@
             return input
                 .ReplaceOrdinal(@"\", @"\\")
                 .ReplaceOrdinal(@"'", @"\'")
-                .ReplaceOrdinal(@":", @"\:");
+                .ReplaceOrdinal(@":", @"\:")
+                .EscapeOuterWhitespace();
         }
         /// <summary>
         /// Filtergraph level: applied to all the options of a filter, after <see cref="FiltergraphEscapingLv1"/>
@@ -41,8 +42,28 @@
               .ReplaceOrdinal(@"]", @"\]")
               .ReplaceOrdinal(@";", @"\;")
               .ReplaceOrdinal(@",", @"\,")
-              .ReplaceOrdinal("\"", "\\\"");
+              .ReplaceOrdinal("\"", "\\\"")
+              .EscapeOuterWhitespace();
         }
+
+        /// <summary>
+        /// Each level (av_get_token) removes the whitespace around a token, up to the first and from the last escaped character:
+        /// escaping these two is enough to keep all of it. Apply it last, the backslashes must not be escaped again in the same level.
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        static string EscapeOuterWhitespace(this string input)
+        {
+            if (input.Length == 0) return input;
+            if (IsTrimmed(input[input.Length - 1])) input = input.Insert(input.Length - 1, @"\");
+            // A single whitespace is escaped by the line above
+            return IsTrimmed(input[0]) ? @"\" + input : input;
+        }
+
+        /// <summary>
+        /// WHITESPACES of libavutil/avstring.c, fewer than <see cref="char.IsWhiteSpace(char)"/>
+        /// </summary>
+        static bool IsTrimmed(char c) => c is ' ' or '\n' or '\t' or '\r';
         // Lv3 (mức process arg / shell): hien chua can vi thuc thi qua ProcessStartInfo.ArgumentList
         // (UseShellExecute=false) nen khong co tang shell de escape. Giu lai stub cho truong hop
         // tuong lai can build chuoi command qua shell.

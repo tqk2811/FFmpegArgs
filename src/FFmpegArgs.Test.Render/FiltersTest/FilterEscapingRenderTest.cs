@@ -9,6 +9,11 @@ namespace FFmpegArgs.Test.FiltersTest
         [DataRow(@"\\server\share")]
         [DataRow(@"a\b\\c")]
         [DataRow(@"it's [a], b; c:\d ""e"" \' \: \,")]
+        [DataRow("  ab  ")]
+        [DataRow(" ")]
+        [DataRow("\t a \t")]
+        [DataRow(@" a\ ")]
+        [DataRow(@" ' ")]
         public void OptionValue_ReachesTheFilterUnchanged(string value)
         {
             string file = Path.GetFullPath($"FilterEscaping_{Guid.NewGuid():N}.txt");

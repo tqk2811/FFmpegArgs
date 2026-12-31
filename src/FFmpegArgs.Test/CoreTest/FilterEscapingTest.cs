@@ -29,6 +29,34 @@ namespace FFmpegArgs.Test.CoreTest
             Assert.AreEqual(value, UnescapeLevel(UnescapeLevel(expected)));
         }
 
+        /// <summary>
+        /// Both levels remove the whitespace around a value, unless it is escaped.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow("  ab  ", @"\\  ab \\\ ", DisplayName = "both sides")]
+        [DataRow(" ", @"\\\ ", DisplayName = "one space")]
+        [DataRow("  ", @"\\ \\\ ", DisplayName = "two spaces")]
+        [DataRow("\tab\r\n", "\\\\\tab\r\\\\\\\n", DisplayName = "tab and new line")]
+        [DataRow(@"ab\ ", @"ab\\\\\\\ ", DisplayName = "after a backslash")]
+        [DataRow("a b", "a b", DisplayName = "inside, not escaped")]
+        [DataRow("\u00A0ab\u00A0", "\u00A0ab\u00A0", DisplayName = "no-break space, not trimmed by ffmpeg")]
+        public void Value_KeepsOuterWhitespace(string value, string expected)
+        {
+            DrawTextFilter filter = CreateDrawText().TextFile(value);
+
+            Assert.AreEqual("textfile=" + expected, filter.GetFilterOptions());
+            string options = GetToken("textfile=" + expected);
+            Assert.AreEqual(value, GetToken(options.Substring("textfile=".Length)));
+        }
+
+        [TestMethod]
+        public void OuterWhitespace_BeforeAnotherOption_IsEscapedOnce()
+        {
+            DrawTextFilter filter = CreateDrawText().TextFile(" a ").Expansion(DrawTextExpansion.none);
+
+            Assert.AreEqual(@"textfile=\\ a\\ :expansion=none", filter.GetFilterOptions());
+        }
+
         [DataTestMethod]
         [DataRow(null)]
         [DataRow(DrawTextExpansion.normal)]
@@ -58,6 +86,17 @@ namespace FFmpegArgs.Test.CoreTest
         }
 
         static DrawTextFilter CreateDrawText() => new FilterGraph().NullsrcFilter().MapOut.DrawTextFilter();
+
+        /// <summary>av_get_token without terminators: also removes the outer whitespace which is not escaped</summary>
+        static string GetToken(string value)
+        {
+            char[] whitespaces = { ' ', '\n', '\t', '\r' };
+            value = value.TrimStart(whitespaces);
+            string trimmed = value.TrimEnd(whitespaces);
+            int backslashes = trimmed.Length - trimmed.TrimEnd('\\').Length;
+            if (backslashes % 2 == 1 && trimmed.Length < value.Length) trimmed = value.Substring(0, trimmed.Length + 1);
+            return UnescapeLevel(trimmed);
+        }
 
         /// <summary>av_get_token: a backslash keeps the next character</summary>
         static string UnescapeLevel(string value)
