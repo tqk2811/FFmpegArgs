@@ -19,10 +19,11 @@ namespace FFplayArgs
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="ffplayArg"></param>
-        /// <param name="maxAlloc">In bytes, at least 1. ffplay on Windows lowers values above 2147483647 to that number</param>
+        /// <param name="maxAlloc">In bytes, at least 1, or -1 for no limit. The limit is for each block, not for the total memory.<br></br>
+        /// ffplay on 64-bit Windows lowers values above 2147483647 to that number: only -1 allows larger blocks there</param>
         /// <returns></returns>
         public static T MaxAlloc<T>(this T ffplayArg, long maxAlloc) where T : FFplayArg
-            => ffplayArg.SetOptionRange("-max_alloc", maxAlloc, 1, long.MaxValue);
+            => maxAlloc == -1 ? ffplayArg.SetOption("-max_alloc", "-1") : ffplayArg.SetOptionRange("-max_alloc", maxAlloc, 1, long.MaxValue);
 
         /// <summary>
         /// Force specific cpu flags.

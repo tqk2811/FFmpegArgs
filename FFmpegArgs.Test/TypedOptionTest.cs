@@ -10,6 +10,22 @@ namespace FFmpegArgs.Test
             => Assert.AreEqual("3000000000", new FFmpegArg().MaxAlloc(3000000000).Options["-max_alloc"]);
 
         [TestMethod]
+        public void MaxAlloc_MinusOne_MeansNoLimit()
+        {
+            Assert.AreEqual("-1", new FFmpegArg().MaxAlloc(-1).Options["-max_alloc"]);
+            Assert.AreEqual("-1", new FFplayArg().MaxAlloc(-1).Options["-max_alloc"]);
+        }
+
+        [DataTestMethod]
+        [DataRow(0L)]
+        [DataRow(-2L)]
+        public void MaxAlloc_OtherValuesBelowOne_Throw(long maxAlloc)
+        {
+            Assert.ThrowsException<InvalidRangeException>(() => new FFmpegArg().MaxAlloc(maxAlloc));
+            Assert.ThrowsException<InvalidRangeException>(() => new FFplayArg().MaxAlloc(maxAlloc));
+        }
+
+        [TestMethod]
         public void SwsFlags_Combined_JoinsNamesWithPlus()
         {
             VideoFileInput input = new VideoFileInput("in.mp4").SwsFlags(SwsFlags.bicubic | SwsFlags.accurate_rnd);
