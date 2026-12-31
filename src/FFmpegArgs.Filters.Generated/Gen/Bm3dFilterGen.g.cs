@@ -7,6 +7,8 @@
     {
         internal Bm3dFilterGen(params ImageMap[] inputs) : base("bm3d", inputs)
         {
+            if (inputs.Length < 1 || inputs.Length > 2)
+                throw new InvalidRangeException("Range Required: 1 <= inputs <= 2");
             if (inputs.Length > 1)
                 this.SetOption("ref", true.ToFFmpegFlag());
             AddMapOut();

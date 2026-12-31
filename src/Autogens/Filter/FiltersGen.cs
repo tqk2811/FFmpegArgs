@@ -44,7 +44,7 @@ namespace Autogens.Filter
         static readonly IReadOnlyDictionary<string, InputOption> _inputOptions = new Dictionary<string, InputOption>
         {
             ["acrossfade"] = InputOption.YoungCount("inputs", 2),// not in ffmpeg 8.0
-            ["afir"] = new InputOption("nbirs", "inputs.Length - 1"),
+            ["afir"] = new InputOption("nbirs", "inputs.Length - 1", "inputs.Length != 2"),// not in ffmpeg 4.2
             ["ainterleave"] = InputOption.Count("nb_inputs"),
             ["amerge"] = InputOption.Count("inputs"),
             ["amix"] = InputOption.Count("inputs"),
@@ -60,10 +60,10 @@ namespace Autogens.Filter
             ["libplacebo"] = InputOption.YoungCount("inputs", 1),// not in ffmpeg 6.0
             ["limitdiff"] = InputOption.Switch("reference", requiredInputs: 2),
             ["mix"] = InputOption.Count("inputs"),
-            ["premultiply"] = new InputOption("inplace", "true.ToFFmpegFlag()", "inputs.Length == 1"),// without the alpha input
+            ["premultiply"] = InputOption.Inplace("inplace"),
             ["program_opencl"] = InputOption.Count("inputs"),
             ["signature"] = InputOption.Count("nb_inputs"),
-            ["unpremultiply"] = new InputOption("inplace", "true.ToFFmpegFlag()", "inputs.Length == 1"),
+            ["unpremultiply"] = InputOption.Inplace("inplace"),
             ["vstack"] = InputOption.Count("inputs"),
             ["vstack_qsv"] = InputOption.Count("inputs"),
             ["vstack_vaapi"] = InputOption.Count("inputs"),
@@ -134,13 +134,16 @@ namespace Autogens.Filter
                         filterFunctions.Remove(option);
                     }
 
-                    string? inputStatement = null;
+                    List<string> inputStatements = new List<string>();
                     if (type.StartsWith("N->", StringComparison.Ordinal) && !_inputsByOtherOptions.Contains(name))
                     {
                         // a new filter: look up its option, or its extra inputs do not work
                         if (!_inputOptions.TryGetValue(name, out InputOption? inputOption))
                             throw new InvalidOperationException($"{name}: the option of the inputs is unknown, add it to {nameof(_inputOptions)}");
-                        inputStatement = GetInputStatement(inputOption, filterFunctions.Single(x => x.Name == inputOption.Name));
+                        // ffmpeg connects an unused stream to a missing input, without an error
+                        if (inputOption.Limits is (int min, int max))
+                            inputStatements.Add($"if (inputs.Length < {min} || inputs.Length > {max}) throw new InvalidRangeException(\"Range Required: {min} <= inputs <= {max}\");");
+                        inputStatements.Add(GetInputStatement(inputOption, filterFunctions.Single(x => x.Name == inputOption.Name)));
                     }
 
                     string className = $"{name.UpperFirst()}FilterGen";
@@ -284,7 +287,7 @@ namespace Autogens.Filter
                             };
 
                             List<StatementSyntax> ctorStatements = [ctorBody];
-                            if (inputStatement is not null) ctorStatements.Insert(0, ParseStatement(inputStatement));
+                            ctorStatements.InsertRange(0, inputStatements.Select(x => ParseStatement(x)));
                             if (isMixed)
                             {
                                 ctorStatements = [ParseStatement("AddAudioMapOut();")];

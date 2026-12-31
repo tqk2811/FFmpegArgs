@@ -20,7 +20,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 | Expressions with an unknown name | the name was ignored and reached ffmpeg | throws `InvalidTokenExpressionException` |
 | `$"..."` passed to an expression, such as `X($"iw*{0.5}")` | numbers followed the culture of the machine, `0,5` on some | always `0.5`, if your project uses C# 10 or later. A `string` built before the call still follows the culture: use `FormattableString.Invariant` |
 | `Codec(...)` or a decoder class on an input stream of `FFplayArg` | ffplay failed with "Option not found" | throws `InvalidOperationException`. Use `Vcodec`, `Acodec` or `Codec` of `FFplayArg` |
-| Generated filters with several inputs, such as `a.HstackFilterGen(b, c)` | the number of inputs was not written, ffmpeg failed with more than the default | written: `inputs=3`, `nbirs=2` (`afir`), `ref=1` (`bm3d`), `ppsrc=1` (`decimate`, `fieldmatch`), `guidance=on` (`guided`), `reference=1` (`limitdiff`); `premultiply` and `unpremultiply` with one input get `inplace=1`. Too few inputs throw `InvalidRangeException`. A call such as `.inputs(3)` still works. `headphone`, `lv2` and `mergeplanes` still need their own options |
+| Generated filters with several inputs, such as `a.HstackFilterGen(b, c)` | the number of inputs was not written, ffmpeg failed with more than the default | written: `inputs=3`, `nbirs=2` (`afir`), `ref=1` (`bm3d`), `ppsrc=1` (`decimate`, `fieldmatch`), `guidance=on` (`guided`), `reference=1` (`limitdiff`); `premultiply` and `unpremultiply` with one input get `inplace=1`. Too few or too many inputs throw `InvalidRangeException`. A call such as `.inputs(3)` still works. `headphone`, `lv2` and `mergeplanes` still need their own options |
 | Values that ffmpeg rejects | often passed | throw `InvalidRangeException` |
 
 ## Renamed
@@ -64,4 +64,5 @@ Options that ffmpeg does not have: `LogToDbg` (AMF), `FrameNumber`, `CodecTag`, 
 
 ## Known limits
 
+- `fieldmatch` with a second input (`ppsrc=1`) can crash ffmpeg 8.0.1 and 9.0 (`Assertion fm->got_frame`). It is a bug of ffmpeg: the same command typed by hand crashes too.
 - Subtitle streams cannot be mapped with a typed API yet. Add `AddOption("-map", "0:s:0")` to the output, otherwise `Scodec()` and `CopySubtitle()` have no effect.

@@ -50,7 +50,7 @@ namespace FFmpegArgs.Test
         [DataRow("Signature", 3, "nb_inputs=3")]
         [DataRow("Xmedian", 3, "inputs=3")]
         [DataRow("Xmedian", 4, "inputs=4")]
-        [DataRow("Afir", 2, "nbirs=1")]
+        [DataRow("Afir", 2, "")]
         [DataRow("Afir", 3, "nbirs=2")]
         [DataRow("Acrossfade", 2, "")]
         [DataRow("Acrossfade", 3, "inputs=3")]
@@ -103,11 +103,24 @@ namespace FFmpegArgs.Test
             Assert.AreEqual("inplace=0", CreateMaps<ImageMap>(1)[0].PremultiplyFilterGen().inplace(false).GetFilterOptions());
         }
 
-        [TestMethod]
-        public void TooFewInputs_Throws()
+        /// <summary>
+        /// ffmpeg connects an unused stream to a missing input, and rejects the ones it does not have.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow("Hstack", 1)]
+        [DataRow("Afir", 1)]
+        [DataRow("Limitdiff", 1)]
+        [DataRow("Limitdiff", 4)]
+        [DataRow("Bm3d", 3)]
+        [DataRow("Decimate", 3)]
+        [DataRow("Fieldmatch", 3)]
+        [DataRow("Guided", 3)]
+        [DataRow("Premultiply", 3)]
+        [DataRow("Unpremultiply", 3)]
+        public void WrongNumberOfInputs_Throws(string name, int inputCount)
         {
-            Assert.ThrowsException<InvalidRangeException>(() => CreateMaps<ImageMap>(1)[0].HstackFilterGen());
-            Assert.ThrowsException<InvalidRangeException>(() => CreateMaps<AudioMap>(1)[0].AfirFilterGen());
+            TargetInvocationException ex = Assert.ThrowsException<TargetInvocationException>(() => Create(GetMethod(name), inputCount));
+            Assert.IsInstanceOfType(ex.InnerException, typeof(InvalidRangeException));
         }
 
         static MethodInfo GetMethod(string name) => typeof(FilterGeneratedExtensions).GetMethod($"{name}FilterGen")!;

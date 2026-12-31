@@ -7,6 +7,8 @@
     {
         internal FieldmatchFilterGen(params ImageMap[] inputs) : base("fieldmatch", inputs)
         {
+            if (inputs.Length < 1 || inputs.Length > 2)
+                throw new InvalidRangeException("Range Required: 1 <= inputs <= 2");
             if (inputs.Length > 1)
                 this.SetOption("ppsrc", true.ToFFmpegFlag());
             AddMapOut();
