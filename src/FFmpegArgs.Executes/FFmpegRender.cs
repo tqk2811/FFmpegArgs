@@ -187,7 +187,7 @@
         /// <summary>
         /// Run ffmpeg until it exits.<br></br>
         /// -nostdin is added when no stream is set for stdin: ffmpeg does not overwrite an existing output file without -y,
-        /// and exits with code 0 in that case.
+        /// and exits with code 0 in that case. <see cref="FFmpegRenderResult.EnsureSuccess"/> detects it.
         /// </summary>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>
@@ -237,7 +237,7 @@
         /// <summary>
         /// Run ffmpeg until it exits.<br></br>
         /// -nostdin is added when no stream is set for stdin: ffmpeg does not overwrite an existing output file without -y,
-        /// and exits with code 0 in that case.
+        /// and exits with code 0 in that case. <see cref="FFmpegRenderResult.EnsureSuccess"/> detects it.
         /// </summary>
         /// <param name="token">Trigger kill process</param>
         /// <returns></returns>

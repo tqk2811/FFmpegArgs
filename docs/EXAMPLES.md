@@ -138,7 +138,43 @@ imageMap.SubtitlesFilter().Charenc("UTF-8");   // subtitles=...:charenc=UTF-8
 imageMap.AssFilter();                          // ass=...
 ```
 
-Subtitle stream codec / input charset:
+Subtitle streams, which the player can turn on and off. Add a subtitle file with `AddSubtitlesInput`, or tell a video input
+how many subtitle streams to map (`subtitleCount`, 0 by default), then give the maps to the output:
+
+```csharp
+SubtitleMap sub = ffmpegArg.AddSubtitlesInput(new SubtitleFileInput("vi.srt")).First();
+VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput("in.mkv", 1, 1, subtitleCount: 2));   // video.SubtitleMaps
+
+VideoFileOutput output = new VideoFileOutput("out.mp4", video.ImageMaps, video.AudioMaps, [sub]);
+output.SubtitleStreams.First()
+    .Codec("mov_text")                             // mp4 only takes mov_text, mkv also srt, ass...
+    .AddOption("-metadata:s", "language=vie");
+ffmpegArg.AddOutput(output);
+// -> -i vi.srt -i in.mkv -map 1:v:0 -map 1:a:0 -c:s:0 mov_text -metadata:s:s:0 language=vie -map 0:s:0 out.mp4
+```
+
+Keep the subtitles of the input next to the new one with `[.. video.SubtitleMaps, sub]`. Before C# 12, use an array instead of `[...]`.
+Subtitles cannot go through a filter graph, so filters do not take a `SubtitleMap`.
+
+Extract a subtitle, or convert a subtitle file:
+
+```csharp
+SubtitleMap second = ffmpegArg.AddSubtitlesInput(new SubtitleFileInput("in.mkv", 2)).ElementAt(1);
+ffmpegArg.AddOutput(new SubtitleFileOutput("second.srt", second));   // -i in.mkv -map 0:s:1 second.srt
+```
+
+ffmpeg fails when a mapped stream does not exist. An optional map is skipped instead:
+
+```csharp
+new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps, video.SubtitleMaps.Select(x => x.Optional()));
+// -> ... -map 0:s:0? -map 0:s:1? out.mkv
+```
+
+Options of a stream belong to its index in the output: if an optional stream is skipped, the next subtitle streams get the options
+of the stream before them. Put optional maps last, or give all of them the same options.
+An output with only optional maps throws: when ffmpeg skips every map, it selects another stream by itself.
+
+Options for all subtitle streams of an output or input:
 
 ```csharp
 output.Scodec("mov_text");    // -c:s mov_text
@@ -168,9 +204,14 @@ using FFmpegArgs.Executes;
 // ffmpeg (default config resolves "ffmpeg" from PATH)
 FFmpegRenderResult result = ffmpegArg
     .Render()
-    .Execute();
-if (result.ExitCode != 0) { /* inspect result error data */ }
+    .Execute()
+    .EnsureSuccess();   // throws FFmpegRenderException with the last lines of ffmpeg
 ```
+
+An existing output file is only overwritten with `new FFmpegArg(overWriteOutput: true)` or `.OverWriteOutput()` (`-y`).
+Otherwise ffmpeg does not render but still exits with 0 (with several outputs, it may leave empty files for the ones before it): check it with `EnsureSuccess()`, which throws
+`FFmpegOutputExistsException`, not with `ExitCode`. The log levels `quiet` and `panic` hide the message of ffmpeg, so
+`EnsureSuccess()` cannot detect it then.
 
 ```csharp
 using FFplayArgs;

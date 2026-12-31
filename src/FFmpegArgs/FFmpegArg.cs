@@ -27,10 +27,21 @@ namespace FFmpegArgs
         public FilterGraph FilterGraph { get; } = new FilterGraph();
 
         /// <summary>
-        /// 
+        /// Without -y: ffmpeg does not overwrite an existing output file, see <see cref="FFmpegArg(bool)"/>
         /// </summary>
         public FFmpegArg()
         {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="overWriteOutput"><see langword="true"/>: add -y, ffmpeg overwrites existing output files.<br></br>
+        /// <see langword="false"/>: add nothing, same as <see cref="FFmpegArg()"/>. If an output file exists, ffmpeg does not render
+        /// but still exits with 0; EnsureSuccess of the render result throws in that case.</param>
+        public FFmpegArg(bool overWriteOutput)// not an optional parameter: generic code needs the parameterless constructor (where T : new())
+        {
+            if (overWriteOutput) this.SetFlag("-y");
         }
 
         /// <summary>
@@ -53,6 +64,13 @@ namespace FFmpegArgs
         /// <param name="video"></param>
         /// <returns></returns>
         public VideoMap AddInput(VideoInput video) => AddVideoInput(video);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="subtitle"></param>
+        /// <returns></returns>
+        public IEnumerable<SubtitleMap> AddInput(SubtitleInput subtitle) => AddSubtitlesInput(subtitle);
 
         /// <summary>
         /// 
@@ -123,6 +141,7 @@ namespace FFmpegArgs
 
             List<ImageMap> imageMaps = new List<ImageMap>();
             List<AudioMap> audioMaps = new List<AudioMap>();
+            List<SubtitleMap> subtitleMaps = new List<SubtitleMap>();
             foreach (var inputStream in video.ImageStreams)
             {
                 imageMaps.Add(new ImageMap(this, FilterGraph, inputStream));
@@ -131,7 +150,34 @@ namespace FFmpegArgs
             {
                 audioMaps.Add(new AudioMap(this, FilterGraph, inputStream));
             }
-            return new VideoMap(imageMaps, audioMaps);
+            foreach (var inputStream in video.SubtitleStreams)
+            {
+                subtitleMaps.Add(new SubtitleMap(this, FilterGraph, inputStream));
+            }
+            return new VideoMap(imageMaps, audioMaps, subtitleMaps);
+        }
+
+        /// <summary>
+        /// Add an input with subtitles only, such as a .srt file. The maps can only go to an output, not to a filter.
+        /// </summary>
+        /// <param name="subtitle"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public IEnumerable<SubtitleMap> AddSubtitlesInput(SubtitleInput subtitle)
+        {
+            if (subtitle == null) throw new ArgumentNullException(nameof(subtitle));
+            if (_inputs.Contains(subtitle)) throw new InvalidOperationException("Subtitle was add to input before");
+            if (subtitle.PipeStream != null && _inputs.Any(x => x.PipeStream != null))
+                throw new InvalidOperationException("Only allow one PipeStream (stdin)");
+            _inputs.Add(subtitle);
+
+            List<SubtitleMap> results = new List<SubtitleMap>();
+            foreach (var inputStream in subtitle.SubtitleStreams)
+            {
+                results.Add(new SubtitleMap(this, FilterGraph, inputStream));
+            }
+            return results;
         }
 
         /// <summary>

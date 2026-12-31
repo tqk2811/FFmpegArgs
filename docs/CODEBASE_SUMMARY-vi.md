@@ -72,17 +72,18 @@ BaseOption (Options: Dictionary<key,val>)          -> ../FFmpegArgs.Cores/BaseOp
 - `SetOption / SetOptionRange / SetFlag` là cách "thoát hiểm" để thêm option chưa có wrapper.
 
 ### 3.2 Input / Output / Stream
-- Input base: [BaseInput.cs](../src/FFmpegArgs.Cores/Inputs/BaseInput.cs), phân nhánh [ImageInput](../src/FFmpegArgs.Cores/Inputs/ImageInput.cs) / [AudioInput](../src/FFmpegArgs.Cores/Inputs/AudioInput.cs) / [VideoInput](../src/FFmpegArgs.Cores/Inputs/VideoInput.cs) (video = nhiều image stream + audio stream).
+- Input base: [BaseInput.cs](../src/FFmpegArgs.Cores/Inputs/BaseInput.cs), phân nhánh [ImageInput](../src/FFmpegArgs.Cores/Inputs/ImageInput.cs) / [AudioInput](../src/FFmpegArgs.Cores/Inputs/AudioInput.cs) / [VideoInput](../src/FFmpegArgs.Cores/Inputs/VideoInput.cs) / [SubtitleInput](../src/FFmpegArgs.Cores/Inputs/SubtitleInput.cs) (video = nhiều image stream + audio stream + subtitle stream, mặc định 0 subtitle).
 - Output base: [BaseOutput.cs](../src/FFmpegArgs.Cores/Outputs/BaseOutput.cs), tương tự với [VideoOutput](../src/FFmpegArgs.Cores/Outputs/VideoOutput.cs).
-- Stream (một luồng `v`/`a` với index): [BaseAVStream.cs](../src/FFmpegArgs.Cores/Streams/BaseAVStream.cs).
+- Stream (một luồng `v`/`a`/`s` với index): [BaseAVStream.cs](../src/FFmpegArgs.Cores/Streams/BaseAVStream.cs).
   - `InputAVStream.GetAllArgs()` sinh `-c:v:0 ...` (per-stream codec/option đầu vào).
   - `OutputAVStream.GetAllArgs()` sinh cả `-map [name]` + `-c:v:0 ...` (đầu ra).
 
 ### 3.3 Hệ thống Map (kết nối)
 [BaseMap.cs](../src/FFmpegArgs.Cores/Maps/BaseMap.cs) là "dây nối" giữa input/filter và filter/output:
-- `MapName`: nếu là input → `"{index}:v:{streamIndex}"`; nếu là output của filter → tên tự sinh `f_{filterIndex}`.
+- `MapName`: nếu là input → `"{index}:v:{streamIndex}"` (audio `a`, subtitle `s`); nếu là output của filter → tên tự sinh `f_{filterIndex}`.
 - `IsInput`, `IsMapped` (đã dùng chưa) — dùng để validate đồ thị.
-- Phân loại: [ImageMap](../src/FFmpegArgs.Cores/Maps/ImageMap.cs), [AudioMap](../src/FFmpegArgs.Cores/Maps/AudioMap.cs), [VideoMap](../src/FFmpegArgs.Cores/Maps/VideoMap.cs) (cặp image+audio maps).
+- Phân loại: [ImageMap](../src/FFmpegArgs.Cores/Maps/ImageMap.cs), [AudioMap](../src/FFmpegArgs.Cores/Maps/AudioMap.cs), [SubtitleMap](../src/FFmpegArgs.Cores/Maps/SubtitleMap.cs), [VideoMap](../src/FFmpegArgs.Cores/Maps/VideoMap.cs) (nhóm image+audio+subtitle maps).
+- `SubtitleMap` chỉ có từ input và chỉ nối thẳng tới output: ffmpeg không có filter graph cho subtitle nên không filter nào nhận nó. `Optional()` trả về map mới sinh `-map 0:s:0?` (thiếu stream thì ffmpeg bỏ qua thay vì lỗi).
 
 ### 3.4 FilterGraph — trái tim của thư viện
 [FilterGraph.cs](../src/FFmpegArgs.Cores/Filters/FilterGraph.cs) + [BaseFilter.cs](../src/FFmpegArgs.Cores/Filters/BaseFilter.cs) + [FilterChain.cs](../src/FFmpegArgs.Cores/Filters/FilterChain.cs):
@@ -98,7 +99,7 @@ BaseOption (Options: Dictionary<key,val>)          -> ../FFmpegArgs.Cores/BaseOp
 
 ### 3.5 Interface đánh dấu khả năng
 Hệ thống interface marker phong phú trong [Interfaces/](../src/FFmpegArgs.Cores/Interfaces/) và [FFmpegArgs.Filters/Interfaces/](../src/FFmpegArgs.Filters/Interfaces/):
-- Loại media: `IImage`, `IAudio`.
+- Loại media: `IImage`, `IAudio`, `ISubtitle`.
 - Codec/stream: `ICodec`, `ICodecEncoder`, `ICodecDecoder`, `IStream`, `IInputStream`, `IOutputStream`...
 - Demux/Mux (merge `features/mux-demux`): `IDemux` (← `IInput`), `IMux` (← `IOutput`), `IAudioDemux`/`IImageDemux`, `IAudioMux`/`IImageMux` — ràng buộc cho `Format(...)` và các typed demuxer/muxer.
 - Khả năng filter: `ITimelineSupport` (`.Enable("expr")`), `ICommandSupport`, `ISliceThreading`, `IFramesync`, `IResamplerOptions`.
@@ -134,8 +135,8 @@ public static class ScaleFilterExtension {
 
 ## 5. Input / Output / Options
 
-- Input cụ thể ([FFmpegArgs.Inputs/](../src/FFmpegArgs.Inputs/)): `VideoFileInput`, `AudioFileInput`, `ImageFileInput`, `*PipeInput`, `*UrlInput`, `VideoFilesConcatInput`, `ImageFilesConcatInput`, `*FilterGraphInput`. *(`FilterStringInput` đang comment toàn bộ — chưa kích hoạt.)*
-- Output cụ thể ([FFmpegArgs.Outputs/](../src/FFmpegArgs.Outputs/)): `VideoFileOutput`, `AudioFileOutput`, `ImageFileOutput`, `*PipeOutput`, `*UrlOutput`.
+- Input cụ thể ([FFmpegArgs.Inputs/](../src/FFmpegArgs.Inputs/)): `VideoFileInput`, `AudioFileInput`, `ImageFileInput`, `SubtitleFileInput`, `*PipeInput`, `*UrlInput`, `VideoFilesConcatInput`, `ImageFilesConcatInput`, `*FilterGraphInput`. *(`FilterStringInput` đang comment toàn bộ — chưa kích hoạt.)*
+- Output cụ thể ([FFmpegArgs.Outputs/](../src/FFmpegArgs.Outputs/)): `VideoFileOutput`, `AudioFileOutput`, `ImageFileOutput`, `SubtitleFileOutput`, `*PipeOutput`, `*UrlOutput`.
 - Option khai báo qua extension ([FFmpegArgs.Extensions/](../src/FFmpegArgs.Extensions/)): global (`-y`, `-hide_banner`...), input/output (`-f`, `-ss`, `-stream_loop`...), per-stream video/audio/subtitle (`-r`, `-vframes`...). Enum format sinh sẵn: [DemuxingFileFormat.g.cs](../src/FFmpegArgs.Cores/Enums/DemuxingFileFormat.g.cs), [MuxingFileFormat.g.cs](../src/FFmpegArgs.Cores/Enums/MuxingFileFormat.g.cs).
 
 ---
@@ -146,7 +147,7 @@ Luồng: `FFmpegArg.GetFullCommandline()` → `FFmpegRender` → `Execute()`.
 
 - [FFmpegRender.cs](../src/FFmpegArgs.Executes/FFmpegRender.cs): `BuildProcess()` tạo `ProcessStartInfo` (redirect stdin/stdout/stderr), gắn handler parse stderr; `Execute()/ExecuteAsync()` (có/không callback tiến độ, có `CancellationToken`). Hỗ trợ pipe qua `WithStdInStream` / `WithStdOutStream`.
 - [FFmpegRenderConfig.cs](../src/FFmpegArgs.Executes/FFmpegRenderConfig.cs): đường dẫn binary (mặc định `"ffmpeg"`), thư mục làm việc, dùng filter-chain hay không, ép dùng filter-script (mặc định file tạm tên duy nhất, ghi lúc Execute và xoá sau khi ffmpeg thoát; đặt `FilterScriptName` thì file được giữ lại), giới hạn độ dài argument (Windows ~32766).
-- [FFmpegRenderResult.cs](../src/FFmpegArgs.Executes/FFmpegRenderResult.cs): `ExitCode`, `ErrorDatas`, `EnsureSuccess()` (ném `FFmpegRenderException` nếu lỗi).
+- [FFmpegRenderResult.cs](../src/FFmpegArgs.Executes/FFmpegRenderResult.cs): `ExitCode`, `ErrorDatas`, `EnsureSuccess()` (ném `FFmpegRenderException` nếu exit code khác 0; ném lớp con [FFmpegOutputExistsException](../src/FFmpegArgs.Executes/Exceptions/FFmpegOutputExistsException.cs) nếu file output đã có mà thiếu `-y`, lúc đó ffmpeg vẫn trả 0; `-loglevel quiet`/`panic` thì không dò được).
 - [RenderProgress.cs](../src/FFmpegArgs.Executes/RenderProgress.cs): regex parse `frame=/fps=/size=/time=/bitrate=/speed=` từ stderr.
 
 ---
@@ -210,8 +211,8 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
   - Demuxer typed [FFmpegArgs.Inputs.Demuxers](../src/FFmpegArgs.Inputs.Demuxers/): 4 ImageDemuxer (Apng/Asf/Dash/Rawvideo) + `Image2Demuxer` (`-start_number`/`-pattern_type`, ép `-f image2`); `DemuxerExtensions` hậu tố `*Demux` (overload bare + `Action<TDemuxer>`).
   - Muxer typed [FFmpegArgs.Outputs.Muxers](../src/FFmpegArgs.Outputs.Muxers/): `MovMuxer`(`-f mov`)/`Mp4Muxer`(`-f mp4`) chia sẻ `-movflags` (enum `MovFlag`) qua `BaseMp4Muxer`; `MuxerExtensions` (`MovMux`/`Mp4Mux`).
   - `-re` giữ generic ở [InputOutputOptionsExtension.cs](../src/FFmpegArgs.Extensions/InputOutputOptionsExtension.cs); interface `IDemux`/`IMux`/`IAudioDemux`/`IImageDemux`/`IAudioMux`/`IImageMux`; `Format(DemuxingFileFormat/MuxingFileFormat)` ràng buộc `IDemux`/`IMux`; thêm overload `SetOption(Size)` trong [BaseOption.cs](../src/FFmpegArgs.Cores/BaseOption.cs). `MuxerDemuxerOptionsExtension` đã xóa.
-- **Subtitle**: `-c:s` (`Scodec`/`CopySubtitle`) + `-sub_charenc` ([SubtitleAVStreamOptionsExtension.cs](../src/FFmpegArgs.Extensions/StreamSpecifiers/SubtitleAVStreamOptionsExtension.cs)); burn-in (`subtitles`/`ass`) đã có sẵn.
+- **Subtitle**: stream/map có kiểu theo đúng khuôn audio (`AddSubtitlesInput`, `VideoMap.SubtitleMaps`, `VideoOutput.SubtitleStreams`, codec riêng từng stream), test chạy thật ở [SubtitleRenderTest.cs](../src/FFmpegArgs.Test.Render/FeatureTest/SubtitleRenderTest.cs); option cho cả output/input: `-c:s` (`Scodec`/`CopySubtitle`) + `-sub_charenc` ([SubtitleAVStreamOptionsExtension.cs](../src/FFmpegArgs.Extensions/StreamSpecifiers/SubtitleAVStreamOptionsExtension.cs)); burn-in (`subtitles`/`ass`) đã có sẵn.
 - **Culture**: mọi thư viện format/parse số bằng `InvariantCulture`, analyzer culture là lỗi build; enum của filter dùng `[Name(...)]` + `GetEnumAttribute` (vd `FadeType.In`→`in` chứ không `ın`).
 - **Tài liệu**: [EXAMPLES.md](EXAMPLES.md) ví dụ theo nhóm tính năng.
 - **Đồng bộ ffmpeg version**: filter và 3 enum codec/format đã regen lên **ffmpeg n9.0**, dump `docs/dump/` cập nhật theo.
-- **HOÃN** (rủi ro khi không giám sát): subtitle stream/map đầy đủ; `.snupkg` thật (cần migrate SDK-pack).
+- **HOÃN** (rủi ro khi không giám sát): `.snupkg` thật (cần migrate SDK-pack).

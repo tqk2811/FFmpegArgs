@@ -4,12 +4,6 @@
 
 Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 8.0.1.
 
-### [Thấp] File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0
-- Vấn đề: ffmpeg in "File '...' already exists. Exiting." rồi thoát với mã 0 (đã chạy thử với ffmpeg 9.0), nên `EnsureSuccess()` không ném lỗi dù không render gì.
-- Vị trí: `src/FFmpegArgs.Executes/FFmpegRenderResult.cs` (`EnsureSuccess`).
-- Vì sao: render bị bỏ qua mà code gọi tưởng là xong. Cần quyết định có dò dòng thông báo đó trong stderr không; hiện chỉ ghi trong doc của `Execute`.
-- Ngày ghi: 2026-12-30
-
 ### [Thấp] 6 filter sinh tự động còn theo luật cũ vì gói NuGet không kèm thư viện
 - Vấn đề: `derain`, `dnn_classify`, `dnn_detect`, `dnn_processing`, `sr`, `whisper` vẫn có trong `libavfilter/allfilters.c` của ffmpeg n9.0, chỉ thiếu trong bản build của gói 9.0.2 vì cần thư viện ngoài (`configure`: whisper.cpp; các filter còn lại cần một backend DNN: libtensorflow, libopenvino, libtorch hoặc libonnxruntime). Bộ sinh giữ nguyên file cũ nên chúng vẫn theo luật cũ (duration cứng `TimeSpan.Zero..MaxValue`, `<int>` có hằng con chỉ nhận enum). `pp` thì ffmpeg 8.0 đã bỏ hẳn, đã gắn `[Obsolete]`.
 - Vị trí: `src/FFmpegArgs.Filters.Generated/Gen/`, bộ sinh in tên các file này ở cuối `src/Autogens/Filter/FiltersGen.cs`.
@@ -38,11 +32,29 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 
 Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy thật và bản dump 9.0 trong `docs/dump/`. Không quét `FFmpegArgs.Filters.*`. Mục ghi "đã chạy thử" là đã kiểm bằng API thật hoặc lệnh ffmpeg thật. Chưa quét kỹ: từng member enum và XML doc của `FFmpegArgs.Codec`, encoder phần cứng, phần chạy tiến trình của `FFplayArgs`, target `netstandard2.0`/`net6.0`, Linux, ffmpeg 9.0 thật.
 
-### [Vừa] Không map được subtitle/data/attachment, và `-map` chỉ có một dạng
-- Vấn đề: chỉ có `ImageMap`/`AudioMap`, sinh `n:v:i`/`n:a:i`. Thiếu `n:s:i`, `n:d`, `n:t`, map cả file (`0`), map tuỳ chọn (`0:a:0?`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
-- Vị trí: `src/FFmpegArgs.Cores/Maps/ImageMap.cs:33`, `src/FFmpegArgs.Cores/Maps/AudioMap.cs:31`, `src/FFmpegArgs.Cores/Outputs/BaseOutput.cs:34`.
-- Vì sao: thiếu sót được cả hai lượt quét xếp cần dùng nhiều nhất. Lưu ý `docs/ROADMAP-vi.md` mục Subtitle đang ghi HOÃN vì là thay đổi kiến trúc lớn, nên cần chủ dự án quyết. Đường né hiện có: `AddOption("-map", "0:s:0")` gọi nhiều lần được.
+### [Vừa] Không map được data/attachment, và `-map` chỉ có một dạng
+- Vấn đề: chỉ có `ImageMap`/`AudioMap`/`SubtitleMap`, sinh `n:v:i`/`n:a:i`/`n:s:i`. Thiếu `n:d`, `n:t`, map cả file (`0`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`; map tuỳ chọn (`0:s:0?`) mới có cho subtitle (`SubtitleMap.Optional()`), chưa có cho video/audio. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
+- Vị trí: `src/FFmpegArgs.Cores/Maps/`, `src/FFmpegArgs.Cores/Outputs/BaseOutput.cs:52`.
+- Vì sao: giữ font đính kèm của mkv (`0:t`) hoặc map cả file phải dùng chuỗi thô. Đường né hiện có: `AddOption("-map", "0:t")` gọi nhiều lần được.
 - Ngày ghi: 2026-12-30
+
+### [Vừa] Chưa có dạng "giữ mọi subtitle của input" (`-map 0:s?`)
+- Vấn đề: `subtitleCount` bắt người gọi biết trước số subtitle: khai dư thì ffmpeg báo lỗi, khai thiếu thì mất subtitle mà không báo. `Optional()` đỡ được một phần nhưng làm lệch chỉ số option khi stream không có.
+- Vị trí: `src/FFmpegArgs.Cores/Maps/SubtitleMap.cs`. Đường né: `AddOption("-map", "0:s?")` trên output.
+- Vì sao: đây là nhu cầu hay gặp nhất khi giữ subtitle của file gốc; dự kiến 3.1.
+- Ngày ghi: 2026-12-31
+
+### [Thấp] Map của input chưa thêm vào FFmpegArg ghi ra `-map -1:s:0`
+- Vấn đề: tự tạo `SubtitleMap`/`AudioMap` từ input chưa `Add...Input` thì `IndexOfInput` là -1, ffmpeg hiểu là map trừ: có thể exit 0 mà thiếu stream. `Validate()` không báo.
+- Vị trí: `src/FFmpegArgs.Cores/Maps/`, `src/FFmpegArgs.Extensions/Validation/GraphValidationExtension.cs`.
+- Vì sao: `Validate()` nên báo khi `IndexOfInput < 0`.
+- Ngày ghi: 2026-12-31
+
+### [Thấp] `Codec(Codecs.srt)` và `Codec(Codecs.ssa)` bị từ chối trên subtitle output
+- Vấn đề: bảng `-codecs` không gắn cờ encoder cho hai tên này nên ném lỗi, dù `Codec("srt")` chạy được. Dùng `Codecs.subrip`/`Codecs.ass` hoặc chuỗi.
+- Vị trí: `src/FFmpegArgs.Extensions/StreamSpecifiers/Codecs/CodecOptionsExtension.cs`.
+- Vì sao: thông báo lỗi nên gợi ý tên thay thế.
+- Ngày ghi: 2026-12-31
 
 ### [Vừa] Thiếu option output và per-stream hay dùng
 - Vấn đề: đang phải dùng `SetOption` chuỗi thô cho:
@@ -59,7 +71,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 ### [Vừa] Thiếu option global
 - Vấn đề: chưa có `-n` (chỉ có `Y`), `-nostdin`, `-nostats` (`Stats()` chỉ bật được, bản FFplay nhận bool), `-progress`, `-copyts`, `-start_at_zero`, `-xerror`, `-abort_on`, `-copy_unknown`, `-cpuflags`, `-benchmark`, `-vaapi_device`/`-qsv_device`, `-print_graphs*`.
 - Vị trí: `src/FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs`, `src/FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs`.
-- Vì sao: `-n` liên quan trực tiếp mục "File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0". `FFmpegRender` đã tự thêm `-nostdin` khi không pipe stdin.
+- Vì sao: `-n` là phía ngược lại của `Y`: báo rõ là không ghi đè (`EnsureSuccess()` đã ném `FFmpegOutputExistsException` khi file output có sẵn). `FFmpegRender` đã tự thêm `-nostdin` khi không pipe stdin.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option input
@@ -99,7 +111,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] API bất đối xứng
-- Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
+- Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; subtitle chỉ có bản file (`SubtitleFileInput`/`SubtitleFileOutput`), chưa có pipe/url; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
 - Vị trí: `src/FFmpegArgs.Inputs/`, `src/FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:17`, `:49`, `:74`, `src/FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:95`, `:107`, `src/FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:649`, `src/FFmpegArgs.Cores/Inputs/VideoInput.cs:17`, `src/FFmpegArgs.Cores/BaseOption.cs:75`.
 - Vì sao: có ở chỗ này thì người dùng chờ có ở chỗ song song.
 - Ngày ghi: 2026-12-30

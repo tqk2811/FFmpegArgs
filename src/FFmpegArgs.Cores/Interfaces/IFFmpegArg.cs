@@ -41,6 +41,13 @@
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="subtitle"></param>
+        /// <returns></returns>
+        IEnumerable<SubtitleMap> AddInput(SubtitleInput subtitle);
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="audio"></param>
         /// <returns></returns>
         IEnumerable<AudioMap> AddAudiosInput(AudioInput audio);
@@ -58,6 +65,13 @@
         /// <param name="video"></param>
         /// <returns></returns>
         VideoMap AddVideoInput(VideoInput video);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="subtitle"></param>
+        /// <returns></returns>
+        IEnumerable<SubtitleMap> AddSubtitlesInput(SubtitleInput subtitle);
 
         /// <summary>
         /// 

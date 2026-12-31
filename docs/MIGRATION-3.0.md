@@ -14,7 +14,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 | Filter script | always `FS.txt` in the working directory, written by `Render()`, never deleted | temporary file, written by `Execute`, deleted after ffmpeg exits. A name set with `WithFilterScriptName` is kept |
 | Long commands on Windows | failed with `Win32Exception` | the filter graph moves to a script automatically, with an option that needs ffmpeg 7 or later |
 | stdin | inherited; ffmpeg could wait forever for `[y/N]` | `-nostdin` is added when no stdin stream is set. `FFmpegRender` can no longer run other programs such as ffprobe |
-| Output file exists and `OverWriteOutput()` is missing | asked `[y/N]` | nothing is written, but ffmpeg exits with 0, so `EnsureSuccess()` does not throw |
+| Output file exists and `OverWriteOutput()` is missing | asked `[y/N]` | ffmpeg does not render and exits with 0 (with several outputs, the ones before it may be left as empty files); `EnsureSuccess()` throws `FFmpegOutputExistsException` (not with `-loglevel quiet` or `panic`, which hide the message of ffmpeg). `new FFmpegArg(true)` overwrites |
 | Enum options of encoders | written as numbers | written as names: ffmpeg renumbered some of them, such as the nvenc presets. Tests that compare command lines change |
 | `X264Params` with a dictionary | values written as is | values are escaped; do not escape them yourself |
 | Expressions with an unknown name | the name was ignored and reached ffmpeg | throws `InvalidTokenExpressionException` |
@@ -43,6 +43,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 - Generated filters: `Ebur128FilterGen`, `AphasemeterFilterGen`, `AiirFilterGen`, `AnequalizerFilterGen`, `AvsynctestFilterGen` have `AudioMapOut` and `ImageMapOut`. Options that take flags use `[Flags]` enums.
 - Resampler: mix levels and `DitherScale` take a `float`, `Cheby` a `bool`. `AfirsrcFilter` `Frequency`/`Magnitude`/`Phase` take a `double[]`.
 - `Threads` moved from `FFmpegArg` to the streams, because it only limited the decoders of the first input. Use `output.ImageStream.Threads(4)` for the encoder, `input.ImageStream.Threads(4)` for the decoder.
+- `IFFmpegArg` has the new members `AddSubtitlesInput` and `AddInput(SubtitleInput)`; only your own implementations of the interface are affected.
 - `new Rational()` is gone, use `Rational(num, den)`.
 - `MaxAlloc` takes a `long`; -1 means no limit.
 - The methods of `Hevc_libx265_CodecEncoder` return the class, so `SetOption` can follow them. The interface `IHevc_libx265_Encoder` is gone.
@@ -65,4 +66,5 @@ Options that ffmpeg does not have: `LogToDbg` (AMF), `FrameNumber`, `CodecTag`, 
 ## Known limits
 
 - `fieldmatch` with a second input (`ppsrc=1`) can crash ffmpeg 8.0.1 and 9.0 (`Assertion fm->got_frame`). It is a bug of ffmpeg: the same command typed by hand crashes too.
-- Subtitle streams cannot be mapped with a typed API yet. Add `AddOption("-map", "0:s:0")` to the output, otherwise `Scodec()` and `CopySubtitle()` have no effect.
+- Data and attachment streams cannot be mapped with a typed API yet. Use `AddOption("-map", "0:t:0")` on the output, which can be called many times.
+- `Scodec()` and `CopySubtitle()` do not map anything: without subtitle maps they have no effect. Give the maps to the constructor of the output, see [Subtitles](EXAMPLES.md#subtitles).

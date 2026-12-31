@@ -18,7 +18,7 @@
         }
 
         /// <summary>
-        /// Index of image/audio stream of input/output
+        /// Index among the streams of the same type (image, audio, subtitle) of input/output
         /// </summary>
         public int StreamIndex { get; }
         protected abstract string StreamSymbol { get; }

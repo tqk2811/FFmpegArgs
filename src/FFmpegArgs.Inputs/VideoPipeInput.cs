@@ -8,13 +8,19 @@
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="stream"></param>
+        /// <param name="format"></param>
+        /// <param name="imageStreamCount"></param>
+        /// <param name="audioStreamCount"></param>
+        /// <param name="subtitleCount">Number of subtitle streams of the input to map, see <see cref="FFmpegArgs.Cores.Maps.VideoMap.SubtitleMaps"/></param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
         public VideoPipeInput(
             Stream stream,
             DemuxingFileFormat format,
             int imageStreamCount = 1,
-            int audioStreamCount = 1) : base(imageStreamCount, audioStreamCount)
+            int audioStreamCount = 1,
+            int subtitleCount = 0) : base(imageStreamCount, audioStreamCount, subtitleCount)
         {
             this.PipeStream = stream ?? throw new ArgumentNullException(nameof(stream));
             if (!stream.CanRead) throw new InvalidOperationException("input stream.CanRead is required");

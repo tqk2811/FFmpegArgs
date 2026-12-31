@@ -20,7 +20,7 @@ namespace FFmpegArgs
     ///     <b>Audio/video type mismatch</b> is a compile-time error. Filters are
     ///     <c>BaseFilter&lt;TIn,TOut&gt;</c> over <c>ImageMap</c>/<c>AudioMap</c> and the fluent
     ///     extensions are typed (e.g. <c>this ImageMap</c>), so an <c>AudioMap</c> cannot be fed to a
-    ///     video filter.
+    ///     video filter. No filter takes a <c>SubtitleMap</c>.
     ///     </description>
     ///   </item>
     ///   <item>

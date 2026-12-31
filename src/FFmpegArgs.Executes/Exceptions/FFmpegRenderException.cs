@@ -1,7 +1,8 @@
 ﻿namespace FFmpegArgs.Executes.Exceptions
 {
     /// <summary>
-    /// Thrown by <see cref="FFmpegRenderResult.EnsureSuccess"/> when the exit code of ffmpeg is not 0.
+    /// Thrown by <see cref="FFmpegRenderResult.EnsureSuccess"/> when the exit code of ffmpeg is not 0,
+    /// or as <see cref="FFmpegOutputExistsException"/> when ffmpeg did not render because an output file exists.
     /// </summary>
     public class FFmpegRenderException : Exception
     {
@@ -25,6 +26,19 @@
         {
             this.ExitCode = exitCode;
             this.ErrorDatas = errorDatas;
+        }
+
+        /// <summary>
+        /// For derived exceptions, which have their own <paramref name="message"/>
+        /// </summary>
+        /// <param name="message"></param>
+        /// <param name="exitCode"></param>
+        /// <param name="errorDatas">Lines of stderr</param>
+        /// <exception cref="ArgumentNullException"></exception>
+        protected FFmpegRenderException(string message, int exitCode, IEnumerable<string> errorDatas) : base(message)
+        {
+            this.ExitCode = exitCode;
+            this.ErrorDatas = errorDatas ?? throw new ArgumentNullException(nameof(errorDatas));
         }
 
         private static string BuildMessage(int exitCode, IEnumerable<string> errorDatas)

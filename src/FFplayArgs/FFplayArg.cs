@@ -97,7 +97,8 @@
             SetInput(video);
             return new VideoMap(
                 video.ImageStreams.Select(x => new ImageMap(this, FilterGraph, x)).ToList(),
-                video.AudioStreams.Select(x => new AudioMap(this, FilterGraph, x)).ToList());
+                video.AudioStreams.Select(x => new AudioMap(this, FilterGraph, x)).ToList(),
+                video.SubtitleStreams.Select(x => new SubtitleMap(this, FilterGraph, x)).ToList());
         }
 
         void SetInput(BaseInput input)
