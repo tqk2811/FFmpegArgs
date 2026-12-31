@@ -45,8 +45,6 @@ namespace FFmpegArgs.Cores.Filters
         }
 
         int IFilterGraph.AddFilter(IFilter filter) => AddFilter(filter);
-        int IImageFilterGraph.AddFilter<TIn, TOut>(BaseFilter<TIn, TOut> filter) => AddFilter(filter);
-        int IAudioFilterGraph.AddFilter<TIn, TOut>(BaseFilter<TIn, TOut> filter) => AddFilter(filter);
 
 
         /// <summary>
