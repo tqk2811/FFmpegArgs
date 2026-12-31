@@ -168,7 +168,7 @@ namespace FFplayArgs
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         public static T F<T>(this T ffplayArg, string format) where T : FFplayArg
-            => ffplayArg.SetOption("-f", format);
+            => ffplayArg.SetOption("-f", string.IsNullOrWhiteSpace(format) ? throw new ArgumentNullException(nameof(format)) : format);
 
         /// <summary>
         /// Set window title. Default is the input filename.

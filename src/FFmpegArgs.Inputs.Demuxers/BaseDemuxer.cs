@@ -18,7 +18,7 @@ namespace FFmpegArgs.Inputs.Demuxers
         }
 
         /// <summary>
-        /// Value of -framerate. ffmpeg refuses a frame rate which is zero, negative or has a zero denominator.
+        /// Value of -framerate. A frame rate which is zero, negative or has a zero denominator throws, ffmpeg refuses it.
         /// </summary>
         private protected static string GetFramerateArg(Rational framerate)
         {

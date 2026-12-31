@@ -45,6 +45,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 - `Threads` moved from `FFmpegArg` to the streams, because it only limited the decoders of the first input. Use `output.ImageStream.Threads(4)` for the encoder, `input.ImageStream.Threads(4)` for the decoder.
 - `IFFmpegArg` has the new members `AddSubtitlesInput` and `AddInput(SubtitleInput)`; only your own implementations of the interface are affected.
 - `new Rational()` is gone, use `Rational(num, den)`.
+- `F`, `Format` and the pipe and url constructors also take the format as a `string`, so the literal `default` in its place is ambiguous. Name the format instead.
 - `MaxAlloc` takes a `long`; -1 means no limit.
 - The methods of `Hevc_libx265_CodecEncoder` return the class, so `SetOption` can follow them. The interface `IHevc_libx265_Encoder` is gone.
 

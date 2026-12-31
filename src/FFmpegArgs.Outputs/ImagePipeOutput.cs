@@ -22,7 +22,7 @@
         /// Write to a pipe with the name of the format
         /// </summary>
         /// <param name="streamOutput">Receives the output of ffmpeg</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMap">Video stream to write</param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
@@ -50,7 +50,7 @@
         /// Write to a pipe with the name of the format
         /// </summary>
         /// <param name="streamOutput">Receives the output of ffmpeg</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMaps">Video streams to write</param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
@@ -78,7 +78,7 @@
         /// Write to a pipe with the name of the format
         /// </summary>
         /// <param name="streamOutput">Receives the output of ffmpeg</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMaps">Video streams to write</param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>

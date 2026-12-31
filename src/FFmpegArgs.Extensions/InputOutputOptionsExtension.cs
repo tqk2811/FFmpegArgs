@@ -41,7 +41,7 @@ namespace FFmpegArgs
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         public static T F<T>(this T t, string format) where T : BaseOption, IDemux
-            => t.SetOption("-f", format);
+            => t.SetOption("-f", string.IsNullOrWhiteSpace(format) ? throw new ArgumentNullException(nameof(format)) : format);
 
         /// <summary>
         /// Alias of <see cref="F{T}(T, string)"/> (<c>-f</c>).

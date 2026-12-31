@@ -46,21 +46,21 @@ namespace FFmpegArgs.Test.CoreTest
         public void FFplay()
         {
             Assert.AreEqual("-f v4l2", string.Join(" ", new FFplayArg().F("v4l2").GetGlobalArgs()));
-            Assert.ThrowsException<ArgumentNullException>(() => new FFplayArg().F(null!));
+            Assert.AreEqual("format", Assert.ThrowsException<ArgumentNullException>(() => new FFplayArg().F(null!)).ParamName);
         }
 
         [TestMethod]
         public void NullOrEmpty_Throws()
         {
             VideoMap maps = CreateMaps();
-            foreach (string format in new string[] { null!, "" })
+            foreach (string format in new string[] { null!, "", " " })
             {
                 Assert.ThrowsException<ArgumentNullException>(() => new ImageFileInput("a").F(format));
                 Assert.ThrowsException<ArgumentNullException>(() => new ImageFileInput("a").Format(format));
                 Assert.ThrowsException<ArgumentNullException>(() => new ImageFileOutput("a", maps.ImageMaps).F(format));
                 Assert.ThrowsException<ArgumentNullException>(() => new ImageFileOutput("a", maps.ImageMaps).Format(format));
-                Assert.ThrowsException<ArgumentNullException>(() => new ImagePipeInput(Stream.Null, format));
-                Assert.ThrowsException<ArgumentNullException>(() => new ImagePipeOutput(Stream.Null, format, maps.ImageMaps));
+                Assert.AreEqual("format", Assert.ThrowsException<ArgumentNullException>(() => new ImagePipeInput(Stream.Null, format)).ParamName);
+                Assert.AreEqual("format", Assert.ThrowsException<ArgumentNullException>(() => new ImagePipeOutput(Stream.Null, format, maps.ImageMaps)).ParamName);
                 Assert.ThrowsException<ArgumentNullException>(() => new ImageUrlOutput(_url, format, maps.ImageMaps));
             }
             Assert.ThrowsException<ArgumentNullException>(() => new VideoUrlInput(_url, ""));

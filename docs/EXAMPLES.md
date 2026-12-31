@@ -167,7 +167,7 @@ new AudioFileInput("default").Format("alsa");       // -f alsa -i default
 new AudioFileOutput("default", audio).Format("alsa");
 ```
 
-The pipe and url classes also take a name. A pipe needs a format; without one, ffmpeg detects the format of a url input:
+The pipe and url classes also take a name. The pipe classes require a format, `VideoUrlInput` does not: without one, ffmpeg detects it.
 
 ```csharp
 new VideoPipeInput(inputStream, "mpegts");               // -f mpegts -i pipe:0

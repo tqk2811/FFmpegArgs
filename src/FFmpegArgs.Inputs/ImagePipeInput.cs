@@ -16,7 +16,7 @@
         /// Read a pipe with the name of the format
         /// </summary>
         /// <param name="stream">Read by ffmpeg</param>
-        /// <param name="format">Name of the demuxer as in <c>ffmpeg -demuxers</c>, such as <c>mpegts</c>, for a format which <see cref="DemuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the demuxer as in <c>ffmpeg -demuxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="DemuxingFileFormat"/> does not have</param>
         /// <param name="imageStreamCount">Number of video streams of the input to map</param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>

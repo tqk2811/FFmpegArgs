@@ -25,7 +25,7 @@
         /// Write to a url with the name of the format
         /// </summary>
         /// <param name="url">Where ffmpeg writes to</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMap">Video stream to write</param>
         /// <param name="audioMap">Audio stream to write</param>
         /// <exception cref="ArgumentNullException"></exception>
@@ -54,7 +54,7 @@
         /// Write to a url with the name of the format
         /// </summary>
         /// <param name="url">Where ffmpeg writes to</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMaps">Video streams to write</param>
         /// <param name="audioMaps">Audio streams to write</param>
         /// <exception cref="ArgumentNullException"></exception>
@@ -82,7 +82,7 @@
         /// Write to a url with the name of the format
         /// </summary>
         /// <param name="url">Where ffmpeg writes to</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMaps">Video streams to write</param>
         /// <param name="audioMaps">Audio streams to write</param>
         /// <exception cref="ArgumentNullException"></exception>
@@ -112,7 +112,7 @@
         /// Write to a url with the name of the format
         /// </summary>
         /// <param name="url">Where ffmpeg writes to</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMap">Video stream to write</param>
         /// <param name="audioMap">Audio stream to write</param>
         /// <param name="subtitleMaps">Subtitle streams to write</param>
@@ -143,7 +143,7 @@
         /// Write to a url with the name of the format
         /// </summary>
         /// <param name="url">Where ffmpeg writes to</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMap">Video stream to write</param>
         /// <param name="audioMap">Audio stream to write</param>
         /// <param name="subtitleMaps">Subtitle streams to write</param>
@@ -174,7 +174,7 @@
         /// Write to a url with the name of the format
         /// </summary>
         /// <param name="url">Where ffmpeg writes to</param>
-        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>. Also takes a name which <see cref="MuxingFileFormat"/> does not have</param>
         /// <param name="imageMaps">Video streams to write</param>
         /// <param name="audioMaps">Audio streams to write</param>
         /// <param name="subtitleMaps">Subtitle streams to write</param>
