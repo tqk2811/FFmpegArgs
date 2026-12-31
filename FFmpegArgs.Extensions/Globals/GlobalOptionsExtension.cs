@@ -42,10 +42,10 @@ namespace FFmpegArgs
         /// Set the maximum size limit for allocating a block on the heap by ffmpeg’s family of malloc functions. Exercise extreme caution when using this option. Don’t use if you do not understand the full consequence of doing so. Default is INT_MAX.
         /// </summary>
         /// <param name="ffmpegArg"></param>
-        /// <param name="maxAlloc"></param>
+        /// <param name="maxAlloc">In bytes. ffmpeg on Windows lowers values above 2147483647 to that number</param>
         /// <returns></returns>
-        public static T MaxAlloc<T>(this T ffmpegArg, int maxAlloc) where T : BaseOption, IFFmpegArg
-            => ffmpegArg.SetOptionRange("-max_alloc", maxAlloc, 1, int.MaxValue);
+        public static T MaxAlloc<T>(this T ffmpegArg, long maxAlloc) where T : BaseOption, IFFmpegArg
+            => ffmpegArg.SetOptionRange("-max_alloc", maxAlloc, 1, long.MaxValue);
 
         /// <summary>
         /// Alias of <see cref="Y{T}(T)"/> (<c>-y</c>).<br></br>

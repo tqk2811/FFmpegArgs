@@ -19,10 +19,10 @@ namespace FFplayArgs
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="ffplayArg"></param>
-        /// <param name="maxAlloc">From 1 to INT_MAX</param>
+        /// <param name="maxAlloc">In bytes, at least 1. ffplay on Windows lowers values above 2147483647 to that number</param>
         /// <returns></returns>
-        public static T MaxAlloc<T>(this T ffplayArg, int maxAlloc) where T : FFplayArg
-            => ffplayArg.SetOptionRange("-max_alloc", maxAlloc, 1, int.MaxValue);
+        public static T MaxAlloc<T>(this T ffplayArg, long maxAlloc) where T : FFplayArg
+            => ffplayArg.SetOptionRange("-max_alloc", maxAlloc, 1, long.MaxValue);
 
         /// <summary>
         /// Force specific cpu flags.

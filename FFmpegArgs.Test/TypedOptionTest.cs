@@ -6,6 +6,10 @@ namespace FFmpegArgs.Test
     public class TypedOptionTest
     {
         [TestMethod]
+        public void MaxAlloc_AboveIntMax_IsWritten()
+            => Assert.AreEqual("3000000000", new FFmpegArg().MaxAlloc(3000000000).Options["-max_alloc"]);
+
+        [TestMethod]
         public void SwsFlags_Combined_JoinsNamesWithPlus()
         {
             VideoFileInput input = new VideoFileInput("in.mp4").SwsFlags(SwsFlags.bicubic | SwsFlags.accurate_rnd);

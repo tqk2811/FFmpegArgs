@@ -75,7 +75,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option global
-- Vấn đề: chưa có `-n` (chỉ có `Y`), `-nostdin`, `-nostats` (`Stats()` chỉ bật được, bản FFplay nhận bool), `-progress`, `-copyts`, `-start_at_zero`, `-xerror`, `-abort_on`, `-copy_unknown`, `-cpuflags`, `-benchmark`, `-vaapi_device`/`-qsv_device`, `-print_graphs*`. `MaxAlloc` nhận `int` nên giới hạn 2 GiB.
+- Vấn đề: chưa có `-n` (chỉ có `Y`), `-nostdin`, `-nostats` (`Stats()` chỉ bật được, bản FFplay nhận bool), `-progress`, `-copyts`, `-start_at_zero`, `-xerror`, `-abort_on`, `-copy_unknown`, `-cpuflags`, `-benchmark`, `-vaapi_device`/`-qsv_device`, `-print_graphs*`.
 - Vị trí: `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs`.
 - Vì sao: `-n` liên quan trực tiếp mục "File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0". `FFmpegRender` đã tự thêm `-nostdin` khi không pipe stdin.
 - Ngày ghi: 2026-12-30

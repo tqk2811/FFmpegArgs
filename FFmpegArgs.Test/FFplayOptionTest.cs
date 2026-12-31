@@ -32,7 +32,7 @@ namespace FFmpegArgs.Test
             (nameof(FFplayMainOptionsExtension.EnableVulkan), x => x.EnableVulkan(), "-enable_vulkan"),
             // advanced options
             (nameof(FFplayAdvancedOptionsExtension.Report), x => x.Report(), "-report"),
-            (nameof(FFplayAdvancedOptionsExtension.MaxAlloc), x => x.MaxAlloc(1000000), "-max_alloc 1000000"),
+            (nameof(FFplayAdvancedOptionsExtension.MaxAlloc), x => x.MaxAlloc(3000000000), "-max_alloc 3000000000"),
             (nameof(FFplayAdvancedOptionsExtension.CpuFlags), x => x.CpuFlags("sse2"), "-cpuflags sse2"),
             (nameof(FFplayAdvancedOptionsExtension.CpuCount), x => x.CpuCount(2), "-cpucount 2"),
             (nameof(FFplayAdvancedOptionsExtension.HideBanner), x => x.HideBanner(), "-hide_banner"),
