@@ -14,7 +14,7 @@
         /// <param name="t"></param>
         /// <param name="vframes"></param>
         /// <returns></returns>
-        [Obsolete("This is an obsolete alias for -frames:v, which you should use instead.")]
+        [Obsolete("-vframes is an obsolete alias for -frames:v, use Frames(StreamType.Video, count) instead.")]
         public static T Vframes<T>(this T t, int vframes) where T : BaseOutput, IImage // (output)
             => t.SetOption("-vframes", vframes.ToString(CultureInfo.InvariantCulture));
 
@@ -195,16 +195,9 @@
 
         // -dc precision
 
-        // -vtag fourcc/tag (output)
-
         // -qphist (global)
 
         // -vbsf bitstream_filter
-
-        // -force_key_frames[:stream_specifier] time[, time...] (output, per-stream)
-        // -force_key_frames[:stream_specifier] expr:expr(output, per-stream)
-        // -force_key_frames[:stream_specifier] source(output, per-stream)
-        // -force_key_frames[:stream_specifier] source_no_drop(output, per-stream)
 
         // -copyinkf[:stream_specifier] (output,per-stream)
 

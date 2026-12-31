@@ -197,7 +197,7 @@ namespace FFmpegArgs
         /// <param name="t"></param>
         /// <param name="number"></param>
         /// <returns></returns>
-        [Obsolete("This is an obsolete alias for -frames:d, which you should use instead.")]
+        [Obsolete("-dframes is an obsolete alias for -frames:d, use Frames(StreamType.Data, count) instead.")]
         public static T Dframes<T>(this T t, int number) where T : BaseOutput
             => t.SetOptionRange("-dframes", number, -1, int.MaxValue);
         /// <summary>

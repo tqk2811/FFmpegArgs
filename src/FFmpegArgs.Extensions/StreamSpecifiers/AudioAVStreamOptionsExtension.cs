@@ -8,12 +8,13 @@
     {
         #region Audio Options
         /// <summary>
-        /// Set the number of audio frames to output. This is an obsolete alias for -frames:a, which you should use instead.
+        /// Set the number of audio frames to output. This is an obsolete alias for -frames:a: use <see cref="OutputOptionsExtension.Frames{T}(T, StreamType, long)"/> instead.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="aframes"></param>
         /// <returns></returns>
+        [Obsolete("-aframes is an obsolete alias for -frames:a, use Frames(StreamType.Audio, count) instead.")]
         public static T Aframes<T>(this T t, int aframes) where T : BaseOutput, IAudio // (output)
             => t.SetOptionRange("-aframes", aframes, 0, int.MaxValue);
 
@@ -65,13 +66,14 @@
 
         #region Advance Audio Options
         /// <summary>
-        /// Force audio tag/fourcc. This is an alias for -tag:a.
+        /// -atag<br></br>
+        /// Force the tag (fourcc) of all audio streams of the output, same as -tag:a. Use <see cref="OutputStreamOptionsExtension.Tag{T}(T, string)"/> for one stream.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="atag"></param>
         /// <returns></returns>
-        public static T Atag<T>(this T t, string atag) where T : BaseOutput
+        public static T Atag<T>(this T t, string atag) where T : BaseOutput, IAudio // (output)
             => t.SetOption("-atag", atag);
 
         // -absf bitstream_filter

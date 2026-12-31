@@ -395,7 +395,7 @@ namespace FFmpegArgs.Test
         [TestMethod]
         public void StreamExtensions_OfSubtitles()
         {
-            Assert.AreEqual("Codec, Delay, Threads", GetExtensions(typeof(SubtitleOutputAVStream)));
+            Assert.AreEqual("Codec, Delay, Frames, Tag, Threads", GetExtensions(typeof(SubtitleOutputAVStream)));
             Assert.AreEqual("Codec, Threads", GetExtensions(typeof(SubtitleInputAVStream)));
 
             static string GetExtensions(Type type) => string.Join(", ",
