@@ -39,7 +39,8 @@ namespace FFmpegArgs.Cores.Maps
         /// A map of the same stream which is written as <c>-map 0:s:0?</c>: ffmpeg skips it when the input does not have the stream,
         /// instead of failing. This map is not changed.<br></br>
         /// The options of a stream are written for its index in the output. When a stream is skipped, the following subtitle streams move up
-        /// and get the options of the stream before them: put optional maps last, or give all of them the same options.
+        /// and get the options of the stream before them: put optional maps last, or give all of them the same options.<br></br>
+        /// An output can not have only optional maps: when ffmpeg skips all of them, it selects other streams by itself.
         /// </summary>
         /// <returns></returns>
         public SubtitleMap Optional() => new SubtitleMap(this, true);

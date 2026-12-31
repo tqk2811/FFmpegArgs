@@ -52,6 +52,9 @@
         internal BaseOutput(params BaseMap[] baseMaps)
         {
             if (baseMaps.Any(x => x == null)) throw new ArgumentNullException(nameof(baseMaps));
+            if (baseMaps.Length == 0) throw new InvalidOperationException("Output needs at least one map");
+            // ffmpeg selects streams by itself when it skips every map, so it would write another stream
+            if (baseMaps.All(x => x is SubtitleMap { IsOptional: true })) throw new InvalidOperationException("Output needs at least one map which is not optional");
             if (baseMaps.Any(x => !x.IsInput && x.IsMapped)) throw new InvalidOperationException($"Some map to Output was Mapped, map only one-to-one except map from input");
             if (baseMaps.HasRepeatedMap()) throw new InvalidOperationException("The same map is given twice to Output, map only one-to-one except map from input");
             var filterGraphs = baseMaps.Select(x => x.FilterGraph).Distinct().ToList();

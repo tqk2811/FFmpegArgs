@@ -30,6 +30,7 @@ namespace FFmpegArgs.Test.ProcessTest
         [DataRow(false, null, DisplayName = "sync")]
         [DataRow(true, null, DisplayName = "async")]
         [DataRow(false, "level+info", DisplayName = "with level prefix")]
+        [DataRow(false, "datetime+level+error", DisplayName = "with time prefix")]
         public void WithoutOverWrite_KeepsTheFile_AndThrows(bool isAsync, string logLevel)
         {
             FFmpegArg ffmpegArg = new FFmpegArg(overWriteOutput: false);

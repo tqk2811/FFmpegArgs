@@ -19,6 +19,10 @@ namespace FFmpegArgs.Test
         [DataRow("File 'D:\\my videos\\it's.mp4' already exists. Exiting.", "D:\\my videos\\it's.mp4")]
         [DataRow("File '' already exists. Exiting.' already exists. Exiting.", "' already exists. Exiting.")]
         [DataRow("[fatal] File 'out.mp4' already exists. Exiting.", "out.mp4")]
+        [DataRow("15:28:11.991 File 'out.mp4' already exists. Exiting.", "out.mp4")]
+        [DataRow("2026-12-31 15:28:11.881 [fatal] File 'out.mp4' already exists. Exiting.", "out.mp4")]
+        [DataRow("\u001b[48;5;0m\u001b[38;5;0mFile 'out.mp4' already exists. Exiting.\u001b[0m", "out.mp4")]
+        [DataRow("File 'out.mp4' already exists. Overwrite? [y/N] Not overwriting - exiting", "out.mp4")]
         public void OutputExists_Throws(string line, string filePath)
         {
             string[] lines = { "Input #0, lavfi, from 'color':", line, "Error opening output file.", "" };

@@ -172,6 +172,7 @@ new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps, video.SubtitleM
 
 Options of a stream belong to its index in the output: if an optional stream is skipped, the next subtitle streams get the options
 of the stream before them. Put optional maps last, or give all of them the same options.
+An output with only optional maps throws: when ffmpeg skips every map, it selects another stream by itself.
 
 Options for all subtitle streams of an output or input:
 
@@ -208,7 +209,7 @@ FFmpegRenderResult result = ffmpegArg
 ```
 
 An existing output file is only overwritten with `new FFmpegArg(overWriteOutput: true)` or `.OverWriteOutput()` (`-y`).
-Otherwise ffmpeg writes nothing but still exits with 0: check it with `EnsureSuccess()`, which throws
+Otherwise ffmpeg does not render but still exits with 0 (with several outputs, it may leave empty files for the ones before it): check it with `EnsureSuccess()`, which throws
 `FFmpegOutputExistsException`, not with `ExitCode`. The log levels `quiet` and `panic` hide the message of ffmpeg, so
 `EnsureSuccess()` cannot detect it then.
 

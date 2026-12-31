@@ -1,14 +1,19 @@
-﻿namespace FFmpegArgs.Executes
+﻿using System.Text.RegularExpressions;
+
+namespace FFmpegArgs.Executes
 {
     /// <summary>
     /// 
     /// </summary>
     public class FFmpegRenderResult
     {
-        // [fatal] is only there with -loglevel level+...
-        const string LevelPrefix = "[fatal] ";
-        const string OutputExistsPrefix = "File '";
-        const string OutputExistsSuffix = "' already exists. Exiting.";
+        const string OutputExistsText = "' already exists. ";
+        // set by the environment variable AV_LOG_FORCE_COLOR
+        static readonly Regex _regexColor = new Regex("\u001b\\[[0-9;]*m");
+        // the time and [fatal] come from -loglevel datetime+level+..., the question from -stdin
+        static readonly Regex _regexOutputExists = new Regex(
+            "^(?:(?:[0-9]{4}-[0-9]{2}-[0-9]{2} )?[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]+ )?(?:\\[fatal\\] )?"
+            + "File '(.+)' already exists\\. (?:Exiting\\.|Overwrite\\? \\[y/N\\] .*Not overwriting - exiting)$");
 
         internal List<string> _ErrorDatas { get; } = new List<string>();
 
@@ -50,14 +55,9 @@
             for (int i = _ErrorDatas.Count - 1; i >= 0; i--)
             {
                 string line = _ErrorDatas[i];
-                int start = line.StartsWith(LevelPrefix, StringComparison.Ordinal) ? LevelPrefix.Length : 0;
-                int length = line.Length - start - OutputExistsPrefix.Length - OutputExistsSuffix.Length;
-                if (length > 0
-                    && string.CompareOrdinal(line, start, OutputExistsPrefix, 0, OutputExistsPrefix.Length) == 0
-                    && line.EndsWith(OutputExistsSuffix, StringComparison.Ordinal))
-                {
-                    return line.Substring(start + OutputExistsPrefix.Length, length);
-                }
+                if (line.IndexOf(OutputExistsText, StringComparison.Ordinal) < 0) continue;
+                Match match = _regexOutputExists.Match(_regexColor.Replace(line, string.Empty));
+                if (match.Success) return match.Groups[1].Value;
             }
             return null;
         }

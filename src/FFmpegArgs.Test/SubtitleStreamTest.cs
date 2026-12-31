@@ -163,13 +163,48 @@ namespace FFmpegArgs.Test
             SubtitleMap optional = subtitle.Optional();
             ffmpegArg.AddOutput(new VideoFileOutput("a.mkv", video.ImageMaps, video.AudioMaps, video.SubtitleMaps.Select(x => x.Optional())));
             ffmpegArg.AddOutput(new SubtitleFileOutput("a.srt", subtitle));
-            ffmpegArg.AddOutput(new SubtitleFileOutput("b.srt", optional));
 
-            AssertCommand("-i in.mkv -i vi.srt -map 0:v:0 -map 0:a:0 -map 0:s:0? -map 0:s:1? a.mkv -map 1:s:0 a.srt -map 1:s:0? b.srt", ffmpegArg);
+            AssertCommand("-i in.mkv -i vi.srt -map 0:v:0 -map 0:a:0 -map 0:s:0? -map 0:s:1? a.mkv -map 1:s:0 a.srt", ffmpegArg);
             Assert.IsTrue(optional.IsOptional);
             Assert.IsTrue(optional.Optional().IsOptional);
             Assert.IsFalse(subtitle.IsOptional);
             Assert.AreEqual("1:s:0", optional.MapName);
+        }
+
+        /// <summary>
+        /// When ffmpeg skips every map, it selects streams by itself: 0:s:5? wrote subtitle 0.
+        /// </summary>
+        [TestMethod]
+        public void OnlyOptionalMaps_Throws()
+        {
+            Create(out VideoMap video, out SubtitleMap subtitle);
+
+            Assert.ThrowsException<InvalidOperationException>(() => new SubtitleFileOutput("b.srt", subtitle.Optional()));
+            Assert.ThrowsException<InvalidOperationException>(() => new VideoFileOutput("b.mkv", [], [], video.SubtitleMaps.Select(x => x.Optional())));
+            new SubtitleFileOutput("b.mks", subtitle, video.SubtitleMaps.First().Optional());
+        }
+
+        [TestMethod]
+        public void SingleMaps_WithTheSubtitlesOfTheInput()
+        {
+            FFmpegArg ffmpegArg = Create(out VideoMap video, out SubtitleMap subtitle);
+            ImageMap image = video.ImageMaps.First();
+            AudioMap audio = video.AudioMaps.First();
+            IEnumerable<SubtitleMap> subtitles = video.SubtitleMaps;
+            ffmpegArg.AddOutput(new VideoFileOutput("a.mkv", image, audio, subtitles));
+            ffmpegArg.AddOutput(new VideoFileOutput("b.mkv", image, audio, [subtitle]));
+            ffmpegArg.AddOutput(new VideoFileOutput("c.mkv", image, audio, subtitle));
+            Assert.ThrowsException<ArgumentNullException>(() => new VideoFileOutput("d.mkv", image, audio, null));
+
+            AssertCommand("-i in.mkv -i vi.srt -map 0:v:0 -map 0:a:0 -map 0:s:0 -map 0:s:1 a.mkv"
+                + " -map 0:v:0 -map 0:a:0 -map 1:s:0 b.mkv -map 0:v:0 -map 0:a:0 -map 1:s:0 c.mkv", ffmpegArg);
+        }
+
+        [TestMethod]
+        public void NoMap_ThrowsTheCause()
+        {
+            InvalidOperationException ex = Assert.ThrowsException<InvalidOperationException>(() => new SubtitleFileOutput("b.srt", new SubtitleMap[0]));
+            StringAssert.Contains(ex.Message, "at least one map");
         }
         #endregion
 
