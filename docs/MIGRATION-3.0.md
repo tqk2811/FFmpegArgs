@@ -29,6 +29,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 - `AdynamicequalizerMode.Cut`/`Boost` are `CutBelow`/`CutAbove`/`BoostBelow`/`BoostAbove`; `AcrossfadeCurve.nofad` is `nofade`; `DatascopeFilter.Mode(Size)` is `Size(Size)`.
 - `XfadeFilder` is `XfadeFilter` (the old name still works, but is obsolete).
 - `FFmpegRenderException.OutputDatas` is `ErrorDatas`, as in `FFmpegRenderResult`.
+- The enum `VideoSizeUtils` is `VideoSizeName`.
 
 ## Changed signatures
 

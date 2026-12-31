@@ -69,7 +69,7 @@
         /// <param name="t"></param>
         /// <param name="size"></param>
         /// <returns></returns>
-        public static T Size<T>(this T t, VideoSizeUtils size) where T : BaseVideoSource, IBaseVideoSourceSize
+        public static T Size<T>(this T t, VideoSizeName size) where T : BaseVideoSource, IBaseVideoSourceSize
           => t.SetOption("s", size.GetEnumAttribute<NameAttribute>().Name);
     }
 }

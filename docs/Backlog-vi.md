@@ -105,8 +105,8 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Tên kiểu dễ hiểu nhầm
-- Vấn đề: họ `Image*` thực ra là stream video (`ImageMap`, `ImageInput` = video không tiếng), `Video*` là video kèm audio; `VideoSizeUtils` là enum tên kích thước chứ không phải lớp tiện ích; `AVSampleFormat` dùng tên hằng C (`AV_SAMPLE_FMT_S16`) trong khi `PixFmt` dùng tên CLI.
-- Vị trí: `FFmpegArgs.Cores/Maps/`, `FFmpegArgs.Cores/Enums/VideoSizeUtils.cs:6`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`.
+- Vấn đề: họ `Image*` thực ra là stream video (`ImageMap`, `ImageInput` = video không tiếng), `Video*` là video kèm audio; `AVSampleFormat` dùng tên hằng C (`AV_SAMPLE_FMT_S16`) trong khi `PixFmt` dùng tên CLI.
+- Vị trí: `FFmpegArgs.Cores/Maps/`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`.
 - Vì sao: `Image*` đổi là breaking rất lớn, chỉ nên giải thích trong README và doc lớp.
 - Ngày ghi: 2026-12-30
 

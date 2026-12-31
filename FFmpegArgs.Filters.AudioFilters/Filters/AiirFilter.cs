@@ -174,7 +174,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// </summary>
         /// <param name="size"></param>
         /// <returns></returns>
-        public AiirFilter Size(VideoSizeUtils size)
+        public AiirFilter Size(VideoSizeName size)
            => this.SetOption("size", size.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>

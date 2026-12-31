@@ -1,9 +1,10 @@
 ﻿namespace FFmpegArgs.Cores.Enums
 {
     /// <summary>
+    /// The sizes that ffmpeg knows by name<br></br>
     /// https://ffmpeg.org/ffmpeg-utils.html#video-size-syntax
     /// </summary>
-    public enum VideoSizeUtils
+    public enum VideoSizeName
     {
         /// <summary>
         /// 720x480

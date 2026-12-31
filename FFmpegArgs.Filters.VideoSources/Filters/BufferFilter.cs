@@ -15,7 +15,7 @@
         /// </summary>
         /// <param name="videoSize"></param>
         /// <returns></returns>
-        public BufferFilter VideoSize(VideoSizeUtils videoSize)
+        public BufferFilter VideoSize(VideoSizeName videoSize)
           => this.SetOption("video_size", videoSize.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Specify the size (width and height) of the buffered video frames.

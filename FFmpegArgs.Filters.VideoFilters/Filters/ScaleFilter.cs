@@ -198,7 +198,7 @@ namespace FFmpegArgs.Filters.VideoFilters
         /// </summary>
         /// <param name="videoSize"></param>
         /// <returns></returns>
-        public ScaleFilter Size(VideoSizeUtils videoSize)
+        public ScaleFilter Size(VideoSizeName videoSize)
           => this.SetOption("s", videoSize.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Set the video size

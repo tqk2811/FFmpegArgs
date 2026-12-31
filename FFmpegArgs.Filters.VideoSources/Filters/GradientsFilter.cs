@@ -16,7 +16,7 @@
         /// </summary>
         /// <param name="s"></param>
         /// <returns></returns>
-        public GradientsFilter Size(VideoSizeUtils s)
+        public GradientsFilter Size(VideoSizeName s)
           => this.SetOption("s", s.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Set frame size. <br></br>

@@ -60,7 +60,7 @@ namespace FFmpegArgs.Filters.VideoSources
         /// </summary>
         /// <param name="videoSize"></param>
         /// <returns></returns>
-        public LifeFilter Size(VideoSizeUtils videoSize)
+        public LifeFilter Size(VideoSizeName videoSize)
           => this.SetOption("size", videoSize.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Set the size of the output video<br></br>

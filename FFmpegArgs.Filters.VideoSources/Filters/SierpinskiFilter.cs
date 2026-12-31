@@ -24,7 +24,7 @@
         /// </summary>
         /// <param name="size"></param>
         /// <returns></returns>
-        public SierpinskiFilter Size(VideoSizeUtils size)
+        public SierpinskiFilter Size(VideoSizeName size)
           => this.SetOption("s", size.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Set frame rate, expressed as number of frames per second. Default value is "25".

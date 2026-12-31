@@ -65,7 +65,7 @@
         /// </summary>
         /// <param name="s"></param>
         /// <returns></returns>
-        public MandelbrotFilter Size(VideoSizeUtils s)
+        public MandelbrotFilter Size(VideoSizeName s)
           => this.SetOption("s", s.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Set frame size. <br></br>

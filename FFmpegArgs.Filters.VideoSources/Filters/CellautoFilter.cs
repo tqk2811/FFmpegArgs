@@ -64,7 +64,7 @@
         /// </summary>
         /// <param name="videoSize"></param>
         /// <returns></returns>
-        public CellautoFilter Size(VideoSizeUtils videoSize)
+        public CellautoFilter Size(VideoSizeName videoSize)
           => this.SetOption("s", videoSize.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Set the size of the output video. For the syntax of this option.<br></br>

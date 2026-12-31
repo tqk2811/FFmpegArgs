@@ -44,7 +44,7 @@ namespace FFmpegArgs.Filters.AudioFilters
         /// </summary>
         /// <param name="size"></param>
         /// <returns></returns>
-        public AnequalizerFilter Size(VideoSizeUtils size)
+        public AnequalizerFilter Size(VideoSizeName size)
             => this.SetOption("size", size.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>

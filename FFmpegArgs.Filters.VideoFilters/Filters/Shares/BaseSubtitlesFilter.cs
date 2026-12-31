@@ -37,7 +37,7 @@
         /// <param name="t"></param>
         /// <param name="videoSize"></param>
         /// <returns></returns>
-        public static T OriginalSize<T>(this T t, VideoSizeUtils videoSize) where T : BaseSubtitlesFilter
+        public static T OriginalSize<T>(this T t, VideoSizeName videoSize) where T : BaseSubtitlesFilter
           => t.SetOption("original_size", videoSize.GetEnumAttribute<NameAttribute>().Name);
         /// <summary>
         /// Specify the size of the original video, the video for which the ASS file was composed.<br>
