@@ -37,5 +37,22 @@ namespace FFmpegArgs.Test
 
             Assert.IsTrue(args.Contains("-sub_charenc CP1252"), args);
         }
+
+        [TestMethod]
+        public void Codec_ChecksSubtitleSupport()
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg();
+            SubtitleFileInput input = new SubtitleFileInput("a.srt");
+            SubtitleFileOutput output = new SubtitleFileOutput("b.srt", ffmpegArg.AddInput(input));
+
+            input.SubtitleStream.Codec(Codecs.hdmv_pgs_subtitle);
+            output.SubtitleStream.Codec(Codecs.mov_text);
+            Assert.AreEqual("-c:s:0 hdmv_pgs_subtitle", string.Join(" ", input.GetAVStreamArgs()));
+            Assert.AreEqual("-c:s:0 mov_text -map 0:s:0", string.Join(" ", output.GetAVStreamArgs()));
+
+            Assert.ThrowsException<InvalidException>(() => output.SubtitleStream.Codec(Codecs.hdmv_pgs_subtitle));// no encoder
+            Assert.ThrowsException<InvalidException>(() => output.SubtitleStream.Codec(Codecs.aac));
+            Assert.ThrowsException<InvalidException>(() => output.SubtitleStream.Codec(Codecs.ffv1));// lossless video, flags DEV..S
+        }
     }
 }

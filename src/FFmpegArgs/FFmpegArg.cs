@@ -68,6 +68,13 @@ namespace FFmpegArgs
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="subtitle"></param>
+        /// <returns></returns>
+        public IEnumerable<SubtitleMap> AddInput(SubtitleInput subtitle) => AddSubtitlesInput(subtitle);
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="audio"></param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
@@ -134,6 +141,7 @@ namespace FFmpegArgs
 
             List<ImageMap> imageMaps = new List<ImageMap>();
             List<AudioMap> audioMaps = new List<AudioMap>();
+            List<SubtitleMap> subtitleMaps = new List<SubtitleMap>();
             foreach (var inputStream in video.ImageStreams)
             {
                 imageMaps.Add(new ImageMap(this, FilterGraph, inputStream));
@@ -142,7 +150,34 @@ namespace FFmpegArgs
             {
                 audioMaps.Add(new AudioMap(this, FilterGraph, inputStream));
             }
-            return new VideoMap(imageMaps, audioMaps);
+            foreach (var inputStream in video.SubtitleStreams)
+            {
+                subtitleMaps.Add(new SubtitleMap(this, FilterGraph, inputStream));
+            }
+            return new VideoMap(imageMaps, audioMaps, subtitleMaps);
+        }
+
+        /// <summary>
+        /// Add an input with subtitles only, such as a .srt file. The maps can only go to an output, not to a filter.
+        /// </summary>
+        /// <param name="subtitle"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public IEnumerable<SubtitleMap> AddSubtitlesInput(SubtitleInput subtitle)
+        {
+            if (subtitle == null) throw new ArgumentNullException(nameof(subtitle));
+            if (_inputs.Contains(subtitle)) throw new InvalidOperationException("Subtitle was add to input before");
+            if (subtitle.PipeStream != null && _inputs.Any(x => x.PipeStream != null))
+                throw new InvalidOperationException("Only allow one PipeStream (stdin)");
+            _inputs.Add(subtitle);
+
+            List<SubtitleMap> results = new List<SubtitleMap>();
+            foreach (var inputStream in subtitle.SubtitleStreams)
+            {
+                results.Add(new SubtitleMap(this, FilterGraph, inputStream));
+            }
+            return results;
         }
 
         /// <summary>

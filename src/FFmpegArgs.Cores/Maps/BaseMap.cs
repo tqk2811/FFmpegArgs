@@ -16,6 +16,11 @@
         public abstract string MapName { get; }
 
         /// <summary>
+        /// Value of -map when this map goes to an output
+        /// </summary>
+        internal virtual string MapArg => IsInput ? MapName : $"[{MapName}]";
+
+        /// <summary>
         /// This map is output from input or filter output
         /// </summary>
 #if NET5_0_OR_GREATER

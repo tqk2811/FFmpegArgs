@@ -10,10 +10,14 @@
         /// Use this method with formats that support file-level concatenation (MPEG-1, MPEG-2 PS, DV).<br></br>
         /// Do not use with MP4.
         /// </summary>
+        /// <param name="files"></param>
+        /// <param name="imageStreamCount"></param>
+        /// <param name="audioStreamCount"></param>
+        /// <param name="subtitleCount">Number of subtitle streams of the input to map, see <see cref="FFmpegArgs.Cores.Maps.VideoMap.SubtitleMaps"/></param>
         /// <returns></returns>
-        public static VideoFilesConcatInput ConcatProtocol(IEnumerable<string> files, int imageStreamCount = 1, int audioStreamCount = 1)
+        public static VideoFilesConcatInput ConcatProtocol(IEnumerable<string> files, int imageStreamCount = 1, int audioStreamCount = 1, int subtitleCount = 0)
         {
-            return new VideoFilesConcatInput($"concat:{string.Join("|", files)}", imageStreamCount, audioStreamCount);//filter
+            return new VideoFilesConcatInput($"concat:{string.Join("|", files)}", imageStreamCount, audioStreamCount, subtitleCount);//filter
         }
         /// <summary>
         /// Use this method when you want to avoid a re-encode and your format does not support file-level concatenation <br></br>
@@ -24,10 +28,11 @@
         /// <see langword="false"/> (default): <c>-safe 0</c>, any file name is accepted.</param>
         /// <param name="imageStreamCount"></param>
         /// <param name="audioStreamCount"></param>
+        /// <param name="subtitleCount">Number of subtitle streams of the input to map, see <see cref="FFmpegArgs.Cores.Maps.VideoMap.SubtitleMaps"/></param>
         /// <returns></returns>
-        public static VideoFilesConcatInput ConcatDemuxer(string textFile, bool safe = false, int imageStreamCount = 1, int audioStreamCount = 1)
+        public static VideoFilesConcatInput ConcatDemuxer(string textFile, bool safe = false, int imageStreamCount = 1, int audioStreamCount = 1, int subtitleCount = 0)
         {
-            var result = new VideoFilesConcatInput(textFile, imageStreamCount, audioStreamCount);
+            var result = new VideoFilesConcatInput(textFile, imageStreamCount, audioStreamCount, subtitleCount);
             result.SetOption("-safe", safe ? "1" : "0");
             result.Format(DemuxingFileFormat.concat);
             return result;
@@ -53,7 +58,7 @@
         /// <summary>
         /// 
         /// </summary>
-        private VideoFilesConcatInput(string input, int imageCount = 1, int audioCount = 1) : base(imageCount, audioCount)
+        private VideoFilesConcatInput(string input, int imageCount = 1, int audioCount = 1, int subtitleCount = 0) : base(imageCount, audioCount, subtitleCount)
         {
             if (string.IsNullOrEmpty(input)) throw new ArgumentNullException(nameof(input));
             this._filesPath = input;

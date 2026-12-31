@@ -3,18 +3,20 @@
     /// <summary>
     /// 
     /// </summary>
-    public abstract class VideoOutput : BaseOutput, IAudioOutput, IImageOutput
+    public abstract class VideoOutput : BaseOutput, IAudioOutput, IImageOutput, ISubtitleOutput
     {
         readonly List<ImageOutputAVStream> _imageOutputAVStreams = new List<ImageOutputAVStream>();
         readonly List<AudioOutputAVStream> _audioOutputAVStreams = new List<AudioOutputAVStream>();
         readonly List<ImageMap> _imageMaps = new List<ImageMap>();
         readonly List<AudioMap> _audioMaps = new List<AudioMap>();
+        readonly List<SubtitleOutputAVStream> _subtitleOutputAVStreams = new List<SubtitleOutputAVStream>();
+        readonly List<SubtitleMap> _subtitleMaps = new List<SubtitleMap>();
 
         /// <summary>
         /// 
         /// </summary>
         public override IEnumerable<OutputAVStream> Streams
-            => _imageOutputAVStreams.Cast<OutputAVStream>().Concat(_audioOutputAVStreams);
+            => _imageOutputAVStreams.Cast<OutputAVStream>().Concat(_audioOutputAVStreams).Concat(_subtitleOutputAVStreams);
 
 
 
@@ -37,6 +39,12 @@
         /// 
         /// </summary>
         public virtual AudioOutputAVStream AudioStream => AudioStreams.First();
+
+        /// <inheritdoc/>
+        public virtual IEnumerable<SubtitleOutputAVStream> SubtitleStreams => _subtitleOutputAVStreams;
+
+        /// <inheritdoc/>
+        public virtual SubtitleOutputAVStream SubtitleStream => SubtitleStreams.First();
 
 
 
@@ -61,6 +69,12 @@
         /// </summary>
         public virtual AudioMap AudioMap => AudioMaps.First();
 
+        /// <inheritdoc/>
+        public virtual IEnumerable<SubtitleMap> SubtitleMaps => _subtitleMaps;
+
+        /// <inheritdoc/>
+        public virtual SubtitleMap SubtitleMap => SubtitleMaps.First();
+
 
         /// <summary>
         /// 
@@ -68,20 +82,35 @@
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
         protected VideoOutput(IEnumerable<ImageMap> imageMaps, IEnumerable<AudioMap> audioMaps)
+            : this(imageMaps, audioMaps, Enumerable.Empty<SubtitleMap>())
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="imageMaps"></param>
+        /// <param name="audioMaps"></param>
+        /// <param name="subtitleMaps"></param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        protected VideoOutput(IEnumerable<ImageMap> imageMaps, IEnumerable<AudioMap> audioMaps, IEnumerable<SubtitleMap> subtitleMaps)
             : this(
                   (imageMaps ?? throw new ArgumentNullException(nameof(imageMaps))).ToArray(),
-                  (audioMaps ?? throw new ArgumentNullException(nameof(audioMaps))).ToArray())
+                  (audioMaps ?? throw new ArgumentNullException(nameof(audioMaps))).ToArray(),
+                  (subtitleMaps ?? throw new ArgumentNullException(nameof(subtitleMaps))).ToArray())
         {
         }
 
         /// <summary>
         /// Takes arrays, because a lazy sequence may create new filters each time it is enumerated.
         /// </summary>
-        private VideoOutput(ImageMap[] imageMaps, AudioMap[] audioMaps)
-            : base(imageMaps.Concat<BaseMap>(audioMaps).ToArray())
+        private VideoOutput(ImageMap[] imageMaps, AudioMap[] audioMaps, SubtitleMap[] subtitleMaps)
+            : base(imageMaps.Concat<BaseMap>(audioMaps).Concat(subtitleMaps).ToArray())
         {
             _imageMaps.AddRange(imageMaps);
             _audioMaps.AddRange(audioMaps);
+            _subtitleMaps.AddRange(subtitleMaps);
 
             for (int i = 0; i < _imageMaps.Count; i++)
             {
@@ -90,6 +119,10 @@
             for (int i = 0; i < _audioMaps.Count; i++)
             {
                 _audioOutputAVStreams.Add(new AudioOutputAVStream(_audioMaps[i], i));
+            }
+            for (int i = 0; i < _subtitleMaps.Count; i++)
+            {
+                _subtitleOutputAVStreams.Add(new SubtitleOutputAVStream(_subtitleMaps[i], i));
             }
         }
     }

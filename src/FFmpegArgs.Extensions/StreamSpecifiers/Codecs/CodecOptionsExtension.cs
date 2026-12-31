@@ -35,6 +35,9 @@
                 throw new InvalidException($"Codec '{codec.GetEnumAttribute<NameAttribute>().Name}' is not support audio stream");
             if (typeof(IImage).IsAssignableFrom(type) && !codecFlag.CheckFlag('V'))
                 throw new InvalidException($"Codec '{codec.GetEnumAttribute<NameAttribute>().Name}' is not support image stream");
+            // not CheckFlag: the last letter of the flags is also an S, for lossless
+            if (typeof(ISubtitle).IsAssignableFrom(type) && (codecFlag.Flag.Length < 3 || codecFlag.Flag[2] != 'S'))
+                throw new InvalidException($"Codec '{codec.GetEnumAttribute<NameAttribute>().Name}' is not support subtitle stream");
 
             return t.SetOption("-c", codec.GetEnumAttribute<NameAttribute>().Name);
         }
@@ -62,6 +65,7 @@
 
         /// <summary>
         /// -delay<br></br>
+        /// Encoder option of video, ffmpeg ignores it on other streams.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
@@ -72,7 +76,7 @@
 
         /// <summary>
         /// -threads<br></br>
-        /// Set the number of threads of the encoder (output stream) or the decoder (input stream). 0 lets the codec choose. Codecs without multithreading ignore it.
+        /// Set the number of threads of the encoder (output stream) or the decoder (input stream). 0 lets the codec choose. Codecs without multithreading, such as the subtitle ones, ignore it.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>

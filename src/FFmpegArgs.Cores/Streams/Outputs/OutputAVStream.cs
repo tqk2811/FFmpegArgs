@@ -33,8 +33,7 @@
                 yield return FormattableString.Invariant($"{flag}:{StreamSymbol}:{StreamIndex}");
             }
             yield return "-map";
-            if (this.BaseMap.IsInput) yield return this.BaseMap.MapName;
-            else yield return $"[{this.BaseMap.MapName}]";
+            yield return this.BaseMap.MapArg;
         }
     }
 }
