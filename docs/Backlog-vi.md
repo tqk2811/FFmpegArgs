@@ -38,12 +38,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: giữ font đính kèm của mkv (`0:t`) hoặc map cả file phải dùng chuỗi thô. Đường né hiện có: `AddOption("-map", "0:t")` gọi nhiều lần được.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] `Codec(Codecs.srt)` và `Codec(Codecs.ssa)` bị từ chối trên subtitle output
-- Vấn đề: bảng `-codecs` không gắn cờ encoder cho hai tên này nên ném lỗi, dù `Codec("srt")` chạy được. Dùng `Codecs.subrip`/`Codecs.ass` hoặc chuỗi.
-- Vị trí: `src/FFmpegArgs.Extensions/StreamSpecifiers/Codecs/CodecOptionsExtension.cs`.
-- Vì sao: thông báo lỗi nên gợi ý tên thay thế.
-- Ngày ghi: 2026-12-31
-
 ### [Vừa] Thiếu option output và per-stream hay dùng
 - Vấn đề: đang phải dùng `SetOption` chuỗi thô cho:
   - chất lượng, giới hạn: `-q`/`-qscale`, `-frames` (`Vframes`/`Dframes` đã `[Obsolete]` và chỉ sang `-frames:v`/`-frames:d` nhưng chưa có hàm `Frames`);

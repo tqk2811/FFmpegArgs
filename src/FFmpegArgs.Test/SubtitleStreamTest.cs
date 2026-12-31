@@ -208,6 +208,20 @@ namespace FFmpegArgs.Test
         }
         #endregion
 
+        [DataTestMethod]
+        [DataRow(Codecs.srt, "subrip")]
+        [DataRow(Codecs.ssa, "ass")]
+        public void Codec_NameOfAnEncoderOnly_TellsTheCodec(Codecs codec, string expected)
+        {
+            Create(out _, out SubtitleMap subtitle);
+            SubtitleFileOutput output = new SubtitleFileOutput("a.mks", subtitle);
+
+            InvalidException ex = Assert.ThrowsException<InvalidException>(() => output.SubtitleStream.Codec(codec));
+
+            StringAssert.Contains(ex.Message, $"Codecs.{expected}");
+            output.SubtitleStream.Codec(Enum.Parse<Codecs>(expected));
+        }
+
         #region MapAllSubtitles
         [TestMethod]
         public void MapAllSubtitles_ComesAfterTheStreams()

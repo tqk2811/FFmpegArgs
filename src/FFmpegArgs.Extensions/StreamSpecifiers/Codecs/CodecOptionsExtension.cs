@@ -28,9 +28,9 @@
             Type type = t.GetType();
 
             if (typeof(ICodecEncoder).IsAssignableFrom(type) && !codecFlag.CheckFlag('E'))
-                throw new InvalidException($"Codec '{codec.GetEnumAttribute<NameAttribute>().Name}' is not support encoding");
+                throw new InvalidException($"Codec '{codec.GetEnumAttribute<NameAttribute>().Name}' is not support encoding{GetHint(codec)}");
             if (typeof(ICodecDecoder).IsAssignableFrom(type) && !codecFlag.CheckFlag('D'))
-                throw new InvalidException($"Codec '{codec.GetEnumAttribute<NameAttribute>().Name}' is not support decoding");
+                throw new InvalidException($"Codec '{codec.GetEnumAttribute<NameAttribute>().Name}' is not support decoding{GetHint(codec)}");
             if (typeof(IAudio).IsAssignableFrom(type) && !codecFlag.CheckFlag('A'))
                 throw new InvalidException($"Codec '{codec.GetEnumAttribute<NameAttribute>().Name}' is not support audio stream");
             if (typeof(IImage).IsAssignableFrom(type) && !codecFlag.CheckFlag('V'))
@@ -42,6 +42,16 @@
             return t.SetOption("-c", codec.GetEnumAttribute<NameAttribute>().Name);
         }
 
+
+        /// <summary>
+        /// srt and ssa are listed by ffmpeg as codecs without encoder and decoder: those belong to another codec.
+        /// </summary>
+        static string GetHint(Codecs codec) => codec switch
+        {
+            Codecs.srt => $", use {nameof(Codecs)}.{nameof(Codecs.subrip)}",
+            Codecs.ssa => $", use {nameof(Codecs)}.{nameof(Codecs.ass)}",
+            _ => string.Empty,
+        };
 
         #region audio,video
 
