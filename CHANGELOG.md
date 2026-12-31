@@ -8,6 +8,19 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(fix)* **(subtitle)** Reject outputs with only optional maps
+- *(docs)* **(subtitle)** Describe the typed subtitle streams
+- *(test)* **(subtitle)** Render typed subtitle streams with ffmpeg
+- *(feat)* **(subtitle)** Map subtitle streams with a typed api
+- *(feat)* **(execute)** Detect an existing output file in EnsureSuccess
+- *(fix)* **(filters)** Check the number of inputs of the generated switch filters
+- *(fix)* **(filters)** Write the number of inputs of the generated filters
+- *(docs)* Fix the broken XML doc references
+- *(fix)* **(ffplay)** Throw when a codec is set on an input stream
+- *(fix)* **(filters)** Mark the generated pp filter obsolete
+- *(feat)* **(enums)** Add the pixel formats and channel layouts of ffmpeg 9.0
+- *(fix)* **(filters)** Keep the outer whitespace of filter options
+- *(docs)* Update changelog
 - *(build)* Move the projects and build scripts into src
 - *(docs)* Update changelog
 - *(build)* **(nuget)** Link the release notes from the packages
