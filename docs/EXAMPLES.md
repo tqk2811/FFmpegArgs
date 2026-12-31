@@ -67,6 +67,20 @@ ffmpegArg.AddOutput(new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioM
 // -> -i silent.mp4 -map 0:v:0 out.mkv
 ```
 
+ffmpeg fails when a mapped stream does not exist. When you do not know whether the file has audio, make the map optional
+and ffmpeg skips it. Video, audio and subtitle maps of an input can be optional:
+
+```csharp
+VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput("in.mp4"));
+ffmpegArg.AddOutput(new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps.Select(x => x.Optional())));
+// -> -i in.mp4 -map 0:v:0 -map 0:a:0? out.mkv
+```
+
+Options of a stream belong to its index in the output: if an optional stream is skipped, the next streams of the same type get
+the options of the stream before them. Put optional maps last, or give all of them the same options.
+An output with only optional maps throws: when ffmpeg skips every map, it selects other streams by itself.
+Filters do not take an optional map, because ffmpeg fails when the input of a filter does not exist.
+
 ## Sink filters & auto‑sink
 
 A *sink* terminates a branch that you do not want in the output (`V->|` / `A->|`):
@@ -184,16 +198,12 @@ SubtitleMap second = ffmpegArg.AddSubtitlesInput(new SubtitleFileInput("in.mkv",
 ffmpegArg.AddOutput(new SubtitleFileOutput("second.srt", second));   // -i in.mkv -map 0:s:1 second.srt
 ```
 
-ffmpeg fails when a mapped stream does not exist. An optional map is skipped instead:
+Subtitle maps can be [optional](#streams-of-a-video-input) too:
 
 ```csharp
 new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps, video.SubtitleMaps.Select(x => x.Optional()));
 // -> ... -map 0:s:0? -map 0:s:1? out.mkv
 ```
-
-Options of a stream belong to its index in the output: if an optional stream is skipped, the next subtitle streams get the options
-of the stream before them. Put optional maps last, or give all of them the same options.
-An output with only optional maps throws: when ffmpeg skips every map, it selects another stream by itself.
 
 Options for all subtitle streams of an output or input:
 

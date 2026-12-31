@@ -17,23 +17,15 @@ namespace FFmpegArgs.Cores.Maps
 
         }
 
-        private SubtitleMap(SubtitleMap source, bool isOptional)
-            : this(source.BaseFFArg!, source.FilterGraph, (SubtitleInputAVStream)source.InputAVStream!)
+        private SubtitleMap(SubtitleMap source) : base(source)
         {
-            this.IsOptional = isOptional;
-        }
 
-        /// <summary>
-        /// ffmpeg skips the map when the input does not have the stream, instead of failing. See <see cref="Optional"/>
-        /// </summary>
-        public bool IsOptional { get; }
+        }
 
         /// <summary>
         /// Unique name of map
         /// </summary>
         public override string MapName => FormattableString.Invariant($"{IndexOfInput}:s:{InputAVStream!.StreamIndex}");
-
-        internal override string MapArg => IsOptional ? $"{MapName}?" : MapName;
 
         /// <summary>
         /// A map of the same stream which is written as <c>-map 0:s:0?</c>: ffmpeg skips it when the input does not have the stream,
@@ -43,6 +35,6 @@ namespace FFmpegArgs.Cores.Maps
         /// An output can not have only optional maps: when ffmpeg skips all of them, it selects other streams by itself.
         /// </summary>
         /// <returns></returns>
-        public SubtitleMap Optional() => new SubtitleMap(this, true);
+        public SubtitleMap Optional() => new SubtitleMap(this);
     }
 }

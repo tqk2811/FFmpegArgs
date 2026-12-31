@@ -18,7 +18,13 @@
         /// <summary>
         /// Value of -map when this map goes to an output
         /// </summary>
-        internal virtual string MapArg => IsInput ? MapName : $"[{MapName}]";
+        internal string MapArg => IsInput ? (IsOptional ? $"{MapName}?" : MapName) : $"[{MapName}]";
+
+        /// <summary>
+        /// ffmpeg skips the map when the input does not have the stream, instead of failing.<br></br>
+        /// Set by <see cref="AudioMap.Optional"/>, <see cref="ImageMap.Optional"/> and <see cref="SubtitleMap.Optional"/>.
+        /// </summary>
+        public bool IsOptional { get; }
 
         /// <summary>
         /// This map is output from input or filter output
@@ -94,6 +100,21 @@
             this.FilterGraph = filterGraph ?? throw new ArgumentNullException(nameof(filterGraph));
             this.BaseFFArg = baseFFArg ?? throw new ArgumentNullException(nameof(baseFFArg));
             this.InputAVStream = inputAVStream ?? throw new ArgumentNullException(nameof(inputAVStream));
+        }
+
+        /// <summary>
+        /// An optional map of the same input stream
+        /// </summary>
+        /// <param name="source"></param>
+        /// <exception cref="InvalidOperationException">The map comes from a filter</exception>
+        private protected BaseMap(BaseMap source)
+        {
+            if (!source.IsInput)
+                throw new InvalidOperationException($"The map [{source.MapName}] comes from a filter: only a map of an input can be optional");
+            this.FilterGraph = source.FilterGraph;
+            this.BaseFFArg = source.BaseFFArg;
+            this.InputAVStream = source.InputAVStream;
+            this.IsOptional = true;
         }
 
         /// <summary>

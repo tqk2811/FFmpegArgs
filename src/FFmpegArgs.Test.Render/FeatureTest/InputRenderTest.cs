@@ -71,5 +71,43 @@ namespace FFmpegArgs.Test.FeatureTest
 
             Assert.AreEqual("mpeg4", ProbeCodecs("b.mkv"));
         }
+
+        [DataTestMethod]
+        [DataRow(true, true, "mpeg4 flac")]
+        [DataRow(false, true, "mpeg4")]
+        [DataRow(false, false, null)]
+        public void AudioMap_OfAnInputWithOrWithoutAudio(bool hasAudio, bool isOptional, string expected)
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg(true);
+            VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput(CreateVideo("a.mp4", hasAudio)));
+            VideoFileOutput output = new VideoFileOutput(GetPath("b.mkv"), video.ImageMaps, video.AudioMaps.Select(x => isOptional ? x.Optional() : x));
+            output.ImageStream.Codec("copy");
+            output.AudioStream.Codec("flac");
+            ffmpegArg.AddOutput(output);
+
+            FFmpegRenderResult result = Run(ffmpegArg);
+
+            if (expected == null)
+            {
+                Assert.ThrowsException<FFmpegRenderException>(() => result.EnsureSuccess());
+                return;
+            }
+            result.EnsureSuccess();
+            Assert.AreEqual(expected, ProbeCodecs("b.mkv"));
+        }
+
+        [TestMethod]
+        public void OptionalImageMap_IsSkipped()
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg(true);
+            VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput(CreateVideo("a.mp4", true), imageStreamCount: 2));
+            VideoFileOutput output = new VideoFileOutput(GetPath("b.mkv"), [video.ImageMaps.First(), video.ImageMaps.Last().Optional()], video.AudioMaps);
+            output.SetOption("-c", "copy");
+            ffmpegArg.AddOutput(output);
+
+            Run(ffmpegArg).EnsureSuccess();
+
+            Assert.AreEqual("mpeg4 aac", ProbeCodecs("b.mkv"));
+        }
     }
 }

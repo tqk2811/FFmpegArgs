@@ -83,7 +83,8 @@ BaseOption (Options: Dictionary<key,val>)          -> ../FFmpegArgs.Cores/BaseOp
 - `MapName`: nếu là input → `"{index}:v:{streamIndex}"` (audio `a`, subtitle `s`); nếu là output của filter → tên tự sinh `f_{filterIndex}`.
 - `IsInput`, `IsMapped` (đã dùng chưa) — dùng để validate đồ thị.
 - Phân loại: [ImageMap](../src/FFmpegArgs.Cores/Maps/ImageMap.cs), [AudioMap](../src/FFmpegArgs.Cores/Maps/AudioMap.cs), [SubtitleMap](../src/FFmpegArgs.Cores/Maps/SubtitleMap.cs), [VideoMap](../src/FFmpegArgs.Cores/Maps/VideoMap.cs) (nhóm image+audio+subtitle maps).
-- `SubtitleMap` chỉ có từ input và chỉ nối thẳng tới output: ffmpeg không có filter graph cho subtitle nên không filter nào nhận nó. `Optional()` trả về map mới sinh `-map 0:s:0?` (thiếu stream thì ffmpeg bỏ qua thay vì lỗi).
+- `SubtitleMap` chỉ có từ input và chỉ nối thẳng tới output: ffmpeg không có filter graph cho subtitle nên không filter nào nhận nó.
+- `ImageMap`/`AudioMap`/`SubtitleMap` có `Optional()`: trả về map mới sinh `-map 0:a:0?` (thiếu stream thì ffmpeg bỏ qua thay vì lỗi). Chỉ dùng cho map của input, không đưa vào filter được, và một output phải có ít nhất một map không tuỳ chọn.
 
 ### 3.4 FilterGraph — trái tim của thư viện
 [FilterGraph.cs](../src/FFmpegArgs.Cores/Filters/FilterGraph.cs) + [BaseFilter.cs](../src/FFmpegArgs.Cores/Filters/BaseFilter.cs) + [FilterChain.cs](../src/FFmpegArgs.Cores/Filters/FilterChain.cs):

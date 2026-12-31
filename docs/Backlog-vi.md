@@ -32,8 +32,8 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 
 Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy thật và bản dump 9.0 trong `docs/dump/`. Không quét `FFmpegArgs.Filters.*`. Mục ghi "đã chạy thử" là đã kiểm bằng API thật hoặc lệnh ffmpeg thật. Chưa quét kỹ: từng member enum và XML doc của `FFmpegArgs.Codec`, encoder phần cứng, phần chạy tiến trình của `FFplayArgs`, target `netstandard2.0`/`net6.0`, Linux, ffmpeg 9.0 thật.
 
-### [Vừa] Không map được data/attachment, và `-map` chỉ có một dạng
-- Vấn đề: chỉ có `ImageMap`/`AudioMap`/`SubtitleMap`, sinh `n:v:i`/`n:a:i`/`n:s:i`. Thiếu `n:d`, `n:t`, map cả file (`0`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`; map tuỳ chọn (`0:s:0?`) mới có cho subtitle (`SubtitleMap.Optional()`), chưa có cho video/audio. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
+### [Vừa] Không map được data/attachment, và `-map` chỉ có dạng từng stream
+- Vấn đề: chỉ có `ImageMap`/`AudioMap`/`SubtitleMap`, sinh `n:v:i`/`n:a:i`/`n:s:i`. Thiếu `n:d`, `n:t`, map cả file (`0`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
 - Vị trí: `src/FFmpegArgs.Cores/Maps/`, `src/FFmpegArgs.Cores/Outputs/BaseOutput.cs:52`.
 - Vì sao: giữ font đính kèm của mkv (`0:t`) hoặc map cả file phải dùng chuỗi thô. Đường né hiện có: `AddOption("-map", "0:t")` gọi nhiều lần được.
 - Ngày ghi: 2026-12-30

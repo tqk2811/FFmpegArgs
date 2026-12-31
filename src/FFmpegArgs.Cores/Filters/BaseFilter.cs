@@ -50,6 +50,11 @@
             if (mapsIn.HasRepeatedMap())
                 throw new InvalidOperationException($"The same map is given twice to filter \"{filterName}\", map is only \"one to one\", except input");
 
+            // ffmpeg reads [0:a:0?] in a filter graph, but still fails when the stream does not exist
+            BaseMap? optionalMap = mapsIn.FirstOrDefault(x => x.IsOptional);
+            if (optionalMap != null)
+                throw new InvalidOperationException($"The map [{optionalMap.MapName}] is optional, filter \"{filterName}\" can not take it: ffmpeg can not skip the input of a filter");
+
             this.FilterGraph = filterGraphs.First();
             this.FilterName = filterName;
             _mapsIn.AddRange(mapsIn);
