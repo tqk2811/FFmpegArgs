@@ -46,6 +46,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 - `IFFmpegArg` has the new members `AddSubtitlesInput` and `AddInput(SubtitleInput)`; only your own implementations of the interface are affected.
 - `new Rational()` is gone, use `Rational(num, den)`.
 - `MaxAlloc` takes a `long`; -1 means no limit.
+- `Atag` only exists on outputs with audio. `Vtag` and `Stag` are for video and subtitles, `Tag` is for one stream.
 - The methods of `Hevc_libx265_CodecEncoder` return the class, so `SetOption` can follow them. The interface `IHevc_libx265_Encoder` is gone.
 
 ## Removed
@@ -57,7 +58,8 @@ Options that ffmpeg does not have: `LogToDbg` (AMF), `FrameNumber`, `CodecTag`, 
 ## Obsolete
 
 - `VSync` and `Top`: removed in ffmpeg 9.0. Use `FpsMode` and the `setfield` filter.
-- `Timestamp`: writes a wrong time. Use `AddOption("-metadata", "creation_time=2025-01-01T00:00:00Z")`.
+- `Timestamp`: writes a wrong time. Use `Metadata("creation_time", "2025-01-01T00:00:00Z")`.
+- `Aframes`, `Vframes` and `Dframes`: use `Frames(StreamType.Audio, count)`, `Frames(StreamType.Video, count)` and `Frames(StreamType.Data, count)` of the output, or `Frames(count)` of one stream.
 - Old nvenc presets and rate control modes: ffmpeg 8 accepts them, 9.0 does not.
 - `PpFilterGen`: ffmpeg 8.0 removed the `pp` filter.
 - `PixFmt.xvmc` and `auto` of the generated `out_color_matrix` (`scale`, `scale2ref`): ffmpeg 7.0 and later reject them.

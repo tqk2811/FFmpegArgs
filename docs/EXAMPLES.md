@@ -15,6 +15,7 @@ big picture. Every snippet below only *builds the argument string*; add a `Rende
 - [Audio encoders](#audio-encoders)
 - [Hardware video encoders](#hardware-video-encoders)
 - [Muxer / demuxer options](#muxer--demuxer-options)
+- [Metadata, streams and input options](#metadata-streams-and-input-options)
 - [Subtitles](#subtitles)
 - [Pipes (stdin / stdout)](#pipes-stdin--stdout)
 - [Execute: run ffmpeg / ffplay](#execute-run-ffmpeg--ffplay)
@@ -127,6 +128,61 @@ imageFileInput.Image2Demux(d => d
     .PatternType(Image2PatternType.glob));    // -pattern_type glob   (sets -f image2)
 ```
 
+## Metadata, streams and input options
+
+Options of an output are for the whole file, options of a stream only for that stream:
+
+```csharp
+FFmpegArg ffmpegArg = new FFmpegArg(true).Progress("progress.txt");
+VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput("in.mkv").Fflags(Fflags.genpts).Probesize(10_000_000));
+
+VideoFileOutput output = new VideoFileOutput("out.mp4", video.ImageMaps, video.AudioMaps)
+    .Metadata("title", "My video")
+    .Metadata("creation_time", "2025-01-01T00:00:00Z")   // UTC
+    .MapChapters(-1);                                    // no chapters
+output.ImageStream
+    .Codec("libx264")
+    .Tag("avc1")
+    .ForceKeyFramesExpr("gte(t,n_forced*2)")             // a key frame every 2 seconds
+    .Bsf("h264_metadata=aud=insert");
+output.AudioStream
+    .Codec("libmp3lame").Qscale(2)
+    .Metadata("language", "vie")
+    .Disposition(Disposition.@default);
+ffmpegArg.AddOutput(output);
+// -> -y -progress progress.txt -fflags +genpts -probesize 10000000 -i in.mkv -map_chapters -1
+//    -c:v:0 libx264 -tag:v:0 avc1 -force_key_frames:v:0 expr:gte(t,n_forced*2) -bsf:v:0 h264_metadata=aud=insert -map 0:v:0
+//    -c:a:0 libmp3lame -q:a:0 2 -disposition:a:0 default -metadata:s:a:0 language=vie -map 0:a:0
+//    -metadata title=My video -metadata creation_time=2025-01-01T00:00:00Z out.mp4
+```
+
+One picture of a video. The whole output ends when one of its streams has its number of frames:
+
+```csharp
+ImageFileOutput cover = new ImageFileOutput("cover.jpg", image).Frames(StreamType.Video, 1);
+cover.ImageStream.Qscale(2);
+// -> -i in.mkv -frames:v 1 -q:v:0 2 -map 0:v:0 cover.jpg
+```
+
+Colors of a source without color tags: set them on the **input** stream. An encoder ignores `ColorPrimaries` and
+`ColorTrc` of the output stream; `Colorspace` and `ColorRange` of the output stream convert the picture.
+
+```csharp
+input.ImageStream.ColorPrimaries(ColorPrimaries.bt2020).ColorTrc(ColorTrc.smpte2084).Colorspace(Colorspace.bt2020nc);
+// -> -color_primaries:v:0 bt2020 -color_trc:v:0 smpte2084 -colorspace:v:0 bt2020nc -i in.mkv
+```
+
+Network input. ffmpeg fails with "Option not found" when these options are on an input of another protocol:
+
+```csharp
+new VideoUrlInput(new Uri("https://example.com/in.mkv"), DemuxingFileFormat.matroska)
+    .UserAgent("my app/1")
+    .Headers("Referer: https://example.com/", "X-Id: 1")
+    .Reconnect().ReconnectStreamed().ReconnectOnHttpError("429", "5xx");
+
+new VideoUrlInput(new Uri("rtsp://192.168.1.2/live"), DemuxingFileFormat.rtsp).RtspTransport(RtspTransport.tcp);
+```
+
 ## Subtitles
 
 Burn‑in (render onto video) with the `subtitles` / `ass` video filters:
@@ -148,7 +204,7 @@ VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput("in.mkv", 1, 1, subt
 VideoFileOutput output = new VideoFileOutput("out.mp4", video.ImageMaps, video.AudioMaps, [sub]);
 output.SubtitleStreams.First()
     .Codec("mov_text")                             // mp4 only takes mov_text, mkv also srt, ass...
-    .AddOption("-metadata:s", "language=vie");
+    .Metadata("language", "vie");
 ffmpegArg.AddOutput(output);
 // -> -i vi.srt -i in.mkv -map 1:v:0 -map 1:a:0 -c:s:0 mov_text -metadata:s:s:0 language=vie -map 0:s:0 out.mp4
 ```

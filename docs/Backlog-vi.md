@@ -40,26 +40,25 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 
 ### [Vừa] Thiếu option output và per-stream hay dùng
 - Vấn đề: đang phải dùng `SetOption` chuỗi thô cho:
-  - chất lượng, giới hạn: `-q`/`-qscale`, `-frames` (`Vframes`/`Dframes` đã `[Obsolete]` và chỉ sang `-frames:v`/`-frames:d` nhưng chưa có hàm `Frames`);
   - filter đơn: `-vf`, `-af` (FFplay đã có);
-  - metadata: `-metadata`, `-map_metadata`, `-map_chapters`, `-disposition`, `-attach`, `-timecode`;
-  - stream: `-force_key_frames`, `-tag`, `-bsf`, `-ch_layout`, `-enc_time_base`, `-autoscale`, `-max_muxing_queue_size`, `-sn` (đã có `An`/`Vn`/`Dn`);
-  - codec dùng chung: màu (`-color_primaries`, `-color_trc`, `-colorspace`, `-color_range`), `-strict`, `-flags`, `-profile`, `-level`, `-keyint_min`, `-sc_threshold`;
+  - metadata: `-attach`, `-timecode`;
+  - stream: `-force_key_frames` dạng `source`/`chapters` (đã có thời điểm và `expr:`), `-ch_layout`, `-enc_time_base`, `-autoscale`, `-max_muxing_queue_size`, `-sn` (đã có `An`/`Vn`/`Dn`);
+  - codec dùng chung: `-strict`, `-flags`, `-profile`, `-level`, `-keyint_min`, `-sc_threshold`;
   - chỉ có ở 9.0: `-mastering_display`, `-content_light`.
 - Vị trí: `src/FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`, `src/FFmpegArgs.Extensions/StreamSpecifiers/`.
-- Vì sao: đây là nhóm dùng hằng ngày. `-metadata` dùng kho option lặp `AddOption` đã có.
+- Vì sao: còn phải dùng chuỗi thô. Option hay dùng nhất (metadata, disposition, bsf, frames, tag, qscale, màu) đã có hàm.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option global
-- Vấn đề: chưa có `-n` (chỉ có `Y`), `-nostdin`, `-nostats` (`Stats()` chỉ bật được, bản FFplay nhận bool), `-progress`, `-copyts`, `-start_at_zero`, `-xerror`, `-abort_on`, `-copy_unknown`, `-cpuflags`, `-benchmark`, `-vaapi_device`/`-qsv_device`, `-print_graphs*`.
+- Vấn đề: chưa có `-n` (chỉ có `Y`), `-nostdin`, `-start_at_zero`, `-abort_on`, `-copy_unknown`, `-cpuflags`, `-benchmark`, `-vaapi_device`/`-qsv_device`, `-print_graphs*`.
 - Vị trí: `src/FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs`, `src/FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs`.
 - Vì sao: `-n` là phía ngược lại của `Y`: báo rõ là không ghi đè (`EnsureSuccess()` đã ném `FFmpegOutputExistsException` khi file output có sẵn). `FFmpegRender` đã tự thêm `-nostdin` khi không pipe stdin.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option input
-- Vấn đề: chưa có `-thread_queue_size` (hay cần với pipe và thiết bị), `-readrate` và các biến thể (đã có `Re`), `-accurate_seek`/`-noaccurate_seek`, `-seek_timestamp`, `-itsscale`, `-autorotate`, `-display_rotation`, `-discard`, `-isync`; nhóm dò format `-probesize`, `-analyzeduration`, `-fflags`; nhóm mạng `-protocol_whitelist`, `-headers`, `-user_agent`, `-reconnect*`, `-rtsp_transport`.
+- Vấn đề: chưa có `-readrate` và các biến thể (đã có `Re`), `-accurate_seek`/`-noaccurate_seek`, `-seek_timestamp`, `-itsscale`, `-autorotate`, `-display_rotation`, `-discard`, `-isync`; nhóm mạng `-protocol_whitelist`, `-rw_timeout`/`-timeout`, `-cookies`, `-http_proxy`.
 - Vị trí: `src/FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`.
-- Vì sao: đọc nguồn mạng hoặc thiết bị đều phải dùng chuỗi thô.
+- Vì sao: các option này còn phải dùng chuỗi thô.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Demuxer và muxer có kiểu còn thiếu phần chính
@@ -93,7 +92,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] API bất đối xứng
-- Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; subtitle chỉ có bản file (`SubtitleFileInput`/`SubtitleFileOutput`), chưa có pipe/url; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
-- Vị trí: `src/FFmpegArgs.Inputs/`, `src/FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:17`, `:49`, `:74`, `src/FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:95`, `:107`, `src/FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:649`, `src/FFmpegArgs.Cores/Inputs/VideoInput.cs:17`, `src/FFmpegArgs.Cores/BaseOption.cs:75`.
+- Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; subtitle chỉ có bản file (`SubtitleFileInput`/`SubtitleFileOutput`), chưa có pipe/url; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
+- Vị trí: `src/FFmpegArgs.Inputs/`, `src/FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs` (`Acodec`), `src/FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:95`, `:107`, `src/FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:649`, `src/FFmpegArgs.Cores/Inputs/VideoInput.cs:17`, `src/FFmpegArgs.Cores/BaseOption.cs:75`.
 - Vì sao: có ở chỗ này thì người dùng chờ có ở chỗ song song.
 - Ngày ghi: 2026-12-30
