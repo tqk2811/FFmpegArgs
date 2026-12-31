@@ -34,12 +34,6 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: sửa một bên phải nhớ sửa bên kia; cân nhắc gom dùng chung.
 - Ngày ghi: 2026-12-29
 
-### [Thấp] Codec() đặt trên stream của input không dùng được với ffplay
-- Vấn đề: sinh `-c:v:0`, ffplay báo "Option not found". Phải dùng `Vcodec`/`Acodec`/`Codec` của `FFplayArg`.
-- Vị trí: `src/FFplayArgs/FFplayArg.cs` (`GetInputsArgs`).
-- Vì sao: nên báo lỗi rõ ngay khi dựng lệnh.
-- Ngày ghi: 2026-12-29
-
 ## Đợt rà API công khai 2026-12-30 (master 9977419)
 
 Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy thật và bản dump 9.0 trong `docs/dump/`. Không quét `FFmpegArgs.Filters.*`. Mục ghi "đã chạy thử" là đã kiểm bằng API thật hoặc lệnh ffmpeg thật. Chưa quét kỹ: từng member enum và XML doc của `FFmpegArgs.Codec`, encoder phần cứng, phần chạy tiến trình của `FFplayArgs`, target `netstandard2.0`/`net6.0`, Linux, ffmpeg 9.0 thật.

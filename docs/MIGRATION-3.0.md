@@ -19,6 +19,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 | `X264Params` with a dictionary | values written as is | values are escaped; do not escape them yourself |
 | Expressions with an unknown name | the name was ignored and reached ffmpeg | throws `InvalidTokenExpressionException` |
 | `$"..."` passed to an expression, such as `X($"iw*{0.5}")` | numbers followed the culture of the machine, `0,5` on some | always `0.5`, if your project uses C# 10 or later. A `string` built before the call still follows the culture: use `FormattableString.Invariant` |
+| `Codec(...)` or a decoder class on an input stream of `FFplayArg` | ffplay failed with "Option not found" | throws `InvalidOperationException`. Use `Vcodec`, `Acodec` or `Codec` of `FFplayArg` |
 | Values that ffmpeg rejects | often passed | throw `InvalidRangeException` |
 
 ## Renamed

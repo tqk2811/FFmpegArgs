@@ -9,6 +9,7 @@
         const string AudioFilterOption = "-af";
         const string VideoStreamOption = "-vst";
         const string AudioStreamOption = "-ast";
+        const string StreamCodecOption = "-c";
 
         readonly List<BaseInput> _inputs = new List<BaseInput>();
 
@@ -122,11 +123,26 @@
         ///
         /// </summary>
         /// <returns></returns>
-        /// <exception cref="InvalidOperationException">There is no input</exception>
+        /// <exception cref="InvalidOperationException">There is no input, or a decoder is set on a stream of the input</exception>
         public IEnumerable<string> GetInputsArgs()
         {
             if (_inputs.Count == 0) throw new InvalidOperationException("Input is empty");
+            foreach (InputAVStream stream in _inputs.SelectMany(x => x.Streams)) ThrowIfHasCodec(stream);
             return _inputs.SelectMany(x => x.GetAllArgs());
+        }
+
+        /// <summary>
+        /// ffplay has no option -c ("Option not found"), it takes the decoder from options of its own.
+        /// </summary>
+        static void ThrowIfHasCodec(InputAVStream stream)
+        {
+            if (!stream.Options.TryGetValue(StreamCodecOption, out string? codec)) return;
+            bool isAudio = stream is IAudio;
+            string method = isAudio ? nameof(FFplayAdvancedOptionsExtension.Acodec) : nameof(FFplayAdvancedOptionsExtension.Vcodec);
+            string mediaType = $"{nameof(CodecMediaType)}.{(isAudio ? CodecMediaType.Audio : CodecMediaType.Video)}";
+            throw new InvalidOperationException(FormattableString.Invariant(
+                $"Codec \"{codec}\" is set on {(isAudio ? "audio" : "video")} stream {stream.StreamIndex} of the input, but ffplay has no codec option for a stream. ")
+                + $"Use {method}(\"{codec}\") or Codec({mediaType}, \"{codec}\") of {nameof(FFplayArg)} instead.");
         }
 
         /// <summary>
@@ -154,7 +170,7 @@
         /// </summary>
         /// <param name="useChain"></param>
         /// <returns></returns>
-        /// <exception cref="InvalidOperationException">There is no input, or ffplay can not run <see cref="FilterGraph"/></exception>
+        /// <exception cref="InvalidOperationException">There is no input, a decoder is set on a stream of the input, or ffplay can not run <see cref="FilterGraph"/></exception>
         public IEnumerable<string> GetFullCommandline(bool useChain = true)
             => GetFullCommandlineWithFilterScript(null, null, useChain);
 
@@ -167,7 +183,7 @@
         /// <param name="useChain">Used for the filters written in the command line</param>
         /// <returns></returns>
         /// <exception cref="ArgumentException">A path is given but <see cref="FilterGraph"/> has no filter of that type</exception>
-        /// <exception cref="InvalidOperationException">There is no input, or ffplay can not run <see cref="FilterGraph"/></exception>
+        /// <exception cref="InvalidOperationException">There is no input, a decoder is set on a stream of the input, or ffplay can not run <see cref="FilterGraph"/></exception>
         public IEnumerable<string> GetFullCommandlineWithFilterScript(string? videoScriptPath, string? audioScriptPath, bool useChain = true)
         {
             FFplayFilters filters = new FFplayFilters(FilterGraph);

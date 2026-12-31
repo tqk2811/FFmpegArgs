@@ -7,6 +7,7 @@ global using FFmpegArgs.Cores.Enums;
 global using FFmpegArgs.Cores.Filters;
 global using FFmpegArgs.Cores.Maps;
 global using FFmpegArgs.Cores.Inputs;
+global using FFmpegArgs.Cores.Streams;
 global using FFmpegArgs.Cores.Outputs;
 global using FFmpegArgs.Cores.Exceptions;
 global using FFmpegArgs.Cores.Interfaces;

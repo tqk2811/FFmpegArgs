@@ -160,6 +160,46 @@ namespace FFmpegArgs.Test
         [TestMethod]
         public void NoInput_Throws() => AssertInvalid(new FFplayArg(), "Input is empty");
 
+        /// <summary>
+        /// ffplay fails on "-c:v:0" with "Option not found".
+        /// </summary>
+        [TestMethod]
+        public void CodecOfInputStream_Throws()
+        {
+            VideoFileInput input = new VideoFileInput("a.mp4");
+            input.ImageStream.Codec("h264_cuvid");
+            FFplayArg ffplayArg = new FFplayArg();
+            ffplayArg.AddInput(input);
+            AssertInvalid(ffplayArg, "video stream 0", "Vcodec(\"h264_cuvid\")", "Codec(CodecMediaType.Video, \"h264_cuvid\")", "FFplayArg");
+            Assert.ThrowsException<InvalidOperationException>(() => ffplayArg.GetInputsArgs());
+
+            input = new VideoFileInput("a.mp4", 1, 2);
+            input.AudioStreams.Last().Codec("aac");
+            ffplayArg = new FFplayArg();
+            ffplayArg.AddInput(input);
+            AssertInvalid(ffplayArg, "audio stream 1", "Acodec(\"aac\")", "Codec(CodecMediaType.Audio, \"aac\")", "FFplayArg");
+        }
+
+        [TestMethod]
+        public void DecoderClassOfInputStream_Throws()
+        {
+            VideoFileInput input = new VideoFileInput("a.mp4");
+            input.ImageStream.H264_Codec();
+            FFplayArg ffplayArg = new FFplayArg();
+            ffplayArg.AddInput(input);
+            AssertInvalid(ffplayArg, "Vcodec(\"h264\")");
+        }
+
+        [TestMethod]
+        public void CodecOfFFplayArg_IsWritten()
+        {
+            FFplayArg ffplayArg = new FFplayArg().Vcodec("h264").Acodec("aac");
+            VideoFileInput input = new VideoFileInput("a.mp4");
+            input.ImageStream.Threads(2);
+            ffplayArg.AddInput(input);
+            AssertArgs(ffplayArg.GetFullCommandline(), "-vcodec", "h264", "-acodec", "aac", "-threads:v:0", "2", "-i", "a.mp4");
+        }
+
         [TestMethod]
         public void GraphWithoutInput_Throws()
         {
