@@ -1,5 +1,5 @@
 # Packages published to nuget.org by .github/workflows/release.yml.
-# The Trusted Publishing policy only covers the ids 'FFmpegArgs' and 'FFmpegArgs.*'.
+# The Trusted Publishing policy only covers the ids 'FFmpegArgs', 'FFmpegArgs.*' and 'FFplayArgs'.
 function Get-PackageIds
 {
     return @(
@@ -23,7 +23,8 @@ function Get-PackageIds
         "FFmpegArgs.Inputs",
         "FFmpegArgs.Inputs.Demuxers",
         "FFmpegArgs.Outputs",
-        "FFmpegArgs.Outputs.Muxers"
+        "FFmpegArgs.Outputs.Muxers",
+        "FFplayArgs"
     )
 }
 
