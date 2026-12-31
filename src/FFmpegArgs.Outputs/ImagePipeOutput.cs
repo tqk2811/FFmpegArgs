@@ -13,7 +13,20 @@
         /// <param name="imageMap"></param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
-        public ImagePipeOutput(Stream streamOutput, MuxingFileFormat format, ImageMap imageMap) : base(imageMap)
+        public ImagePipeOutput(Stream streamOutput, MuxingFileFormat format, ImageMap imageMap) : this(streamOutput, format.GetEnumAttribute<NameAttribute>().Name, imageMap)
+        {
+
+        }
+
+        /// <summary>
+        /// Write to a pipe with the name of the format
+        /// </summary>
+        /// <param name="streamOutput">Receives the output of ffmpeg</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="imageMap">Video stream to write</param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public ImagePipeOutput(Stream streamOutput, string format, ImageMap imageMap) : base(imageMap)
         {
             PipeStream = streamOutput ?? throw new ArgumentNullException(nameof(streamOutput));
             if (!streamOutput.CanWrite) throw new InvalidOperationException("input stream.CanWrite is required");
@@ -28,7 +41,20 @@
         /// <param name="imageMaps"></param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
-        public ImagePipeOutput(Stream streamOutput, MuxingFileFormat format, params ImageMap[] imageMaps) : base(imageMaps)
+        public ImagePipeOutput(Stream streamOutput, MuxingFileFormat format, params ImageMap[] imageMaps) : this(streamOutput, format.GetEnumAttribute<NameAttribute>().Name, imageMaps)
+        {
+
+        }
+
+        /// <summary>
+        /// Write to a pipe with the name of the format
+        /// </summary>
+        /// <param name="streamOutput">Receives the output of ffmpeg</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="imageMaps">Video streams to write</param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public ImagePipeOutput(Stream streamOutput, string format, params ImageMap[] imageMaps) : base(imageMaps)
         {
             PipeStream = streamOutput ?? throw new ArgumentNullException(nameof(streamOutput));
             if (!streamOutput.CanWrite) throw new InvalidOperationException("input stream.CanWrite is required");
@@ -43,7 +69,20 @@
         /// <param name="imageMaps"></param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="InvalidOperationException"></exception>
-        public ImagePipeOutput(Stream streamOutput, MuxingFileFormat format, IEnumerable<ImageMap> imageMaps) : base(imageMaps.ToArray())
+        public ImagePipeOutput(Stream streamOutput, MuxingFileFormat format, IEnumerable<ImageMap> imageMaps) : this(streamOutput, format.GetEnumAttribute<NameAttribute>().Name, imageMaps)
+        {
+
+        }
+
+        /// <summary>
+        /// Write to a pipe with the name of the format
+        /// </summary>
+        /// <param name="streamOutput">Receives the output of ffmpeg</param>
+        /// <param name="format">Name of the muxer as in <c>ffmpeg -muxers</c>, such as <c>mpegts</c>, for a format which <see cref="MuxingFileFormat"/> does not have</param>
+        /// <param name="imageMaps">Video streams to write</param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public ImagePipeOutput(Stream streamOutput, string format, IEnumerable<ImageMap> imageMaps) : base(imageMaps.ToArray())
         {
             PipeStream = streamOutput ?? throw new ArgumentNullException(nameof(streamOutput));
             if (!streamOutput.CanWrite) throw new InvalidOperationException("input stream.CanWrite is required");

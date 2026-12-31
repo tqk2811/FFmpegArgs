@@ -159,6 +159,18 @@ namespace FFplayArgs
             => ffplayArg.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>
+        /// Force the input format by name, for a format which <see cref="DemuxingFileFormat"/> does not have, such as <c>v4l2</c> or <c>alsa</c>.
+        /// An input which has its own format (ex: lavfi input) wins over this option.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="ffplayArg"></param>
+        /// <param name="format">Name of the demuxer as in <c>ffplay -demuxers</c> or <c>ffplay -devices</c></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public static T F<T>(this T ffplayArg, string format) where T : FFplayArg
+            => ffplayArg.SetOption("-f", format);
+
+        /// <summary>
         /// Set window title. Default is the input filename.
         /// </summary>
         /// <typeparam name="T"></typeparam>

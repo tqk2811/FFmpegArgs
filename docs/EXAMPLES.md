@@ -16,6 +16,7 @@ big picture. Every snippet below only *builds the argument string*; add a `Rende
 - [Audio encoders](#audio-encoders)
 - [Hardware video encoders](#hardware-video-encoders)
 - [Muxer / demuxer options](#muxer--demuxer-options)
+- [Formats and devices](#formats-and-devices)
 - [Subtitles](#subtitles)
 - [Pipes (stdin / stdout)](#pipes-stdin--stdout)
 - [Execute: run ffmpeg / ffplay](#execute-run-ffmpeg--ffplay)
@@ -153,6 +154,24 @@ imageFileInput.Image2Demux(d => d
 imageFileInput.Image2Demux(d => d
     .Loop(true)                               // -loop 1   (endless, limit the output with Duration)
     .Framerate(new Rational(30000, 1001)));   // -framerate 30000/1001   (or Framerate(25))
+```
+
+## Formats and devices
+
+`Format` (or `F`) takes `DemuxingFileFormat` / `MuxingFileFormat`, or a name for a format which these enums do not have, such as the
+devices of Linux and macOS:
+
+```csharp
+new ImageFileInput("/dev/video0").Format("v4l2");   // -f v4l2 -i /dev/video0
+new AudioFileInput("default").Format("alsa");       // -f alsa -i default
+new AudioFileOutput("default", audio).Format("alsa");
+```
+
+The pipe and url classes also take a name. A pipe needs a format; without one, ffmpeg detects the format of a url input:
+
+```csharp
+new VideoPipeInput(inputStream, "mpegts");               // -f mpegts -i pipe:0
+new VideoUrlInput(new Uri("https://example.com/a.m3u8"));   // -i https://example.com/a.m3u8
 ```
 
 ## Subtitles

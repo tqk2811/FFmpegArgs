@@ -129,6 +129,40 @@ namespace FFmpegArgs.Test.FeatureTest
         }
 
         [TestMethod]
+        public void Pipes_WithTheNameOfTheFormat()
+        {
+            using FileStream source = File.OpenRead("Resources\\img0.jpg");
+            using (FileStream target = File.Create(GetPath("a.mkv")))
+            {
+                FFmpegArg ffmpegArg = new FFmpegArg();
+                ImageMap image = ffmpegArg.AddImagesInput(new ImagePipeInput(source, "mjpeg")).First();
+                ImagePipeOutput output = new ImagePipeOutput(target, "matroska", image);
+                output.ImageStream.Codec("copy");
+                ffmpegArg.AddOutput(output);
+                Run(ffmpegArg).EnsureSuccess();
+            }
+
+            Assert.AreEqual("mjpeg", ProbeCodecs("a.mkv"));
+        }
+
+        /// <summary>
+        /// Without -f ffmpeg detects the format
+        /// </summary>
+        [TestMethod]
+        public void UrlInput_WithoutFormat()
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg(true);
+            VideoMap video = ffmpegArg.AddVideoInput(new VideoUrlInput(new Uri(CreateVideo("a.mp4", false)), audioStreamCount: 0));
+            VideoFileOutput output = new VideoFileOutput(GetPath("b.out"), video.ImageMaps, video.AudioMaps).Format("matroska");
+            output.ImageStream.Codec("copy");
+            ffmpegArg.AddOutput(output);
+
+            Run(ffmpegArg).EnsureSuccess();
+
+            Assert.AreEqual("mpeg4", ProbeCodecs("b.out"));
+        }
+
+        [TestMethod]
         public void Rawvideo_FractionalFramerate()
         {
             File.WriteAllBytes(GetPath("a.raw"), new byte[3 * 64 * 64]);

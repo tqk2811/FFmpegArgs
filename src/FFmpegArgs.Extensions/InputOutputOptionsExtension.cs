@@ -31,6 +31,30 @@ namespace FFmpegArgs
             => t.SetOption("-f", format.GetEnumAttribute<NameAttribute>().Name);
 
         /// <summary>
+        /// -f<br></br>
+        /// Force the input format by name, for a format which <see cref="DemuxingFileFormat"/> does not have, such as the devices of
+        /// Linux and macOS: <c>v4l2</c>, <c>x11grab</c>, <c>alsa</c>, <c>pulse</c>, <c>avfoundation</c>.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="t"></param>
+        /// <param name="format">Name of the demuxer as in <c>ffmpeg -demuxers</c> or <c>ffmpeg -devices</c></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public static T F<T>(this T t, string format) where T : BaseOption, IDemux
+            => t.SetOption("-f", format);
+
+        /// <summary>
+        /// Alias of <see cref="F{T}(T, string)"/> (<c>-f</c>).
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="t"></param>
+        /// <param name="format">Name of the demuxer as in <c>ffmpeg -demuxers</c> or <c>ffmpeg -devices</c></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public static T Format<T>(this T t, string format) where T : BaseOption, IDemux
+            => t.F(format);
+
+        /// <summary>
         /// Set number of times input stream shall be looped. Loop 0 means no loop, loop -1 means infinite loop.
         /// </summary>
         /// <typeparam name="T"></typeparam>

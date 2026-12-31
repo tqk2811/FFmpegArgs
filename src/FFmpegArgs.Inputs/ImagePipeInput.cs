@@ -7,6 +7,24 @@
             DemuxingFileFormat format,
             int imageStreamCount = 1
             )
+            : this(stream, format.GetEnumAttribute<NameAttribute>().Name, imageStreamCount)
+        {
+
+        }
+
+        /// <summary>
+        /// Read a pipe with the name of the format
+        /// </summary>
+        /// <param name="stream">Read by ffmpeg</param>
+        /// <param name="format">Name of the demuxer as in <c>ffmpeg -demuxers</c>, such as <c>mpegts</c>, for a format which <see cref="DemuxingFileFormat"/> does not have</param>
+        /// <param name="imageStreamCount">Number of video streams of the input to map</param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public ImagePipeInput(
+            Stream stream,
+            string format,
+            int imageStreamCount = 1
+            )
             : base(imageStreamCount)
         {
             this.PipeStream = stream ?? throw new ArgumentNullException(nameof(stream));

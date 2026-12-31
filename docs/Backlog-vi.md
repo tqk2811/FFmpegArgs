@@ -68,12 +68,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: nên làm muxer hls trước.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] Format chỉ nhận enum sinh từ bản build Windows
-- Vấn đề: `F`/`Format` không có overload `string`; các lớp pipe và URL bắt buộc truyền enum, không để ffmpeg tự dò. Enum không có thiết bị Linux/macOS: `v4l2`, `x11grab`, `alsa`, `pulse`, `avfoundation`.
-- Vị trí: `src/FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:19`, `:29`, `:150`, `:161`; `src/FFmpegArgs.Inputs/VideoUrlInput.cs:14`; `src/FFmpegArgs.Cores/Enums/DemuxingFileFormat.g.cs`.
-- Vì sao: thư viện chạy được trên Linux nhưng không gọi được thiết bị ở đó. Sửa: thêm overload `string`, cho `format` của lớp URL là tuỳ chọn.
-- Ngày ghi: 2026-12-30
-
 ### [Vừa] Thiếu lớp encoder/decoder phổ biến và option mới
 - Vấn đề: chưa có lớp cho `libsvtav1`, `libvpx-vp9`, `prores_ks`, `libwebp`, `gif`, `dnxhd`, `mjpeg`, `png`, và decoder `*_cuvid`/`*_qsv`. Lớp đã có thiếu option so với 8.0.1: AMF (`preset`, `latency`, `async_depth`, `forced_idr`), NVENC (`tf_level`, `lookahead_level`, `cbr_padding`, `split_encode_mode`), qsv (`qsv_params`), libx265/libaom (`dolbyvision`).
 - Vị trí: `src/FFmpegArgs.Codec/Encoders/`, `src/FFmpegArgs.Codec/Decoders/`.
