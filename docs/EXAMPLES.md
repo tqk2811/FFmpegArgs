@@ -150,6 +150,9 @@ imageFileInput.Re();                          // -re  (read at native rate / sim
 imageFileInput.Image2Demux(d => d
     .StartNumber(5)                           // -start_number 5
     .PatternType(Image2PatternType.glob));    // -pattern_type glob   (sets -f image2)
+imageFileInput.Image2Demux(d => d
+    .Loop(true)                               // -loop 1   (endless, limit the output with Duration)
+    .Framerate(new Rational(30000, 1001)));   // -framerate 30000/1001   (or Framerate(25))
 ```
 
 ## Subtitles

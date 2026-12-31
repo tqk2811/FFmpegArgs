@@ -22,6 +22,27 @@ namespace FFmpegArgs.Inputs.Demuxers
         /// </summary>
         public Image2Demuxer PatternType(Image2PatternType pattern_type)
             => this.SetOption("-pattern_type", pattern_type.ToString());
+
+        /// <summary>
+        /// -loop<br></br>
+        /// Read the image or the image sequence again and again. The input never ends then: limit the output,
+        /// for example with <c>-t</c>, <c>-shortest</c> or a trim filter. ffmpeg does not loop by default.
+        /// </summary>
+        /// <param name="loop"></param>
+        /// <returns></returns>
+        public Image2Demuxer Loop(bool loop)
+            => this.SetOption("-loop", loop ? "1" : "0");
+
+        /// <summary>
+        /// -framerate<br></br>
+        /// Set the frame rate of the images. Default value is 25.
+        /// </summary>
+        /// <param name="framerate">A whole number such as 25, or a fraction such as <c>new Rational(30000, 1001)</c>, <c>new Rational(1, 5)</c> (5 seconds per image)</param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidRangeException"></exception>
+        public Image2Demuxer Framerate(Rational framerate)
+            => this.SetOption("-framerate", GetFramerateArg(framerate));
     }
 
     public static partial class DemuxerExtensions

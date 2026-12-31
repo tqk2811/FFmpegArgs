@@ -1,4 +1,5 @@
 using FFmpegArgs.Executes.Exceptions;
+using FFmpegArgs.Inputs.Demuxers;
 using FFmpegArgs.Test.ProcessTest;
 
 namespace FFmpegArgs.Test.FeatureTest
@@ -108,6 +109,39 @@ namespace FFmpegArgs.Test.FeatureTest
             Run(ffmpegArg).EnsureSuccess();
 
             Assert.AreEqual("mpeg4 aac", ProbeCodecs("b.mkv"));
+        }
+
+        [DataTestMethod]
+        [DataRow(true, "30000/1001,5")]
+        [DataRow(false, "30000/1001,1")]
+        public void Image2_LoopAndFramerate(bool loop, string expected)
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg(true);
+            ImageMap image = ffmpegArg.AddImagesInput(new ImageFileInput("Resources\\img0.jpg")
+                .Image2Demux(d => d.Loop(loop).Framerate(new Rational(30000, 1001)))).First();
+            ImageFileOutput output = new ImageFileOutput(GetPath("a.mkv"), image.TrimFilter().EndFrame(5).MapOut);
+            output.ImageStream.Codec("mpeg4");
+            ffmpegArg.AddOutput(output);
+
+            Run(ffmpegArg).EnsureSuccess();
+
+            Assert.AreEqual(expected, Probe("a.mkv", "r_frame_rate,nb_read_frames"));
+        }
+
+        [TestMethod]
+        public void Rawvideo_FractionalFramerate()
+        {
+            File.WriteAllBytes(GetPath("a.raw"), new byte[3 * 64 * 64]);
+            FFmpegArg ffmpegArg = new FFmpegArg(true);
+            ImageMap image = ffmpegArg.AddImagesInput(new ImageFileInput(GetPath("a.raw"))
+                .RawvideoDemux(d => d.PixelFormat(PixFmt.gray).VideoSize(new Size(64, 64)).Framerate(new Rational(30000, 1001)))).First();
+            ImageFileOutput output = new ImageFileOutput(GetPath("a.mkv"), image);
+            output.ImageStream.Codec("mpeg4");
+            ffmpegArg.AddOutput(output);
+
+            Run(ffmpegArg).EnsureSuccess();
+
+            Assert.AreEqual("30000/1001,3", Probe("a.mkv", "r_frame_rate,nb_read_frames"));
         }
     }
 }

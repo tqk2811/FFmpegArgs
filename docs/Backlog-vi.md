@@ -63,9 +63,9 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Demuxer và muxer có kiểu còn thiếu phần chính
-- Vấn đề: `Image2Demuxer` thiếu `-loop`, `-framerate` (test của repo cũng phải viết `SetOption("-loop", 1)`); `RawvideoDemuxer.Framerate(int)` không nhận `30000/1001`. Chưa có demuxer concat, hls, gif, mpegts, gdigrab, dshow, và chưa có demuxer audio nào. Muxer mới có mp4/mov với riêng `MovFlags`; thiếu hls, segment, dash, tee, mpegts, matroska, gif, image2.
-- Vị trí: `src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs:15`, `src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/RawvideoDemuxer.cs:17`, `src/FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs:24`, `src/FFmpegArgs.Test.Render/TanersenerSlideShow/Shared.cs:14`.
-- Vì sao: nên làm `Loop`/`Framerate` của image2 và muxer hls trước.
+- Vấn đề: chưa có demuxer concat, hls, gif, mpegts, gdigrab, dshow, và chưa có demuxer audio nào. Muxer mới có mp4/mov với riêng `MovFlags`; thiếu hls, segment, dash, tee, mpegts, matroska, gif, image2.
+- Vị trí: `src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/`, `src/FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs:24`.
+- Vì sao: nên làm muxer hls trước.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Format chỉ nhận enum sinh từ bản build Windows

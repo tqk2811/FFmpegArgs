@@ -24,6 +24,44 @@ namespace FFmpegArgs.Test
         }
 
         [TestMethod]
+        public void Image2Demux_LoopAndFramerate()
+        {
+            Assert.AreEqual("-f image2 -loop 1 -framerate 30000/1001 -i a.png", GetImage2Args(d => d.Loop(true).Framerate(new Rational(30000, 1001))));
+            Assert.AreEqual("-f image2 -loop 0 -framerate 25/1 -i a.png", GetImage2Args(d => d.Loop(false).Framerate(25)));
+            Assert.AreEqual("-f image2 -framerate 0.5/1 -i a.png", GetImage2Args(d => d.Framerate(0.5)));
+
+            static string GetImage2Args(Action<Image2Demuxer> action)
+                => string.Join(" ", new ImageFileInput("a.png").Image2Demux(action).GetAllArgs());
+        }
+
+        [TestMethod]
+        public void RawvideoDemux_Framerate()
+        {
+            Assert.AreEqual("-f rawvideo -framerate 30000/1001 -i a.yuv", GetRawvideoArgs(d => d.Framerate(new Rational(30000, 1001))));
+            Assert.AreEqual("-f rawvideo -framerate 25/1 -i a.yuv", GetRawvideoArgs(d => d.Framerate(frameRate: 25)));
+
+            static string GetRawvideoArgs(Action<RawvideoDemuxer> action)
+                => string.Join(" ", new ImageFileInput("a.yuv").RawvideoDemux(action).GetAllArgs());
+        }
+
+        /// <summary>
+        /// Values which ffmpeg refuses: Unable to parse "framerate" option value "0/1" as video rate
+        /// </summary>
+        [TestMethod]
+        public void Framerate_Invalid_Throws()
+        {
+            Image2Demuxer image2 = new ImageFileInput("a.png").Image2Demux();
+            RawvideoDemuxer rawvideo = new ImageFileInput("a.yuv").RawvideoDemux();
+            foreach (Rational rational in new Rational[] { 0, -1, new Rational(1, 0) })
+            {
+                Assert.ThrowsException<InvalidRangeException>(() => image2.Framerate(rational));
+                Assert.ThrowsException<InvalidRangeException>(() => rawvideo.Framerate(rational));
+            }
+            Assert.ThrowsException<ArgumentNullException>(() => image2.Framerate(null));
+            Assert.ThrowsException<ArgumentNullException>(() => rawvideo.Framerate(null));
+        }
+
+        [TestMethod]
         public void MovMux_Emits_Format_Mov_And_MovFlags()
         {
             ImageFileOutput output = new ImageFileOutput("out.mov", new ImageMap(new FilterGraph(), "v"));

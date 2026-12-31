@@ -12,10 +12,15 @@
         }
 
         /// <summary>
+        /// -framerate<br></br>
         /// Set input video frame rate. Default value is 25.
         /// </summary>
-        public RawvideoDemuxer Framerate(int frameRate)
-            => this.SetOption("-framerate", frameRate);
+        /// <param name="frameRate">A whole number such as 25, or a fraction such as <c>new Rational(30000, 1001)</c></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="InvalidRangeException"></exception>
+        public RawvideoDemuxer Framerate(Rational frameRate)
+            => this.SetOption("-framerate", GetFramerateArg(frameRate));
         /// <summary>
         /// Set the input video pixel format. Default value is <see cref="PixFmt.yuv420p"/>.
         /// </summary>

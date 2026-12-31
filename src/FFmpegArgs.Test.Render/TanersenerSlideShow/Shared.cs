@@ -1,4 +1,4 @@
-﻿
+﻿using FFmpegArgs.Inputs.Demuxers;
 
 namespace FFmpegArgs.Test.TanersenerSlideShow
 {
@@ -11,16 +11,16 @@ namespace FFmpegArgs.Test.TanersenerSlideShow
             return files
                 .Select(x => ffmpegArg
                     .AddImagesInput(new ImageFileInput($"Resources\\{x.Name}")
-                    .SetOption("-loop", 1)//https://ffmpeg.org/ffmpeg-formats.html#image2-1 image demux option
+                    .Image2Demux(d => d.Loop(true))
                     ).First()).ToList();
         }
         public static ImageMap FilmStripH(this FFmpegArg ffmpegArg)
         {
-            return ffmpegArg.AddImagesInput(new ImageFileInput($"Resources\\film_strip.png").SetOption("-loop", 1)).First();
+            return ffmpegArg.AddImagesInput(new ImageFileInput($"Resources\\film_strip.png").Image2Demux(d => d.Loop(true))).First();
         }
         public static ImageMap FilmStripV(this FFmpegArg ffmpegArg)
         {
-            return ffmpegArg.AddImagesInput(new ImageFileInput($"Resources\\film_strip_vertical.png").SetOption("-loop", 1)).First();
+            return ffmpegArg.AddImagesInput(new ImageFileInput($"Resources\\film_strip_vertical.png").Image2Demux(d => d.Loop(true))).First();
         }
         public static List<IEnumerable<ImageMap>> InputScreenModes(this IEnumerable<ImageMap> inputs,
             ScreenMode screenMode, Config config, string lumaRadius = "100")
