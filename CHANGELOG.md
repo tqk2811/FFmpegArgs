@@ -8,6 +8,9 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(refactor)* **(core)** Remove the unused AddFilter of the image and audio graphs
+- *(refactor)* **(core)** Make the option and flag stores private
+- *(docs)* Update changelog
 - *(build)* **(nuget)** Release the FFplayArgs package
 - *(docs)* Update changelog
 - *(fix)* **(subtitle)** Reject outputs with only optional maps
