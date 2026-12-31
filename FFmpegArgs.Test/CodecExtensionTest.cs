@@ -10,6 +10,16 @@ namespace FFmpegArgs.Test
     public class CodecExtensionTest
     {
         [TestMethod]
+        public void Libx265_OptionMethods_CanBeFollowedBySetOption()
+        {
+            ImageFileOutput output = new ImageFileOutput("abc", new ImageMap(new FilterGraph(), "def"));
+            output.ImageStream.Hevc_libx265_Codec().Crf(20).Preset("slow").SetOption("-tag", "hvc1").Tune("grain");
+            Assert.AreEqual("20", output.ImageStream.Options["-crf"]);
+            Assert.AreEqual("hvc1", output.ImageStream.Options["-tag"]);
+            Assert.AreEqual("grain", output.ImageStream.Options["-tune"]);
+        }
+
+        [TestMethod]
         [ExpectedException(typeof(InvalidException))]
         public void TestThrowEncoding()
         {

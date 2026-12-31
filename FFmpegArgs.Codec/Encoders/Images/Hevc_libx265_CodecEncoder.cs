@@ -15,60 +15,9 @@
 namespace FFmpegArgs.Codec.Encoders.Images
 {
     /// <summary>
-    /// Interface for libx265 H.265/HEVC encoder options.
-    /// </summary>
-    public interface IHevc_libx265_Encoder
-    {
-        /// <summary>
-        /// Set the x265 crf (from -1 to FLT_MAX) (default -1)
-        /// </summary>
-        IHevc_libx265_Encoder Crf(float crf);
-
-        /// <summary>
-        /// Set the x265 qp (from -1 to INT_MAX) (default -1)
-        /// </summary>
-        IHevc_libx265_Encoder Qp(int qp);
-
-        /// <summary>
-        /// If forcing keyframes, force them as IDR frames (default false)
-        /// </summary>
-        IHevc_libx265_Encoder ForcedIdr(bool flag);
-
-        /// <summary>
-        /// Set the x265 preset (e.g. ultrafast, superfast, veryfast, faster, fast, medium, slow, slower, veryslow, placebo)
-        /// </summary>
-        IHevc_libx265_Encoder Preset(string preset);
-
-        /// <summary>
-        /// Set the x265 tune parameter (e.g. psnr, ssim, grain, zerolatency, fastdecode, animation)
-        /// </summary>
-        IHevc_libx265_Encoder Tune(string tune);
-
-        /// <summary>
-        /// Set the x265 profile (e.g. main, main10, mainstillpicture)
-        /// </summary>
-        IHevc_libx265_Encoder Profile(string profile);
-
-        /// <summary>
-        /// Use user data unregistered SEI if available (default false)
-        /// </summary>
-        IHevc_libx265_Encoder UduSei(bool flag);
-
-        /// <summary>
-        /// Use A53 Closed Captions (if available) (default true)
-        /// </summary>
-        IHevc_libx265_Encoder A53cc(bool flag);
-
-        /// <summary>
-        /// Set the x265 configuration using a :-separated list of key=value parameters
-        /// </summary>
-        IHevc_libx265_Encoder X265Params(IReadOnlyDictionary<string, string> x265params);
-    }
-
-    /// <summary>
     /// libx265 H.265/HEVC encoder.
     /// </summary>
-    public class Hevc_libx265_CodecEncoder : BaseImageCodecEncoder, IHevc_libx265_Encoder
+    public class Hevc_libx265_CodecEncoder : BaseImageCodecEncoder
     {
         /// <summary>
         ///
@@ -77,40 +26,58 @@ namespace FFmpegArgs.Codec.Encoders.Images
         {
         }
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder Crf(float crf)
+        /// <summary>
+        /// Set the x265 crf (from -1 to FLT_MAX) (default -1)
+        /// </summary>
+        public Hevc_libx265_CodecEncoder Crf(float crf)
             => this.SetOptionRange("-crf", crf, -1, FLT_MAX);
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder Qp(int qp)
+        /// <summary>
+        /// Set the x265 qp (from -1 to INT_MAX) (default -1)
+        /// </summary>
+        public Hevc_libx265_CodecEncoder Qp(int qp)
             => this.SetOptionRange("-qp", qp, -1, INT_MAX);
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder ForcedIdr(bool flag)
+        /// <summary>
+        /// If forcing keyframes, force them as IDR frames (default false)
+        /// </summary>
+        public Hevc_libx265_CodecEncoder ForcedIdr(bool flag)
             => this.SetOption("-forced-idr", flag.ToFFmpegFlag());
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder Preset(string preset)
+        /// <summary>
+        /// Set the x265 preset (e.g. ultrafast, superfast, veryfast, faster, fast, medium, slow, slower, veryslow, placebo)
+        /// </summary>
+        public Hevc_libx265_CodecEncoder Preset(string preset)
             => this.SetOption("-preset", preset);
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder Tune(string tune)
+        /// <summary>
+        /// Set the x265 tune parameter (e.g. psnr, ssim, grain, zerolatency, fastdecode, animation)
+        /// </summary>
+        public Hevc_libx265_CodecEncoder Tune(string tune)
             => this.SetOption("-tune", tune);
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder Profile(string profile)
+        /// <summary>
+        /// Set the x265 profile (e.g. main, main10, mainstillpicture)
+        /// </summary>
+        public Hevc_libx265_CodecEncoder Profile(string profile)
             => this.SetOption("-profile", profile);
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder UduSei(bool flag)
+        /// <summary>
+        /// Use user data unregistered SEI if available (default false)
+        /// </summary>
+        public Hevc_libx265_CodecEncoder UduSei(bool flag)
             => this.SetOption("-udu_sei", flag.ToFFmpegFlag());
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder A53cc(bool flag)
+        /// <summary>
+        /// Use A53 Closed Captions (if available) (default false)
+        /// </summary>
+        public Hevc_libx265_CodecEncoder A53cc(bool flag)
             => this.SetOption("-a53cc", flag.ToFFmpegFlag());
 
-        /// <inheritdoc/>
-        public IHevc_libx265_Encoder X265Params(IReadOnlyDictionary<string, string> x265params)
+        /// <summary>
+        /// Set the x265 configuration using a :-separated list of key=value parameters
+        /// </summary>
+        public Hevc_libx265_CodecEncoder X265Params(IReadOnlyDictionary<string, string> x265params)
             => this.SetOption("-x265-params", CodecParams.ToDictionaryText(x265params));
     }
 
