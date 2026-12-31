@@ -406,7 +406,8 @@ namespace Autogens.Filter
             // Only now: a failure above keeps the old files.
             foreach (KeyValuePair<string, string> file in files)
                 File.WriteAllText(Path.Combine(genDir, file.Key), file.Value, Encoding.UTF8);
-            // Not deleted: a filter is also missing when this build of ffmpeg lacks its library (whisper, dnn_*).
+            // Not deleted: this build of ffmpeg lacks the library of whisper (whisper.cpp) and of derain, dnn_* and sr (a DNN backend),
+            // and pp, which ffmpeg 8.0 removed, is still in older versions: its file has a hand-written [Obsolete].
             foreach (string file in Directory.GetFiles(genDir, "*.g.cs").Select(x => Path.GetFileName(x)).Where(x => !files.ContainsKey(x)))
                 Console.WriteLine($"{"Filters.Gen not in this ffmpeg, kept as is",-40}: {file}");
             Console.WriteLine($"Filters.Gen: {files.Count} filters");

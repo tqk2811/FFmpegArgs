@@ -56,6 +56,7 @@ Options that ffmpeg does not have: `LogToDbg` (AMF), `FrameNumber`, `CodecTag`, 
 - `VSync` and `Top`: removed in ffmpeg 9.0. Use `FpsMode` and the `setfield` filter.
 - `Timestamp`: writes a wrong time. Use `AddOption("-metadata", "creation_time=2025-01-01T00:00:00Z")`.
 - Old nvenc presets and rate control modes: ffmpeg 8 accepts them, 9.0 does not.
+- `PpFilterGen`: ffmpeg 8.0 removed the `pp` filter.
 - `PixFmt.xvmc` and `auto` of the generated `out_color_matrix` (`scale`, `scale2ref`): ffmpeg 7.0 and later reject them.
   `ScaleFilter.OutColorMatrix(ScaleColorMatrix.auto)` is rejected too, but the compiler does not warn: `InColorMatrix` takes the same enum.
 

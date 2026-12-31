@@ -21,6 +21,26 @@ namespace FFmpegArgs.Test
             CollectionAssert.AreEqual(new[] { typeof(XfadeFilterGenTransition) }, types);
         }
 
+        /// <summary>
+        /// ffmpeg 8.0 removed pp. The others are still in ffmpeg 9.0, for builds with their library, so they are not obsolete.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow("PpFilterGen", true)]
+        [DataRow("DerainFilterGen", false)]
+        [DataRow("Dnn_classifyFilterGen", false)]
+        [DataRow("Dnn_detectFilterGen", false)]
+        [DataRow("Dnn_processingFilterGen", false)]
+        [DataRow("SrFilterGen", false)]
+        [DataRow("WhisperFilterGen", false)]
+        public void FilterMissingInTheBuild_IsObsoleteOnlyIfRemoved(string name, bool isRemoved)
+        {
+            Type type = typeof(XfadeFilterGen).Assembly.GetType($"FFmpegArgs.Filters.Generated.{name}", throwOnError: true)!;
+            MethodInfo method = typeof(FilterGeneratedExtensions).GetMethod(name)!;
+
+            Assert.AreEqual(isRemoved, type.IsDefined(typeof(ObsoleteAttribute)));
+            Assert.AreEqual(isRemoved, method.IsDefined(typeof(ObsoleteAttribute)));
+        }
+
         static ImageMap CreateImage() => new ImageMap(new FilterGraph(), "v");
         static AudioMap CreateAudio() => new AudioMap(new FilterGraph(), "a");
 

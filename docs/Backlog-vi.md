@@ -10,11 +10,11 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 - Vì sao: render bị bỏ qua mà code gọi tưởng là xong. Cần quyết định có dò dòng thông báo đó trong stderr không; hiện chỉ ghi trong doc của `Execute`.
 - Ngày ghi: 2026-12-30
 
-### [Thấp] 7 filter sinh tự động không có trong ffmpeg của gói NuGet
-- Vấn đề: `derain`, `dnn_classify`, `dnn_detect`, `dnn_processing`, `pp`, `sr`, `whisper` không có trong `ffmpeg -filters` của gói 9.0.2 nên bộ sinh không sinh lại được; file cũ được giữ nguyên, vẫn theo luật cũ (duration cứng `TimeSpan.Zero..MaxValue`, `<int>` có hằng con chỉ nhận enum).
+### [Thấp] 6 filter sinh tự động còn theo luật cũ vì gói NuGet không kèm thư viện
+- Vấn đề: `derain`, `dnn_classify`, `dnn_detect`, `dnn_processing`, `sr`, `whisper` vẫn có trong `libavfilter/allfilters.c` của ffmpeg n9.0, chỉ thiếu trong bản build của gói 9.0.2 vì cần thư viện ngoài (`configure`: whisper.cpp; các filter còn lại cần một backend DNN: libtensorflow, libopenvino, libtorch hoặc libonnxruntime). Bộ sinh giữ nguyên file cũ nên chúng vẫn theo luật cũ (duration cứng `TimeSpan.Zero..MaxValue`, `<int>` có hằng con chỉ nhận enum). `pp` thì ffmpeg 8.0 đã bỏ hẳn, đã gắn `[Obsolete]`.
 - Vị trí: `src/FFmpegArgs.Filters.Generated/Gen/`, bộ sinh in tên các file này ở cuối `src/Autogens/Filter/FiltersGen.cs`.
-- Vì sao: Chưa rõ filter nào ffmpeg đã bỏ hẳn (nên xoá hoặc `[Obsolete]`) và filter nào chỉ thiếu vì bản build không kèm thư viện (nên sinh từ bản build khác).
-- Ngày ghi: 2026-12-30
+- Vì sao: muốn sinh lại phải có bản build ffmpeg 9.0 kèm các thư viện đó.
+- Ngày ghi: 2026-12-31
 
 ### [Thấp] Biên số `ffmpeg -h` in ra nhưng ffmpeg vẫn từ chối
 - Vấn đề: review đã chạy thử với 9.0: biên `float.MaxValue` (idet), ±DBL_MAX (`param0`/`param1` của scale), ±6.28319 (deband, biên thật là 2π), 2147483648 (`dither_scale`) bị từ chối vì làm tròn lên.
