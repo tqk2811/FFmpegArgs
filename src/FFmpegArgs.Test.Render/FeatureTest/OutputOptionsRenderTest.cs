@@ -130,7 +130,7 @@ namespace FFmpegArgs.Test.FeatureTest
 
             void AssertPackets(string name, int video)
             {
-                int[] counts = _directory.Probe(name, "stream=nb_read_packets", "-count_packets").Select(x => int.Parse(x.Trim(','))).ToArray();
+                int[] counts = _directory.Probe(name, "stream=nb_read_packets", "-count_packets").Select(x => int.Parse(x.Trim(','), System.Globalization.CultureInfo.InvariantCulture)).ToArray();
                 Assert.AreEqual(video, counts[0]);
                 // the audio of 2 seconds has more than 80: it ends with the video, as the doc says
                 Assert.IsTrue(counts[1] is > 5 and < 40, $"{counts[1]}");
