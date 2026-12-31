@@ -193,6 +193,18 @@
         public static T FpsMode<T>(this T t, FpsMode mode) where T : ImageOutputAVStream // (output,per-stream)
             => t.SetOption("-fps_mode", mode);
 
+        /// <summary>
+        /// -q<br></br>
+        /// Encode the stream with a fixed quality (VBR), ex: <c>-q:v:0 3</c>. Same as <c>-qscale</c>. 1 (best) to 31 for mpeg4 and mjpeg. libx264 and libx265 ignore it, use their Crf.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="t"></param>
+        /// <param name="quality">The quality, 0 or more. The best value depends on the encoder.</param>
+        /// <returns></returns>
+        /// <exception cref="InvalidRangeException"></exception>
+        public static T Qscale<T>(this T t, double quality) where T : ImageOutputAVStream // (output,per-stream)
+            => t.SetOptionRange("-q", quality, 0, OutputStreamOptionsExtension.MaxQscale);
+
         // -dc precision
 
         // -qphist (global)

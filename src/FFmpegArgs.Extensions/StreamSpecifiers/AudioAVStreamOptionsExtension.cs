@@ -87,6 +87,18 @@
         /// <returns></returns>
         public static T GuessLayoutMax<T>(this T t, int channels) where T : AudioInputAVStream // (input,per-stream)
             => t.SetOption("-guess_layout_max", channels);
+
+        /// <summary>
+        /// -q<br></br>
+        /// Encode the stream with a fixed quality (VBR), ex: <c>-q:a:0 2</c>. Same as <c>-qscale</c>. 0 (best) to 9 for libmp3lame, but 10 is the best for libvorbis.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="t"></param>
+        /// <param name="quality">The quality, 0 or more. The best value depends on the encoder.</param>
+        /// <returns></returns>
+        /// <exception cref="InvalidRangeException"></exception>
+        public static T Qscale<T>(this T t, double quality) where T : AudioOutputAVStream // (output,per-stream)
+            => t.SetOptionRange("-q", quality, 0, OutputStreamOptionsExtension.MaxQscale);
         #endregion
     }
 }

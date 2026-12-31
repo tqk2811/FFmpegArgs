@@ -168,13 +168,13 @@ namespace FFmpegArgs
         /// </br>Set the recording timestamp in the container.<br></br>
         /// The time written is wrong: <see cref="DateTime.Kind"/> is ignored, and ffmpeg subtracts the time zone of the machine.
         /// Set the creation_time metadata with a UTC time instead:
-        /// <c>output.AddOption("-metadata", "creation_time=" + date.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture))</c>
+        /// <c>output.Metadata("creation_time", date.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture))</c>
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="t"></param>
         /// <param name="date"></param>
         /// <returns></returns>
-        [Obsolete("-timestamp is deprecated in ffmpeg and shifts the time by the time zone of the machine, use AddOption(\"-metadata\", \"creation_time=2025-01-01T00:00:00Z\") with a UTC time instead.")]
+        [Obsolete("-timestamp is deprecated in ffmpeg and shifts the time by the time zone of the machine, use Metadata(\"creation_time\", \"2025-01-01T00:00:00Z\") with a UTC time instead.")]
         public static T Timestamp<T>(this T t, DateTime date) where T : BaseOutput
             => t.SetOption("-timestamp", date.ToFFmpegDate());
 
