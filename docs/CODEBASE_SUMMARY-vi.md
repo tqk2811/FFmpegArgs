@@ -18,7 +18,7 @@
 - Không phụ thuộc NuGet bên ngoài (chỉ dùng BCL).
 
 ### Multi-targeting & ngôn ngữ
-Cấu hình chung tại [ProjectBuildProperties.targets](../ProjectBuildProperties.targets):
+Cấu hình chung tại [ProjectBuildProperties.targets](../src/ProjectBuildProperties.targets):
 - `TargetFrameworks`: **netstandard2.0; net6.0; net8.0**
 - `LangVersion`: **12.0**, `Nullable`: **enable**
 - `GenerateDocumentationFile`: true, tắt cảnh báo `CS1591`.
@@ -27,7 +27,7 @@ Cấu hình chung tại [ProjectBuildProperties.targets](../ProjectBuildProperti
 
 ## 2. Bản đồ Solution (25 project code)
 
-File giải pháp: [FFmpegArgs.sln](../FFmpegArgs.sln)
+File giải pháp: [FFmpegArgs.sln](../src/FFmpegArgs.sln)
 
 | Nhóm | Project | Vai trò |
 |------|---------|---------|
@@ -36,8 +36,8 @@ File giải pháp: [FFmpegArgs.sln](../FFmpegArgs.sln)
 | | `FFmpegArgs.Extensions` | Extension method fluent cho global/input/output/per-stream options. |
 | **I/O** | `FFmpegArgs.Inputs` | Các loại input cụ thể (File/Url/Pipe/Concat cho Video/Audio/Image). |
 | | `FFmpegArgs.Outputs` | Các loại output cụ thể. |
-| | `FFmpegArgs.Inputs.Demuxers` | **Typed demuxer** (merge từ `features/mux-demux`): [BaseDemuxer](../FFmpegArgs.Inputs.Demuxers/BaseDemuxer.cs) + 5 ImageDemuxer ([Image2](../FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs)/[Apng](../FFmpegArgs.Inputs.Demuxers/ImageDemuxers/ApngDemuxer.cs)/[Asf](../FFmpegArgs.Inputs.Demuxers/ImageDemuxers/AsfDemuxer.cs)/[Dash](../FFmpegArgs.Inputs.Demuxers/ImageDemuxers/DashDemuxer.cs)/[Rawvideo](../FFmpegArgs.Inputs.Demuxers/ImageDemuxers/RawvideoDemuxer.cs)) + `DemuxerExtensions`. |
-| | `FFmpegArgs.Outputs.Muxers` | **Typed muxer**: [BaseMuxer](../FFmpegArgs.Outputs.Muxers/BaseMuxer.cs) → [BaseMp4Muxer](../FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs) → [MovMuxer](../FFmpegArgs.Outputs.Muxers/ImageMuxers/MovMuxer.cs) (`-f mov`) / [Mp4Muxer](../FFmpegArgs.Outputs.Muxers/ImageMuxers/Mp4Muxer.cs) (`-f mp4`) chia sẻ `-movflags`; `MuxerExtensions` (`MovMux`/`Mp4Mux`). |
+| | `FFmpegArgs.Inputs.Demuxers` | **Typed demuxer** (merge từ `features/mux-demux`): [BaseDemuxer](../src/FFmpegArgs.Inputs.Demuxers/BaseDemuxer.cs) + 5 ImageDemuxer ([Image2](../src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs)/[Apng](../src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/ApngDemuxer.cs)/[Asf](../src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/AsfDemuxer.cs)/[Dash](../src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/DashDemuxer.cs)/[Rawvideo](../src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/RawvideoDemuxer.cs)) + `DemuxerExtensions`. |
+| | `FFmpegArgs.Outputs.Muxers` | **Typed muxer**: [BaseMuxer](../src/FFmpegArgs.Outputs.Muxers/BaseMuxer.cs) → [BaseMp4Muxer](../src/FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs) → [MovMuxer](../src/FFmpegArgs.Outputs.Muxers/ImageMuxers/MovMuxer.cs) (`-f mov`) / [Mp4Muxer](../src/FFmpegArgs.Outputs.Muxers/ImageMuxers/Mp4Muxer.cs) (`-f mp4`) chia sẻ `-movflags`; `MuxerExtensions` (`MovMux`/`Mp4Mux`). |
 | **Thực thi** | `FFmpegArgs.Executes` | `FFmpegRender`, `FFmpegRenderConfig`, `FFmpegRenderResult`, `RenderProgress` — chạy ffmpeg, đọc tiến độ. |
 | **Codec** | `FFmpegArgs.Codec` | Wrapper encoder/decoder (H.264 / HEVC / AV1 + nhiều bộ tăng tốc phần cứng). |
 | **Filter** | `FFmpegArgs.Filters` | Base filter, attribute, **Expression engine**, interface khả năng. |
@@ -72,32 +72,32 @@ BaseOption (Options: Dictionary<key,val>)          -> ../FFmpegArgs.Cores/BaseOp
 - `SetOption / SetOptionRange / SetFlag` là cách "thoát hiểm" để thêm option chưa có wrapper.
 
 ### 3.2 Input / Output / Stream
-- Input base: [BaseInput.cs](../FFmpegArgs.Cores/Inputs/BaseInput.cs), phân nhánh [ImageInput](../FFmpegArgs.Cores/Inputs/ImageInput.cs) / [AudioInput](../FFmpegArgs.Cores/Inputs/AudioInput.cs) / [VideoInput](../FFmpegArgs.Cores/Inputs/VideoInput.cs) (video = nhiều image stream + audio stream).
-- Output base: [BaseOutput.cs](../FFmpegArgs.Cores/Outputs/BaseOutput.cs), tương tự với [VideoOutput](../FFmpegArgs.Cores/Outputs/VideoOutput.cs).
-- Stream (một luồng `v`/`a` với index): [BaseAVStream.cs](../FFmpegArgs.Cores/Streams/BaseAVStream.cs).
+- Input base: [BaseInput.cs](../src/FFmpegArgs.Cores/Inputs/BaseInput.cs), phân nhánh [ImageInput](../src/FFmpegArgs.Cores/Inputs/ImageInput.cs) / [AudioInput](../src/FFmpegArgs.Cores/Inputs/AudioInput.cs) / [VideoInput](../src/FFmpegArgs.Cores/Inputs/VideoInput.cs) (video = nhiều image stream + audio stream).
+- Output base: [BaseOutput.cs](../src/FFmpegArgs.Cores/Outputs/BaseOutput.cs), tương tự với [VideoOutput](../src/FFmpegArgs.Cores/Outputs/VideoOutput.cs).
+- Stream (một luồng `v`/`a` với index): [BaseAVStream.cs](../src/FFmpegArgs.Cores/Streams/BaseAVStream.cs).
   - `InputAVStream.GetAllArgs()` sinh `-c:v:0 ...` (per-stream codec/option đầu vào).
   - `OutputAVStream.GetAllArgs()` sinh cả `-map [name]` + `-c:v:0 ...` (đầu ra).
 
 ### 3.3 Hệ thống Map (kết nối)
-[BaseMap.cs](../FFmpegArgs.Cores/Maps/BaseMap.cs) là "dây nối" giữa input/filter và filter/output:
+[BaseMap.cs](../src/FFmpegArgs.Cores/Maps/BaseMap.cs) là "dây nối" giữa input/filter và filter/output:
 - `MapName`: nếu là input → `"{index}:v:{streamIndex}"`; nếu là output của filter → tên tự sinh `f_{filterIndex}`.
 - `IsInput`, `IsMapped` (đã dùng chưa) — dùng để validate đồ thị.
-- Phân loại: [ImageMap](../FFmpegArgs.Cores/Maps/ImageMap.cs), [AudioMap](../FFmpegArgs.Cores/Maps/AudioMap.cs), [VideoMap](../FFmpegArgs.Cores/Maps/VideoMap.cs) (cặp image+audio maps).
+- Phân loại: [ImageMap](../src/FFmpegArgs.Cores/Maps/ImageMap.cs), [AudioMap](../src/FFmpegArgs.Cores/Maps/AudioMap.cs), [VideoMap](../src/FFmpegArgs.Cores/Maps/VideoMap.cs) (cặp image+audio maps).
 
 ### 3.4 FilterGraph — trái tim của thư viện
-[FilterGraph.cs](../FFmpegArgs.Cores/Filters/FilterGraph.cs) + [BaseFilter.cs](../FFmpegArgs.Cores/Filters/BaseFilter.cs) + [FilterChain.cs](../FFmpegArgs.Cores/Filters/FilterChain.cs):
+[FilterGraph.cs](../src/FFmpegArgs.Cores/Filters/FilterGraph.cs) + [BaseFilter.cs](../src/FFmpegArgs.Cores/Filters/BaseFilter.cs) + [FilterChain.cs](../src/FFmpegArgs.Cores/Filters/FilterChain.cs):
 
 1. Mỗi `BaseFilter` khi khởi tạo nhận các map đầu vào, **tự đăng ký** vào `FilterGraph` (`AddFilter`) và tự tạo map đầu ra qua `AddMapOut()`.
 2. `GetFilterValue()` sinh `[in1][in2]name=opt1=val1:opt2=val2[out1]` — giá trị một filter.
 3. Khi build, `FilterGraph.GetFiltersArgs()`:
    - Kiểm tra không còn map nào "treo" (chưa map vào đâu) → ném lỗi nếu có.
-   - Cờ `AutoSinkUnusedMapOut` (mặc định `false`): nếu bật, mọi map out chưa dùng được tự gắn sink (`nullsink`/`anullsink` theo kiểu map qua [AutoSinkFilter](../FFmpegArgs.Cores/Filters/AutoSinkFilter.cs)) thay vì ném lỗi "treo". Output thật (đã map ra stream) không bao giờ bị sink; việc bảo đảm command có ≥1 output do `FFmpegArg.GetOutputsArgs` lo (ném "Output is empty").
-   - **useChain=true** (mặc định): [FilterChain.BuildChains](../FFmpegArgs.Cores/Filters/FilterChain.cs) gộp các filter nối tiếp 1-vào-1-ra thành chuỗi `f1,f2,f3` để rút gọn; nối các chuỗi bằng `;`.
+   - Cờ `AutoSinkUnusedMapOut` (mặc định `false`): nếu bật, mọi map out chưa dùng được tự gắn sink (`nullsink`/`anullsink` theo kiểu map qua [AutoSinkFilter](../src/FFmpegArgs.Cores/Filters/AutoSinkFilter.cs)) thay vì ném lỗi "treo". Output thật (đã map ra stream) không bao giờ bị sink; việc bảo đảm command có ≥1 output do `FFmpegArg.GetOutputsArgs` lo (ném "Output is empty").
+   - **useChain=true** (mặc định): [FilterChain.BuildChains](../src/FFmpegArgs.Cores/Filters/FilterChain.cs) gộp các filter nối tiếp 1-vào-1-ra thành chuỗi `f1,f2,f3` để rút gọn; nối các chuỗi bằng `;`.
    - **useChain=false**: mỗi filter là một mệnh đề riêng, nối bằng `;`.
-4. **Escaping 2 cấp** tại [FilterExtensions.cs](../FFmpegArgs.Cores/Extensions/FilterExtensions.cs): Lv1 (giá trị option) + Lv2 (mức filter). *(Lv3 — mức argument — còn bỏ ngỏ, đang comment.)*
+4. **Escaping 2 cấp** tại [FilterExtensions.cs](../src/FFmpegArgs.Cores/Extensions/FilterExtensions.cs): Lv1 (giá trị option) + Lv2 (mức filter). *(Lv3 — mức argument — còn bỏ ngỏ, đang comment.)*
 
 ### 3.5 Interface đánh dấu khả năng
-Hệ thống interface marker phong phú trong [Interfaces/](../FFmpegArgs.Cores/Interfaces/) và [FFmpegArgs.Filters/Interfaces/](../FFmpegArgs.Filters/Interfaces/):
+Hệ thống interface marker phong phú trong [Interfaces/](../src/FFmpegArgs.Cores/Interfaces/) và [FFmpegArgs.Filters/Interfaces/](../src/FFmpegArgs.Filters/Interfaces/):
 - Loại media: `IImage`, `IAudio`.
 - Codec/stream: `ICodec`, `ICodecEncoder`, `ICodecDecoder`, `IStream`, `IInputStream`, `IOutputStream`...
 - Demux/Mux (merge `features/mux-demux`): `IDemux` (← `IInput`), `IMux` (← `IOutput`), `IAudioDemux`/`IImageDemux`, `IAudioMux`/`IImageMux` — ràng buộc cho `Format(...)` và các typed demuxer/muxer.
@@ -109,11 +109,11 @@ Hệ thống interface marker phong phú trong [Interfaces/](../FFmpegArgs.Cores
 ## 4. Hệ thống Filter
 
 ### 4.1 Base & cách viết một filter
-- Base type theo cặp vào→ra: `ImageToImageFilter`, `AudioToAudioFilter`, `SourceToImageFilter`, `SourceToAudioFilter`... trong [FFmpegArgs.Filters/BaseFilters/](../FFmpegArgs.Filters/BaseFilters/).
-- **Expression engine** [FFmpegExpression.cs](../FFmpegArgs.Filters/Expressions/FFmpegExpression.cs): parse & validate biểu thức ffmpeg (abs/sin/cos/if/clip...) theo thuật toán shunting-yard, dùng cho các tham số động (vd. `x="(W-w)/2"`).
+- Base type theo cặp vào→ra: `ImageToImageFilter`, `AudioToAudioFilter`, `SourceToImageFilter`, `SourceToAudioFilter`... trong [FFmpegArgs.Filters/BaseFilters/](../src/FFmpegArgs.Filters/BaseFilters/).
+- **Expression engine** [FFmpegExpression.cs](../src/FFmpegArgs.Filters/Expressions/FFmpegExpression.cs): parse & validate biểu thức ffmpeg (abs/sin/cos/if/clip...) theo thuật toán shunting-yard, dùng cho các tham số động (vd. `x="(W-w)/2"`).
 - Attribute `FloatRangeAttribute` để gắn min/max cho enum option.
 
-Mẫu một filter (vd. [ScaleFilter.cs](../FFmpegArgs.Filters.VideoFilters/Filters/ScaleFilter.cs), [OverLayFilter.cs](../FFmpegArgs.Filters.VideoFilters/Filters/OverLayFilter.cs), [ColorKeyFilter.cs](../FFmpegArgs.Filters.VideoFilters/Filters/ColorKeyFilter.cs)):
+Mẫu một filter (vd. [ScaleFilter.cs](../src/FFmpegArgs.Filters.VideoFilters/Filters/ScaleFilter.cs), [OverLayFilter.cs](../src/FFmpegArgs.Filters.VideoFilters/Filters/OverLayFilter.cs), [ColorKeyFilter.cs](../src/FFmpegArgs.Filters.VideoFilters/Filters/ColorKeyFilter.cs)):
 ```csharp
 public class ScaleFilter : ImageToImageFilter, ICommandSupport {
     internal ScaleFilter(ImageMap map) : base("scale", map) { AddMapOut(); }
@@ -126,17 +126,17 @@ public static class ScaleFilterExtension {
 → Người dùng gọi `map.ScaleFilter().W("iw/3").H("ih/3").MapOut` (lấy map đầu ra), hoặc `.SplitFilter(2).MapsOut` (nhiều đầu ra).
 
 ### 4.2 Filter auto-generate
-- Project [Autogens](../Autogens/Program.cs) chạy **LIVE** `ffmpeg -filters` / `-h filter=<name>` / `-formats` / `-codecs` từ `ffmpeg.exe` của gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` (KHÔNG đọc `docs/dump/` — đó chỉ là snapshot backup, hiện là **ffmpeg n9.0-2-g03d9533176**; đổi version ffmpeg thì đổi version gói trong [Autogens.csproj](../Autogens/Autogens.csproj)), dùng **Roslyn** (`Microsoft.CodeAnalysis.CSharp`) sinh các file `.g.cs` vào [FFmpegArgs.Filters.Generated/Gen/](../FFmpegArgs.Filters.Generated/Gen/) + 3 enum `Codecs`/`DemuxingFileFormat`/`MuxingFileFormat` vào [FFmpegArgs.Cores/Enums/](../FFmpegArgs.Cores/Enums/). Regen phải chạy với **CWD = gốc repo** (generator dùng đường dẫn tương đối).
-- Generated khác filter viết tay: **chỉ có option cơ bản**, không có validate expression, ít interface, doc lấy từ help text. Ví dụ [HflipFilterGen.g.cs](../FFmpegArgs.Filters.Generated/Gen/HflipFilterGen.g.cs).
-- Logic sinh: [FiltersGen.cs](../Autogens/Filter/FiltersGen.cs); danh sách filter **bị bỏ qua** (loại `N->N`, `|->N`, thiếu doc) ghi tại `docs/dump/NotAutoGen_window.txt`.
+- Project [Autogens](../src/Autogens/Program.cs) chạy **LIVE** `ffmpeg -filters` / `-h filter=<name>` / `-formats` / `-codecs` từ `ffmpeg.exe` của gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` (KHÔNG đọc `docs/dump/` — đó chỉ là snapshot backup, hiện là **ffmpeg n9.0-2-g03d9533176**; đổi version ffmpeg thì đổi version gói trong [Autogens.csproj](../src/Autogens/Autogens.csproj)), dùng **Roslyn** (`Microsoft.CodeAnalysis.CSharp`) sinh các file `.g.cs` vào [FFmpegArgs.Filters.Generated/Gen/](../src/FFmpegArgs.Filters.Generated/Gen/) + 3 enum `Codecs`/`DemuxingFileFormat`/`MuxingFileFormat` vào [FFmpegArgs.Cores/Enums/](../src/FFmpegArgs.Cores/Enums/). Regen phải chạy với **CWD = gốc repo** (generator dùng đường dẫn tương đối).
+- Generated khác filter viết tay: **chỉ có option cơ bản**, không có validate expression, ít interface, doc lấy từ help text. Ví dụ [HflipFilterGen.g.cs](../src/FFmpegArgs.Filters.Generated/Gen/HflipFilterGen.g.cs).
+- Logic sinh: [FiltersGen.cs](../src/Autogens/Filter/FiltersGen.cs); danh sách filter **bị bỏ qua** (loại `N->N`, `|->N`, thiếu doc) ghi tại `docs/dump/NotAutoGen_window.txt`.
 
 ---
 
 ## 5. Input / Output / Options
 
-- Input cụ thể ([FFmpegArgs.Inputs/](../FFmpegArgs.Inputs/)): `VideoFileInput`, `AudioFileInput`, `ImageFileInput`, `*PipeInput`, `*UrlInput`, `VideoFilesConcatInput`, `ImageFilesConcatInput`, `*FilterGraphInput`. *(`FilterStringInput` đang comment toàn bộ — chưa kích hoạt.)*
-- Output cụ thể ([FFmpegArgs.Outputs/](../FFmpegArgs.Outputs/)): `VideoFileOutput`, `AudioFileOutput`, `ImageFileOutput`, `*PipeOutput`, `*UrlOutput`.
-- Option khai báo qua extension ([FFmpegArgs.Extensions/](../FFmpegArgs.Extensions/)): global (`-y`, `-hide_banner`...), input/output (`-f`, `-ss`, `-stream_loop`...), per-stream video/audio/subtitle (`-r`, `-vframes`...). Enum format sinh sẵn: [DemuxingFileFormat.g.cs](../FFmpegArgs.Cores/Enums/DemuxingFileFormat.g.cs), [MuxingFileFormat.g.cs](../FFmpegArgs.Cores/Enums/MuxingFileFormat.g.cs).
+- Input cụ thể ([FFmpegArgs.Inputs/](../src/FFmpegArgs.Inputs/)): `VideoFileInput`, `AudioFileInput`, `ImageFileInput`, `*PipeInput`, `*UrlInput`, `VideoFilesConcatInput`, `ImageFilesConcatInput`, `*FilterGraphInput`. *(`FilterStringInput` đang comment toàn bộ — chưa kích hoạt.)*
+- Output cụ thể ([FFmpegArgs.Outputs/](../src/FFmpegArgs.Outputs/)): `VideoFileOutput`, `AudioFileOutput`, `ImageFileOutput`, `*PipeOutput`, `*UrlOutput`.
+- Option khai báo qua extension ([FFmpegArgs.Extensions/](../src/FFmpegArgs.Extensions/)): global (`-y`, `-hide_banner`...), input/output (`-f`, `-ss`, `-stream_loop`...), per-stream video/audio/subtitle (`-r`, `-vframes`...). Enum format sinh sẵn: [DemuxingFileFormat.g.cs](../src/FFmpegArgs.Cores/Enums/DemuxingFileFormat.g.cs), [MuxingFileFormat.g.cs](../src/FFmpegArgs.Cores/Enums/MuxingFileFormat.g.cs).
 
 ---
 
@@ -144,25 +144,25 @@ public static class ScaleFilterExtension {
 
 Luồng: `FFmpegArg.GetFullCommandline()` → `FFmpegRender` → `Execute()`.
 
-- [FFmpegRender.cs](../FFmpegArgs.Executes/FFmpegRender.cs): `BuildProcess()` tạo `ProcessStartInfo` (redirect stdin/stdout/stderr), gắn handler parse stderr; `Execute()/ExecuteAsync()` (có/không callback tiến độ, có `CancellationToken`). Hỗ trợ pipe qua `WithStdInStream` / `WithStdOutStream`.
-- [FFmpegRenderConfig.cs](../FFmpegArgs.Executes/FFmpegRenderConfig.cs): đường dẫn binary (mặc định `"ffmpeg"`), thư mục làm việc, dùng filter-chain hay không, ép dùng filter-script (mặc định file tạm tên duy nhất, ghi lúc Execute và xoá sau khi ffmpeg thoát; đặt `FilterScriptName` thì file được giữ lại), giới hạn độ dài argument (Windows ~32766).
-- [FFmpegRenderResult.cs](../FFmpegArgs.Executes/FFmpegRenderResult.cs): `ExitCode`, `ErrorDatas`, `EnsureSuccess()` (ném `FFmpegRenderException` nếu lỗi).
-- [RenderProgress.cs](../FFmpegArgs.Executes/RenderProgress.cs): regex parse `frame=/fps=/size=/time=/bitrate=/speed=` từ stderr.
+- [FFmpegRender.cs](../src/FFmpegArgs.Executes/FFmpegRender.cs): `BuildProcess()` tạo `ProcessStartInfo` (redirect stdin/stdout/stderr), gắn handler parse stderr; `Execute()/ExecuteAsync()` (có/không callback tiến độ, có `CancellationToken`). Hỗ trợ pipe qua `WithStdInStream` / `WithStdOutStream`.
+- [FFmpegRenderConfig.cs](../src/FFmpegArgs.Executes/FFmpegRenderConfig.cs): đường dẫn binary (mặc định `"ffmpeg"`), thư mục làm việc, dùng filter-chain hay không, ép dùng filter-script (mặc định file tạm tên duy nhất, ghi lúc Execute và xoá sau khi ffmpeg thoát; đặt `FilterScriptName` thì file được giữ lại), giới hạn độ dài argument (Windows ~32766).
+- [FFmpegRenderResult.cs](../src/FFmpegArgs.Executes/FFmpegRenderResult.cs): `ExitCode`, `ErrorDatas`, `EnsureSuccess()` (ném `FFmpegRenderException` nếu lỗi).
+- [RenderProgress.cs](../src/FFmpegArgs.Executes/RenderProgress.cs): regex parse `frame=/fps=/size=/time=/bitrate=/speed=` từ stderr.
 
 ---
 
 ## 7. Codec (`FFmpegArgs.Codec`)
 
-39 file wrapper. Base: [BaseCodec.cs](../FFmpegArgs.Codec/BaseCodec.cs) → `BaseCodecEncoder` / `BaseCodecDecoder`.
+39 file wrapper. Base: [BaseCodec.cs](../src/FFmpegArgs.Codec/BaseCodec.cs) → `BaseCodecEncoder` / `BaseCodecDecoder`.
 
 Độ phủ encoder video rất rộng (mới bổ sung HEVC & AV1 gần đây — xem git log):
 - **H.264**: libx264, nvenc, vaapi, qsv, mf, amf, libopenh264.
 - **HEVC/H.265**: libx265, nvenc, vaapi, qsv, mf, amf.
 - **AV1**: libaom-av1, librav1e, nvenc, qsv, vaapi, amf.
-- Decoder: H264 / HEVC / AV1 ([Decoders/Images/](../FFmpegArgs.Codec/Decoders/Images/)).
-- Audio: chủ yếu qua extension ([Encoders/Audios/](../FFmpegArgs.Codec/Encoders/Audios/)) — ít wrapper class chuyên biệt.
+- Decoder: H264 / HEVC / AV1 ([Decoders/Images/](../src/FFmpegArgs.Codec/Decoders/Images/)).
+- Audio: chủ yếu qua extension ([Encoders/Audios/](../src/FFmpegArgs.Codec/Encoders/Audios/)) — ít wrapper class chuyên biệt.
 
-Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng fluent (vd. [IH264_libx264_Encoder.cs](../FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs)).
+Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng fluent (vd. [IH264_libx264_Encoder.cs](../src/FFmpegArgs.Codec/Encoders/Images/IH264_libx264_Encoder.cs)).
 
 ---
 
@@ -170,13 +170,13 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 
 - **Đóng gói NuGet** bằng PowerShell + `dotnet pack` + `.nuspec` per-project:
   - **Phát hành bằng tag** `vMAJOR.MINOR.PATCH` trên `master`: [release.yml](../.github/workflows/release.yml) chạy test → pack đúng version của tag → GitHub Release → nuget.org qua Trusted Publishing (OIDC, không có API key).
-  - **Hotfix một gói** bằng tag `<Gói>/vMAJOR.MINOR.PATCH` (vd `FFmpegArgs.Codec/v2.3.1`): chỉ phát hành gói đó, phụ thuộc `FFmpegArgs.*` giữ ở bản chung gần nhất. Luật của cả hai loại tag nằm ở `Resolve-Release` trong [FunctionModule.psm1](../FunctionModule.psm1), cách dùng ở mục Release của [README.MD](../README.MD).
-  - Danh sách gói phát hành: `Get-PackageIds` trong [FunctionModule.psm1](../FunctionModule.psm1). [NugetAll.ps1](../NugetAll.ps1) và [BuildSingle.psm1](../BuildSingle.psm1) chỉ pack ở máy vào `artifacts/`, không push.
-  - Version truyền qua `-p:Version=...`; không truyền thì là `0.0.0-dev`. [ProjectBuildProperties.targets](../ProjectBuildProperties.targets) suy ra `AssemblyVersion = Major.Minor.0.0` và hai token nuspec: `$version$` (version gói) và `$dependencyVersion$` (version các gói `FFmpegArgs.*` nó phụ thuộc; bằng `$version$`, trừ khi hotfix).
+  - **Hotfix một gói** bằng tag `<Gói>/vMAJOR.MINOR.PATCH` (vd `FFmpegArgs.Codec/v2.3.1`): chỉ phát hành gói đó, phụ thuộc `FFmpegArgs.*` giữ ở bản chung gần nhất. Luật của cả hai loại tag nằm ở `Resolve-Release` trong [FunctionModule.psm1](../src/FunctionModule.psm1), cách dùng ở mục Release của [README.MD](../README.MD).
+  - Danh sách gói phát hành: `Get-PackageIds` trong [FunctionModule.psm1](../src/FunctionModule.psm1). [NugetAll.ps1](../src/NugetAll.ps1) và [BuildSingle.psm1](../src/BuildSingle.psm1) chỉ pack ở máy vào `artifacts/`, không push.
+  - Version truyền qua `-p:Version=...`; không truyền thì là `0.0.0-dev`. [ProjectBuildProperties.targets](../src/ProjectBuildProperties.targets) suy ra `AssemblyVersion = Major.Minor.0.0` và hai token nuspec: `$version$` (version gói) và `$dependencyVersion$` (version các gói `FFmpegArgs.*` nó phụ thuộc; bằng `$version$`, trừ khi hotfix).
   - Đóng gói `.dll/.xml` + README; PDB và source nhúng trong DLL (`DebugType=embedded`, `EmbedAllSources`), không có `.snupkg`.
 - **Test** (2 project, MSTest net8.0):
-  - [FFmpegArgs.Test/](../FFmpegArgs.Test/) — **không phụ thuộc ffmpeg**, chỉ dựng & kiểm tra chuỗi argument (build-args [BuildTest/](../FFmpegArgs.Test/BuildTest/), feature [FeatureTest/](../FFmpegArgs.Test/FeatureTest/): Expression/Rational, codec, render-progress, escaping...). Chạy được trên CI, không cần `ffmpeg`/media.
-  - [FFmpegArgs.Test.Render/](../FFmpegArgs.Test.Render/) — **integration chạy ffmpeg thật + media**, ffmpeg lấy từ gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` nên chỉ chạy trên Windows x64 (`FFmpegArgTest`, `PipeTest`, `AVStreamOptionTest`, `DrawTextTest`, [TanersenerSlideShow/](../FFmpegArgs.Test.Render/TanersenerSlideShow/) + [Resources/](../FFmpegArgs.Test.Render/Resources/)). Define `Render` ở Debug để thực thi ffmpeg; không chạy trên CI.
+  - [FFmpegArgs.Test/](../src/FFmpegArgs.Test/) — **không phụ thuộc ffmpeg**, chỉ dựng & kiểm tra chuỗi argument (build-args [BuildTest/](../src/FFmpegArgs.Test/BuildTest/), feature [FeatureTest/](../src/FFmpegArgs.Test/FeatureTest/): Expression/Rational, codec, render-progress, escaping...). Chạy được trên CI, không cần `ffmpeg`/media.
+  - [FFmpegArgs.Test.Render/](../src/FFmpegArgs.Test.Render/) — **integration chạy ffmpeg thật + media**, ffmpeg lấy từ gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` nên chỉ chạy trên Windows x64 (`FFmpegArgTest`, `PipeTest`, `AVStreamOptionTest`, `DrawTextTest`, [TanersenerSlideShow/](../src/FFmpegArgs.Test.Render/TanersenerSlideShow/) + [Resources/](../src/FFmpegArgs.Test.Render/Resources/)). Define `Render` ở Debug để thực thi ffmpeg; không chạy trên CI.
 - **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)): build + chạy `FFmpegArgs.Test` trên `ubuntu-latest` (.NET 8); `release.yml` gọi lại workflow này trước khi pack.
 - **Quy ước code** [.editorconfig](../.editorconfig): C# 12, PascalCase, interface prefix `I`, namespace block-scoped, CRLF, indent 4.
 
@@ -186,14 +186,14 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 
 | # | Hạng mục | Trạng thái | Vị trí |
 |---|----------|-----------|--------|
-| 1 | ~~`FFplayArg` sinh `-filter_complex` mà ffplay không có~~ | **Đã xử lý**: tách thành `-vf`/`-af` (script: `-/vf`, `-/af`) | [FFplayFilters.cs](../FFplayArgs/FFplayFilters.cs) |
-| 2 | Không có `buffersink`/`abuffersink`: chỉ dành cho API libavfilter, dùng trong ffmpeg CLI thì tiến trình treo | Chủ đích | [NullsinkFilter.cs](../FFmpegArgs.Filters.VideoSinks/Filters/NullsinkFilter.cs) |
-| 3 | ~~`FilterStringInput` (lavfi) comment toàn bộ~~ | **Đã làm**: kích hoạt lại (token RAW) + test | [FilterStringInput.cs](../FFmpegArgs.Inputs/FilterStringInput.cs) |
-| 4 | ~~`FFplayArgs` không có lớp execute~~ | **Đã xử lý**: `FFplayRender`, `FFplayRenderConfig`, `FFplayRenderResult` | [FFplayRender.cs](../FFplayArgs/FFplayRender.cs) |
-| 5 | ~~`Inputs.Demuxers` / `Outputs.Muxers` trùng giữa typed & extension generic + bug namespace `BaseMuxer`~~ | **Đã hợp nhất** về typed API (`input.XxxDemux`/`output.XxxMux`): thêm `Image2Demuxer`, `MovMuxer`/`Mp4Muxer`; dời `-re` sang generic; xóa `MuxerDemuxerOptionsExtension`; sửa namespace `BaseMuxer` | [Image2Demuxer.cs](../FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs), [BaseMp4Muxer.cs](../FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs) |
+| 1 | ~~`FFplayArg` sinh `-filter_complex` mà ffplay không có~~ | **Đã xử lý**: tách thành `-vf`/`-af` (script: `-/vf`, `-/af`) | [FFplayFilters.cs](../src/FFplayArgs/FFplayFilters.cs) |
+| 2 | Không có `buffersink`/`abuffersink`: chỉ dành cho API libavfilter, dùng trong ffmpeg CLI thì tiến trình treo | Chủ đích | [NullsinkFilter.cs](../src/FFmpegArgs.Filters.VideoSinks/Filters/NullsinkFilter.cs) |
+| 3 | ~~`FilterStringInput` (lavfi) comment toàn bộ~~ | **Đã làm**: kích hoạt lại (token RAW) + test | [FilterStringInput.cs](../src/FFmpegArgs.Inputs/FilterStringInput.cs) |
+| 4 | ~~`FFplayArgs` không có lớp execute~~ | **Đã xử lý**: `FFplayRender`, `FFplayRenderConfig`, `FFplayRenderResult` | [FFplayRender.cs](../src/FFplayArgs/FFplayRender.cs) |
+| 5 | ~~`Inputs.Demuxers` / `Outputs.Muxers` trùng giữa typed & extension generic + bug namespace `BaseMuxer`~~ | **Đã hợp nhất** về typed API (`input.XxxDemux`/`output.XxxMux`): thêm `Image2Demuxer`, `MovMuxer`/`Mp4Muxer`; dời `-re` sang generic; xóa `MuxerDemuxerOptionsExtension`; sửa namespace `BaseMuxer` | [Image2Demuxer.cs](../src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs), [BaseMp4Muxer.cs](../src/FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs) |
 | 6 | Filter generated thiếu expression/timeline/validate; loại `N->N`, `|->N` bị bỏ qua | Hạn chế độ phủ (đã sinh lại theo ffmpeg n9.0, nhận diện thêm expression) | `docs/dump/NotAutoGen_window.txt` |
-| 7 | Escaping Lv3 (mức process arg/shell) | **Giữ stub** (không cần do thực thi qua `ArgumentList`, không qua shell) | [FilterExtensions.cs](../FFmpegArgs.Cores/Extensions/FilterExtensions.cs) |
-| 8 | ~~Test phụ thuộc nhiều vào ffmpeg thật + media cục bộ~~ | **Đã xử lý**: tách [FFmpegArgs.Test/](../FFmpegArgs.Test/) (no-ffmpeg, CI) và [FFmpegArgs.Test.Render/](../FFmpegArgs.Test.Render/) (cần ffmpeg) | [ci.yml](../.github/workflows/ci.yml) |
+| 7 | Escaping Lv3 (mức process arg/shell) | **Giữ stub** (không cần do thực thi qua `ArgumentList`, không qua shell) | [FilterExtensions.cs](../src/FFmpegArgs.Cores/Extensions/FilterExtensions.cs) |
+| 8 | ~~Test phụ thuộc nhiều vào ffmpeg thật + media cục bộ~~ | **Đã xử lý**: tách [FFmpegArgs.Test/](../src/FFmpegArgs.Test/) (no-ffmpeg, CI) và [FFmpegArgs.Test.Render/](../src/FFmpegArgs.Test.Render/) (cần ffmpeg) | [ci.yml](../.github/workflows/ci.yml) |
 
 > Kế hoạch xử lý các mục này nằm ở [ROADMAP-vi.md](ROADMAP-vi.md).
 
@@ -201,16 +201,16 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 
 ## 10. Cập nhật v2.3 (đợt mở rộng roadmap)
 
-- **Symbol/source debug** ([ProjectBuildProperties.targets](../ProjectBuildProperties.targets)): `DebugType=embedded` + `EmbedAllSources` + `Microsoft.SourceLink.GitHub`; mọi nuspec bỏ pack `.pdb` rời. Không dùng `.snupkg` thật được do pack qua custom `<NuspecFile>` (SDK bỏ qua symbol package).
+- **Symbol/source debug** ([ProjectBuildProperties.targets](../src/ProjectBuildProperties.targets)): `DebugType=embedded` + `EmbedAllSources` + `Microsoft.SourceLink.GitHub`; mọi nuspec bỏ pack `.pdb` rời. Không dùng `.snupkg` thật được do pack qua custom `<NuspecFile>` (SDK bỏ qua symbol package).
 - **lavfi input** `FilterStringInput` (`-f lavfi -i`) — token RAW (không tự bọc `"`).
-- **Execute ffplay**: `FFplayRender`/`FFplayRenderConfig`/`FFplayRenderResult` + `Render(this FFplayArg)` trong [FFplayArgs/](../FFplayArgs/) (không reference Executes); huỷ bằng token thì kill ffplay và ném `OperationCanceledException`.
+- **Execute ffplay**: `FFplayRender`/`FFplayRenderConfig`/`FFplayRenderResult` + `Render(this FFplayArg)` trong [FFplayArgs/](../src/FFplayArgs/) (không reference Executes); huỷ bằng token thì kill ffplay và ném `OperationCanceledException`.
 - **Cancel**: xác nhận `FFmpegRender` kill process khi cancel (`token.Register(Kill)`) + render test timeout.
-- **Audio encoders**: 8 lớp [Encoders/Audios/](../FFmpegArgs.Codec/Encoders/Audios/) (aac/libmp3lame/ac3/eac3/flac/alac/libopus/libvorbis), selector `-c:a:0 <name>`.
+- **Audio encoders**: 8 lớp [Encoders/Audios/](../src/FFmpegArgs.Codec/Encoders/Audios/) (aac/libmp3lame/ac3/eac3/flac/alac/libopus/libvorbis), selector `-c:a:0 <name>`.
 - **Muxer/demuxer options** — **đã hợp nhất về typed API** (`input.XxxDemux(d => …)` / `output.XxxMux(m => …)`):
-  - Demuxer typed [FFmpegArgs.Inputs.Demuxers](../FFmpegArgs.Inputs.Demuxers/): 4 ImageDemuxer (Apng/Asf/Dash/Rawvideo) + `Image2Demuxer` (`-start_number`/`-pattern_type`, ép `-f image2`); `DemuxerExtensions` hậu tố `*Demux` (overload bare + `Action<TDemuxer>`).
-  - Muxer typed [FFmpegArgs.Outputs.Muxers](../FFmpegArgs.Outputs.Muxers/): `MovMuxer`(`-f mov`)/`Mp4Muxer`(`-f mp4`) chia sẻ `-movflags` (enum `MovFlag`) qua `BaseMp4Muxer`; `MuxerExtensions` (`MovMux`/`Mp4Mux`).
-  - `-re` giữ generic ở [InputOutputOptionsExtension.cs](../FFmpegArgs.Extensions/InputOutputOptionsExtension.cs); interface `IDemux`/`IMux`/`IAudioDemux`/`IImageDemux`/`IAudioMux`/`IImageMux`; `Format(DemuxingFileFormat/MuxingFileFormat)` ràng buộc `IDemux`/`IMux`; thêm overload `SetOption(Size)` trong [BaseOption.cs](../FFmpegArgs.Cores/BaseOption.cs). `MuxerDemuxerOptionsExtension` đã xóa.
-- **Subtitle**: `-c:s` (`Scodec`/`CopySubtitle`) + `-sub_charenc` ([SubtitleAVStreamOptionsExtension.cs](../FFmpegArgs.Extensions/StreamSpecifiers/SubtitleAVStreamOptionsExtension.cs)); burn-in (`subtitles`/`ass`) đã có sẵn.
+  - Demuxer typed [FFmpegArgs.Inputs.Demuxers](../src/FFmpegArgs.Inputs.Demuxers/): 4 ImageDemuxer (Apng/Asf/Dash/Rawvideo) + `Image2Demuxer` (`-start_number`/`-pattern_type`, ép `-f image2`); `DemuxerExtensions` hậu tố `*Demux` (overload bare + `Action<TDemuxer>`).
+  - Muxer typed [FFmpegArgs.Outputs.Muxers](../src/FFmpegArgs.Outputs.Muxers/): `MovMuxer`(`-f mov`)/`Mp4Muxer`(`-f mp4`) chia sẻ `-movflags` (enum `MovFlag`) qua `BaseMp4Muxer`; `MuxerExtensions` (`MovMux`/`Mp4Mux`).
+  - `-re` giữ generic ở [InputOutputOptionsExtension.cs](../src/FFmpegArgs.Extensions/InputOutputOptionsExtension.cs); interface `IDemux`/`IMux`/`IAudioDemux`/`IImageDemux`/`IAudioMux`/`IImageMux`; `Format(DemuxingFileFormat/MuxingFileFormat)` ràng buộc `IDemux`/`IMux`; thêm overload `SetOption(Size)` trong [BaseOption.cs](../src/FFmpegArgs.Cores/BaseOption.cs). `MuxerDemuxerOptionsExtension` đã xóa.
+- **Subtitle**: `-c:s` (`Scodec`/`CopySubtitle`) + `-sub_charenc` ([SubtitleAVStreamOptionsExtension.cs](../src/FFmpegArgs.Extensions/StreamSpecifiers/SubtitleAVStreamOptionsExtension.cs)); burn-in (`subtitles`/`ass`) đã có sẵn.
 - **Culture**: mọi thư viện format/parse số bằng `InvariantCulture`, analyzer culture là lỗi build; enum của filter dùng `[Name(...)]` + `GetEnumAttribute` (vd `FadeType.In`→`in` chứ không `ın`).
 - **Tài liệu**: [EXAMPLES.md](EXAMPLES.md) ví dụ theo nhóm tính năng.
 - **Đồng bộ ffmpeg version**: filter và 3 enum codec/format đã regen lên **ffmpeg n9.0**, dump `docs/dump/` cập nhật theo.

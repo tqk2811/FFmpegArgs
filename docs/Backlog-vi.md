@@ -6,49 +6,49 @@ Vị trí dòng tính theo `master` commit 78c1aac, đối chiếu với ffmpeg 
 
 ### [Thấp] File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0
 - Vấn đề: ffmpeg in "File '...' already exists. Exiting." rồi thoát với mã 0 (đã chạy thử với ffmpeg 9.0), nên `EnsureSuccess()` không ném lỗi dù không render gì.
-- Vị trí: `FFmpegArgs.Executes/FFmpegRenderResult.cs` (`EnsureSuccess`).
+- Vị trí: `src/FFmpegArgs.Executes/FFmpegRenderResult.cs` (`EnsureSuccess`).
 - Vì sao: render bị bỏ qua mà code gọi tưởng là xong. Cần quyết định có dò dòng thông báo đó trong stderr không; hiện chỉ ghi trong doc của `Execute`.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] 7 filter sinh tự động không có trong ffmpeg của gói NuGet
 - Vấn đề: `derain`, `dnn_classify`, `dnn_detect`, `dnn_processing`, `pp`, `sr`, `whisper` không có trong `ffmpeg -filters` của gói 9.0.2 nên bộ sinh không sinh lại được; file cũ được giữ nguyên, vẫn theo luật cũ (duration cứng `TimeSpan.Zero..MaxValue`, `<int>` có hằng con chỉ nhận enum).
-- Vị trí: `FFmpegArgs.Filters.Generated/Gen/`, bộ sinh in tên các file này ở cuối `Autogens/Filter/FiltersGen.cs`.
+- Vị trí: `src/FFmpegArgs.Filters.Generated/Gen/`, bộ sinh in tên các file này ở cuối `src/Autogens/Filter/FiltersGen.cs`.
 - Vì sao: Chưa rõ filter nào ffmpeg đã bỏ hẳn (nên xoá hoặc `[Obsolete]`) và filter nào chỉ thiếu vì bản build không kèm thư viện (nên sinh từ bản build khác).
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Enum ở Cores có thể thiếu giá trị mới của ffmpeg
 - Vấn đề: `PixFmt`, `ChannelLayout` chưa được đối chiếu với ffmpeg 9.0. Filter viết tay và encoder đã có test so với bảng option của ffmpeg.
-- Vị trí: `FFmpegArgs.Cores/Enums/`.
+- Vị trí: `src/FFmpegArgs.Cores/Enums/`.
 - Vì sao: giá trị mới không chọn được bằng enum.
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] Giá trị `ffmpeg -h` có liệt kê nhưng ffmpeg vẫn từ chối
 - Vấn đề: review đã chạy thử với 9.0: `out_color_matrix=auto` (scale, scale2ref) luôn báo out of range; biên `float.MaxValue` (idet), ±DBL_MAX (`param0`/`param1` của scale), ±6.28319 (deband, biên thật là 2π), 2147483648 (`dither_scale`) bị từ chối vì làm tròn lên; `PixFmt.xvmc` không còn.
-- Vị trí: `FFmpegArgs.Filters.VideoFilters/Filters/ScaleFilter.cs:261`, `FFmpegArgs.Filters.VideoFilters/Filters/DebandFilter.cs:35`, `FFmpegArgs.Filters.Generated/Gen/`, `FFmpegArgs.Cores/Enums/`.
+- Vị trí: `src/FFmpegArgs.Filters.VideoFilters/Filters/ScaleFilter.cs:261`, `src/FFmpegArgs.Filters.VideoFilters/Filters/DebandFilter.cs:35`, `src/FFmpegArgs.Filters.Generated/Gen/`, `src/FFmpegArgs.Cores/Enums/`.
 - Vì sao: test đối chiếu bảng `-h` không bắt được. Nên thêm test render cho ffmpeg đọc từng cặp option=giá trị (lượt quét của review mất khoảng 1,5 phút, chia song song được).
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Filter sinh tự động nhiều input không tự đặt số input
 - Vấn đề: `HstackFilterGen(a, b, c)` không ghi `inputs=3`; `amix`, `xstack`, `afir` (`nbirs`), `bm3d` (`ref`), `decimate` (`ppsrc`) cũng vậy, người dùng phải tự gọi. Filter viết tay thì tự đặt.
-- Vị trí: `Autogens/Filter/FiltersGen.cs`, `FFmpegArgs.Filters.Generated/Gen/`.
+- Vị trí: `src/Autogens/Filter/FiltersGen.cs`, `src/FFmpegArgs.Filters.Generated/Gen/`.
 - Vì sao: hai họ filter lệch nhau. Sửa: cho bộ sinh một bảng "option đếm input".
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Khoảng trắng đầu/cuối giá trị filter bị ffmpeg cắt
 - Vấn đề: review đã chạy thử, giá trị `  ab  ` tới filter chỉ còn `ab` (vd `drawtext` cố ý đệm khoảng trắng).
-- Vị trí: `FFmpegArgs.Cores/Extensions/FilterExtensions.cs:23`.
+- Vị trí: `src/FFmpegArgs.Cores/Extensions/FilterExtensions.cs:23`.
 - Vì sao: mất ký tự mà không báo lỗi. Sửa: escape khoảng trắng ở đầu và cuối.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] FFplayRender và FFmpegRender là hai phần chạy tiến trình riêng
 - Vấn đề: cùng việc chép stdin, đọc stderr, kill khi huỷ, escape tham số nhưng viết hai lần.
-- Vị trí: `FFplayArgs/FFplayProcess.cs`, `FFplayArgs/ProcessArgumentEscaper.cs`, `FFmpegArgs.Executes/ProcessPipeRunner.cs`, `FFmpegArgs.Executes/Helpers/CommandLineEscaper.cs`.
+- Vị trí: `src/FFplayArgs/FFplayProcess.cs`, `src/FFplayArgs/ProcessArgumentEscaper.cs`, `src/FFmpegArgs.Executes/ProcessPipeRunner.cs`, `src/FFmpegArgs.Executes/Helpers/CommandLineEscaper.cs`.
 - Vì sao: sửa một bên phải nhớ sửa bên kia; cân nhắc gom dùng chung.
 - Ngày ghi: 2026-12-29
 
 ### [Thấp] Codec() đặt trên stream của input không dùng được với ffplay
 - Vấn đề: sinh `-c:v:0`, ffplay báo "Option not found". Phải dùng `Vcodec`/`Acodec`/`Codec` của `FFplayArg`.
-- Vị trí: `FFplayArgs/FFplayArg.cs` (`GetInputsArgs`).
+- Vị trí: `src/FFplayArgs/FFplayArg.cs` (`GetInputsArgs`).
 - Vì sao: nên báo lỗi rõ ngay khi dựng lệnh.
 - Ngày ghi: 2026-12-29
 
@@ -58,7 +58,7 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 
 ### [Vừa] Không map được subtitle/data/attachment, và `-map` chỉ có một dạng
 - Vấn đề: chỉ có `ImageMap`/`AudioMap`, sinh `n:v:i`/`n:a:i`. Thiếu `n:s:i`, `n:d`, `n:t`, map cả file (`0`), map tuỳ chọn (`0:a:0?`), map trừ (`-0:a:1`), specifier `p:`/`m:key:value`/`#id`. Người dùng không tự mở rộng được vì constructor `BaseOutput`/`BaseAVStream` là `internal`.
-- Vị trí: `FFmpegArgs.Cores/Maps/ImageMap.cs:33`, `FFmpegArgs.Cores/Maps/AudioMap.cs:31`, `FFmpegArgs.Cores/Outputs/BaseOutput.cs:34`.
+- Vị trí: `src/FFmpegArgs.Cores/Maps/ImageMap.cs:33`, `src/FFmpegArgs.Cores/Maps/AudioMap.cs:31`, `src/FFmpegArgs.Cores/Outputs/BaseOutput.cs:34`.
 - Vì sao: thiếu sót được cả hai lượt quét xếp cần dùng nhiều nhất. Lưu ý `docs/ROADMAP-vi.md` mục Subtitle đang ghi HOÃN vì là thay đổi kiến trúc lớn, nên cần chủ dự án quyết. Đường né hiện có: `AddOption("-map", "0:s:0")` gọi nhiều lần được.
 - Ngày ghi: 2026-12-30
 
@@ -70,54 +70,54 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
   - stream: `-force_key_frames`, `-tag`, `-bsf`, `-ch_layout`, `-enc_time_base`, `-autoscale`, `-max_muxing_queue_size`, `-sn` (đã có `An`/`Vn`/`Dn`);
   - codec dùng chung: màu (`-color_primaries`, `-color_trc`, `-colorspace`, `-color_range`), `-strict`, `-flags`, `-profile`, `-level`, `-keyint_min`, `-sc_threshold`;
   - chỉ có ở 9.0: `-mastering_display`, `-content_light`.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`, `FFmpegArgs.Extensions/StreamSpecifiers/`.
+- Vị trí: `src/FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`, `src/FFmpegArgs.Extensions/StreamSpecifiers/`.
 - Vì sao: đây là nhóm dùng hằng ngày. `-metadata` dùng kho option lặp `AddOption` đã có.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option global
 - Vấn đề: chưa có `-n` (chỉ có `Y`), `-nostdin`, `-nostats` (`Stats()` chỉ bật được, bản FFplay nhận bool), `-progress`, `-copyts`, `-start_at_zero`, `-xerror`, `-abort_on`, `-copy_unknown`, `-cpuflags`, `-benchmark`, `-vaapi_device`/`-qsv_device`, `-print_graphs*`.
-- Vị trí: `FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs`, `FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs`.
+- Vị trí: `src/FFmpegArgs.Extensions/Globals/GlobalOptionsExtension.cs`, `src/FFmpegArgs.Extensions/Globals/AdvancedGlobalOptionsExtension.cs`.
 - Vì sao: `-n` liên quan trực tiếp mục "File output đã có mà quên Y() thì ffmpeg vẫn trả exit code 0". `FFmpegRender` đã tự thêm `-nostdin` khi không pipe stdin.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu option input
 - Vấn đề: chưa có `-thread_queue_size` (hay cần với pipe và thiết bị), `-readrate` và các biến thể (đã có `Re`), `-accurate_seek`/`-noaccurate_seek`, `-seek_timestamp`, `-itsscale`, `-autorotate`, `-display_rotation`, `-discard`, `-isync`; nhóm dò format `-probesize`, `-analyzeduration`, `-fflags`; nhóm mạng `-protocol_whitelist`, `-headers`, `-user_agent`, `-reconnect*`, `-rtsp_transport`.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`.
+- Vị trí: `src/FFmpegArgs.Extensions/InputOutputOptionsExtension.cs`.
 - Vì sao: đọc nguồn mạng hoặc thiết bị đều phải dùng chuỗi thô.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Demuxer và muxer có kiểu còn thiếu phần chính
 - Vấn đề: `Image2Demuxer` thiếu `-loop`, `-framerate` (test của repo cũng phải viết `SetOption("-loop", 1)`); `RawvideoDemuxer.Framerate(int)` không nhận `30000/1001`. Chưa có demuxer concat, hls, gif, mpegts, gdigrab, dshow, và chưa có demuxer audio nào. Muxer mới có mp4/mov với riêng `MovFlags`; thiếu hls, segment, dash, tee, mpegts, matroska, gif, image2.
-- Vị trí: `FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs:15`, `FFmpegArgs.Inputs.Demuxers/ImageDemuxers/RawvideoDemuxer.cs:17`, `FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs:24`, `FFmpegArgs.Test.Render/TanersenerSlideShow/Shared.cs:14`.
+- Vị trí: `src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/Image2Demuxer.cs:15`, `src/FFmpegArgs.Inputs.Demuxers/ImageDemuxers/RawvideoDemuxer.cs:17`, `src/FFmpegArgs.Outputs.Muxers/ImageMuxers/BaseMp4Muxer.cs:24`, `src/FFmpegArgs.Test.Render/TanersenerSlideShow/Shared.cs:14`.
 - Vì sao: nên làm `Loop`/`Framerate` của image2 và muxer hls trước.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Format chỉ nhận enum sinh từ bản build Windows
 - Vấn đề: `F`/`Format` không có overload `string`; các lớp pipe và URL bắt buộc truyền enum, không để ffmpeg tự dò. Enum không có thiết bị Linux/macOS: `v4l2`, `x11grab`, `alsa`, `pulse`, `avfoundation`.
-- Vị trí: `FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:19`, `:29`, `:150`, `:161`; `FFmpegArgs.Inputs/VideoUrlInput.cs:14`; `FFmpegArgs.Cores/Enums/DemuxingFileFormat.g.cs`.
+- Vị trí: `src/FFmpegArgs.Extensions/InputOutputOptionsExtension.cs:19`, `:29`, `:150`, `:161`; `src/FFmpegArgs.Inputs/VideoUrlInput.cs:14`; `src/FFmpegArgs.Cores/Enums/DemuxingFileFormat.g.cs`.
 - Vì sao: thư viện chạy được trên Linux nhưng không gọi được thiết bị ở đó. Sửa: thêm overload `string`, cho `format` của lớp URL là tuỳ chọn.
 - Ngày ghi: 2026-12-30
 
 ### [Vừa] Thiếu lớp encoder/decoder phổ biến và option mới
 - Vấn đề: chưa có lớp cho `libsvtav1`, `libvpx-vp9`, `prores_ks`, `libwebp`, `gif`, `dnxhd`, `mjpeg`, `png`, và decoder `*_cuvid`/`*_qsv`. Lớp đã có thiếu option so với 8.0.1: AMF (`preset`, `latency`, `async_depth`, `forced_idr`), NVENC (`tf_level`, `lookahead_level`, `cbr_padding`, `split_encode_mode`), qsv (`qsv_params`), libx265/libaom (`dolbyvision`).
-- Vị trí: `FFmpegArgs.Codec/Encoders/`, `FFmpegArgs.Codec/Decoders/`.
+- Vị trí: `src/FFmpegArgs.Codec/Encoders/`, `src/FFmpegArgs.Codec/Decoders/`.
 - Vì sao: có đường né là `Codec("libsvtav1")` cộng `SetOption`. Danh sách option so bằng script, cần kiểm lại từng encoder khi làm.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] Tên kiểu dễ hiểu nhầm
 - Vấn đề: họ `Image*` thực ra là stream video (`ImageMap`, `ImageInput` = video không tiếng), `Video*` là video kèm audio; `AVSampleFormat` dùng tên hằng C (`AV_SAMPLE_FMT_S16`) trong khi `PixFmt` dùng tên CLI.
-- Vị trí: `FFmpegArgs.Cores/Maps/`, `FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`.
+- Vị trí: `src/FFmpegArgs.Cores/Maps/`, `src/FFmpegArgs.Cores/Enums/AVSampleFormat.cs:12`.
 - Vì sao: `Image*` đổi là breaking rất lớn, chỉ nên giải thích trong README và doc lớp.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] XML doc còn thiếu
 - Vấn đề: phần lớn lớp ở Cores/Inputs/Outputs có summary rỗng; nhiều hàm video không ghi tên option CLI.
-- Vị trí: `FFmpegArgs.Cores/`, `FFmpegArgs.Inputs/`, `FFmpegArgs.Outputs/`; `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs`.
+- Vị trí: `src/FFmpegArgs.Cores/`, `src/FFmpegArgs.Inputs/`, `src/FFmpegArgs.Outputs/`; `src/FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs`.
 - Vì sao: doc này hiện trong IntelliSense của người dùng package.
 - Ngày ghi: 2026-12-30
 
 ### [Thấp] API bất đối xứng
 - Vấn đề: không có `AudioUrlInput`/`ImageUrlInput` dù output đủ ba loại; concat không có bản audio; `Vcodec` chỉ cho output còn `Acodec` cho cả input; `Aframes` không `[Obsolete]` như `Vframes`/`Dframes`; `Atag` không ràng `IAudio`, không có `Vtag`/`Stag`; `H264_amf_Codec` thiếu overload `Action<...>`; `X265Params` không có overload `string`; `VideoInput` bắt buộc ít nhất một stream audio; `Pass` chặn 1..2 trong khi ffmpeg ghi 1..3; `SetOption` không nhận chuỗi rỗng.
-- Vị trí: `FFmpegArgs.Inputs/`, `FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:17`, `:49`, `:74`, `FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:95`, `:107`, `FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:649`, `FFmpegArgs.Cores/Inputs/VideoInput.cs:17`, `FFmpegArgs.Cores/BaseOption.cs:75`.
+- Vị trí: `src/FFmpegArgs.Inputs/`, `src/FFmpegArgs.Extensions/StreamSpecifiers/AudioAVStreamOptionsExtension.cs:17`, `:49`, `:74`, `src/FFmpegArgs.Extensions/StreamSpecifiers/VideoAVStreamOptionsExtension.cs:95`, `:107`, `src/FFmpegArgs.Codec/Encoders/Images/H264_amf_CodecEncoder.cs:649`, `src/FFmpegArgs.Cores/Inputs/VideoInput.cs:17`, `src/FFmpegArgs.Cores/BaseOption.cs:75`.
 - Vì sao: có ở chỗ này thì người dùng chờ có ở chỗ song song.
 - Ngày ghi: 2026-12-30

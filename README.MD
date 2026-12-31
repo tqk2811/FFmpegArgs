@@ -203,7 +203,7 @@ git push origin FFmpegArgs.Codec/v2.3.1
 - NuGet picks the lowest matching version, so projects that get the package through another one must reference the hotfix
   directly.
 - The next common release must be higher than every hotfix.
-- Only the packages of `Get-PackageIds` in [FunctionModule.psm1](FunctionModule.psm1) can be released.
+- Only the packages of `Get-PackageIds` in [FunctionModule.psm1](src/FunctionModule.psm1) can be released.
 - If a release fails before anything is on nuget.org, delete its tag before trying again.
 ________________________________________
 
