@@ -1,9 +1,18 @@
 ﻿namespace FFmpegArgs.Cores
 {
     /// <summary>
+    /// Gives the flags to <see cref="BaseOptionFlagExtension"/> only: a file type is not visible in other files,
+    /// so keep the two classes in this file.
+    /// </summary>
+    file interface IFlagStore
+    {
+        HashSet<string> Flags { get; }
+    }
+
+    /// <summary>
     /// 
     /// </summary>
-    public abstract class BaseArgsOptionFlag : BaseArgsOption, IFlag
+    public abstract class BaseArgsOptionFlag : BaseArgsOption, IFlag, IFlagStore
     {
         /// <summary>
         /// 
@@ -19,7 +28,9 @@
             this._flags = parent._flags;
         }
 
-        internal readonly HashSet<string> _flags;
+        private readonly HashSet<string> _flags;
+
+        HashSet<string> IFlagStore.Flags => _flags;
 
         /// <summary>
         /// 
@@ -66,9 +77,9 @@
             where T : BaseArgsOptionFlag
         {
             if (string.IsNullOrEmpty(flag)) throw new ArgumentNullException(nameof(flag));
-            if (throwIfDuplicate && baseOptionFlag._flags.Contains(flag))
+            HashSet<string> flags = ((IFlagStore)baseOptionFlag).Flags;
+            if (!flags.Add(flag) && throwIfDuplicate)
                 throw new InvalidOperationException($"Flag '{flag}' already exists");
-            baseOptionFlag._flags.Add(flag);
             return baseOptionFlag;
         }
     }

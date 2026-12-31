@@ -3,9 +3,18 @@
 namespace FFmpegArgs.Cores
 {
     /// <summary>
+    /// Gives the options to <see cref="BaseOptionExtension"/> only: a file type is not visible in other files,
+    /// so keep the two classes in this file.
+    /// </summary>
+    file interface IOptionStore
+    {
+        Dictionary<string, string> Options { get; }
+    }
+
+    /// <summary>
     ///
     /// </summary>
-    public abstract class BaseOption : IOption
+    public abstract class BaseOption : IOption, IOptionStore
     {
         internal const bool DEFAULT_ThrowIfDuplicate = false;
         /// <summary>
@@ -25,7 +34,9 @@ namespace FFmpegArgs.Cores
             this._options = parent?._options ?? throw new ArgumentNullException(nameof(parent));
         }
 
-        internal readonly Dictionary<string, string> _options;
+        private readonly Dictionary<string, string> _options;
+
+        Dictionary<string, string> IOptionStore.Options => _options;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected const float FLT_MIN = 1.17549435E-38f;// as in C: the smallest positive normalized value
@@ -74,9 +85,10 @@ namespace FFmpegArgs.Cores
                 throw new ArgumentNullException(nameof(key));
             if (string.IsNullOrEmpty(val))
                 throw new ArgumentNullException(nameof(val));
-            if (throwIfDuplicate && baseOption._options.ContainsKey(key))
-                throw new InvalidOperationException($"Option '{key}' already exists with value {baseOption._options[key]}");
-            baseOption._options[key] = val;
+            Dictionary<string, string> options = ((IOptionStore)baseOption).Options;
+            if (throwIfDuplicate && options.TryGetValue(key, out string? existing))
+                throw new InvalidOperationException($"Option '{key}' already exists with value {existing}");
+            options[key] = val;
             return baseOption;
         }
         /// <summary>
@@ -104,9 +116,10 @@ namespace FFmpegArgs.Cores
         {
             if (string.IsNullOrEmpty(key))
                 throw new ArgumentNullException(nameof(key));
-            if (throwIfDuplicate && baseOption._options.ContainsKey(key))
-                throw new InvalidOperationException($"Option '{key}' already exists with value {baseOption._options[key]}");
-            baseOption._options[key] = $"{size.Width}x{size.Height}";
+            Dictionary<string, string> options = ((IOptionStore)baseOption).Options;
+            if (throwIfDuplicate && options.TryGetValue(key, out string? existing))
+                throw new InvalidOperationException($"Option '{key}' already exists with value {existing}");
+            options[key] = $"{size.Width}x{size.Height}";
             return baseOption;
         }
         /// <summary>
