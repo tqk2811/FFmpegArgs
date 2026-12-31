@@ -24,6 +24,7 @@ namespace FFmpegArgs.Test
             (nameof(FFplayMainOptionsExtension.AlwaysOnTop), x => x.AlwaysOnTop(), "-alwaysontop"),
             (nameof(FFplayMainOptionsExtension.Volume), x => x.Volume(0), "-volume 0"),
             (nameof(FFplayMainOptionsExtension.F), x => x.F(DemuxingFileFormat.lavfi), "-f lavfi"),
+            (nameof(FFplayMainOptionsExtension.F), x => x.F("v4l2"), "-f v4l2"),
             (nameof(FFplayMainOptionsExtension.WindowTitle), x => x.WindowTitle("my title"), "-window_title my title"),
             (nameof(FFplayMainOptionsExtension.Af), x => x.Af("volume=0.5"), "-af volume=0.5"),
             (nameof(FFplayMainOptionsExtension.ShowMode), x => x.ShowMode(ShowMode.Waves), "-showmode waves"),

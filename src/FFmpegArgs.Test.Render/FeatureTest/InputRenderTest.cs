@@ -33,7 +33,7 @@ namespace FFmpegArgs.Test.FeatureTest
             };
             foreach (string arg in new[] { "-v", "error", "-count_frames", "-show_entries", $"stream={entries}", "-of", "csv=p=0", GetPath(name) })
                 info.ArgumentList.Add(arg);
-            using Process process = Process.Start(info);
+            using Process process = Process.Start(info)!;
             string output = process.StandardOutput.ReadToEnd();
             process.WaitForExit();
             Assert.AreEqual(0, process.ExitCode);

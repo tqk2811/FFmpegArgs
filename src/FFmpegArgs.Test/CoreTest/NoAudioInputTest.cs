@@ -28,7 +28,7 @@ namespace FFmpegArgs.Test.CoreTest
                 Assert.AreEqual(0, video.AudioMaps.Count());
                 Assert.AreEqual(0, input.AudioStreams.Count());
                 InvalidOperationException ex = Assert.ThrowsException<InvalidOperationException>(() => input.AudioStream);
-                StringAssert.Contains(ex.Message, "audioStreamCount");
+                StringAssert.Contains(ex.Message, "audioStreamCount", StringComparison.Ordinal);
 
                 VideoFileOutput output = new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps);
                 ffmpegArg.AddOutput(output);

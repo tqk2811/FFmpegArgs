@@ -46,14 +46,14 @@ namespace FFmpegArgs.Test.CoreTest
         public void FFplay()
         {
             Assert.AreEqual("-f v4l2", string.Join(" ", new FFplayArg().F("v4l2").GetGlobalArgs()));
-            Assert.ThrowsException<ArgumentNullException>(() => new FFplayArg().F(null));
+            Assert.ThrowsException<ArgumentNullException>(() => new FFplayArg().F(null!));
         }
 
         [TestMethod]
         public void NullOrEmpty_Throws()
         {
             VideoMap maps = CreateMaps();
-            foreach (string format in new[] { null, "" })
+            foreach (string format in new string[] { null!, "" })
             {
                 Assert.ThrowsException<ArgumentNullException>(() => new ImageFileInput("a").F(format));
                 Assert.ThrowsException<ArgumentNullException>(() => new ImageFileInput("a").Format(format));
@@ -83,8 +83,8 @@ namespace FFmpegArgs.Test.CoreTest
                 Assert.AreEqual("-f mpegts -i pipe:0", Args(input));
                 Assert.AreSame(Stream.Null, input.PipeStream);
             }
-            Assert.ThrowsException<ArgumentNullException>(() => new VideoPipeInput(null, "mpegts"));
-            Assert.ThrowsException<ArgumentNullException>(() => new VideoPipeInput(null, DemuxingFileFormat.mpegts));
+            Assert.ThrowsException<ArgumentNullException>(() => new VideoPipeInput(null!, "mpegts"));
+            Assert.ThrowsException<ArgumentNullException>(() => new VideoPipeInput(null!, DemuxingFileFormat.mpegts));
         }
 
         [TestMethod]
@@ -107,8 +107,8 @@ namespace FFmpegArgs.Test.CoreTest
 
             VideoUrlInput counts = new VideoUrlInput(_url, "hls", 2, 0, 3);
             Assert.AreEqual("2 0 3", $"{counts.ImageStreams.Count()} {counts.AudioStreams.Count()} {counts.SubtitleStreams.Count()}");
-            Assert.ThrowsException<ArgumentNullException>(() => new VideoUrlInput(null));
-            Assert.ThrowsException<ArgumentNullException>(() => new VideoUrlInput(null, DemuxingFileFormat.hls));
+            Assert.ThrowsException<ArgumentNullException>(() => new VideoUrlInput(null!));
+            Assert.ThrowsException<ArgumentNullException>(() => new VideoUrlInput(null!, DemuxingFileFormat.hls));
         }
 
         [TestMethod]
@@ -144,8 +144,8 @@ namespace FFmpegArgs.Test.CoreTest
                 new VideoUrlOutput(_url, Name, image, audio, subtitle), new VideoUrlOutput(_url, Name, image, audio, subtitles), new VideoUrlOutput(_url, Name, images, audios, subtitles),
                 new VideoPipeOutput(Stream.Null, Format, image, audio, subtitle), new VideoPipeOutput(Stream.Null, Format, image, audio, subtitles), new VideoPipeOutput(Stream.Null, Format, images, audios, subtitles),
                 new VideoUrlOutput(_url, Format, image, audio, subtitle), new VideoUrlOutput(_url, Format, image, audio, subtitles), new VideoUrlOutput(_url, Format, images, audios, subtitles));
-            Assert.ThrowsException<ArgumentNullException>(() => new VideoUrlOutput(null, Name, image, audio));
-            Assert.ThrowsException<ArgumentNullException>(() => new VideoPipeOutput(null, Format, image, audio));
+            Assert.ThrowsException<ArgumentNullException>(() => new VideoUrlOutput(null!, Name, image, audio));
+            Assert.ThrowsException<ArgumentNullException>(() => new VideoPipeOutput(null!, Format, image, audio));
 
             static void AssertOutputs(string maps, params BaseOutput[] outputs)
             {

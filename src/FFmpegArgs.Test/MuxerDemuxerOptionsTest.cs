@@ -57,8 +57,8 @@ namespace FFmpegArgs.Test
                 Assert.ThrowsException<InvalidRangeException>(() => image2.Framerate(rational));
                 Assert.ThrowsException<InvalidRangeException>(() => rawvideo.Framerate(rational));
             }
-            Assert.ThrowsException<ArgumentNullException>(() => image2.Framerate(null));
-            Assert.ThrowsException<ArgumentNullException>(() => rawvideo.Framerate(null));
+            Assert.ThrowsException<ArgumentNullException>(() => image2.Framerate(null!));
+            Assert.ThrowsException<ArgumentNullException>(() => rawvideo.Framerate(null!));
         }
 
         [TestMethod]

@@ -33,7 +33,7 @@ namespace FFmpegArgs.Test.CoreTest
             AudioMap audio = video.AudioMaps.First().VolumeFilter("0.5").MapOut;
 
             InvalidOperationException ex = Assert.ThrowsException<InvalidOperationException>(() => image.Optional());
-            StringAssert.Contains(ex.Message, "only a map of an input can be optional");
+            StringAssert.Contains(ex.Message, "only a map of an input can be optional", StringComparison.Ordinal);
             Assert.ThrowsException<InvalidOperationException>(() => audio.Optional());
         }
 
@@ -49,8 +49,8 @@ namespace FFmpegArgs.Test.CoreTest
             AudioMap audio = video.AudioMaps.First();
 
             InvalidOperationException ex = Assert.ThrowsException<InvalidOperationException>(() => audio.Optional().VolumeFilter("0.5"));
-            StringAssert.Contains(ex.Message, "[0:a:0] is optional");
-            StringAssert.Contains(ex.Message, "\"volume\"");
+            StringAssert.Contains(ex.Message, "[0:a:0] is optional", StringComparison.Ordinal);
+            StringAssert.Contains(ex.Message, "\"volume\"", StringComparison.Ordinal);
             Assert.ThrowsException<InvalidOperationException>(() => image.Optional().ScaleFilter());
             Assert.ThrowsException<InvalidOperationException>(() => image.OverlayFilterOn(image.Optional()));
             Assert.ThrowsException<InvalidOperationException>(() => new ConcatFilter(new ConcatGroup(image, audio.Optional())));
@@ -78,7 +78,7 @@ namespace FFmpegArgs.Test.CoreTest
             })
             {
                 InvalidOperationException ex = Assert.ThrowsException<InvalidOperationException>(create);
-                StringAssert.Contains(ex.Message, "not optional");
+                StringAssert.Contains(ex.Message, "not optional", StringComparison.Ordinal);
             }
             new VideoFileOutput("a.mkv", image.Optional(), audio);
             new VideoFileOutput("a.mkv", image.Optional(), audio.Optional(), subtitle);
