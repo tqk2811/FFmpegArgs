@@ -8,6 +8,10 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(build)* **(nuget)** Link the release notes from the packages
+- *(ci)* **(release)** Use the written release notes when they exist
+- *(docs)* Add the release notes of 3.0.0
+- *(docs)* Update changelog
 - *(feat)* **(options)** Accept -1 in MaxAlloc for no limit
 - *(docs)* Update changelog
 - *(refactor)* **(codec)** Return the class from the libx265 encoder methods [**breaking**]
