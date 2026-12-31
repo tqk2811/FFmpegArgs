@@ -8,6 +8,10 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(fix)* **(codec)** Name the codec to use instead of srt and ssa
+- *(feat)* **(validation)** Report maps of an input which was not added
+- *(test)* **(core)** Cover throwIfDuplicate of SetOption and SetFlag
+- *(docs)* Update changelog
 - *(feat)* **(subtitle)** Map all subtitles of an input
 - *(docs)* Update changelog
 - *(refactor)* **(core)** Remove the unused AddFilter of the image and audio graphs
