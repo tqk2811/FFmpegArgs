@@ -8,6 +8,8 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(feat)* **(options)** Accept -1 in MaxAlloc for no limit
+- *(docs)* Update changelog
 - *(refactor)* **(codec)** Return the class from the libx265 encoder methods [**breaking**]
 - *(refactor)* **(enums)** Rename VideoSizeUtils to VideoSizeName [**breaking**]
 - *(refactor)* **(executes)** Rename FFmpegRenderException.OutputDatas to ErrorDatas [**breaking**]
