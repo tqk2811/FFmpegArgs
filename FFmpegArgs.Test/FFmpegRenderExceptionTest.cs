@@ -11,7 +11,7 @@ namespace FFmpegArgs.Test
             string[] lines = { "line 1", "line 2", "line 3", "", "line 4", "line 5", "line 6", " " };
             FFmpegRenderException exception = new FFmpegRenderException(exitCode: -22, lines);
             Assert.AreEqual(-22, exception.ExitCode);
-            CollectionAssert.AreEqual(lines, exception.OutputDatas.ToArray());
+            CollectionAssert.AreEqual(lines, exception.ErrorDatas.ToArray());
             Assert.AreEqual(
                 string.Join(Environment.NewLine, "ffmpeg exited with code -22", "line 2", "line 3", "line 4", "line 5", "line 6"),
                 exception.Message);

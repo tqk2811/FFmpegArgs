@@ -12,25 +12,25 @@
         /// </summary>
         public int ExitCode { get; }
         /// <summary>
-        /// 
+        /// Lines of stderr, as in <see cref="FFmpegRenderResult.ErrorDatas"/>
         /// </summary>
-        public IEnumerable<string> OutputDatas { get; }
+        public IEnumerable<string> ErrorDatas { get; }
         /// <summary>
-        /// The message contains the exit code and the last lines of <paramref name="outputData"/>
+        /// The message contains the exit code and the last lines of <paramref name="errorDatas"/>
         /// </summary>
         /// <param name="exitCode"></param>
-        /// <param name="outputData">Lines of stderr</param>
+        /// <param name="errorDatas">Lines of stderr</param>
         /// <exception cref="ArgumentNullException"></exception>
-        public FFmpegRenderException(int exitCode, IEnumerable<string> outputData) : base(BuildMessage(exitCode, outputData))
+        public FFmpegRenderException(int exitCode, IEnumerable<string> errorDatas) : base(BuildMessage(exitCode, errorDatas))
         {
             this.ExitCode = exitCode;
-            this.OutputDatas = outputData;
+            this.ErrorDatas = errorDatas;
         }
 
-        private static string BuildMessage(int exitCode, IEnumerable<string> outputData)
+        private static string BuildMessage(int exitCode, IEnumerable<string> errorDatas)
         {
-            if (outputData is null) throw new ArgumentNullException(nameof(outputData));
-            string[] lines = outputData.Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
+            if (errorDatas is null) throw new ArgumentNullException(nameof(errorDatas));
+            string[] lines = errorDatas.Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
             return string.Join(
                 Environment.NewLine,
                 lines.Skip(lines.Length - MessageLineCount).Prepend(FormattableString.Invariant($"ffmpeg exited with code {exitCode}")));
