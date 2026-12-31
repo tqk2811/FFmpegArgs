@@ -8,6 +8,19 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(fix)* **(output)** Refuse an optional map in MapMetadata
+- *(docs)* Describe the new output, input and global options
+- *(feat)* **(global)** Add NoStats, Progress, Copyts and Xerror
+- *(feat)* **(input)** Add probing, demuxer flag, http and rtsp options
+- *(feat)* **(output)** Add metadata, disposition, bsf, key frame, quality and color options
+- *(feat)* **(output)** Add Frames, Vtag, Stag and Tag, keep Atag to audio outputs [**breaking**]
+- *(fix)* **(format)** Refuse a blank format name
+- *(test)* Cover F of ffplay with a name
+- *(feat)* **(format)** Accept the name of a format
+- *(feat)* **(demuxers)** Add Loop and Framerate to image2
+- *(feat)* **(maps)** Add optional video and audio maps
+- *(feat)* **(inputs)** Allow a video input without audio
+- *(docs)* Update changelog
 - *(fix)* **(codec)** Name the codec to use instead of srt and ssa
 - *(feat)* **(validation)** Report maps of an input which was not added
 - *(test)* **(core)** Cover throwIfDuplicate of SetOption and SetFlag
