@@ -208,6 +208,43 @@ namespace FFmpegArgs.Test
         }
         #endregion
 
+        #region MapAllSubtitles
+        [TestMethod]
+        public void MapAllSubtitles_ComesAfterTheStreams()
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg();
+            SubtitleMap subtitle = ffmpegArg.AddSubtitlesInput(new SubtitleFileInput("vi.srt")).First();
+            VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput("in.mkv"));
+            VideoFileOutput output = new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps, [subtitle])
+                .MapAllSubtitles(video)
+                .CopySubtitle();
+            output.SubtitleStream.Codec("ass");
+            ffmpegArg.AddOutput(output);
+
+            AssertCommand("-i vi.srt -i in.mkv -c:s copy -map 1:v:0 -map 1:a:0 -c:s:0 ass -map 0:s:0 -map 1:s? out.mkv", ffmpegArg);
+        }
+
+        [TestMethod]
+        public void MapAllSubtitles_WrongMaps_Throws()
+        {
+            FFmpegArg ffmpegArg = Create(out VideoMap video, out SubtitleMap subtitle);
+            VideoMap second = ffmpegArg.AddVideoInput(new VideoFileInput("second.mkv"));
+            VideoMap other = new FFmpegArg().AddVideoInput(new VideoFileInput("other.mkv"));
+            VideoFileOutput output = new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps, [subtitle]);
+            VideoFileOutput withSubtitles = new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps, video.SubtitleMaps);
+
+            Assert.ThrowsException<ArgumentNullException>(() => output.MapAllSubtitles(null));
+            Assert.ThrowsException<ArgumentException>(() => output.MapAllSubtitles(new VideoMap(video.ImageMaps, second.AudioMaps)));
+            Assert.ThrowsException<ArgumentException>(() => output.MapAllSubtitles(new VideoMap([video.ImageMaps.First().ScaleFilter().W("64").MapOut], [])));
+            Assert.ThrowsException<InvalidOperationException>(() => output.MapAllSubtitles(other));
+            Assert.ThrowsException<InvalidOperationException>(() => withSubtitles.MapAllSubtitles(video));
+            Assert.AreEqual(0, output.RepeatedOptions.Count);
+
+            output.MapAllSubtitles(video).MapAllSubtitles(second);
+            Assert.ThrowsException<InvalidOperationException>(() => output.MapAllSubtitles(video));
+        }
+        #endregion
+
         #region Constructors
         /// <summary>
         /// Calls without subtitles must neither become ambiguous nor change their command

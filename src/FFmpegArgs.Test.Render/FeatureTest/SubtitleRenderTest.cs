@@ -128,6 +128,32 @@ namespace FFmpegArgs.Test.FeatureTest
             StringAssert.EndsWith(Probe("b.mkv"), " ass subrip");
         }
 
+        [DataTestMethod]
+        [DataRow(true, "mpeg4 aac subrip subrip")]
+        [DataRow(false, "mpeg4 aac")]
+        public void MapAllSubtitles(bool hasSubtitles, string expected)
+        {
+            string file = CreateMkv();
+            if (!hasSubtitles)
+            {
+                FFmpegArg copy = new FFmpegArg(true);
+                VideoMap source = copy.AddVideoInput(new VideoFileInput(file));
+                VideoFileOutput target = new VideoFileOutput(file = GetPath("none.mkv"), source.ImageMaps, source.AudioMaps);
+                target.SetOption("-c", "copy");
+                copy.AddOutput(target);
+                Run(copy).EnsureSuccess();
+            }
+            FFmpegArg ffmpegArg = new FFmpegArg(true);
+            VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput(file));
+            VideoFileOutput output = new VideoFileOutput(GetPath("b.mkv"), video.ImageMaps, video.AudioMaps).MapAllSubtitles(video);
+            output.SetOption("-c", "copy");
+            ffmpegArg.AddOutput(output);
+
+            Run(ffmpegArg).EnsureSuccess();
+
+            Assert.AreEqual(expected, Probe("b.mkv"));
+        }
+
         [TestMethod]
         public void Extract_OneSubtitle()
         {

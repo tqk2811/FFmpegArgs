@@ -38,12 +38,6 @@ Hai lượt quét độc lập (Opus, Fable), đối chiếu ffmpeg 8.0.1 chạy
 - Vì sao: giữ font đính kèm của mkv (`0:t`) hoặc map cả file phải dùng chuỗi thô. Đường né hiện có: `AddOption("-map", "0:t")` gọi nhiều lần được.
 - Ngày ghi: 2026-12-30
 
-### [Vừa] Chưa có dạng "giữ mọi subtitle của input" (`-map 0:s?`)
-- Vấn đề: `subtitleCount` bắt người gọi biết trước số subtitle: khai dư thì ffmpeg báo lỗi, khai thiếu thì mất subtitle mà không báo. `Optional()` đỡ được một phần nhưng làm lệch chỉ số option khi stream không có.
-- Vị trí: `src/FFmpegArgs.Cores/Maps/SubtitleMap.cs`. Đường né: `AddOption("-map", "0:s?")` trên output.
-- Vì sao: đây là nhu cầu hay gặp nhất khi giữ subtitle của file gốc; dự kiến 3.1.
-- Ngày ghi: 2026-12-31
-
 ### [Thấp] Map của input chưa thêm vào FFmpegArg ghi ra `-map -1:s:0`
 - Vấn đề: tự tạo `SubtitleMap`/`AudioMap` từ input chưa `Add...Input` thì `IndexOfInput` là -1, ffmpeg hiểu là map trừ: có thể exit 0 mà thiếu stream. `Validate()` không báo.
 - Vị trí: `src/FFmpegArgs.Cores/Maps/`, `src/FFmpegArgs.Extensions/Validation/GraphValidationExtension.cs`.

@@ -156,6 +156,16 @@ ffmpegArg.AddOutput(output);
 Keep the subtitles of the input next to the new one with `[.. video.SubtitleMaps, sub]`. Before C# 12, use an array instead of `[...]`.
 Subtitles cannot go through a filter graph, so filters do not take a `SubtitleMap`.
 
+Keep all subtitles of an input without knowing how many it has, or whether it has any:
+
+```csharp
+VideoMap video = ffmpegArg.AddVideoInput(new VideoFileInput("in.mkv"));
+VideoFileOutput output = new VideoFileOutput("out.mkv", video.ImageMaps, video.AudioMaps)
+    .MapAllSubtitles(video)   // -map 0:s?
+    .CopySubtitle();          // one codec for all of them
+// -> -i in.mkv -c:s copy -map 0:v:0 -map 0:a:0 -map 0:s? out.mkv
+```
+
 Extract a subtitle, or convert a subtitle file:
 
 ```csharp
