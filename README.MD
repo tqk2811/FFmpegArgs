@@ -188,6 +188,9 @@ git push origin v3.0.0
 [release.yml](.github/workflows/release.yml) runs the tests, packs, creates the GitHub Release and publishes to nuget.org
 with Trusted Publishing (no API key). Builds without a tag have version `0.0.0-dev`.
 
+Write the release notes before tagging, in `docs/release-notes/<tag>.md` (such as [v3.0.0.md](docs/release-notes/v3.0.0.md)). Without
+that file GitHub generates the notes, which only list merged pull requests.
+
 To publish an urgent fix of a single package, put the package id in front of the version:
 ```
 git tag FFmpegArgs.Codec/v2.3.1

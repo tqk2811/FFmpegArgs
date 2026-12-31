@@ -78,8 +78,14 @@ jobs:
           $tag = $env:GITHUB_REF_NAME
           gh release view $tag *> $null
           if ($LASTEXITCODE -ne 0) {
-            $options = @('--title', $tag, '--generate-notes', '--verify-tag')
-            if ($release.PreviousTag) { $options += @('--notes-start-tag', $release.PreviousTag) }
+            $options = @('--title', $tag, '--verify-tag')
+            # Written notes: docs/release-notes/<tag>.md, for a hotfix docs/release-notes/<PackageId>/vM.N.P.md.
+            $notes = "docs/release-notes/$tag.md"
+            if (Test-Path $notes) { $options += @('--notes-file', $notes) }
+            else {
+              $options += '--generate-notes'
+              if ($release.PreviousTag) { $options += @('--notes-start-tag', $release.PreviousTag) }
+            }
             # "Latest" stays on the last common release.
             if ($release.IsHotfix) { $options += '--latest=false' }
             gh release create $tag @options
