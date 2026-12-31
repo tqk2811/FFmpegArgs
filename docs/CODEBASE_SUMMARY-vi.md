@@ -146,7 +146,7 @@ Luồng: `FFmpegArg.GetFullCommandline()` → `FFmpegRender` → `Execute()`.
 
 - [FFmpegRender.cs](../src/FFmpegArgs.Executes/FFmpegRender.cs): `BuildProcess()` tạo `ProcessStartInfo` (redirect stdin/stdout/stderr), gắn handler parse stderr; `Execute()/ExecuteAsync()` (có/không callback tiến độ, có `CancellationToken`). Hỗ trợ pipe qua `WithStdInStream` / `WithStdOutStream`.
 - [FFmpegRenderConfig.cs](../src/FFmpegArgs.Executes/FFmpegRenderConfig.cs): đường dẫn binary (mặc định `"ffmpeg"`), thư mục làm việc, dùng filter-chain hay không, ép dùng filter-script (mặc định file tạm tên duy nhất, ghi lúc Execute và xoá sau khi ffmpeg thoát; đặt `FilterScriptName` thì file được giữ lại), giới hạn độ dài argument (Windows ~32766).
-- [FFmpegRenderResult.cs](../src/FFmpegArgs.Executes/FFmpegRenderResult.cs): `ExitCode`, `ErrorDatas`, `EnsureSuccess()` (ném `FFmpegRenderException` nếu lỗi).
+- [FFmpegRenderResult.cs](../src/FFmpegArgs.Executes/FFmpegRenderResult.cs): `ExitCode`, `ErrorDatas`, `EnsureSuccess()` (ném `FFmpegRenderException` nếu exit code khác 0; ném lớp con [FFmpegOutputExistsException](../src/FFmpegArgs.Executes/Exceptions/FFmpegOutputExistsException.cs) nếu file output đã có mà thiếu `-y`, lúc đó ffmpeg vẫn trả 0; `-loglevel quiet`/`panic` thì không dò được).
 - [RenderProgress.cs](../src/FFmpegArgs.Executes/RenderProgress.cs): regex parse `frame=/fps=/size=/time=/bitrate=/speed=` từ stderr.
 
 ---

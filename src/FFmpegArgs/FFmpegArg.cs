@@ -27,10 +27,21 @@ namespace FFmpegArgs
         public FilterGraph FilterGraph { get; } = new FilterGraph();
 
         /// <summary>
-        /// 
+        /// Without -y: ffmpeg does not overwrite an existing output file, see <see cref="FFmpegArg(bool)"/>
         /// </summary>
         public FFmpegArg()
         {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="overWriteOutput"><see langword="true"/>: add -y, ffmpeg overwrites existing output files.<br></br>
+        /// <see langword="false"/>: add nothing, same as <see cref="FFmpegArg()"/>. If an output file exists, ffmpeg does not render
+        /// but still exits with 0; EnsureSuccess of the render result throws in that case.</param>
+        public FFmpegArg(bool overWriteOutput)// not an optional parameter: generic code needs the parameterless constructor (where T : new())
+        {
+            if (overWriteOutput) this.SetFlag("-y");
         }
 
         /// <summary>

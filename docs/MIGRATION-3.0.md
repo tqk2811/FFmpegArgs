@@ -13,7 +13,7 @@ Rebuild your project first: the compiler reports the renamed and removed members
 | Filter script | always `FS.txt` in the working directory, written by `Render()`, never deleted | temporary file, written by `Execute`, deleted after ffmpeg exits. A name set with `WithFilterScriptName` is kept |
 | Long commands on Windows | failed with `Win32Exception` | the filter graph moves to a script automatically, with an option that needs ffmpeg 7 or later |
 | stdin | inherited; ffmpeg could wait forever for `[y/N]` | `-nostdin` is added when no stdin stream is set. `FFmpegRender` can no longer run other programs such as ffprobe |
-| Output file exists and `OverWriteOutput()` is missing | asked `[y/N]` | nothing is written, but ffmpeg exits with 0, so `EnsureSuccess()` does not throw |
+| Output file exists and `OverWriteOutput()` is missing | asked `[y/N]` | nothing is written and ffmpeg exits with 0; `EnsureSuccess()` throws `FFmpegOutputExistsException` (not with `-loglevel quiet` or `panic`, which hide the message of ffmpeg). `new FFmpegArg(true)` overwrites |
 | Enum options of encoders | written as numbers | written as names: ffmpeg renumbered some of them, such as the nvenc presets. Tests that compare command lines change |
 | `X264Params` with a dictionary | values written as is | values are escaped; do not escape them yourself |
 | Expressions with an unknown name | the name was ignored and reached ffmpeg | throws `InvalidTokenExpressionException` |

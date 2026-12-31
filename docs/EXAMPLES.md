@@ -168,9 +168,14 @@ using FFmpegArgs.Executes;
 // ffmpeg (default config resolves "ffmpeg" from PATH)
 FFmpegRenderResult result = ffmpegArg
     .Render()
-    .Execute();
-if (result.ExitCode != 0) { /* inspect result error data */ }
+    .Execute()
+    .EnsureSuccess();   // throws FFmpegRenderException with the last lines of ffmpeg
 ```
+
+An existing output file is only overwritten with `new FFmpegArg(overWriteOutput: true)` or `.OverWriteOutput()` (`-y`).
+Otherwise ffmpeg writes nothing but still exits with 0: check it with `EnsureSuccess()`, which throws
+`FFmpegOutputExistsException`, not with `ExitCode`. The log levels `quiet` and `panic` hide the message of ffmpeg, so
+`EnsureSuccess()` cannot detect it then.
 
 ```csharp
 using FFplayArgs;
