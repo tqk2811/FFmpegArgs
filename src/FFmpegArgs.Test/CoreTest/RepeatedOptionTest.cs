@@ -55,7 +55,7 @@ namespace FFmpegArgs.Test.CoreTest
             var attribute = (ObsoleteAttribute)typeof(InputOutputOptionsExtension).GetMethod("Timestamp")
                 .GetCustomAttributes(typeof(ObsoleteAttribute), false).Single();
 
-            StringAssert.Contains(attribute.Message, "creation_time=");
+            StringAssert.Contains(attribute.Message, "Metadata(\"creation_time\"");
         }
 
         [TestMethod]

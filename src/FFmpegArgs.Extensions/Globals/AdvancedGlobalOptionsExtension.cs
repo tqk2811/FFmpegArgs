@@ -129,5 +129,38 @@ namespace FFmpegArgs
         /// <exception cref="ArgumentNullException"></exception>
         public static T FilterHwDevice<T>(this T ffmpegArg, string name) where T : BaseOption, IFFmpegArg
             => ffmpegArg.SetOption("-filter_hw_device", name);
+
+        /// <summary>
+        /// -progress<br></br>
+        /// Write the progress in lines of <c>key=value</c> for other programs to a file or url, each <see cref="StatsPeriod{T}(T, TimeSpan)"/> and at the end.<br></br>
+        /// OnEncodingProgress of FFmpegRender does not need it and still works. <c>pipe:2</c> fills the error output of the result with these lines, and <c>pipe:1</c> would mix them into an output that is written to a pipe.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="ffmpegArg">The command</param>
+        /// <param name="url">The path of a file, which is overwritten, or a url such as <c>tcp://127.0.0.1:5000</c></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public static T Progress<T>(this T ffmpegArg, string url) where T : BaseOption, IFFmpegArg
+            => ffmpegArg.SetOption("-progress", url);
+
+        /// <summary>
+        /// -copyts<br></br>
+        /// Keep the timestamps of the inputs: ffmpeg does not shift them to start at 0.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="ffmpegArg">The command</param>
+        /// <returns></returns>
+        public static T Copyts<T>(this T ffmpegArg) where T : BaseArgsOptionFlag, IFFmpegArg
+            => ffmpegArg.SetFlag("-copyts");
+
+        /// <summary>
+        /// -xerror<br></br>
+        /// Stop with an error exit code at the first error, such as a corrupt packet, instead of going on.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="ffmpegArg">The command</param>
+        /// <returns></returns>
+        public static T Xerror<T>(this T ffmpegArg) where T : BaseArgsOptionFlag, IFFmpegArg
+            => ffmpegArg.SetFlag("-xerror");
     }
 }

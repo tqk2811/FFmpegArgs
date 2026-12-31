@@ -101,6 +101,16 @@ namespace FFmpegArgs
             => ffmpegArg.SetFlag("-stats");
 
         /// <summary>
+        /// -nostats<br></br>
+        /// Do not print the progress during encoding, only once at the end. OnEncodingProgress of FFmpegRender reads these lines, so it is raised only once then.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="ffmpegArg">The command</param>
+        /// <returns></returns>
+        public static T NoStats<T>(this T ffmpegArg) where T : BaseArgsOptionFlag, IFFmpegArg
+            => ffmpegArg.SetFlag("-nostats");
+
+        /// <summary>
         /// Set fraction of decoding frame failures across all inputs which when crossed ffmpeg will return exit code 69. Crossing this threshold does not terminate processing. Range is a floating-point number between 0 to 1. Default is 2/3.
         /// </summary>
         /// <param name="ffmpegArg"></param>

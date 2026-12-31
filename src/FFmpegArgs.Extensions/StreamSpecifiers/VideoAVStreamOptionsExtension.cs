@@ -14,7 +14,7 @@
         /// <param name="t"></param>
         /// <param name="vframes"></param>
         /// <returns></returns>
-        [Obsolete("This is an obsolete alias for -frames:v, which you should use instead.")]
+        [Obsolete("-vframes is an obsolete alias for -frames:v, use Frames(StreamType.Video, count) instead.")]
         public static T Vframes<T>(this T t, int vframes) where T : BaseOutput, IImage // (output)
             => t.SetOption("-vframes", vframes.ToString(CultureInfo.InvariantCulture));
 
@@ -193,18 +193,23 @@
         public static T FpsMode<T>(this T t, FpsMode mode) where T : ImageOutputAVStream // (output,per-stream)
             => t.SetOption("-fps_mode", mode);
 
-        // -dc precision
+        /// <summary>
+        /// -q<br></br>
+        /// Encode the stream with a fixed quality (VBR), ex: <c>-q:v:0 3</c>. Same as <c>-qscale</c>. 1 (best) to 31 for mpeg4 and mjpeg. libx264 and libx265 ignore it, use their Crf.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="t"></param>
+        /// <param name="quality">The quality, 0 or more. The best value depends on the encoder.</param>
+        /// <returns></returns>
+        /// <exception cref="InvalidRangeException"></exception>
+        public static T Qscale<T>(this T t, double quality) where T : ImageOutputAVStream // (output,per-stream)
+            => t.SetOptionRange("-q", quality, 0, OutputStreamOptionsExtension.MaxQscale);
 
-        // -vtag fourcc/tag (output)
+        // -dc precision
 
         // -qphist (global)
 
         // -vbsf bitstream_filter
-
-        // -force_key_frames[:stream_specifier] time[, time...] (output, per-stream)
-        // -force_key_frames[:stream_specifier] expr:expr(output, per-stream)
-        // -force_key_frames[:stream_specifier] source(output, per-stream)
-        // -force_key_frames[:stream_specifier] source_no_drop(output, per-stream)
 
         // -copyinkf[:stream_specifier] (output,per-stream)
 
