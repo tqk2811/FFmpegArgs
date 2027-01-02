@@ -15,6 +15,7 @@ big picture. Every snippet below only *builds the argument string*; add a `Rende
 - [Sink filters & auto‑sink](#sink-filters--auto-sink)
 - [Audio encoders](#audio-encoders)
 - [Hardware video encoders](#hardware-video-encoders)
+- [Hardware filter chains](#hardware-filter-chains)
 - [Muxer / demuxer options](#muxer--demuxer-options)
 - [Formats and devices](#formats-and-devices)
 - [Metadata, streams and input options](#metadata-streams-and-input-options)
@@ -135,6 +136,51 @@ imageOutputStream.Hevc_nvenc_Codec(e => e
 ```
 Also available: `Av1_nvenc/amf/qsv/vaapi`, `Hevc_amf/mf/qsv/vaapi`, `H264_*`, software `H264_libx264`,
 `Hevc_libx265`, `Av1_libaom`, `Av1_librav1e`.
+
+## Hardware filter chains
+
+Create a device, upload the frames to it, run its filters, then download the frames:
+
+```csharp
+using FFmpegArgs.Filters.VideoFilters;        // HwuploadFilter, HwdownloadFilter, HwmapFilter
+using FFmpegArgs.Filters.OpenCLVideoFilters;  // AvgblurOpenclFilter
+
+FFmpegArg ffmpegArg = new FFmpegArg(true)
+    .InitHwDevice(HwDeviceType.opencl, "ocl") // -init_hw_device opencl=ocl
+    .FilterHwDevice("ocl");                   // -filter_hw_device ocl, the device of hwupload
+
+ImageMap image = ffmpegArg.AddVideoInput(new VideoFileInput("in.mp4")).ImageMaps.First()
+    .FormatFilter(PixFmt.nv12).MapOut
+    .HwuploadFilter().MapOut
+    .AvgblurOpenclFilter().SizeX(3).MapOut
+    .HwdownloadFilter(PixFmt.nv12).MapOut;    // hwdownload,format=pix_fmts=nv12
+ffmpegArg.AddOutput(new ImageFileOutput("out.mp4", image));
+```
+
+Decode, filter and encode without leaving the GPU:
+
+```csharp
+using FFmpegArgs.Codec.Encoders.Images;
+using FFmpegArgs.Filters.VAAPIVideoFilters;
+
+FFmpegArg ffmpegArg = new FFmpegArg(true)
+    .InitHwDevice(HwDeviceType.vaapi, "va", "/dev/dri/renderD128");
+
+VideoFileInput input = new VideoFileInput("in.mp4")
+    .Hwaccel(Hwaccel.vaapi)
+    .HwaccelDevice("va")
+    .HwaccelOutputFormat(PixFmt.vaapi);
+ImageMap image = ffmpegArg.AddVideoInput(input).ImageMaps.First()
+    .ScaleVaapiFilter().W(1280).H(720).MapOut;
+ImageFileOutput output = new ImageFileOutput("out.mp4", image);
+output.ImageStream.H264_vaapi_Codec();
+ffmpegArg.AddOutput(output);
+```
+
+- `InitHwDeviceFrom(HwDeviceType.opencl, "va", "ocl")` derives a device from an existing one (`opencl=ocl@va`), and
+  `HwmapFilter().DeriveDevice(HwDeviceType.opencl)` maps hardware frames to it without a copy through system memory.
+- The library does not check where the frames are: a software filter on hardware frames, or the opposite, builds but
+  fails in ffmpeg.
 
 ## Muxer / demuxer options
 

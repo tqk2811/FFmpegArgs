@@ -14,7 +14,7 @@
 
 - Hỗ trợ input/output dạng **file / url / pipe (stdin/stdout)**.
 - Hoạt động trên mọi hệ điều hành nếu chạy được `ffmpeg`.
-- **~230 filter viết tay** + **470 filter auto-generate** ≈ **700 filter**.
+- **~250 filter viết tay** + **470 filter auto-generate** ≈ **720 filter**.
 - Không phụ thuộc NuGet bên ngoài (chỉ dùng BCL).
 
 ### Multi-targeting & ngôn ngữ
@@ -41,13 +41,13 @@ File giải pháp: [FFmpegArgs.sln](../src/FFmpegArgs.sln)
 | **Thực thi** | `FFmpegArgs.Executes` | `FFmpegRender`, `FFmpegRenderConfig`, `FFmpegRenderResult`, `RenderProgress` — chạy ffmpeg, đọc tiến độ. |
 | **Codec** | `FFmpegArgs.Codec` | Wrapper encoder/decoder (H.264 / HEVC / AV1 + nhiều bộ tăng tốc phần cứng). |
 | **Filter** | `FFmpegArgs.Filters` | Base filter, attribute, **Expression engine**, interface khả năng. |
-| | `.Filters.VideoFilters` (76) | Filter video viết tay. |
+| | `.Filters.VideoFilters` (80) | Filter video viết tay, gồm `hwupload`/`hwdownload`/`hwmap`/`hwupload_cuda` để chuyển khung hình giữa CPU và GPU. |
 | | `.Filters.AudioFilters` (97) | Filter audio viết tay. |
 | | `.Filters.VideoSources` (24) / `.AudioSources` (9) / `.MultimediaSources` (2) | Source filter (sinh khung hình/âm thanh: testsrc, color, sine...). |
 | | `.Filters.Multimedia` (7) | Filter đa phương tiện (concat, split, select...). |
 | | `.Filters.VideoSinks` (1) / `.AudioSinks` (1) | Sink filter: `nullsink`, `anullsink`. |
 | | `.Filters.OpenCLVideoFilters` (17) | Filter tăng tốc OpenCL. |
-| | `.Filters.VAAPIVideoFilters` (1) | Filter VAAPI. |
+| | `.Filters.VAAPIVideoFilters` (13) | Filter VAAPI (chưa chạy thử trên thiết bị thật, chỉ đối chiếu với ffmpeg 9.0). |
 | | `.Filters.Generated` (567) | Filter **auto-generate** từ `ffmpeg -filters`/`-h filter=<name>`. |
 | **ffplay** | `FFplayArgs` | Wrapper `ffplay`: `FFplayArg` (đúng một input, tách `FilterGraph` thành `-vf`/`-af`), option typed theo `ffplay -h`, `FFplayRender` chạy ffplay (pipe stdin, huỷ bằng token, filter script tạm). |
 | **Công cụ** | `Autogens` | Console app (net8.0) sinh code: filter `.g.cs`, enum Codecs/Demuxer/Muxer. |
