@@ -17,7 +17,6 @@
 
 - [ ] **Chuỗi tăng tốc phần cứng**: `hwdownload`/`hwmap`, format trung gian GPU cho [OpenCLVideoFilters](../src/FFmpegArgs.Filters.OpenCLVideoFilters/) / [VAAPIVideoFilters](../src/FFmpegArgs.Filters.VAAPIVideoFilters/).
 - [ ] **Autogen bằng Roslyn Source Generator**: chuyển [Autogens](../src/Autogens/) (console app sinh file `.g.cs`) sang incremental source generator để filter generated luôn đồng bộ khi build (giảm rủi ro lệch nguồn).
-- [ ] **AOT / trimming friendly**: kiểm tra tương thích NativeAOT/trimming (tránh reflection runtime), gắn annotation phù hợp.
 - [ ] **API streaming nâng cao**: helper cho realtime/streaming output (RTMP/SRT/HLS), và pipe đồng thời nhiều stream.
 
 ---

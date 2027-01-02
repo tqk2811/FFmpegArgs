@@ -52,6 +52,7 @@ File giải pháp: [FFmpegArgs.sln](../src/FFmpegArgs.sln)
 | **ffplay** | `FFplayArgs` | Wrapper `ffplay`: `FFplayArg` (đúng một input, tách `FilterGraph` thành `-vf`/`-af`), option typed theo `ffplay -h`, `FFplayRender` chạy ffplay (pipe stdin, huỷ bằng token, filter script tạm). |
 | **Công cụ** | `Autogens` | Console app (net8.0) sinh code: filter `.g.cs`, enum Codecs/Demuxer/Muxer. |
 | **Test** | `FFmpegArgs.Test` | MSTest (net8.0) — **không cần ffmpeg**, chỉ dựng & kiểm tra chuỗi argument. Chạy trên CI. |
+| | `FFmpegArgs.Test.Aot` | App console (net8.0) publish bằng NativeAOT — **không cần ffmpeg**. Chạy trên CI. |
 | | `FFmpegArgs.Test.Render` | MSTest (net8.0) — **cần ffmpeg + media** (FFmpegArg, Pipe, AVStreamOption, DrawText, slideshow). Không chạy CI; define `Render` ở Debug để thực thi ffmpeg. |
 
 ---
@@ -176,10 +177,12 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
   - Danh sách gói phát hành: `Get-PackageIds` trong [FunctionModule.psm1](../src/FunctionModule.psm1). [NugetAll.ps1](../src/NugetAll.ps1) và [BuildSingle.psm1](../src/BuildSingle.psm1) chỉ pack ở máy vào `artifacts/`, không push.
   - Version truyền qua `-p:Version=...`; không truyền thì là `0.0.0-dev`. [ProjectBuildProperties.targets](../src/ProjectBuildProperties.targets) suy ra `AssemblyVersion = Major.Minor.0.0` và hai token nuspec: `$version$` (version gói) và `$dependencyVersion$` (version các gói `FFmpegArgs.*` nó phụ thuộc; bằng `$version$`, trừ khi hotfix).
   - Đóng gói `.dll/.xml` + README; PDB và source nhúng trong DLL (`DebugType=embedded`, `EmbedAllSources`), không có `.snupkg`.
-- **Test** (2 project, MSTest net8.0):
+- **NativeAOT / trimming**: các thư viện build net8.0 với `IsAotCompatible`, cảnh báo IL2xxx/IL3xxx là lỗi build ([ProjectBuildProperties.targets](../src/ProjectBuildProperties.targets)). Reflection chỉ dùng để đọc tên và attribute của enum; lấy các giá trị enum bằng `Enum.GetValues<T>()` (netstandard2.0 dùng bản cũ trong `#if`), không dùng `Enum.GetValues(Type)`.
+- **Test** (2 project MSTest và 1 app console, net8.0):
   - [FFmpegArgs.Test/](../src/FFmpegArgs.Test/) — **không phụ thuộc ffmpeg**, chỉ dựng & kiểm tra chuỗi argument (build-args [BuildTest/](../src/FFmpegArgs.Test/BuildTest/), feature [FeatureTest/](../src/FFmpegArgs.Test/FeatureTest/): Expression/Rational, codec, render-progress, escaping...). Chạy được trên CI, không cần `ffmpeg`/media.
   - [FFmpegArgs.Test.Render/](../src/FFmpegArgs.Test.Render/) — **integration chạy ffmpeg thật + media**, ffmpeg lấy từ gói NuGet `TqkLibrary.FFmpeg.Gpl3.Tools.Win.x64` nên chỉ chạy trên Windows x64 (`FFmpegArgTest`, `PipeTest`, `AVStreamOptionTest`, `DrawTextTest`, [TanersenerSlideShow/](../src/FFmpegArgs.Test.Render/TanersenerSlideShow/) + [Resources/](../src/FFmpegArgs.Test.Render/Resources/)). Define `Render` ở Debug để thực thi ffmpeg; không chạy trên CI.
-- **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)): build + chạy `FFmpegArgs.Test` trên `ubuntu-latest` (.NET 8); `release.yml` gọi lại workflow này trước khi pack.
+  - [FFmpegArgs.Test.Aot/](../src/FFmpegArgs.Test.Aot/) — app console publish bằng NativeAOT rồi chạy, exit code 0 là đạt; kiểm các chỗ thư viện dùng reflection. Không cần ffmpeg, cần trình biên dịch C++ (trên Windows là workload C++ của Visual Studio).
+- **CI** ([.github/workflows/ci.yml](../.github/workflows/ci.yml)): build + chạy `FFmpegArgs.Test`, publish + chạy `FFmpegArgs.Test.Aot` trên `ubuntu-latest` (.NET 8); `release.yml` gọi lại workflow này trước khi pack.
 - **Quy ước code** [.editorconfig](../.editorconfig): C# 12, PascalCase, interface prefix `I`, namespace block-scoped, CRLF, indent 4.
 
 ---
