@@ -8,6 +8,11 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(docs)* **(aot)** Describe the NativeAOT support
+- *(ci)* **(aot)** Publish and run the NativeAOT test app
+- *(feat)* **(aot)** Mark the net8.0 builds as AOT and trim compatible
+- *(fix)* **(aot)** Write flags and enum names in NativeAOT apps
+- *(docs)* **(test)** Add the MIT license of the slideshow scripts
 - *(docs)* **(roadmap)** Keep only the work that is not done
 - *(test)* **(render)** Replace the test pictures and video with generated ones
 - *(docs)* Split the commit convention into general and repository rules
