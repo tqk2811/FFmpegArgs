@@ -103,7 +103,12 @@ namespace FFmpegArgs.Codec.Encoders.Images
             if (seiFlags == null || seiFlags.Length == 0)
                 throw new ArgumentNullException(nameof(seiFlags), "At least one SEI flag must be specified.");
             List<H264_vaapi_Sei> flags = new();
-            foreach (var item in Enum.GetValues(typeof(H264_vaapi_Sei)).Cast<H264_vaapi_Sei>())
+#if NET5_0_OR_GREATER
+            H264_vaapi_Sei[] members = Enum.GetValues<H264_vaapi_Sei>();// GetValues(Type) is not AOT compatible
+#else
+            H264_vaapi_Sei[] members = (H264_vaapi_Sei[])Enum.GetValues(typeof(H264_vaapi_Sei));
+#endif
+            foreach (var item in members)
             {
                 foreach (var item1 in seiFlags)
                 {

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 namespace FFmpegArgs.Codec
@@ -12,7 +13,7 @@ namespace FFmpegArgs.Codec
         /// Set an option to the name of <paramref name="value"/>.
         /// </summary>
         /// <exception cref="InvalidRangeException"></exception>
-        public static T SetOptionEnum<T, TEnum>(this T baseOption, string key, TEnum value)
+        public static T SetOptionEnum<T, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] TEnum>(this T baseOption, string key, TEnum value)
             where T : BaseOption
             where TEnum : struct, Enum
             => baseOption.SetOption(key, GetName(key, value));
@@ -21,13 +22,14 @@ namespace FFmpegArgs.Codec
         /// The text of <see cref="NameAttribute"/> when the member has one, otherwise the member name.
         /// </summary>
         /// <exception cref="InvalidRangeException"></exception>
-        public static string GetName<TEnum>(string key, TEnum value) where TEnum : struct, Enum
+        public static string GetName<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] TEnum>(string key, TEnum value)
+            where TEnum : struct, Enum
             => Cache<TEnum>.Names.TryGetValue(value, out string? name)
                 ? name
                 : throw new InvalidRangeException(
                     $"'{value}' is not a value of {typeof(TEnum).Name}. Use SetOption(\"{key}\", ...) to write a value that enum does not have");
 
-        private static class Cache<TEnum> where TEnum : struct, Enum
+        private static class Cache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] TEnum> where TEnum : struct, Enum
         {
             public static readonly IReadOnlyDictionary<TEnum, string> Names = Build();
 

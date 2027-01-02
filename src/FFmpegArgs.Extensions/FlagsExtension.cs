@@ -11,7 +11,12 @@ namespace FFmpegArgs
             long value = Convert.ToInt64(flags, CultureInfo.InvariantCulture);
             long unknown = value;
             List<string> names = new List<string>();
-            foreach (T flag in Enum.GetValues(typeof(T)))
+#if NET5_0_OR_GREATER
+            T[] members = Enum.GetValues<T>();// GetValues(Type) cannot create T[] in NativeAOT
+#else
+            T[] members = (T[])Enum.GetValues(typeof(T));
+#endif
+            foreach (T flag in members)
             {
                 long bit = Convert.ToInt64(flag, CultureInfo.InvariantCulture);
                 if ((value & bit) != 0) names.Add(flag.ToString());

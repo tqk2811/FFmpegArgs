@@ -15,7 +15,12 @@ namespace FFmpegArgs.Cores.Enums
         {
             List<string> names = new List<string>();
             SwsFlags unknown = flags;
-            foreach (SwsFlags flag in Enum.GetValues(typeof(SwsFlags)))
+#if NET5_0_OR_GREATER
+            SwsFlags[] members = Enum.GetValues<SwsFlags>();// GetValues(Type) is not AOT compatible
+#else
+            SwsFlags[] members = (SwsFlags[])Enum.GetValues(typeof(SwsFlags));
+#endif
+            foreach (SwsFlags flag in members)
             {
                 if ((flags & flag) != 0) names.Add(flag.ToString());
                 unknown &= ~flag;

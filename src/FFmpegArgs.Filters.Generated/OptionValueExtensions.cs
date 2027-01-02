@@ -16,7 +16,12 @@ namespace FFmpegArgs.Filters.Generated
             int value = Convert.ToInt32(flags, CultureInfo.InvariantCulture);
             int unknown = value;
             List<string> names = new List<string>();
-            foreach (T flag in Enum.GetValues(typeof(T)))
+#if NET5_0_OR_GREATER
+            T[] members = Enum.GetValues<T>();// GetValues(Type) cannot create T[] in NativeAOT
+#else
+            T[] members = (T[])Enum.GetValues(typeof(T));
+#endif
+            foreach (T flag in members)
             {
                 int bit = Convert.ToInt32(flag, CultureInfo.InvariantCulture);
                 if (bit == 0 ? value != 0 : (value & bit) == 0) continue;
