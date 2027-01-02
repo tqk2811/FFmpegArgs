@@ -9,6 +9,8 @@
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<!-- CS1591 = missing XML doc comment on a public member -->
 		<NoWarn>$(NoWarn);CS1591</NoWarn>
+		<!-- Turns on the trim and AOT analyzers. Only net8.0: the SDK does not support it for the older targets. -->
+		<IsAotCompatible Condition="'$(TargetFramework)' == 'net8.0'">true</IsAotCompatible>
 		<PathMap>$(MSBuildProjectDirectory)=$(MSBuildProjectName)</PathMap>
 
 		<!-- ===== Symbol / source cho "debug từ NuGet" =====
@@ -56,6 +58,12 @@
 	<Target Name="CultureAnalyzersAsErrors" BeforeTargets="CoreCompile" Condition="'$(IsPackable)' != 'false'">
 		<PropertyGroup>
 			<WarningsAsErrors>$(WarningsAsErrors);CA1304;CA1305;CA1307;CA1309;CA1310;CA1311</WarningsAsErrors>
+		</PropertyGroup>
+	</Target>
+	<!-- Same for the trim and AOT warnings (IL2xxx, IL3xxx). Tests use reflection freely, so they do not run these analyzers. -->
+	<Target Name="AotAnalyzersAsErrors" BeforeTargets="CoreCompile" Condition="'$(IsPackable)' != 'false' and '$(IsAotCompatible)' == 'true'">
+		<PropertyGroup>
+			<WarningsAsErrors>$(WarningsAsErrors);IL2026;IL2046;IL2055;IL2057;IL2060;IL2067;IL2070;IL2072;IL2075;IL2077;IL2080;IL2087;IL2090;IL2091;IL2111;IL3000;IL3002;IL3050;IL3051</WarningsAsErrors>
 		</PropertyGroup>
 	</Target>
 </Project>

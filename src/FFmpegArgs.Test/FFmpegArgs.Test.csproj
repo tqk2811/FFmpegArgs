@@ -10,6 +10,7 @@
 	
 	<PropertyGroup>
 		<IsPackable>false</IsPackable>
+		<IsAotCompatible>false</IsAotCompatible>
 	</PropertyGroup>
 	
 	<!-- KHONG dinh nghia 'Render': project nay chi dung & kiem tra chuoi argument,
