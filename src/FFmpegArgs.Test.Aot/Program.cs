@@ -25,6 +25,10 @@ namespace FFmpegArgs.Test.Aot
                 output.ImageStream.Disposition(Disposition.@default | Disposition.forced);
                 return output.ImageStream.Options["-disposition"];
             });
+            Check("-init_hw_device", "-init_hw_device opencl=ocl@va",
+                () => string.Join(" ", new FFmpegArg().InitHwDeviceFrom(HwDeviceType.opencl, "va", "ocl").GetGlobalArgs()));
+            Check("hwmap", "read+direct", () => CreateImage().HwmapFilter().Mode(HwmapMode.read | HwmapMode.direct).Options["mode"]);
+            Check("vaapi color name", "arib-std-b67", () => CreateImage().TonemapVaapiFilter().Transfer(ColorTrc.arib_std_b67).Options["transfer"]);
             Check("full command",
                 "-i a.mp4 -filter_complex [0:v:0]fps=fps=25/1[f_0] -c:v:0 h264_nvenc -preset:v:0 p4 -rc:v:0 cbr -map [f_0] out.mp4", () =>
             {
@@ -58,6 +62,7 @@ namespace FFmpegArgs.Test.Aot
 
         static AudioMap CreateAudio() => new AudioMap(new FilterGraph(), "a");
         static VideoFileInput CreateInput() => new VideoFileInput("a.mp4");
-        static ImageFileOutput CreateOutput() => new ImageFileOutput("out.mp4", new ImageMap(new FilterGraph(), "v"));
+        static ImageFileOutput CreateOutput() => new ImageFileOutput("out.mp4", CreateImage());
+        static ImageMap CreateImage() => new ImageMap(new FilterGraph(), "v");
     }
 }

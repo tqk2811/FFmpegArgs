@@ -31,6 +31,7 @@ using FFmpegArgs.Filters.Expressions;
 using FFmpegArgs.Filters.Generated;
 using FFmpegArgs.Filters.Multimedia;
 using FFmpegArgs.Filters.OpenCLVideoFilters;
+using FFmpegArgs.Filters.VAAPIVideoFilters;
 using FFmpegArgs.Filters.VideoFilters;
 using FFmpegArgs.Filters.VideoSinks;
 using FFmpegArgs.Filters.VideoSources;
