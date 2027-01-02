@@ -197,7 +197,7 @@ Mỗi encoder phơi bày enum preset/tune/profile/rate-control... dưới dạng
 | 7 | Escaping Lv3 (mức process arg/shell) | **Giữ stub** (không cần do thực thi qua `ArgumentList`, không qua shell) | [FilterExtensions.cs](../src/FFmpegArgs.Cores/Extensions/FilterExtensions.cs) |
 | 8 | ~~Test phụ thuộc nhiều vào ffmpeg thật + media cục bộ~~ | **Đã xử lý**: tách [FFmpegArgs.Test/](../src/FFmpegArgs.Test/) (no-ffmpeg, CI) và [FFmpegArgs.Test.Render/](../src/FFmpegArgs.Test.Render/) (cần ffmpeg) | [ci.yml](../.github/workflows/ci.yml) |
 
-> Kế hoạch xử lý các mục này nằm ở [ROADMAP-vi.md](ROADMAP-vi.md).
+> Việc còn lại nằm ở [ROADMAP-vi.md](ROADMAP-vi.md) và [Backlog-vi.md](Backlog-vi.md).
 
 ---
 
