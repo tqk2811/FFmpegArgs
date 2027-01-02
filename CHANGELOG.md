@@ -8,6 +8,7 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(docs)* Update changelog
 - *(fix)* **(output)** Refuse an optional map in MapMetadata
 - *(docs)* Describe the new output, input and global options
 - *(feat)* **(global)** Add NoStats, Progress, Copyts and Xerror

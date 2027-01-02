@@ -1,19 +1,13 @@
 # Commit Message Convention
 
-The `CHANGELOG.md` of this repository is generated automatically from commit messages by
-[git-cliff](https://git-cliff.org) (see [`cliff.toml`](../cliff.toml)). A commit only shows up
-in the changelog if its message follows the rules below — otherwise it is silently dropped.
+- [Part 1](#part-1-general-rules) holds the general rules. They follow
+  [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) and common Git practice, and can be
+  reused in any repository.
+- [Part 2](#part-2-rules-of-this-repository) holds the rules that only apply to this repository.
 
-## 1. Language: English only (mandatory)
+# Part 1: General rules
 
-**Every commit message MUST be written in English** — subject, body and footer. This is a hard
-rule: the package is public, the changelog is English, and mixed-language history is rejected in
-review. Code identifiers are English too, so commits stay consistent with the codebase.
-
-> ❌ `fix: sửa lỗi định dạng số theo culture`
-> ✅ `fix(culture): format numeric options with InvariantCulture`
-
-## 2. Format (Conventional Commits 1.0.0)
+## 1. Format
 
 ```
 <type>(<scope>)<!>: <subject>
@@ -23,100 +17,154 @@ review. Code identifiers are English too, so commits stay consistent with the co
 <footer>        # optional
 ```
 
-- `<type>` — required, one of the types in the table below.
-- `(<scope>)` — optional, the area/module touched (lowercase). See [Scope](#4-scope).
-- `<!>` — optional `!` right before the colon to flag a breaking change.
-- `<subject>` — required, see [Subject](#5-subject).
+- `<type>`: required, one of the types in the table below.
+- `(<scope>)`: optional, the area or module touched. See [Scope](#3-scope).
+- `<!>`: optional `!` right before the colon to flag a breaking change. See [Breaking changes](#6-breaking-changes).
+- `<subject>`: required. See [Subject](#4-subject).
 
-## 3. Types
+Leave a blank line between the subject, the body and the footer.
 
-These are the exact types `cliff.toml` recognizes. The changelog prints the type inline, e.g.
-`- *(feat)* **(muxers)** Add MovMuxer ...`.
+## 2. Types
 
-| Type       | Use for                                                        | In changelog |
-|------------|----------------------------------------------------------------|:------------:|
-| `feat`     | A new feature / public API addition                            | `(feat)`     |
-| `fix`      | A bug fix                                                      | `(fix)`      |
-| `perf`     | A performance improvement (no behavior change)                | `(perf)`     |
-| `refactor` | Code change that neither fixes a bug nor adds a feature       | `(refactor)` |
-| `docs`     | Documentation only (README, `docs/`, XML doc comments)       | `(docs)`     |
-| `test`     | Adding or fixing tests                                        | `(test)`     |
-| `build`    | Build system, packaging, nuspec, NuGet                        | `(build)`    |
-| `ci`       | CI workflows (`.github/workflows/`)                           | `(ci)`       |
-| `style`    | Formatting / whitespace only, no code meaning change          | `(style)`    |
-| `revert`   | Reverting a previous commit                                   | `(revert)`   |
-| `chore`    | Maintenance that doesn't fit the above                        | `(chore)`    |
+| Type       | Use for                                                    |
+|------------|------------------------------------------------------------|
+| `feat`     | A new feature or public API addition                       |
+| `fix`      | A bug fix                                                  |
+| `perf`     | A performance improvement (no behavior change)             |
+| `refactor` | A code change that neither fixes a bug nor adds a feature  |
+| `docs`     | Documentation only, including doc comments in code         |
+| `test`     | Adding or fixing tests                                     |
+| `build`    | Build system, packaging, dependencies                      |
+| `ci`       | CI workflows                                               |
+| `style`    | Formatting or whitespace only, no change of code meaning   |
+| `revert`   | Reverting a previous commit                                |
+| `chore`    | Maintenance that doesn't fit the above                     |
 
-Anything else that is still a valid conventional commit lands under `(other)`. **Non-conventional
-messages (no recognized `type:`) are filtered out of the changelog entirely** — including merge
-commits and raw one-line messages.
+The specification itself only defines `feat` and `fix`. The others are the default set of
+[commitlint](https://commitlint.js.org), which comes from the Angular convention.
 
-### Skipped on purpose
+## 3. Scope
 
-These never appear in the changelog (configured in `cliff.toml`):
+Optional but recommended: it tells the reader which area changed. Use a short, lowercase noun, and reuse
+existing scopes instead of inventing a new name for the same area.
 
-- `chore(release): ...` — reserved for release/version-bump bookkeeping.
-- `chore(deps): ...` — dependency bumps.
+## 4. Subject
 
-## 4. Scope
-
-Optional but **strongly recommended** — it groups related work and reads well in the changelog.
-Use a short, lowercase noun for the touched area. Keep scopes consistent; reuse existing ones.
-
-Examples already used in this repo: `culture`, `muxers`, `demuxers`, `ffplay`, `codec`,
-`subtitle`, `options`, `input`, `execute`, `autogen`, `symbol`, `roadmap`.
-
-## 5. Subject
-
-- **Imperative mood**: "add", "fix", "route" — not "added" / "adds".
-- **English**, concise (aim for ≤ 72 chars), no trailing period.
+- **Imperative mood**: "add", "fix", "route", not "added" or "adds".
+- Concise (aim for a first line of at most 72 characters), no trailing period.
 - Describe *what* changed; put the *why* in the body if needed.
 
-The changelog capitalizes the first letter automatically, so you don't need to.
+## 5. Footer
+
+One `Token: value` (or `Token #value`) per line, after a blank line. Common ones:
+
+| Footer                                | Use for                                                      |
+|---------------------------------------|--------------------------------------------------------------|
+| `Closes #123`                         | Close the issue when the commit reaches the default branch   |
+| `Refs: #123`                          | Mention a related issue or commit without closing it         |
+| `Co-authored-by: Name <email>`        | Credit another author                                        |
+| `BREAKING CHANGE: <what to change>`   | Describe a breaking change                                   |
 
 ## 6. Breaking changes
 
-Mark a breaking change either way (the changelog tags it `[breaking]`):
+A change is breaking when code that uses the public API has to be changed after the upgrade. **The type does not
+matter**: renaming a public method is a `refactor`, and it is breaking.
+
+Mark it in either way, or both:
 
 - Add `!` before the colon: `feat(api)!: rename FilterGraph to Filtergraph`
-- Or add a footer:
+- Add a footer:
   ```
   feat(api): rename FilterGraph to Filtergraph
 
   BREAKING CHANGE: FilterGraph is now Filtergraph; update all call sites.
   ```
 
-## 7. How it maps to the changelog & releases
+## 7. Relation to Semantic Versioning
 
-Every release is a tag **`vMAJOR.MINOR.PATCH`** (see "Release" in [README.MD](../README.MD)). The changelog reflects that:
+The commits since the last release tell which part of the version to raise
+([SemVer](https://semver.org) `MAJOR.MINOR.PATCH`). The highest one wins:
 
-- One section per release, e.g. `## [3.0.0]`; commits without a tag yet are `[Unreleased]`.
-- Inside a section, commits are a **timeline** — newest on top, oldest at the bottom.
+| Commit                     | Raises  |
+|----------------------------|---------|
+| Any type with a breaking change | `MAJOR` |
+| `feat`                     | `MINOR` |
+| `fix`                      | `PATCH` |
 
-So a clean commit history *is* the release notes. Write each message as the line you want your
-future self to read in the changelog.
+The specification gives the other types no effect on the version unless they are breaking.
 
 ## 8. Examples
+
+Good:
 
 ```text
 feat(codec): add audio encoder wrappers (aac, libmp3lame, ac3, flac)
 fix(culture): format numeric options with InvariantCulture
-refactor(demuxers): rename *Demuxer extension methods to *Demux
 docs: mark demuxer/muxer consolidation as done
-build(symbol): embed PDB + sources into the DLL, drop loose .pdb
 ci: add GitHub Actions workflow for the no-ffmpeg unit tests
-feat(api)!: rename FilterGraph to Filtergraph     # breaking
 ```
 
-Bad (won't show / rejected):
+Good, breaking:
 
 ```text
-update stuff                 # no type  -> dropped from changelog
-sửa lỗi culture              # not English -> rejected in review
+feat(api)!: rename FilterGraph to Filtergraph
+refactor(demuxers)!: rename *Demuxer extension methods to *Demux
+```
+
+Good, with a body and a footer:
+
+```text
+fix(culture): format numeric options with InvariantCulture
+
+Cultures with a decimal comma produced arguments that ffmpeg cannot parse.
+
+Closes #123
+```
+
+Bad:
+
+```text
+update stuff                 # no type
 Fixed the bug.               # no type, past tense, trailing period
 ```
 
-## 9. Regenerating the changelog
+# Part 2: Rules of this repository
+
+## 9. Language: English only (mandatory)
+
+**Every commit message MUST be written in English**: subject, body and footer. The package is public and the
+changelog is English, so mixed-language history is rejected in review.
+
+> ❌ `fix: sửa lỗi định dạng số theo culture`
+> ✅ `fix(culture): format numeric options with InvariantCulture`
+
+## 10. Scopes in use
+
+Examples already used in this repo: `culture`, `muxers`, `demuxers`, `ffplay`, `codec`,
+`subtitle`, `options`, `input`, `execute`, `autogen`, `symbol`, `roadmap`.
+
+## 11. Changelog
+
+[`CHANGELOG.md`](../CHANGELOG.md) is generated from commit messages by [git-cliff](https://git-cliff.org). Write each
+subject as the line you want to read there; the first letter is capitalized automatically.
+
+- There is one section per release tag **`vMAJOR.MINOR.PATCH`** (see "Release" in [README.MD](../README.MD)), e.g.
+  `## [3.0.0]`. Commits without a tag yet are under `[Unreleased]`.
+- Inside a section, commits are a **timeline**: newest on top, oldest at the bottom.
+- The type is printed inline, e.g. `- *(feat)* **(muxers)** Add MovMuxer ...`, and breaking changes are tagged
+  `[breaking]`.
+
+What happens to each kind of message:
+
+| Message                                                        | In changelog       |
+|----------------------------------------------------------------|--------------------|
+| A type of the [table above](#2-types)                          | Under its own type |
+| Valid format, but another type (`foo: ...`)                    | `(other)`          |
+| No `type:` prefix (merge commits, raw one-line messages)       | Dropped silently   |
+| `chore(release): ...`, for release and version-bump bookkeeping | Skipped on purpose |
+| `chore(deps): ...`, for dependency bumps                       | Skipped on purpose |
+
+To regenerate it:
 
 ```powershell
 .\Changelog.ps1              # rebuild CHANGELOG.md (releases after 2.1.0), add -Tag v3.0.0 to name the next one
