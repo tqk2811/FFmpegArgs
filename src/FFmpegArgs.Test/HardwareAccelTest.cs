@@ -130,5 +130,14 @@ namespace FFmpegArgs.Test
             Assert.IsTrue(args.Contains("-init_hw_device vaapi:/dev/dri/renderD128"), args);
             Assert.IsTrue(args.Contains("-filter_hw_device vaapi"), args);
         }
+
+        [TestMethod]
+        public void FilterHwDevice_Is_Written_After_InitHwDevice()
+        {
+            FFmpegArg ffmpegArg = new FFmpegArg();
+            ffmpegArg.FilterHwDevice("gpu0").InitHwDevice("cuda=gpu0");
+
+            Assert.AreEqual("-init_hw_device cuda=gpu0 -filter_hw_device gpu0", string.Join(" ", ffmpegArg.GetGlobalArgs()));
+        }
     }
 }

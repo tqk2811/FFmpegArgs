@@ -208,6 +208,18 @@ namespace FFmpegArgs
         }
 
         /// <summary>
+        /// The global options, with <c>-filter_hw_device</c> last.
+        /// </summary>
+        /// <returns></returns>
+        public override IEnumerable<string> GetOptionArgs()
+        {
+            // ffmpeg looks the device of -filter_hw_device up while it parses, so it must follow every -init_hw_device
+            return Options.Concat(RepeatedOptions)
+                .OrderBy(x => x.Key == "-filter_hw_device")
+                .SelectMany(x => new[] { x.Key, x.Value });
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
