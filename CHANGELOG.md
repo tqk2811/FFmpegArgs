@@ -8,6 +8,7 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(docs)* **(roadmap)** Keep only the work that is not done
 - *(test)* **(render)** Replace the test pictures and video with generated ones
 - *(docs)* Split the commit convention into general and repository rules
 - *(docs)* Update changelog
