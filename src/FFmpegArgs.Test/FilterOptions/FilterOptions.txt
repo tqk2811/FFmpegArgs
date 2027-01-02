@@ -1007,6 +1007,12 @@ F	deesser	audio	audio	timeline
 	m	double	0	1
 	f	double	0	1
 	s	int	0	2	i=0,o=1,e=2
+F	deinterlace_vaapi	video	video	-
+	mode	int	0	4	default=0,bob=1,weave=2,motion_adaptive=3,motion_compensated=4
+	rate	int	1	2	frame=1,field=2
+	auto	int	0	1
+F	denoise_vaapi	video	video	-
+	denoise	int	0	64
 F	deshake_opencl	video	video	-
 	tripod	boolean
 	debug	boolean
@@ -1033,6 +1039,14 @@ F	drawbox	video	video	timeline
 	thickness|t	string
 	replace	boolean
 	box_source	string
+F	drawbox_vaapi	video	video	-
+	x	string
+	y	string
+	width|w	string
+	height|h	string
+	color|c	color
+	thickness|t	string
+	replace	boolean
 F	drawtext	video	video	timeline
 	fontfile	string
 	text	string
@@ -1164,11 +1178,24 @@ F	hilbert	-	audio	-
 F	hstack	*	video	slice
 	inputs	int	2	INT_MAX
 	shortest	boolean
+F	hstack_vaapi	*	video	-
+	inputs	int	2	65535
+	shortest	boolean
+	height	int	0	65535
 F	hue	video	video	timeline
 	h	string
 	s	string
 	H	string
 	b	string
+F	hwdownload	video	video	-
+F	hwmap	video	video	-
+	mode	flags			read=,write=,overwrite=,direct=
+	derive_device	string
+	reverse	int	0	1
+F	hwupload	video	video	-
+	derive_device	string
+F	hwupload_cuda	video	video	-
+	device	int	0	INT_MAX
 F	life	-	video	-
 	filename|f	string
 	size|s	image_size
@@ -1265,6 +1292,16 @@ F	overlay	video,video	video	timeline,slice
 F	overlay_opencl	video,video	video	-
 	x	int	0	INT_MAX
 	y	int	0	INT_MAX
+F	overlay_vaapi	video,video	video	-
+	x	string
+	y	string
+	w	string
+	h	string
+	alpha	float	0	1
+	eof_action	int	0	2	repeat=0,endall=1,pass=2
+	shortest	boolean
+	repeatlast	boolean
+	ts_sync_mode	int	0	1	default=0,nearest=1
 F	pad	video	video	-
 	width|w	string
 	height|h	string
@@ -1274,6 +1311,13 @@ F	pad	video	video	-
 	eval	int	0	1	init=0,frame=1
 	aspect	rational	0	DBL_MAX
 F	pad_opencl	video	video	-
+	width|w	string
+	height|h	string
+	x	string
+	y	string
+	color	color
+	aspect	rational	0	32767
+F	pad_vaapi	video	video	-
 	width|w	string
 	height|h	string
 	x	string
@@ -1294,6 +1338,11 @@ F	prewitt_opencl	video	video	-
 	planes	int	0	15
 	scale	float	0	65535
 	delta	float	-65535	65535
+F	procamp_vaapi	video	video	-
+	b|brightness	float	-100	100
+	s|saturatio	float	0	10
+	c|contrast	float	0	10
+	h|hue	float	-180	180
 F	program_opencl	*	video	-
 	source	string
 	kernel	string
@@ -1370,6 +1419,19 @@ F	scale	*	video	-
 	shortest	boolean
 	repeatlast	boolean
 	ts_sync_mode	int	0	1	default=0,nearest=1
+F	scale_vaapi	video	video	-
+	w	string
+	h	string
+	format	string
+	mode	int	0	768	default=0,fast=256,hq=512,nl_anamorphic=768
+	out_color_matrix	string
+	out_range	int	0	2	full=2,limited=1,jpeg=2,mpeg=1,tv=1,pc=2
+	out_color_primaries	string
+	out_color_transfer	string
+	out_chroma_location	string
+	force_original_aspect_ratio	int	0	2	disable=0,decrease=1,increase=2
+	force_divisible_by	int	1	256
+	reset_sar	boolean
 F	select	video	*	-
 	expr|e	string
 	outputs|n	int	1	INT_MAX
@@ -1384,6 +1446,8 @@ F	setsar	video	video	-
 	max	int	1	INT_MAX
 F	settb	video	video	-
 	expr|tb	string
+F	sharpness_vaapi	video	video	-
+	sharpness	int	0	64
 F	showinfo	video	video	-
 	checksum	boolean
 	udu_sei_as_ascii	boolean
@@ -1462,6 +1526,13 @@ F	tonemap_opencl	video	video	-
 	param	double	DBL_MIN	DBL_MAX
 	desat	double	0	DBL_MAX
 	threshold	double	0	DBL_MAX
+F	tonemap_vaapi	video	video	-
+	format	string
+	matrix|m	string
+	primaries|p	string
+	transfer|t	string
+	display	string
+	light	string
 F	tpad	video	video	-
 	start	int	0	INT_MAX
 	stop	int	-1	INT_MAX
@@ -1470,6 +1541,9 @@ F	tpad	video	video	-
 	start_duration	duration
 	stop_duration	duration
 	color	color
+F	transpose_vaapi	video	video	-
+	dir	int	0	6	cclock_flip=0,clock=1,cclock=2,clock_flip=3,reversal=4,hflip=5,vflip=6
+	passthrough	int	0	INT_MAX	none=0,portrait=2,landscape=1
 F	trim	video	video	-
 	start|starti	duration
 	end|endi	duration
@@ -1495,6 +1569,10 @@ F	volume	audio	audio	timeline
 F	vstack	*	video	slice
 	inputs	int	2	INT_MAX
 	shortest	boolean
+F	vstack_vaapi	*	video	-
+	inputs	int	2	65535
+	shortest	boolean
+	width	int	0	65535
 F	xfade	video,video	video	slice
 	transition	int	-1	57	custom=-1,fade=0,wipeleft=1,wiperight=2,wipeup=3,wipedown=4,slideleft=5,slideright=6,slideup=7,slidedown=8,circlecrop=9,rectcrop=10,distance=11,fadeblack=12,fadewhite=13,radial=14,smoothleft=15,smoothright=16,smoothup=17,smoothdown=18,circleopen=19,circleclose=20,vertopen=21,vertclose=22,horzopen=23,horzclose=24,dissolve=25,pixelize=26,diagtl=27,diagtr=28,diagbl=29,diagbr=30,hlslice=31,hrslice=32,vuslice=33,vdslice=34,hblur=35,fadegrays=36,wipetl=37,wipetr=38,wipebl=39,wipebr=40,squeezeh=41,squeezev=42,zoomin=43,fadefast=44,fadeslow=45,hlwind=46,hrwind=47,vuwind=48,vdwind=49,coverleft=50,coverright=51,coverup=52,coverdown=53,revealleft=54,revealright=55,revealup=56,revealdown=57
 	duration	duration
@@ -1506,6 +1584,13 @@ F	xfade_opencl	video,video	video	-
 	kernel	string
 	duration	duration
 	offset	duration
+F	xstack_vaapi	*	video	-
+	inputs	int	2	65535
+	shortest	boolean
+	layout	string
+	grid	image_size
+	grid_tile_size	image_size
+	fill	string
 F	yuvtestsrc	-	video	-
 	size|s	image_size
 	rate|r	video_rate

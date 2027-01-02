@@ -118,6 +118,52 @@ namespace FFmpegArgs
             => ffmpegArg.AddOption("-init_hw_device", args);
 
         /// <summary>
+        /// -init_hw_device <c>type[=name][:device]</c><br></br>
+        /// Create a hardware device, ex: <c>cuda</c>, <c>cuda=gpu0</c>, <c>cuda:1</c> or <c>vaapi=va:/dev/dri/renderD128</c>.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="ffmpegArg">The command</param>
+        /// <param name="type">The device type</param>
+        /// <param name="name">The name to refer to the device, ffmpeg names it itself when null or empty</param>
+        /// <param name="device">The underlying device (index, DRM path, ...), the default one when null or empty.<br></br>
+        /// It is written as is, so options can follow it: <c>0,key=value</c></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException">The name contains ':', '@' or ','</exception>
+        public static T InitHwDevice<T>(this T ffmpegArg, HwDeviceType type, string? name = null, string? device = null) where T : BaseArgsOption, IFFmpegArg
+        {
+            string spec = HwDeviceSpec(type, name);
+            if (!string.IsNullOrEmpty(device)) spec += ":" + device;
+            return ffmpegArg.InitHwDevice(spec);
+        }
+
+        /// <summary>
+        /// -init_hw_device <c>type[=name]@source</c><br></br>
+        /// Derive a hardware device from one created before, ex: <c>opencl=ocl@va</c>.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="ffmpegArg">The command</param>
+        /// <param name="type">The type of the new device</param>
+        /// <param name="sourceDevice">The name of the existing device</param>
+        /// <param name="name">The name of the new device, ffmpeg names it itself when null or empty</param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException">sourceDevice is null or empty</exception>
+        /// <exception cref="ArgumentException">The name contains ':', '@' or ','</exception>
+        public static T InitHwDeviceFrom<T>(this T ffmpegArg, HwDeviceType type, string sourceDevice, string? name = null) where T : BaseArgsOption, IFFmpegArg
+        {
+            if (string.IsNullOrEmpty(sourceDevice)) throw new ArgumentNullException(nameof(sourceDevice));
+            return ffmpegArg.InitHwDevice(HwDeviceSpec(type, name) + "@" + sourceDevice);
+        }
+
+        static string HwDeviceSpec(HwDeviceType type, string? name)
+        {
+            if (string.IsNullOrEmpty(name)) return type.ToString();
+            // ffmpeg ends the name at the first of these characters
+            if (name!.IndexOfAny(new[] { ':', '@', ',' }) >= 0)
+                throw new ArgumentException("A device name cannot contain ':', '@' or ','", nameof(name));
+            return $"{type}={name}";
+        }
+
+        /// <summary>
         /// -filter_hw_device<br></br>
         /// Pass the hardware device with the given name (created via -init_hw_device) to any filter in any
         /// filter graph that needs it. The name refers to a device created with -init_hw_device.

@@ -149,6 +149,12 @@ namespace FFmpegArgs
         /// <exception cref="ArgumentNullException"></exception>
         public static T HwaccelOutputFormat<T>(this T t, string pixelFormat) where T : BaseInput
             => t.SetOption("-hwaccel_output_format", pixelFormat);
+
+        /// <inheritdoc cref="HwaccelOutputFormat{T}(T, string)"/>
+        /// <param name="t"></param>
+        /// <param name="pixelFormat">The hardware pixel format, ex: <see cref="PixFmt.cuda"/>, <see cref="PixFmt.vaapi"/></param>
+        public static T HwaccelOutputFormat<T>(this T t, PixFmt pixelFormat) where T : BaseInput
+            => t.HwaccelOutputFormat(pixelFormat.ToFFmpegName());
         #endregion
 
 
