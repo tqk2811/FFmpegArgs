@@ -8,6 +8,11 @@ newest on top, oldest at the bottom, each prefixed with its conventional type.
 
 ## [3.0.0]
 
+- *(docs)* **(hwaccel)** Describe the hardware filter chains
+- *(feat)* **(vaapi)** Add the VAAPI video filters
+- *(feat)* **(hwaccel)** Add typed hardware devices and frame transfer filters
+- *(fix)* **(global)** Write -filter_hw_device after -init_hw_device
+- *(docs)* Update changelog
 - *(docs)* **(aot)** Describe the NativeAOT support
 - *(ci)* **(aot)** Publish and run the NativeAOT test app
 - *(feat)* **(aot)** Mark the net8.0 builds as AOT and trim compatible
